@@ -40,18 +40,20 @@ submodule(scalar_pnpn) scalar_pnpn_bc_fctry
   use utils, only : neko_type_error, neko_type_registration_error
   use field_dirichlet, only : field_dirichlet_t
   use field_neumann, only : field_neumann_t
+  use wall_model_flux, only : wall_model_flux_t
   use expression_dirichlet, only : expression_dirichlet_t
   use overset_interface, only : overset_interface_t
   implicit none
 
   ! List of all possible types created by the boundary condition factories
-  character(len=25), parameter :: SCALAR_PNPN_KNOWN_BCS(6) = [ &
+  character(len=25), parameter :: SCALAR_PNPN_KNOWN_BCS(7) = [ &
        character(len=25) :: &
        "dirichlet", &
        "expression_dirichlet", &
        "user_dirichlet", &
        "user_neumann", &
        "neumann", &
+       "wall_model_flux", &
        "overset_interface"]
 
 contains
@@ -80,6 +82,8 @@ contains
        allocate(field_neumann_t::object)
     case ("neumann")
        allocate(neumann_t::object)
+    case ("wall_model_flux")
+       allocate(wall_model_flux_t::object)
     case ("overset_interface")
        allocate(overset_interface_t::object)
     case default
@@ -158,6 +162,17 @@ contains
     call scalar_pnpn_bc_allocator(object, type)
 
     select case (trim(type))
+    case ("wall_model_flux")
+       select type (obj => object)
+       type is (wall_model_flux_t)
+          ! The flux of the wall model is kinematic, rho and cp are needed to
+          ! convert it to the flux of the scalar equation.
+          obj%rho => scheme%rho
+          obj%cp => scheme%cp
+          ! Add the name of the scalar, used to find the flux field written
+          ! by the wall model.
+          call json%add("field_name", scheme%s%name)
+       end select
     case ("user_dirichlet")
        select type (obj => object)
        type is (field_dirichlet_t)
