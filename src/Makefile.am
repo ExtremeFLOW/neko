@@ -818,6 +818,9 @@ libneko_la_SOURCES += \
 	ale/bcknd/device/opencl/ale_kinematics.c\
 	source_terms/bcknd/device/opencl/gradient_jump_penalty.c
 
+# makedepf90 does not see the import inside HAVE_OPENCL.
+device/opencl/prgm_lib.lo: device/opencl_intf.lo
+
 %.cl.h: %.cl
 	bash ./scripts/cltostring.sh $<
 endif
