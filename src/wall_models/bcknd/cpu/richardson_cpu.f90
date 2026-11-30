@@ -86,8 +86,13 @@ contains
     end select
   end subroutine compute_Ri_b
 
-  !> Initialises q when the temperature surface bc is dirichlet.
-  subroutine assign_bc_value(bc_type,bc_value,q,ts,ti,kappa,utau,z0h,hi)
+  !> Initialises q and ts from the surface boundary condition.
+  !! @details For a Neumann condition, q is the prescribed flux and ts is set
+  !! to the sampled temperature as a placeholder, it is computed later from
+  !! the flux law. For a Dirichlet condition, ts is the prescribed surface
+  !! temperature and q is a neutral first estimate, overwritten later.
+  subroutine assign_bc_value(bc_type, bc_value, q, ts, ti, kappa, utau, z0h, &
+       hi, Pr)
     character(len=*), intent(in) :: bc_type
     real(kind=rp), intent(in) :: hi, ti, kappa, utau, z0h, bc_value, Pr
     real(kind=rp), intent(inout) :: q, ts
@@ -185,7 +190,8 @@ contains
 
        ! Get q, ts based on bc_type
        ! Maybe redundant, but needed to initialise Rib
-       call assign_bc_value(bc_type,bc_value,q,ts,ti,kappa,utau,z0h,hi)
+       call assign_bc_value(bc_type, bc_value, q, ts, ti, kappa, utau, z0h, &
+            hi, Pr)
 
        ! Compute g along the normal (generalisation for hills and similar)
        g_dot_n = abs(g_vec(1)*n_x(i) + g_vec(2)*n_y(i) + g_vec(3)*n_z(i))
