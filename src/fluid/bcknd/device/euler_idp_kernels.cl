@@ -1163,21 +1163,17 @@ IDP_KERNEL void idp_limiter_kernel(
   for (int e = IDP_GROUP * IDP_WIDTH + IDP_LANE; e < nedge; e += IDP_WIDTH * IDP_GROUPS) {
     const int a = left[e], b = right[e], d = direction[e] - 1;
     real lb[5], rb[5], lc[5], rc[5];
-    real scale = 1.0f, size = 0.0f;
+    bool has_correction = false;
     for (int c = 0; c < 5; ++c) {
       lb[c] = q[c][a];
       rb[c] = q[c][b];
       lc[c] = correction[5 * e + c] * (real)dimensions * degree[d][a] / mass[a];
       rc[c] = -correction[5 * e + c] * (real)dimensions * degree[d][b] / mass[b];
-      scale = rmax(scale, rmax(fabs(lb[c]), fabs(rb[c])));
-      size = rmax(size, rmax(fabs(lc[c]), fabs(rc[c])));
+      has_correction = has_correction || correction[5 * e + c] != 0.0f;
     }
     bool dl = false, el = false, sl = false;
     real limit = 1.0f;
-    if (size <= 512.0f * eps * scale) {
-      for (int c = 0; c < 5; ++c)
-        correction[5 * e + c] = 0.0f;
-    } else {
+    if (has_correction) {
       bool dl1, el1, sl1, dl2, el2, sl2;
       const real sent = enforce_entropy ? entropy[a] : -IDP_HUGE;
       const real tent = enforce_entropy ? entropy[b] : -IDP_HUGE;

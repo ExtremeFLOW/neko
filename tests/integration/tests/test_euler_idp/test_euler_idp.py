@@ -1,7 +1,6 @@
 """End-to-end tests for the invariant-domain-preserving Euler path."""
 
 import json
-import math
 import os
 import platform
 import shutil
@@ -259,6 +258,7 @@ def _parse_summary(log_path):
         "temperature_error": float(tags["EULER_IDP_TEMPERATURE_ERROR"][0]),
         "drifts": np.asarray(tags["EULER_IDP_DRIFT"], dtype=float),
         "limiter": np.asarray(tags["EULER_IDP_LIMITER"], dtype=float),
+        "graph_cfl": float(tags["EULER_IDP_LIMITER"][2]),
         "limiter_stats": np.asarray(
             tags["EULER_IDP_LIMITER_STATS"], dtype=float
         ),
@@ -301,6 +301,7 @@ def _run_case(
     case_label=None,
     record_parity=True,
     viscosity_model=True,
+    contact_pressure=None,
     warp_mesh=False,
 ):
     """Write, run, and parse one generated Euler IDP case."""
@@ -321,6 +322,8 @@ def _run_case(
         relax_entropy_bounds,
         entropy_bound_relaxation_factor,
     )
+    if contact_pressure is not None:
+        case_data["test"]["contact_pressure"] = contact_pressure
     if warp_mesh:
         case_data["test"]["warp_mesh"] = True
     if not viscosity_model:
@@ -547,24 +550,37 @@ def test_idp_free_stream(
             mpi_ranks=mpi_ranks,
             time_order=time_order,
         )
+        # At a constant density bound, the limiter may clip roundoff.
         assert np.max(summary["errors"]) <= tolerance["roundoff"]
         assert np.max(summary["drifts"]) <= tolerance["conservation"]
-        assert summary["limiter"][1] == 0.0
-        assert math.isclose(
-            summary["limiter"][0], 1.0, abs_tol=tolerance["roundoff"]
-        )
+        assert np.max(summary["bounds"]) <= tolerance["bounds"]
         runs[mpi_ranks] = summary
     _assert_rank_invariant(
         runs,
         (
             "errors",
             "drifts",
-            "limiter",
+            "graph_cfl",
+            "bounds",
             "state",
             "stage_conservation",
             "correction",
         ),
     )
+
+
+def test_idp_high_energy_contact(launcher_script, log_file, euler_idp_runtime):
+    """Scaling pressure and the acoustic time step preserves the density update."""
+    errors = []
+    for pressure in (1.0, 65536.0):
+        summary = _run_case(
+            launcher_script, log_file, euler_idp_runtime, "stationary_contact",
+            polynomial_order=1, steps=1, timestep=0.00256 / np.sqrt(pressure),
+            time_order=1, contact_pressure=pressure,
+            case_label=f"stationary_contact_p{pressure:g}",
+        )
+        errors.append(summary["errors"][0])
+    assert abs(errors[1] - errors[0]) <= _tolerances()["roundoff"]
 
 
 def test_idp_nonaffine_reconstruction(launcher_script, log_file, euler_idp_runtime):
@@ -876,7 +892,7 @@ def test_idp_boundary_map_contracts(
     _assert_rank_invariant(
         runs,
         (
-            "limiter",
+            "graph_cfl",
             "state",
             "bounds",
             "stage_conservation",
@@ -913,7 +929,7 @@ def test_idp_outflow_respects_internal_energy_floor(
     _assert_rank_invariant(
         runs,
         (
-            "limiter",
+            "graph_cfl",
             "state",
             "bounds",
             "stage_conservation",

@@ -12,6 +12,7 @@ module user
   character(len=:), allocatable :: problem
   logical :: warp_mesh = .false.
   integer :: polynomial_order = 0
+  real(kind=rp) :: contact_pressure
   real(kind=rp) :: gamma_ref = 1.4_rp
   real(kind=rp) :: energy_floor = 1.0e-12_rp
   real(kind=dp) :: initial_integrals(5) = 0.0_dp
@@ -71,6 +72,8 @@ contains
     type(json_file), intent(inout) :: params
 
     call json_get(params, 'test.problem', problem)
+    if (trim(problem) .eq. 'stationary_contact') &
+         call json_get(params, 'test.contact_pressure', contact_pressure)
     call json_get_or_default(params, 'test.warp_mesh', warp_mesh, .false.)
     call json_get(params, 'case.numerics.polynomial_order', &
          polynomial_order)
@@ -130,6 +133,12 @@ contains
           v%x(i,1,1,1) = 0.0_rp
           w%x(i,1,1,1) = 0.0_rp
           p%x(i,1,1,1) = 8.0e-13_rp
+       case ('stationary_contact')
+          rho%x(i,1,1,1) = 1.0_rp + 0.1_rp * sin(2.0_rp * pi * x)
+          u%x(i,1,1,1) = 0.0_rp
+          v%x(i,1,1,1) = 0.0_rp
+          w%x(i,1,1,1) = 0.0_rp
+          p%x(i,1,1,1) = contact_pressure
        case ('smooth_transport')
           rho%x(i, 1, 1, 1) = 1.0_rp + &
                0.2_rp * sin(2.0_rp * pi * (x + y))
@@ -512,6 +521,7 @@ contains
     errors = 0.0_rp
     if (trim(problem) .eq. 'free_stream' .or. &
          trim(problem) .eq. 'low_pressure_free_stream' .or. &
+         trim(problem) .eq. 'stationary_contact' .or. &
          trim(problem) .eq. 'smooth_transport') then
        do component = 1, 5
           do i = 1, n
@@ -577,6 +587,10 @@ contains
     if (trim(problem) .eq. 'free_stream') then
        density = 1.0_rp
        velocity = [0.7_rp, -0.2_rp, 0.1_rp]
+    else if (trim(problem) .eq. 'stationary_contact') then
+       density = 1.0_rp + 0.1_rp * sin(2.0_rp * pi * x)
+       velocity = 0.0_rp
+       pressure = contact_pressure
     else if (trim(problem) .eq. 'low_pressure_free_stream') then
        density = 1.0_rp
        velocity = 0.0_rp

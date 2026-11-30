@@ -1189,7 +1189,6 @@ contains
     real(kind=rp) :: right_trial(EULER_IDP_NCOMP)
     real(kind=rp) :: left_entropy_bound, right_entropy_bound
     real(kind=rp) :: edge_limit
-    real(kind=rp) :: correction_scale, correction_size
     real(kind=rp) :: local_minimum, global_minimum
     real(kind=rp) :: local_maximum, global_maximum
     real(kind=rp) :: local_sum, global_sum
@@ -1197,7 +1196,6 @@ contains
     integer :: direction, edge, component, ierr
     logical :: density_limited, energy_limited, entropy_limited
     logical :: check_base_constraints
-    logical :: negligible_correction
     character(len=2 * LOG_SIZE) :: message
 
     call profiler_start_region('Euler IDP vector limiter')
@@ -1237,20 +1235,11 @@ contains
             right_entropy_bound = this%entropy_lower_bound%x( &
                  b(1),b(2),b(3),b(4))
          end if
-         correction_scale = max(1.0_rp, maxval(abs(left_base)), &
-              maxval(abs(right_base)))
-         correction_size = max(maxval(abs(left_correction)), &
-              maxval(abs(right_correction)))
-         negligible_correction = correction_size .le. &
-              512.0_rp * epsilon(1.0_rp) * correction_scale
-         if (negligible_correction) then
+         if (all(this%correction_flux(:, edge) .eq. 0.0_rp)) then
             edge_limit = 1.0_rp
             density_limited = .false.
             energy_limited = .false.
             entropy_limited = .false.
-            this%correction_flux(:, edge) = 0.0_rp
-            left_correction = 0.0_rp
-            right_correction = 0.0_rp
          else
             call euler_idp_limit_edge(left_base, right_base, &
                  left_correction, right_correction, &
