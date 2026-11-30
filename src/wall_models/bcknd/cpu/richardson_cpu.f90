@@ -152,13 +152,15 @@ contains
     real(kind=rp), parameter :: Ri_threshold = 0.0001_rp
     character(len=LOG_SIZE) :: log_buf
     real(kind=rp) :: utau, Ri_b, L_ob, magu, q, ti, ts
+    ! Heat transfer coefficient, flux per degree of temperature difference.
+    real(kind=rp) :: C
     real(kind=rp), dimension(n_nodes), intent(inout) :: Ri_b_diagn, L_ob_diagn
     real(kind=rp), dimension(n_nodes), intent(inout) :: utau_diagn, magu_diagn
     real(kind=rp), dimension(n_nodes), intent(inout) :: ti_diagn, ts_diagn
     real(kind=rp), dimension(n_nodes), intent(inout) :: q_diagn
 
     !$omp parallel do private(i, ui, vi, wi, hi, rho, mu, normu, z0h, l, &
-    !$omp& utau, Ri_b, L_ob, magu, q, ti, ts, g_dot_n)
+    !$omp& utau, Ri_b, L_ob, magu, q, ti, ts, g_dot_n, C)
     do i=1, n_nodes
        ! Sample the variables
        ui = u(i)
@@ -206,9 +208,14 @@ contains
        utau = sqrt(tau_ptr(magu, Ri_b, hi, z0, l, kappa))
        select case (bc_type)
        case ("neumann")
-          !!! TEMPORARY: neutral log-law approximation
-          ts = ti - (q * Pr * log(hi/z0h)) / (max(utau, 1e-6_rp) * kappa)
-          q = q
+          ! Diagnose ts from the prescribed q. At fixed Ri_b all the flux laws
+          ! are linear in (ts - ti), q = C * (ts - ti), so the flux for a
+          ! temperature difference of one degree gives the transfer
+          ! coefficient C, which is positive in all stability regimes.
+          C = heat_flux_ptr(ti, ti + 1.0_rp, Ri_b, hi, magu, z0h, Pr, l, &
+               utau, kappa)
+          C = max(C, 1.0e-6_rp)
+          ts = ti + q / C
        case ("dirichlet")
           ! Compute q
           q = heat_flux_ptr(ti, ts, Ri_b, hi, magu, z0h, Pr, l, utau, kappa)
