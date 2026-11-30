@@ -464,6 +464,9 @@ contains
             this%q%x)
     end if
 
+    ! Make the scalar flux available to the scalar boundary condition.
+    call this%compute_q_field()
+
     call richardson_log_diagnostics(this%Ri_b, this%L_ob, &
          this%utau, this%magu, this%ti, this%ts, this%q, &
          this%n_nodes, this%bc_value)
