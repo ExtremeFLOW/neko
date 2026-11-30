@@ -30,6 +30,11 @@
   single formula. Available for the CPU, CUDA, HIP, OpenCL and Metal backends.
   Besides the required `kappa`, the constants `C`, `B1` and `B2` of the law can
   be set in the case file and default to their original values.
+- Added the `wall_model_flux` scalar boundary condition, which applies the
+  surface heat flux computed by the MOST and Richardson wall models to the
+  scalar. The flux is exchanged through the registry field
+  `<scalar_name>_wm_flux`.
+- Minor fixes to the Richardson wall model.
 - Reduced statistics memory usage by storing work/gradients in the scratch
   registry and folding product computations into the update routines.
 - Fixed an out-of-bounds read in the gather-scatter setup. The loop grouping
