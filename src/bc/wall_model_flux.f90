@@ -137,6 +137,7 @@ contains
 
   !> Common part of the constructors. Initializes the underlying Neumann
   !! condition with a zero flux and gets the wall model flux field.
+  !! Raises an error if no wall model has registered a flux for the scalar.
   !! @param coef The SEM coefficients.
   !! @param field_name The name of the scalar the flux is applied to.
   subroutine wall_model_flux_init_flux_field(this, coef, field_name)
@@ -146,10 +147,16 @@ contains
 
     call this%neumann_t%init_from_components(coef, 0.0_rp)
 
-    ! Added with ignore_existing, since the wall model registers the same
-    ! field and the order of initialization is not known here.
-    call neko_registry%add_field(coef%dof, trim(field_name) // "_wm_flux", &
-         ignore_existing = .true.)
+    ! The fluid, and with it its wall model, is initialized before the
+    ! scalars, so the flux field must already exist. If it does not, no wall
+    ! model computes a flux for this scalar, and the condition would silently
+    ! apply a zero flux.
+    if (.not. neko_registry%field_exists(trim(field_name) // "_wm_flux")) then
+       call neko_error("wall_model_flux on scalar '" // trim(field_name) // &
+            "': no wall model computes a flux for this scalar. Use a " // &
+            "MOST or Richardson wall model with scalar_field = '" // &
+            trim(field_name) // "' on the same zones.")
+    end if
     this%wm_flux => neko_registry%get_field(trim(field_name) // "_wm_flux")
   end subroutine wall_model_flux_init_flux_field
 

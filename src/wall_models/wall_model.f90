@@ -483,9 +483,10 @@ contains
   !> Register the 3D field holding the scalar flux at the boundary.
   !! @param scalar_name The name of the scalar the flux belongs to. The field
   !! is registered as `<scalar_name>_wm_flux`.
-  !! @note The field is added with `ignore_existing`, so that the
-  !! `wall_model_flux_t` boundary condition of the scalar can request the same
-  !! field independently of the initialization order of fluid and scalar.
+  !! @note `wall_model_flux_t` requires this field to exist when the scalar
+  !! boundary conditions are built, which relies on the fluid being
+  !! initialized before the scalars. `ignore_existing` allows several wall
+  !! model boundary conditions for the same scalar, e.g. on different zones.
   subroutine wall_model_init_q_field(this, scalar_name)
     class(wall_model_t), intent(inout) :: this
     character(len=*), intent(in) :: scalar_name
