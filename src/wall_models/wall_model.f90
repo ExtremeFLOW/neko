@@ -480,4 +480,43 @@ contains
 
   end subroutine wall_model_compute_mag_field
 
+  !> Register the 3D field holding the scalar flux at the boundary.
+  !! @param scalar_name The name of the scalar the flux belongs to. The field
+  !! is registered as `<scalar_name>_wm_flux`.
+  !! @note The field is added with `ignore_existing`, so that the
+  !! `wall_model_flux_t` boundary condition of the scalar can request the same
+  !! field independently of the initialization order of fluid and scalar.
+  subroutine wall_model_init_q_field(this, scalar_name)
+    class(wall_model_t), intent(inout) :: this
+    character(len=*), intent(in) :: scalar_name
+
+    call neko_registry%add_field(this%dof, trim(scalar_name) // "_wm_flux", &
+         ignore_existing = .true.)
+    this%q_field => neko_registry%get_field(trim(scalar_name) // "_wm_flux")
+  end subroutine wall_model_init_q_field
+
+  !> Copy the scalar flux `q` from the boundary nodes to the 3D field
+  !! `q_field`. Nodes outside the boundary mask are not touched.
+  subroutine wall_model_compute_q_field(this)
+    class(wall_model_t), intent(inout) :: this
+    integer :: m
+
+    if (.not. associated(this%q_field)) then
+       call neko_error("Wall model: the scalar flux field is not " // &
+            "initialized, call init_q_field first")
+    end if
+
+    m = this%msk(0)
+    if (m > 0) then
+       if (NEKO_BCKND_DEVICE .eq. 1) then
+          call device_masked_scatter_copy_0(this%q_field%x_d, this%q%x_d, &
+               this%msk_d, this%q_field%size(), m)
+       else
+          call masked_scatter_copy_0(this%q_field%x, this%q%x, this%msk, &
+               this%q_field%size(), m)
+       end if
+    end if
+
+  end subroutine wall_model_compute_q_field
+
 end module wall_model
