@@ -349,6 +349,8 @@ contains
     call this%tau_y%init(this%msk(0))
     call this%tau_z%init(this%msk(0))
 
+    call this%q%init(this%msk(0))
+
     call this%n_x%init(this%msk(0))
     call this%n_y%init(this%msk(0))
     call this%n_z%init(this%msk(0))
@@ -383,6 +385,7 @@ contains
     nullify(this%msk)
     nullify(this%facet)
     nullify(this%tau_field)
+    nullify(this%q_field)
     nullify(this%mu)
     nullify(this%rho)
     this%msk_d = C_NULL_PTR
@@ -390,6 +393,8 @@ contains
     call this%tau_x%free()
     call this%tau_y%free()
     call this%tau_z%free()
+
+    call this%q%free()
 
     if (allocated(this%sampler)) then
        call this%sampler%free()
