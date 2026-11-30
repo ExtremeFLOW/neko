@@ -1,6 +1,5 @@
 !> OpenCL JIT program library
 module opencl_prgm_lib
-  use opencl_intf
   use utils, only : neko_error
   use, intrinsic :: iso_c_binding, only : c_ptr, c_associated, C_NULL_PTR
   implicit none
@@ -193,6 +192,7 @@ module opencl_prgm_lib
 contains
 
   subroutine opencl_prgm_lib_release
+    use opencl_intf, only : clReleaseProgram, CL_SUCCESS
 
     if (c_associated(math_program)) then
        if (clReleaseProgram(math_program) .ne. CL_SUCCESS) then
