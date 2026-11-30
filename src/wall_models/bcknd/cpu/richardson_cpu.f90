@@ -210,7 +210,7 @@ contains
        case ("neumann")
           ! Diagnose ts from the prescribed q. At fixed Ri_b all the flux laws
           ! are linear in (ts - ti), q = C * (ts - ti), so the flux for a
-          ! temperature difference of one degree gives the transfer
+          ! temperature difference of one degree (ti + 1.0) gives the transfer
           ! coefficient C, which is positive in all stability regimes.
           C = heat_flux_ptr(ti, ti + 1.0_rp, Ri_b, hi, magu, z0h, Pr, l, &
                utau, kappa)
