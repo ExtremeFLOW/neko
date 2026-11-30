@@ -89,16 +89,16 @@ contains
   !> Initialises q when the temperature surface bc is dirichlet.
   subroutine assign_bc_value(bc_type,bc_value,q,ts,ti,kappa,utau,z0h,hi)
     character(len=*), intent(in) :: bc_type
-    real(kind=rp), intent(in) :: hi, ti, kappa, utau, z0h,bc_value
-    real(kind=rp), intent(inout) :: q,ts
+    real(kind=rp), intent(in) :: hi, ti, kappa, utau, z0h, bc_value, Pr
+    real(kind=rp), intent(inout) :: q, ts
 
     select case (bc_type)
     case ("neumann")
-       ! ts not used
+       ts = ti
        q = bc_value
     case ("dirichlet")
        ts = bc_value
-       q = kappa*utau*(ts - ti)/log(hi/z0h)
+       q = kappa*utau*(ts - ti)/(Pr*log(hi/z0h))
     case default
        call neko_error("Invalid specified temperature b.c. type " // &
             "('neumann' or 'dirichlet'?)")
@@ -296,7 +296,7 @@ contains
     b = 2.0
     c = 5.3 * a**2 * b * (h/z0h)**0.5
 
-    heat_flux = - a**2 / 0.74 * magu * &
+    heat_flux = - a**2 / Pr * magu * &
          (ti - ts) * f_theta_convective(Ri_b, c)
 
   end function heat_flux_convective
