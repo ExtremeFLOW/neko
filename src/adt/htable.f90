@@ -59,23 +59,47 @@ module htable
   implicit none
   private
 
-  !> Hash table entry, tuple (key, data)
-  type :: h_tuple_t
-     logical :: valid = .false.
-     logical :: skip = .false.
-     class(*), allocatable :: key
-     class(*), allocatable :: data
-     type(h_tuple_t), pointer :: next => null()
-     type(h_tuple_t), pointer :: prev => null()
-  end type h_tuple_t
+  !
+  ! Type wrappers
+  !
+  type, public :: h_cptr_t
+     type(c_ptr) :: ptr
+  end type h_cptr_t
+
+  ! Types of entry storage
+  integer, parameter :: HT_NONE = 0, HT_I4 = 1, HT_I8 = 2, HT_R8 = 3, &
+       HT_PT = 4, HT_I4T2 = 5, HT_I4T4 = 6, HT_CPTR = 7
+
+  !> Typed, contiguous storage for the keys or the data of a hash table
+  !! @details Only the array selected by @a tid is allocated. The storage
+  !! is not polymorphic, an entry is accessed without a select type
+  !! construct on the table (avoids issues with CCE)
+  type :: h_store_t
+     integer :: tid = HT_NONE
+     integer, allocatable :: v_i4(:)
+     integer(kind=i8), allocatable :: v_i8(:)
+     real(kind=dp), allocatable :: v_r8(:)
+     type(point_t), allocatable :: v_pt(:)
+     type(tuple_i4_t), allocatable :: v_i4t2(:)
+     type(tuple4_i4_t), allocatable :: v_i4t4(:)
+     type(h_cptr_t), allocatable :: v_cptr(:)
+  end type h_store_t
 
   !> Base type for a hash table
+  !! @details Entries are stored contiguously, in insertion order, in
+  !! @a key and @a data. The slot table only holds entry indices.
   type, public, abstract :: htable_t
-     integer, private :: size = 0
-     integer, private :: entries = 0
-     type(h_tuple_t), private, allocatable :: t(:)
-     type(h_tuple_t), pointer :: head => null()
-     type(h_tuple_t), pointer :: tail => null()
+     integer, private :: size = 0 !< Number of slots (a power of two)
+     integer, private :: entries = 0 !< Number of live entries
+     integer, private :: n = 0 !< Used part of the entry arrays
+     integer, private :: cap = 0 !< Capacity of the entry arrays
+     integer, private :: ntomb = 0 !< Number of deleted slots
+     integer, private :: max_probe = 0 !< Probe limit for the current size
+     !> Slot table, 0 = empty, -1 = deleted, > 0 = entry index
+     integer, private, allocatable :: slot(:)
+     type(h_store_t), private :: key !< Keys of the entries
+     type(h_store_t), private :: data !< Data of the entries
+     logical, private, allocatable :: live(:)
    contains
      procedure(htable_hash), pass(this), deferred :: hash
      procedure, public, pass(this) :: clear => htable_clear
@@ -175,7 +199,7 @@ module htable
   !> Base type for a hash table iterator
   type, public, abstract :: htable_iter_t
      class(htable_t), pointer :: t
-     type(h_tuple_t), pointer :: current => null()
+     integer :: n = 0
    contains
      procedure, public, pass(this) :: next => htable_iter_next
      procedure, public, pass(this) :: reset => htable_iter_reset
@@ -245,13 +269,6 @@ module htable
      final :: htable_iter_cptr_free
   end type htable_iter_cptr_t
 
-  !
-  ! Type wrappers
-  !
-  type, public :: h_cptr_t
-     type(c_ptr) :: ptr
-  end type h_cptr_t
-
 contains
 
   !> Initialize a hash table of type @a data
@@ -261,8 +278,6 @@ contains
     class(*), target, intent(in) :: key !< Type of key
     class(*), target, intent(in), optional :: data !< Type of data
     class(*), pointer :: data_ptr
-    integer :: i
-
 
     call htable_free(this)
 
@@ -272,40 +287,38 @@ contains
 
     size = ishft(1, ceiling(log(dble(size)) / NEKO_M_LN2))
 
-    allocate(this%t(0:size))
-    this%t(:)%valid = .false.
-    this%size = size
-    this%entries = 0
-
     data_ptr => key
     if (present(data)) then
        data_ptr => data
     end if
 
-    do i = 0, size
-       allocate(this%t(i)%key, source=key)
-       allocate(this%t(i)%data, source=data_ptr)
-    end do
+    this%size = size
+    this%max_probe = int(log(1.0/size)/log(0.6))
+    this%cap = max(size / 4, 4)
+
+    allocate(this%slot(0:size - 1))
+    this%slot = 0
+    call h_store_init(this%key, this%cap, key)
+    call h_store_init(this%data, this%cap, data_ptr)
+    allocate(this%live(this%cap))
+
   end subroutine htable_init
 
   !> Destroy a hash table
   subroutine htable_free(this)
     class(htable_t), intent(inout) :: this
-    integer :: i
 
-    nullify(this%head)
-    nullify(this%tail)
-
-    if (allocated(this%t)) then
-       do i = 0, this%size !< @todo check range
-          deallocate(this%t(i)%key)
-          deallocate(this%t(i)%data)
-       end do
-       deallocate(this%t)
-    end if
+    if (allocated(this%slot)) deallocate(this%slot)
+    call h_store_free(this%key)
+    call h_store_free(this%data)
+    if (allocated(this%live)) deallocate(this%live)
 
     this%size = 0
     this%entries = 0
+    this%n = 0
+    this%cap = 0
+    this%ntomb = 0
+    this%max_probe = 0
 
   end subroutine htable_free
 
@@ -313,9 +326,11 @@ contains
   subroutine htable_clear(this)
     class(htable_t), intent(inout) :: this
 
-    if (allocated(this%t)) then
-       this%t(:)%valid = .false.
+    if (allocated(this%slot)) then
+       this%slot = 0
        this%entries = 0
+       this%n = 0
+       this%ntomb = 0
     else
        call neko_error("Hash table not allocated")
     end if
@@ -336,115 +351,63 @@ contains
     size = this%size
   end function htable_size
 
-
   !> Insert tuple @a (key, value) into the hash table
-  recursive subroutine htable_set(this, key, data)
-    class(htable_t), target, intent(inout) :: this
+  subroutine htable_set(this, key, data)
+    class(htable_t), intent(inout) :: this
     class(*), intent(inout) :: key !< Table key
     class(*), intent(inout) :: data !< Data associated with @a key
-    class(htable_t), allocatable :: tmp
-    integer index, i, c
+    integer :: idx, c, h, mask, free_idx, d
 
-    c = 0
-    i = log(1.0/this%size)/log(0.6)
-    index = 0
+    ! A table that has not been initialised is created on first use
+    if (this%size .le. 0) call htable_init(this, 4, key, data)
 
-    do while (i .ge. 0)
-       index = this%hash(key, c**2)
-       if (index .lt. 0) then
+    ! Make room for one more entry before probing, since making room
+    ! can renumber the entries
+    if (this%n .eq. this%cap) then
+       if (this%entries .le. this%n / 2) then
+          call htable_rebuild(this, this%size)
+       else
+          call htable_grow(this, 2 * this%cap)
+       end if
+    end if
+
+    do
+       h = this%hash(key, 0)
+       if (h .lt. 0) then
           call neko_error("Invalid hash generated")
        end if
-       !> Check if entry at this index is empty or if key matches
-       if ((.not. this%t(index)%valid) .or. &
-            htable_eq_key(this, index, key)) then
-          call htable_set_key(this, index, key)
-          call htable_set_data(this, index, data)
-          if (.not. this%t(index)%valid) then
-             this%entries = this%entries + 1
-             if (associated(this%tail)) then
-                this%tail%next => this%t(index)
-                this%t(index)%prev => this%tail
-                this%tail => this%t(index)
-             else
-                this%head => this%t(index)
-                this%tail => this%t(index)
+       mask = this%size - 1
+       free_idx = -1
+
+       do c = 0, this%max_probe
+          idx = iand(h + c * c, mask)
+          d = this%slot(idx)
+          if (d .gt. 0) then
+             if (htable_eq_key(this, d, key)) then
+                call htable_set_data(this, d, data)
+                return
              end if
+          else
+             if (free_idx .lt. 0) free_idx = idx
+             ! A slot that never held an entry terminates the probe sequence
+             if (d .eq. 0) exit
           end if
-          this%t(index)%valid = .true.
-          this%t(index)%skip = .false.
-          return
-       end if
-       i = i - 1
-       c = c + 1
+       end do
+
+       if (free_idx .ge. 0) exit
+
+       ! Probe sequence exhausted, grow the slot table and retry
+       call htable_rebuild(this, 2 * this%size)
     end do
 
-    select type(key)
-    type is (integer)
-       allocate(htable_i4_t::tmp)
-    type is (integer(i8))
-       allocate(htable_i8_t::tmp)
-    type is (double precision)
-       allocate(htable_r8_t::tmp)
-    type is (point_t)
-       allocate(htable_pt_t::tmp)
-    type is (tuple_i4_t)
-       allocate(htable_i4t2_t::tmp)
-    type is (tuple4_i4_t)
-       allocate(htable_i4t4_t::tmp)
-    type is (h_cptr_t)
-       allocate(htable_cptr_t::tmp)
-    class default
-       call neko_error('Invalid htable key')
-    end select
-
-    call htable_init(tmp, ishft(this%size, 1), key, data)
-
-    !
-    ! When rebuilding the table we used the following loop:
-    !
-    ! do i = 0, this%size - 1
-    !   if (this%t(i)%valid) then
-    !      call htable_set(tmp, this%t(i)%key, this%t(i)%data)
-    !   end if
-    ! end do
-    !
-    ! However, CCE 18.x (and probably other llvm based compilers)
-    ! segfault faults unless the data variable is enclosed in a
-    ! select type block
-    !
-
-    do i = 0, this%size - 1
-       if (this%t(i)%valid) then
-          select type (datap => this%t(i)%data)
-          type is (integer)
-             call htable_set(tmp, this%t(i)%key, datap)
-          type is (integer(i8))
-             call htable_set(tmp, this%t(i)%key, datap)
-          type is (double precision)
-             call htable_set(tmp, this%t(i)%key, datap)
-          type is (point_t)
-             call htable_set(tmp, this%t(i)%key, datap)
-          class is (tuple_t)
-             select type(tuplep => datap)
-             type is (tuple_i4_t)
-                call htable_set(tmp, this%t(i)%key, tuplep)
-             type is (tuple4_i4_t)
-                call htable_set(tmp, this%t(i)%key, tuplep)
-             end select
-          type is (h_cptr_t)
-             call htable_set(tmp, this%t(i)%key, datap)
-          class default
-             call neko_error('Invalid htable data')
-          end select
-       end if
-    end do
-
-    this%head => tmp%head
-    this%tail => tmp%tail
-    this%size = tmp%size
-    call move_alloc(tmp%t, this%t)
-
-    call htable_set(this, key, data)
+    if (this%slot(free_idx) .lt. 0) this%ntomb = this%ntomb - 1
+    d = this%n + 1
+    call htable_set_key(this, d, key)
+    call htable_set_data(this, d, data)
+    this%live(d) = .true.
+    this%slot(free_idx) = d
+    this%n = d
+    this%entries = this%entries + 1
 
   end subroutine htable_set
 
@@ -454,29 +417,30 @@ contains
     class(*), intent(inout) :: key !< Key to retrieve
     class(*), intent(inout) :: data !< Retrieved data
     integer :: rcode
-    integer :: index, i, c
+    integer :: idx, c, h, mask, d
 
-    c = 0
-    i = log(1.0/this%size)/log(0.6)
+    ! There is nothing to find in a table that has not been initialised
+    rcode = 1
+    if (this%size .le. 0) return
 
-    do while (i .ge. 0)
-       index = this%hash(key, c**2)
-       if (index .lt. 0) then
-          call neko_error("Invalid hash generated")
+    h = this%hash(key, 0)
+    if (h .lt. 0) then
+       call neko_error("Invalid hash generated")
+    end if
+    mask = this%size - 1
+
+    do c = 0, this%max_probe
+       idx = iand(h + c * c, mask)
+       d = this%slot(idx)
+       if (d .gt. 0) then
+          if (htable_eq_key(this, d, key)) then
+             call htable_get_data(this, d, data)
+             rcode = 0
+             return
+          end if
+       else if (d .eq. 0) then
+          exit
        end if
-
-       if (.not. this%t(index)%valid .and. &
-            .not. this%t(index)%skip) then
-          rcode = 1
-          return
-       else if ((this%t(index)%valid) .and. &
-            htable_eq_key(this, index, key)) then
-          call htable_get_data(this, index, data)
-          rcode = 0
-          return
-       end if
-       i = i - 1
-       c = c + 1
     end do
     rcode = 1
   end function htable_get
@@ -485,293 +449,438 @@ contains
   subroutine htable_remove(this, key)
     class(htable_t), intent(inout) :: this
     class(*), intent(inout) :: key !< Key to remove
-    integer :: index, i, c
+    integer :: idx, c, h, mask, d
 
-    c = 0
-    i = log(1.0/this%size)/log(0.6)
+    if (this%size .le. 0) return
 
-    do while (i .ge. 0)
-       index = this%hash(key, c**2)
-       if (index .lt. 0) then
-          call neko_error("Invalid hash generated")
-       end if
+    h = this%hash(key, 0)
+    if (h .lt. 0) then
+       call neko_error("Invalid hash generated")
+    end if
+    mask = this%size - 1
 
-       if ((this%t(index)%valid) .and. &
-            htable_eq_key(this, index, key)) then
-
-          if (associated(this%t(index)%prev)) then
-             this%t(index)%prev%next => this%t(index)%next
-          else
-             this%head => this%t(index)%next
+    do c = 0, this%max_probe
+       idx = iand(h + c * c, mask)
+       d = this%slot(idx)
+       if (d .gt. 0) then
+          if (htable_eq_key(this, d, key)) then
+             this%slot(idx) = -1
+             this%ntomb = this%ntomb + 1
+             this%live(d) = .false.
+             this%entries = this%entries - 1
+             if (d .eq. this%n) this%n = this%n - 1
+             ! Too many deleted slots make unsuccessful lookups slow
+             if (this%ntomb .gt. this%size / 4) then
+                call htable_rebuild(this, this%size)
+             end if
+             return
           end if
-
-          if (associated(this%t(index)%next)) then
-             this%t(index)%next%prev => this%t(index)%prev
-          else
-             this%tail => this%t(index)%prev
-          end if
-
-          this%t(index)%valid = .false.
-          this%t(index)%skip = .true.
-          this%entries = this%entries - 1
+       else if (d .eq. 0) then
           return
        end if
-       i = i - 1
-       c = c + 1
     end do
   end subroutine htable_remove
 
+  !> Rebuild the slot table with (at least) @a size slots, squeezing
+  !! out removed entries. Entries keep their insertion order.
+  subroutine htable_rebuild(this, size)
+    class(htable_t), intent(inout) :: this
+    integer, value :: size
+    integer :: i, j, c, h, idx, mask
+    logical :: placed
+    character(len=160) :: msg
+
+    if (this%entries .lt. this%n) then
+       j = 0
+       do i = 1, this%n
+          if (this%live(i)) then
+             j = j + 1
+             if (j .ne. i) call htable_move_entry(this, i, j)
+          end if
+       end do
+       this%n = j
+       this%live(1:j) = .true.
+    end if
+
+    rebuild: do
+       if (size .le. 0) then
+          write(msg, '(a,6(a,i0),a)') 'Hash table too large', &
+               ' (size=', this%size, ' new=', size, &
+               ' entries=', this%entries, ' n=', this%n, &
+               ' cap=', this%cap, ' max_probe=', this%max_probe, ')'
+          call neko_error(trim(msg))
+       end if
+       if (size .ne. this%size) then
+          deallocate(this%slot)
+          allocate(this%slot(0:size - 1))
+          this%size = size
+          this%max_probe = int(log(1.0/size)/log(0.6))
+       end if
+       this%slot = 0
+       this%ntomb = 0
+       mask = size - 1
+
+       do i = 1, this%n
+          h = htable_hash_entry(this, i)
+          placed = .false.
+          do c = 0, this%max_probe
+             idx = iand(h + c * c, mask)
+             if (this%slot(idx) .eq. 0) then
+                this%slot(idx) = i
+                placed = .true.
+                exit
+             end if
+          end do
+          if (.not. placed) then
+             size = 2 * size
+             cycle rebuild
+          end if
+       end do
+       exit rebuild
+    end do rebuild
+
+  end subroutine htable_rebuild
+
+  !> Grow the entry arrays to hold @a cap entries
+  subroutine htable_grow(this, cap)
+    class(htable_t), intent(inout) :: this
+    integer, intent(in) :: cap
+    logical, allocatable :: tmp_live(:)
+
+    call h_store_grow(this%key, this%n, cap)
+    call h_store_grow(this%data, this%n, cap)
+
+    allocate(tmp_live(cap))
+    tmp_live(1:this%n) = this%live(1:this%n)
+    call move_alloc(tmp_live, this%live)
+
+    this%cap = cap
+
+  end subroutine htable_grow
+
+  !> Allocate storage for @a cap entries of the type of @a mold
+  subroutine h_store_init(s, cap, mold)
+    type(h_store_t), intent(inout) :: s
+    integer, intent(in) :: cap
+    class(*), intent(in) :: mold
+
+    call h_store_free(s)
+
+    select type (mold)
+    type is (integer)
+       s%tid = HT_I4
+       allocate(s%v_i4(cap))
+    type is (integer(i8))
+       s%tid = HT_I8
+       allocate(s%v_i8(cap))
+    type is (double precision)
+       s%tid = HT_R8
+       allocate(s%v_r8(cap))
+    type is (point_t)
+       s%tid = HT_PT
+       allocate(s%v_pt(cap))
+    type is (tuple_i4_t)
+       s%tid = HT_I4T2
+       allocate(s%v_i4t2(cap))
+    type is (tuple4_i4_t)
+       s%tid = HT_I4T4
+       allocate(s%v_i4t4(cap))
+    type is (h_cptr_t)
+       s%tid = HT_CPTR
+       allocate(s%v_cptr(cap))
+    class default
+       call neko_error('Invalid htable type (init)')
+    end select
+
+  end subroutine h_store_init
+
+  !> Deallocate entry storage
+  subroutine h_store_free(s)
+    type(h_store_t), intent(inout) :: s
+
+    if (allocated(s%v_i4)) deallocate(s%v_i4)
+    if (allocated(s%v_i8)) deallocate(s%v_i8)
+    if (allocated(s%v_r8)) deallocate(s%v_r8)
+    if (allocated(s%v_pt)) deallocate(s%v_pt)
+    if (allocated(s%v_i4t2)) deallocate(s%v_i4t2)
+    if (allocated(s%v_i4t4)) deallocate(s%v_i4t4)
+    if (allocated(s%v_cptr)) deallocate(s%v_cptr)
+    s%tid = HT_NONE
+
+  end subroutine h_store_free
+
+  !> Grow entry storage to hold @a cap entries, keeping the first @a n
+  subroutine h_store_grow(s, n, cap)
+    type(h_store_t), intent(inout) :: s
+    integer, intent(in) :: n, cap
+    integer, allocatable :: t_i4(:)
+    integer(kind=i8), allocatable :: t_i8(:)
+    real(kind=dp), allocatable :: t_r8(:)
+    type(point_t), allocatable :: t_pt(:)
+    type(tuple_i4_t), allocatable :: t_i4t2(:)
+    type(tuple4_i4_t), allocatable :: t_i4t4(:)
+    type(h_cptr_t), allocatable :: t_cptr(:)
+    integer :: i
+
+    select case (s%tid)
+    case (HT_I4)
+       allocate(t_i4(cap))
+       do i = 1, n
+          t_i4(i) = s%v_i4(i)
+       end do
+       call move_alloc(t_i4, s%v_i4)
+    case (HT_I8)
+       allocate(t_i8(cap))
+       do i = 1, n
+          t_i8(i) = s%v_i8(i)
+       end do
+       call move_alloc(t_i8, s%v_i8)
+    case (HT_R8)
+       allocate(t_r8(cap))
+       do i = 1, n
+          t_r8(i) = s%v_r8(i)
+       end do
+       call move_alloc(t_r8, s%v_r8)
+    case (HT_PT)
+       allocate(t_pt(cap))
+       do i = 1, n
+          t_pt(i) = s%v_pt(i)
+       end do
+       call move_alloc(t_pt, s%v_pt)
+    case (HT_I4T2)
+       allocate(t_i4t2(cap))
+       do i = 1, n
+          t_i4t2(i) = s%v_i4t2(i)
+       end do
+       call move_alloc(t_i4t2, s%v_i4t2)
+    case (HT_I4T4)
+       allocate(t_i4t4(cap))
+       do i = 1, n
+          t_i4t4(i) = s%v_i4t4(i)
+       end do
+       call move_alloc(t_i4t4, s%v_i4t4)
+    case (HT_CPTR)
+       allocate(t_cptr(cap))
+       do i = 1, n
+          t_cptr(i) = s%v_cptr(i)
+       end do
+       call move_alloc(t_cptr, s%v_cptr)
+    case default
+       call neko_error('Invalid htable type (grow)')
+    end select
+
+  end subroutine h_store_grow
+
+  !> Move the entry at @a from to position @a to
+  subroutine h_store_move(s, from, to)
+    type(h_store_t), intent(inout) :: s
+    integer, intent(in) :: from, to
+
+    select case (s%tid)
+    case (HT_I4)
+       s%v_i4(to) = s%v_i4(from)
+    case (HT_I8)
+       s%v_i8(to) = s%v_i8(from)
+    case (HT_R8)
+       s%v_r8(to) = s%v_r8(from)
+    case (HT_PT)
+       s%v_pt(to) = s%v_pt(from)
+    case (HT_I4T2)
+       s%v_i4t2(to) = s%v_i4t2(from)
+    case (HT_I4T4)
+       s%v_i4t4(to) = s%v_i4t4(from)
+    case (HT_CPTR)
+       s%v_cptr(to) = s%v_cptr(from)
+    case default
+       call neko_error('Invalid htable type (move)')
+    end select
+
+  end subroutine h_store_move
+
+  !> Store @a val at position @a idx
+  !! @details A value of another type than the storage is not stored.
+  subroutine h_store_set(s, idx, val)
+    type(h_store_t), intent(inout) :: s
+    integer, intent(in) :: idx
+    class(*), intent(in) :: val
+
+    select type (val)
+    type is (integer)
+       if (s%tid .eq. HT_I4) s%v_i4(idx) = val
+    type is (integer(i8))
+       if (s%tid .eq. HT_I8) s%v_i8(idx) = val
+    type is (double precision)
+       if (s%tid .eq. HT_R8) s%v_r8(idx) = val
+    type is (point_t)
+       if (s%tid .eq. HT_PT) s%v_pt(idx) = val
+    class is (tuple_t)
+       if (s%tid .eq. HT_I4T2) then
+          s%v_i4t2(idx) = val
+       else if (s%tid .eq. HT_I4T4) then
+          s%v_i4t4(idx) = val
+       end if
+    type is (h_cptr_t)
+       if (s%tid .eq. HT_CPTR) s%v_cptr(idx) = val
+    class default
+       call neko_error('Invalid htable type (set)')
+    end select
+
+  end subroutine h_store_set
+
+  !> Retrieve the value at position @a idx in @a val
+  !! @details A value of another type than the storage is left untouched.
+  subroutine h_store_get(s, idx, val)
+    type(h_store_t), intent(in) :: s
+    integer, intent(in) :: idx
+    class(*), intent(inout) :: val
+
+    select type (val)
+    type is (integer)
+       if (s%tid .eq. HT_I4) val = s%v_i4(idx)
+    type is (integer(i8))
+       if (s%tid .eq. HT_I8) val = s%v_i8(idx)
+    type is (double precision)
+       if (s%tid .eq. HT_R8) val = s%v_r8(idx)
+    type is (point_t)
+       if (s%tid .eq. HT_PT) val = s%v_pt(idx)
+    type is (tuple_i4_t)
+       if (s%tid .eq. HT_I4T2) val = s%v_i4t2(idx)
+    type is (tuple4_i4_t)
+       if (s%tid .eq. HT_I4T4) val = s%v_i4t4(idx)
+    type is (h_cptr_t)
+       if (s%tid .eq. HT_CPTR) val = s%v_cptr(idx)
+    class default
+       call neko_error('Invalid htable type (get)')
+    end select
+
+  end subroutine h_store_get
+
+  !> Move entry @a from to position @a to
+  subroutine htable_move_entry(this, from, to)
+    class(htable_t), intent(inout) :: this
+    integer, intent(in) :: from, to
+
+    call h_store_move(this%key, from, to)
+    call h_store_move(this%data, from, to)
+
+  end subroutine htable_move_entry
+
+  !> Hash of the key of entry @a idx
+  function htable_hash_entry(this, idx) result(h)
+    class(htable_t), intent(in) :: this
+    integer, intent(in) :: idx
+    integer :: h
+
+    h = -1
+    select case (this%key%tid)
+    case (HT_I4)
+       h = this%hash(this%key%v_i4(idx), 0)
+    case (HT_I8)
+       h = this%hash(this%key%v_i8(idx), 0)
+    case (HT_R8)
+       h = this%hash(this%key%v_r8(idx), 0)
+    case (HT_PT)
+       h = this%hash(this%key%v_pt(idx), 0)
+    case (HT_I4T2)
+       h = this%hash(this%key%v_i4t2(idx), 0)
+    case (HT_I4T4)
+       h = this%hash(this%key%v_i4t4(idx), 0)
+    case (HT_CPTR)
+       h = this%hash(this%key%v_cptr(idx), 0)
+    end select
+    if (h .lt. 0) call neko_error("Invalid hash generated")
+  end function htable_hash_entry
+
   !> Set data at @a idx to @a value
   subroutine htable_set_data(this, idx, data)
-    class(htable_t), target, intent(inout) :: this
-    integer, intent(in) :: idx !< Table index
+    class(htable_t), intent(inout) :: this
+    integer, intent(in) :: idx !< Entry index
     class(*), intent(in) :: data !< Data to set at @a idx
-    class(*), pointer :: hdp
 
-    hdp => this%t(idx)%data
-    select type (data)
-    type is (integer)
-       select type(hdp)
-       type is (integer)
-          hdp = data
-       end select
-    type is (integer(i8))
-       select type(hdp)
-       type is (integer(i8))
-          hdp = data
-       end select
-    type is (double precision)
-       select type(hdp)
-       type is (double precision)
-          hdp = data
-       end select
-    type is (point_t)
-       select type(hdp)
-       type is (point_t)
-          hdp = data
-       end select
-    class is (tuple_t)
-       select type(hdp)
-       type is (tuple_i4_t)
-          hdp = data
-       type is (tuple4_i4_t)
-          hdp = data
-       end select
-    type is (h_cptr_t)
-       select type(hdp)
-       type is (h_cptr_t)
-          hdp = data
-       end select
-    class default
-       call neko_error('Invalid htable data (set)')
-    end select
+    call h_store_set(this%data, idx, data)
+
   end subroutine htable_set_data
 
   !> Return data at @a idx in @a value
   subroutine htable_get_data(this, idx, data)
     class(htable_t), intent(in) :: this
-    integer, intent(in) :: idx !< Table index
+    integer, intent(in) :: idx !< Entry index
     class(*), intent(inout) :: data !< Data to retrieve
 
-    select type (hdp=>this%t(idx)%data)
-    type is (integer)
-       select type(data)
-       type is (integer)
-          data = hdp
-       end select
-    type is (integer(i8))
-       select type(data)
-       type is (integer(i8))
-          data = hdp
-       end select
-    type is (double precision)
-       select type(data)
-       type is (double precision)
-          data = hdp
-       end select
-    type is (point_t)
-       select type(data)
-       type is (point_t)
-          data = hdp
-       end select
-    class is (tuple_t)
-       select type(data)
-       type is (tuple_i4_t)
-          data = hdp
-       type is (tuple4_i4_t)
-          data = hdp
-       end select
-    type is (h_cptr_t)
-       select type (data)
-       type is (h_cptr_t)
-          data = hdp
-       end select
-    class default
-       call neko_error('Invalid htable data (get)')
-    end select
+    call h_store_get(this%data, idx, data)
+
   end subroutine htable_get_data
 
   !> Compare key at @a idx to @a key
   pure function htable_eq_key(this, idx, key) result(res)
     class(htable_t), intent(in) :: this
-    integer, intent(in) :: idx !< Table index
+    integer, intent(in) :: idx !< Entry index
     class(*), intent(in) :: key !< Key to compare against the key at @a idx
     logical :: res
 
+    ! The type of the key always matches the key storage of the table
     res = .true.
-    select type (kp=>this%t(idx)%key)
+    select type (key)
     type is (integer)
-       select type(key)
-       type is (integer)
-          res = (kp .eq. key)
-       end select
+       res = (this%key%v_i4(idx) .eq. key)
     type is (integer(i8))
-       select type(key)
-       type is (integer(i8))
-          res = (kp .eq. key)
-       end select
+       res = (this%key%v_i8(idx) .eq. key)
     type is (double precision)
-       select type(key)
-       type is (double precision)
-          res = abs(kp - key) .lt. epsilon(1.0_dp)
-       end select
+       res = abs(this%key%v_r8(idx) - key) .lt. epsilon(1.0_dp)
     type is (point_t)
-       select type (key)
-       type is (point_t)
-          res = (kp .eq. key)
-       end select
-    class is (tuple_t)
-       select type (key)
-       type is (tuple_i4_t)
-          res = (key .eq. kp)
-       type is (tuple4_i4_t)
-          res = (key .eq. kp)
-       end select
+       res = (this%key%v_pt(idx) .eq. key)
+    type is (tuple_i4_t)
+       res = (key .eq. this%key%v_i4t2(idx))
+    type is (tuple4_i4_t)
+       res = (key .eq. this%key%v_i4t4(idx))
     type is (h_cptr_t)
-       select type (key)
-       type is (h_cptr_t)
-          res = c_associated(kp%ptr, key%ptr)
-       end select
+       res = c_associated(this%key%v_cptr(idx)%ptr, key%ptr)
     end select
   end function htable_eq_key
 
   !> Set key at @a idx to @a key
   subroutine htable_set_key(this, idx, key)
-    class(htable_t), target, intent(inout) :: this
-    integer, intent(in) :: idx !< Table index
+    class(htable_t), intent(inout) :: this
+    integer, intent(in) :: idx !< Entry index
     class(*), intent(in) :: key !< Key to set at @a idx
-    class(*), pointer :: kp
 
-    kp => this%t(idx)%key
-    select type(key)
-    type is (integer)
-       select type(kp)
-       type is (integer)
-          kp = key
-       end select
-    type is (integer(i8))
-       select type(kp)
-       type is (integer(i8))
-          kp = key
-       end select
-    type is (double precision)
-       select type(kp)
-       type is (double precision)
-          kp = key
-       end select
-    type is (point_t)
-       select type (kp)
-       type is (point_t)
-          kp = key
-       end select
-    class is (tuple_t)
-       select type(kp)
-       type is (tuple_i4_t)
-          kp = key
-       type is (tuple4_i4_t)
-          kp = key
-       end select
-    type is (h_cptr_t)
-       select type(kp)
-       type is (h_cptr_t)
-          kp = key
-       end select
-    class default
-       call neko_error('Invalid htable key (set)')
-    end select
+    call h_store_set(this%key, idx, key)
+
   end subroutine htable_set_key
 
   !> Advance the iterator to the next valid table entry
   function htable_iter_next(this) result(valid)
-    class(htable_iter_t), target, intent(inout) :: this
+    class(htable_iter_t), intent(inout) :: this
     logical :: valid
 
-    if (.not. associated(this%current)) then
-       this%current => this%t%head
-       valid = associated(this%current)
-    else if (associated(this%current)) then
-       if (associated(this%current, this%t%tail)) then
+    do
+       this%n = this%n + 1
+       if (this%n .gt. this%t%n) then
+          this%n = 0
           valid = .false.
-       else
-          this%current => this%current%next
-          valid = associated(this%current)
+          return
        end if
-    end if
+       if (this%t%live(this%n)) then
+          valid = .true.
+          return
+       end if
+    end do
 
   end function htable_iter_next
 
   !> Reset an iterator
   subroutine htable_iter_reset(this)
     class(htable_iter_t), intent(inout) :: this
-    nullify(this%current)
+    this%n = 0
   end subroutine htable_iter_reset
 
   !> Return the data at the current iterator position
   !! @attention this will make a deep copy of the data...
-  !! @todo Remove once we figure out how to do this with value()
-  !! for arbitrary data types
   subroutine htable_iter_data(this, data)
-    class(htable_iter_t), target, intent(inout) :: this
+    class(htable_iter_t), intent(inout) :: this
     class(*), intent(inout) :: data !< Data to retrieve
-    class(*), pointer :: hdp
 
-    hdp => this%current%data
-    select type(hdp)
-    type is (integer)
-       select type (data)
-       type is (integer)
-          data = hdp
-       end select
-    type is (integer(i8))
-       select type (data)
-       type is (integer(i8))
-          data = hdp
-       end select
-    type is (double precision)
-       select type(data)
-       type is (double precision)
-          data = hdp
-       end select
-    type is (point_t)
-       select type (data)
-       type is (point_t)
-          data = hdp
-       end select
-    class is (tuple_t)
-       select type (data)
-       type is (tuple_i4_t)
-          data = hdp
-       type is (tuple4_i4_t)
-          data = hdp
-       end select
-    type is (h_cptr_t)
-       select type (data)
-       type is (h_cptr_t)
-          data = hdp
-       end select
-    class default
-       call neko_error('Invalid htable data (iter)')
-    end select
+    call htable_get_data(this%t, this%n, data)
 
   end subroutine htable_iter_data
 
@@ -830,15 +939,13 @@ contains
 
     select type(k)
     type is (integer)
-       tmp = int(k, i8)
        tmp = (k + M1) + ishft(k, 12)
        tmp = ieor(ieor(tmp, M2), ishft(tmp, -19))
        tmp = (tmp + M3) + ishft(tmp, 5)
        tmp = ieor((tmp + M4), ishft(tmp, 9))
        tmp = (tmp + M5) + ishft(tmp, 3)
        tmp = ieor(ieor(tmp, M6), ishft(tmp, -16))
-       tmp = modulo(tmp + int(c, i8), int(this%size, i8))
-       hash = int(tmp, i4)
+       hash = int(iand(tmp + int(c, i8), int(this%size - 1, i8)), i4)
     class default
        hash = -1
     end select
@@ -859,6 +966,7 @@ contains
     type(htable_i4_t), target, intent(inout) :: t
 
     this%t => t
+    this%n = 0
 
   end subroutine htable_iter_i4_init
 
@@ -866,7 +974,7 @@ contains
   subroutine htable_iter_i4_free(this)
     type(htable_iter_i4_t), intent(inout) :: this
     nullify(this%t)
-    nullify(this%current)
+    this%n = 0
   end subroutine htable_iter_i4_free
 
   !> Return the current value of the integer based hash table iterator
@@ -874,12 +982,12 @@ contains
     class(htable_iter_i4_t), target, intent(inout) :: this
     integer, pointer :: value
 
-    select type (hdp => this%current%data)
-    type is (integer)
-       value => hdp
-    class default
+    value => null()
+    if (this%t%data%tid .eq. HT_I4) then
+       value => this%t%data%v_i4(this%n)
+    else
        call neko_error('Key and data of different kind (i4)')
-    end select
+    end if
 
   end function htable_iter_i4_value
 
@@ -888,12 +996,12 @@ contains
     class(htable_iter_i4_t), target, intent(inout) :: this
     integer, pointer :: key
 
-    select type (kp => this%current%key)
-    type is (integer)
-       key => kp
-    class default
+    key => null()
+    if (this%t%key%tid .eq. HT_I4) then
+       key => this%t%key%v_i4(this%n)
+    else
        call neko_error('Invalid key (i4)')
-    end select
+    end if
 
   end function htable_iter_i4_key
 
@@ -952,16 +1060,8 @@ contains
 
     select type(k)
     type is (integer(i8))
-       tmp = (k + M1) + ishft(k, 12)
-       tmp = ieor(ieor(tmp, M2), ishft(tmp, -19))
-       tmp = (tmp + M3) + ishft(tmp, 5)
-       tmp = ieor((tmp + M4), ishft(tmp, 9))
-       tmp = (tmp + M5) + ishft(tmp, 3)
-       tmp = ieor(ieor(tmp, M6), ishft(tmp, -16))
-       hash = int(modulo(tmp, int(this%size, i8)), i4)
-       !> @note I think this hash might be better
-       hash = int(modulo((k * 2654435761_i8) + int(c, i8), &
-            int(this%size, i8)), i4)
+       hash = int(iand((k * 2654435761_i8) + int(c, i8), &
+            int(this%size - 1, i8)), i4)
     class default
        hash = -1
     end select
@@ -982,6 +1082,7 @@ contains
     type(htable_i8_t), target, intent(inout) :: t
 
     this%t => t
+    this%n = 0
 
   end subroutine htable_iter_i8_init
 
@@ -989,7 +1090,7 @@ contains
   subroutine htable_iter_i8_free(this)
     type(htable_iter_i8_t), intent(inout) :: this
     nullify(this%t)
-    nullify(this%current)
+    this%n = 0
   end subroutine htable_iter_i8_free
 
   !> Return the current value of the integer*8 based hash table iterator
@@ -997,12 +1098,12 @@ contains
     class(htable_iter_i8_t), target, intent(inout) :: this
     integer(kind=i8), pointer :: value
 
-    select type (hdp => this%current%data)
-    type is (integer(i8))
-       value => hdp
-    class default
+    value => null()
+    if (this%t%data%tid .eq. HT_I8) then
+       value => this%t%data%v_i8(this%n)
+    else
        call neko_error('Key and data of different kind (i8)')
-    end select
+    end if
 
   end function htable_iter_i8_value
 
@@ -1016,12 +1117,12 @@ contains
     ! (>11.0.x) when using high opt. levels.
     select type(hti => this)
     type is(htable_iter_i8_t)
-       select type (kp => hti%current%key)
-       type is (integer(i8))
-          key => kp
-       class default
+       key => null()
+       if (hti%t%key%tid .eq. HT_I8) then
+          key => hti%t%key%v_i8(hti%n)
+       else
           call neko_error('Invalid key (i8)')
-       end select
+       end if
     class default
        call neko_error('Corrupt htable iter. (i8)')
     end select
@@ -1074,10 +1175,14 @@ contains
     class(*), intent(in) :: k
     integer, value :: c
     integer :: hash
+    integer(kind=i8) :: tmp
     select type(k)
     type is (double precision)
-       hash = modulo(floor((2d0 * abs(fraction(k)) - 1d0) * 2**16) + c, &
-            this%size)
+       tmp = transfer(k, tmp)
+       tmp = ieor(tmp, ishft(tmp, -32))
+       tmp = tmp * 2685821657736338717_i8
+       tmp = ieor(tmp, ishft(tmp, -32))
+       hash = int(iand(tmp + int(c, i8), int(this%size - 1, i8)), i4)
     class default
        hash = -1
     end select
@@ -1099,6 +1204,7 @@ contains
     type(htable_r8_t), target, intent(inout) :: t
 
     this%t => t
+    this%n = 0
 
   end subroutine htable_iter_r8_init
 
@@ -1106,7 +1212,7 @@ contains
   subroutine htable_iter_r8_free(this)
     type(htable_iter_r8_t), intent(inout) :: this
     nullify(this%t)
-    nullify(this%current)
+    this%n = 0
   end subroutine htable_iter_r8_free
 
   !> Return the current value of the double precision based hash table iterator
@@ -1114,12 +1220,12 @@ contains
     class(htable_iter_r8_t), target, intent(inout) :: this
     real(kind=dp), pointer :: value
 
-    select type (hdp => this%current%data)
-    type is (double precision)
-       value => hdp
-    class default
+    value => null()
+    if (this%t%data%tid .eq. HT_R8) then
+       value => this%t%data%v_r8(this%n)
+    else
        call neko_error('Key and data of different kind (r8)')
-    end select
+    end if
 
   end function htable_iter_r8_value
 
@@ -1128,12 +1234,12 @@ contains
     class(htable_iter_r8_t), target, intent(inout) :: this
     real(kind=dp), pointer :: key
 
-    select type (kp => this%current%key)
-    type is (double precision)
-       key => kp
-    class default
+    key => null()
+    if (this%t%key%tid .eq. HT_R8) then
+       key => this%t%key%v_r8(this%n)
+    else
        call neko_error('Invalid key (r8)')
-    end select
+    end if
 
   end function htable_iter_r8_key
 
@@ -1206,8 +1312,7 @@ contains
           mult = mult + 82520 + 8
        end do
        hash2 = hash2 + 97531
-       hash2 = modulo(hash2 + int(c, i8), int(this%size,i8))
-       hash = int(hash2, i4)
+       hash = int(iand(hash2 + int(c, i8), int(this%size - 1, i8)), i4)
     class default
        hash = -1
     end select
@@ -1230,6 +1335,7 @@ contains
     type(htable_pt_t), target, intent(inout) :: t
 
     this%t => t
+    this%n = 0
 
   end subroutine htable_iter_pt_init
 
@@ -1237,7 +1343,7 @@ contains
   subroutine htable_iter_pt_free(this)
     type(htable_iter_pt_t), intent(inout) :: this
     nullify(this%t)
-    nullify(this%current)
+    this%n = 0
   end subroutine htable_iter_pt_free
 
   !> Return the current value of the point based hash table iterator
@@ -1245,12 +1351,12 @@ contains
     class(htable_iter_pt_t), target, intent(inout) :: this
     type(point_t), pointer :: value
 
-    select type (hdp => this%current%data)
-    type is (point_t)
-       value => hdp
-    class default
+    value => null()
+    if (this%t%data%tid .eq. HT_PT) then
+       value => this%t%data%v_pt(this%n)
+    else
        call neko_error('Key and data of different kind (pt)')
-    end select
+    end if
 
   end function htable_iter_pt_value
 
@@ -1259,12 +1365,12 @@ contains
     class(htable_iter_pt_t), target, intent(inout) :: this
     type(point_t), pointer :: key
 
-    select type (kp => this%current%key)
-    type is (point_t)
-       key => kp
-    class default
+    key => null()
+    if (this%t%key%tid .eq. HT_PT) then
+       key => this%t%key%v_pt(this%n)
+    else
        call neko_error('Invalid key (pt)')
-    end select
+    end if
 
   end function htable_iter_pt_key
 
@@ -1337,8 +1443,7 @@ contains
           mult = mult + 82520_i8 + 4_i8
        end do
        hash2 = hash2 + 97531_i8
-       hash2 = modulo(hash2 + int(c, i8), int(this%size, i8))
-       hash = int(hash2, i4)
+       hash = int(iand(hash2 + int(c, i8), int(this%size - 1, i8)), i4)
     class default
        hash = -1
     end select
@@ -1359,6 +1464,7 @@ contains
     type(htable_i4t2_t), target, intent(inout) :: t
 
     this%t => t
+    this%n = 0
 
   end subroutine htable_iter_i4t2_init
 
@@ -1366,7 +1472,7 @@ contains
   subroutine htable_iter_i4t2_free(this)
     type(htable_iter_i4t2_t), intent(inout) :: this
     nullify(this%t)
-    nullify(this%current)
+    this%n = 0
   end subroutine htable_iter_i4t2_free
 
   !> Return the current value of integer based 2-tuple hash table iterator
@@ -1374,12 +1480,12 @@ contains
     class(htable_iter_i4t2_t), intent(inout) :: this
     type(tuple_i4_t), pointer :: value
 
-    select type (hdp => this%current%data)
-    type is (tuple_i4_t)
-       value => hdp
-    class default
+    value => null()
+    if (this%t%data%tid .eq. HT_I4T2) then
+       value => this%t%data%v_i4t2(this%n)
+    else
        call neko_error('Key and data of different kind (i4t2)')
-    end select
+    end if
 
   end function htable_iter_i4t2_value
 
@@ -1388,12 +1494,12 @@ contains
     class(htable_iter_i4t2_t), intent(inout) :: this
     type(tuple_i4_t), pointer :: key
 
-    select type (kp => this%current%key)
-    type is (tuple_i4_t)
-       key => kp
-    class default
+    key => null()
+    if (this%t%key%tid .eq. HT_I4T2) then
+       key => this%t%key%v_i4t2(this%n)
+    else
        call neko_error('Invalid key (i4t2)')
-    end select
+    end if
 
   end function htable_iter_i4t2_key
 
@@ -1466,8 +1572,7 @@ contains
           mult = mult + 82520_i8 + 8_i8
        end do
        hash2 = hash2 + 97531_i8
-       hash2 = modulo(hash2 + int(c, i8), int(this%size, i8))
-       hash = int(hash2, i4)
+       hash = int(iand(hash2 + int(c, i8), int(this%size - 1, i8)), i4)
     class default
        hash = -1
     end select
@@ -1488,6 +1593,7 @@ contains
     type(htable_i4t4_t), target, intent(inout) :: t
 
     this%t => t
+    this%n = 0
 
   end subroutine htable_iter_i4t4_init
 
@@ -1495,7 +1601,7 @@ contains
   subroutine htable_iter_i4t4_free(this)
     type(htable_iter_i4t4_t), intent(inout) :: this
     nullify(this%t)
-    nullify(this%current)
+    this%n = 0
   end subroutine htable_iter_i4t4_free
 
   !> Return the current value of integer based 4-tuple hash table iterator
@@ -1503,12 +1609,12 @@ contains
     class(htable_iter_i4t4_t), target, intent(inout) :: this
     type(tuple4_i4_t), pointer :: value
 
-    select type (hdp => this%current%data)
-    type is (tuple4_i4_t)
-       value => hdp
-    class default
+    value => null()
+    if (this%t%data%tid .eq. HT_I4T4) then
+       value => this%t%data%v_i4t4(this%n)
+    else
        call neko_error('Key and data of different kind (i4t4)')
-    end select
+    end if
 
   end function htable_iter_i4t4_value
 
@@ -1522,12 +1628,12 @@ contains
     ! (>11.0.x) when using high opt. levels.
     select type(hti => this)
     type is(htable_iter_i4t4_t)
-       select type (kp => hti%current%key)
-       type is (tuple4_i4_t)
-          key => kp
-       class default
+       key => null()
+       if (hti%t%key%tid .eq. HT_I4T4) then
+          key => hti%t%key%v_i4t4(hti%n)
+       else
           call neko_error('Invalid key (i4t4)')
-       end select
+       end if
     class default
        call neko_error('Corrupt htable iter. (i4t4)')
     end select
@@ -1584,8 +1690,12 @@ contains
     select type(k)
     type is (h_cptr_t)
        k_int = transfer(k%ptr, k_int)
-       hash = int(modulo(k_int * 2654435761_i8 + int(c, i8),&
-            int(this%size, i8)), i4)
+       ! Pointers are aligned, so the low bits of the product carry no
+       ! information; mix (xorshift, multiply, xorshift) before masking
+       k_int = ieor(k_int, ishft(k_int, -32))
+       k_int = k_int * 2685821657736338717_i8
+       k_int = ieor(k_int, ishft(k_int, -32))
+       hash = int(iand(k_int + int(c, i8), int(this%size - 1, i8)), i4)
     class default
        hash = -1
     end select
@@ -1606,6 +1716,7 @@ contains
     type(htable_cptr_t), target, intent(inout) :: t
 
     this%t => t
+    this%n = 0
 
   end subroutine htable_iter_cptr_init
 
@@ -1613,38 +1724,34 @@ contains
   subroutine htable_iter_cptr_free(this)
     type(htable_iter_cptr_t), intent(inout) :: this
     nullify(this%t)
-    nullify(this%current)
+    this%n = 0
   end subroutine htable_iter_cptr_free
 
   !> Return the current value of C pointer based hash table iterator
   function htable_iter_cptr_value(this) result(value)
     class(htable_iter_cptr_t), target, intent(inout) :: this
-    class(*), pointer :: hdp
     type(h_cptr_t), pointer :: value
 
-    hdp => this%current%data
-    select type (hdp)
-    type is (h_cptr_t)
-       value => hdp
-    class default
+    value => null()
+    if (this%t%data%tid .eq. HT_CPTR) then
+       value => this%t%data%v_cptr(this%n)
+    else
        call neko_error('Key and data of different kind (cptr)')
-    end select
+    end if
 
   end function htable_iter_cptr_value
 
   !> Return the current key of a C pointer based hash table iterator
   function htable_iter_cptr_key(this) result(key)
     class(htable_iter_cptr_t), target, intent(inout) :: this
-    class(*), pointer :: kp
     type(h_cptr_t), pointer :: key
 
-    kp => this%current%key
-    select type (kp)
-    type is (h_cptr_t)
-       key => kp
-    class default
+    key => null()
+    if (this%t%key%tid .eq. HT_CPTR) then
+       key => this%t%key%v_cptr(this%n)
+    else
        call neko_error('Invalid key (cptr)')
-    end select
+    end if
 
   end function htable_iter_cptr_key
 
