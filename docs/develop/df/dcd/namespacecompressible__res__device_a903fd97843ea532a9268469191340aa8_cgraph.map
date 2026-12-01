@@ -1,89 +1,101 @@
 <map id="compressible_res_device::evaluate_rhs_device" name="compressible_res_device::evaluate_rhs_device">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,810,191,855"/>
-<area shape="rect" id="Node000002" href="$df/dcd/namespacecompressible__res__device.html#ace767f94b7d0070906c0e98aef7f7dfc" title="Add the physical Navier&#45;Stokes flux contribution to the viscous residual." alt="" coords="243,407,428,469"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,808,308,480,308,485,115,811"/>
-<area shape="rect" id="Node000025" href="$d2/d7d/compressible__res_8cu.html#a305a1b74496b78e7123ae4ecb6146f0c" title=" " alt="" coords="252,845,420,890"/>
-<area shape="poly" id="edge27_Node000001_Node000025" title=" " alt="" coords="190,844,239,851,234,854,192,849"/>
-<area shape="rect" id="Node000027" href="$d1/d5c/compressible__res_8c.html#aeec7929aa9ec8c9ab0507244914d00fa" title=" " alt="" coords="1005,716,1174,760"/>
-<area shape="poly" id="edge29_Node000001_Node000027" title=" " alt="" coords="132,808,181,782,238,761,340,739,445,725,551,716,654,712,843,715,993,727,987,728,842,720,654,718,551,722,446,730,341,745,239,766,184,786,136,812"/>
-<area shape="rect" id="Node000028" href="$d2/d7d/compressible__res_8cu.html#a6d3a1237c1bcd363651c2933dc731ee1" title=" " alt="" coords="252,914,420,959"/>
-<area shape="poly" id="edge31_Node000001_Node000028" title=" " alt="" coords="142,853,240,899,257,908,252,909,238,904,142,858"/>
-<area shape="rect" id="Node000030" href="$d1/d5c/compressible__res_8c.html#a0c85ca3378153cc781950f3d9a36e1e5" title=" " alt="" coords="744,24,912,68"/>
-<area shape="poly" id="edge33_Node000001_Node000030" title=" " alt="" coords="100,809,112,735,136,629,155,569,177,509,204,449,236,394,286,331,345,274,409,225,477,182,546,146,613,115,733,72,729,75,615,120,549,150,480,187,412,229,348,278,290,334,241,397,209,452,182,511,160,571,142,630,117,736,105,810"/>
-<area shape="rect" id="Node000031" href="$d2/d73/namespacedevice__math.html#a855e85405a5eb63227e1970691aa2a5a" title="Copy a vector ." alt="" coords="239,983,433,1010"/>
-<area shape="poly" id="edge35_Node000001_Node000031" title=" " alt="" coords="116,853,168,912,202,943,240,969,251,976,246,977,237,974,199,947,165,916,116,858"/>
-<area shape="rect" id="Node000032" href="$d2/d7d/compressible__res_8cu.html#abdecd10cfb9dc5b7a52660dbd56fb662" title=" " alt="" coords="256,1034,416,1079"/>
-<area shape="poly" id="edge36_Node000001_Node000032" title=" " alt="" coords="110,853,132,890,161,934,197,980,240,1020,248,1026,242,1026,237,1024,193,984,157,938,128,893,110,858"/>
-<area shape="rect" id="Node000034" href="$d1/d5c/compressible__res_8c.html#afa84cfb61f739054b4c5dbf51e3ea38f" title=" " alt="" coords="1010,596,1169,640"/>
-<area shape="poly" id="edge38_Node000001_Node000034" title=" " alt="" coords="106,809,124,770,152,723,190,677,212,657,237,641,265,629,300,619,384,605,483,597,592,594,813,598,997,610,992,612,813,603,592,599,484,602,384,610,301,625,267,634,240,646,215,661,193,681,156,726,128,773,111,811"/>
-<area shape="rect" id="Node000035" href="$d2/d7d/compressible__res_8cu.html#a207b3b9af98e87bf726fc33065ed939b" title=" " alt="" coords="256,1104,416,1148"/>
-<area shape="poly" id="edge40_Node000001_Node000035" title=" " alt="" coords="106,853,124,903,151,966,190,1032,213,1062,240,1089,246,1095,241,1095,237,1093,209,1066,185,1035,146,968,119,905,105,858"/>
-<area shape="rect" id="Node000037" href="$d1/d5c/compressible__res_8c.html#a78620399ebebf5ea4a1e8f0130e46152" title=" " alt="" coords="256,656,416,700"/>
-<area shape="poly" id="edge42_Node000001_Node000037" title=" " alt="" coords="121,808,173,763,237,717,263,705,259,709,240,722,176,767,125,812"/>
-<area shape="rect" id="Node000038" href="$d2/d7d/compressible__res_8cu.html#ab8256ae2b3b7f4cc773b161772bca005" title=" " alt="" coords="257,1173,415,1218"/>
-<area shape="poly" id="edge44_Node000001_Node000038" title=" " alt="" coords="103,853,118,915,142,996,160,1040,182,1083,209,1123,241,1159,246,1166,241,1164,237,1162,205,1126,177,1086,155,1042,137,998,112,916,102,858"/>
-<area shape="rect" id="Node000040" href="$d1/d5c/compressible__res_8c.html#a7810718737edd5ee1862399f7c314a24" title=" " alt="" coords="257,776,415,820"/>
-<area shape="poly" id="edge46_Node000001_Node000040" title=" " alt="" coords="190,817,243,810,239,813,193,821"/>
-<area shape="rect" id="Node000003" href="$dc/da9/namespacecompressible__ops__device.html#a597a887b09162829f92337891966d778" title="Finish physical Navier&#45;Stokes flux assembly." alt="" coords="481,511,677,573"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="409,467,494,503,489,505,411,472"/>
-<area shape="rect" id="Node000008" href="$dc/da9/namespacecompressible__ops__device.html#a48ed299c02a469f99c2927eac4a7cf19" title="Prepare physical Navier&#45;Stokes flux work arrays." alt="" coords="481,287,677,349"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="391,405,480,358,493,354,489,357,482,363,395,409"/>
-<area shape="rect" id="Node000012" href="$dc/da9/namespacecompressible__ops__device.html#ade5958b4b78ea420dfca766226cbb09f" title="Prepare temperature and conductivity coefficient for energy flux." alt="" coords="481,372,677,434"/>
-<area shape="poly" id="edge12_Node000002_Node000012" title=" " alt="" coords="427,422,468,418,463,421,430,427"/>
-<area shape="rect" id="Node000016" href="$d2/d73/namespacedevice__math.html#a2599f84bce1660a18c72dc3eddb17bfe" title="Vector addition ." alt="" coords="482,459,677,486"/>
-<area shape="poly" id="edge17_Node000002_Node000016" title=" " alt="" coords="428,449,468,455,464,458,430,454"/>
-<area shape="rect" id="Node000017" href="$dd/d30/namespaceoperators.html#a3bb0b2a911e0cd08e32a255510d65c84" title="Compute the weak gradient of a scalar field, i.e. the gradient multiplied by the mass matrix." alt="" coords="511,199,647,226"/>
-<area shape="poly" id="edge18_Node000002_Node000017" title=" " alt="" coords="358,405,411,342,479,273,540,233,537,237,483,277,415,345,363,408"/>
-<area shape="rect" id="Node000004" href="$df/d00/compressible__ops__update_8cu.html#a4c545cb29992c96b5f13d4a1626da9c3" title=" " alt="" coords="748,492,908,520"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="677,525,735,518,731,521,679,530"/>
-<area shape="rect" id="Node000006" href="$d4/d47/compressible__ops__update_8c.html#af11464bc020b04bac7ac1e6057d49984" title=" " alt="" coords="742,544,914,572"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="677,546,729,550,724,552,679,551"/>
-<area shape="rect" id="Node000005" href="$df/d89/cuda_2compressible__ops__kernel_8h.html#af7e7e47e6bb4c384633993cc75037dd1" title=" " alt="" coords="1005,493,1174,521"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="907,504,992,506,987,508,909,509"/>
-<area shape="rect" id="Node000007" href="$d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="1261,544,1392,572"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="914,555,1248,557,1243,559,915,561"/>
-<area shape="rect" id="Node000009" href="$df/d00/compressible__ops__update_8cu.html#a22b9f758aabb20afee1349dce148454b" title=" " alt="" coords="747,324,909,352"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="677,323,734,329,729,331,679,328"/>
-<area shape="rect" id="Node000011" href="$d4/d47/compressible__ops__update_8c.html#a79ba4105bdb8283eabbada12968ad636" title=" " alt="" coords="741,272,915,300"/>
-<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="677,303,728,298,723,300,679,308"/>
-<area shape="rect" id="Node000010" href="$df/d89/cuda_2compressible__ops__kernel_8h.html#ababa54e93bb0d1a454faea2c295eccc3" title=" " alt="" coords="1004,323,1175,350"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="909,335,991,336,986,338,911,340"/>
-<area shape="poly" id="edge11_Node000011_Node000007" title=" " alt="" coords="899,269,968,261,1046,262,1087,267,1127,276,1166,290,1201,309,1229,331,1252,358,1271,387,1287,418,1310,478,1323,530,1318,528,1305,480,1282,420,1266,390,1247,361,1225,335,1199,313,1163,294,1126,281,1086,272,1046,267,968,267,901,274"/>
-<area shape="rect" id="Node000013" href="$df/d00/compressible__ops__update_8cu.html#a97b993ba6ba1acb1db75ca4ac7ff5656" title=" " alt="" coords="731,432,925,460"/>
-<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="677,418,731,428,726,430,679,423"/>
-<area shape="rect" id="Node000015" href="$d4/d47/compressible__ops__update_8c.html#ac6781d278b99c26c82bb4be963037b1d" title=" " alt="" coords="725,379,931,406"/>
-<area shape="poly" id="edge15_Node000012_Node000015" title=" " alt="" coords="677,397,712,396,707,399,679,401"/>
-<area shape="rect" id="Node000014" href="$df/d89/cuda_2compressible__ops__kernel_8h.html#a45836eebdf653d0c02de53862f28c1aa" title=" " alt="" coords="1012,425,1167,470"/>
-<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="924,444,999,446,994,448,926,449"/>
-<area shape="poly" id="edge16_Node000015_Node000007" title=" " alt="" coords="922,376,987,372,1058,374,1132,386,1167,396,1201,410,1238,435,1270,467,1295,500,1314,531,1308,530,1290,503,1266,470,1235,439,1199,415,1165,401,1130,391,1058,379,987,377,924,381"/>
-<area shape="rect" id="Node000018" href="$d3/d4d/namespaceopr__device.html#aff4b07360fbf23f86ec7e19ad579632b" title=" " alt="" coords="742,190,914,235"/>
-<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="647,210,729,211,725,214,649,215"/>
-<area shape="rect" id="Node000021" href="$d9/d5a/namespaceopr__xsmm.html#ac368e7ac69182681cdbea4a3f378bc50" title=" " alt="" coords="744,109,912,154"/>
-<area shape="poly" id="edge23_Node000017_Node000021" title=" " alt="" coords="622,196,745,157,741,161,625,200"/>
-<area shape="rect" id="Node000019" href="$d6/d68/opr__opgrad_8cu.html#a47a2678dd1f3bc0187df518f5fce764d" title=" " alt="" coords="1037,169,1142,197"/>
-<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="913,201,1024,189,1019,192,915,205"/>
-<area shape="rect" id="Node000020" href="$d0/d82/opr__opgrad_8c.html#a8844437d901cf613744a5f9b55d1a72c" title=" " alt="" coords="1031,221,1148,249"/>
-<area shape="poly" id="edge21_Node000018_Node000020" title=" " alt="" coords="913,217,1018,228,1013,230,915,223"/>
-<area shape="poly" id="edge22_Node000020_Node000007" title=" " alt="" coords="1147,239,1176,249,1202,265,1230,295,1254,329,1274,365,1290,402,1312,473,1324,530,1319,528,1307,474,1285,404,1269,367,1249,331,1226,298,1198,269,1174,254,1148,245"/>
-<area shape="rect" id="Node000022" href="$d9/d5a/namespaceopr__xsmm.html#afced4474e6070b5f75f9767b4b107aaf" title=" " alt="" coords="1003,65,1176,93"/>
-<area shape="poly" id="edge24_Node000021_Node000022" title=" " alt="" coords="911,112,1004,95,999,98,914,117"/>
-<area shape="rect" id="Node000024" href="$d9/d5a/namespaceopr__xsmm.html#a005ad99d806e0b64c65c52b0819b08ec" title=" " alt="" coords="979,117,1200,145"/>
-<area shape="poly" id="edge26_Node000021_Node000024" title=" " alt="" coords="911,129,965,130,961,132,913,134"/>
-<area shape="rect" id="Node000023" href="$d1/d15/namespacemxm__wrapper.html#ab3632911ec4db7f1ffe82b006aa287ed" title="Compute matrix&#45;matrix product &#160;for contiguously packed matrices A,B, and C." alt="" coords="1248,65,1405,93"/>
-<area shape="poly" id="edge25_Node000022_Node000023" title=" " alt="" coords="1175,77,1235,78,1230,80,1177,82"/>
-<area shape="rect" id="Node000026" href="$d5/d8b/cuda_2compressible__res__kernel_8h.html#a04fe4459fc633f61ff4681fda3d8f8dc" title=" " alt="" coords="495,845,663,890"/>
-<area shape="poly" id="edge28_Node000025_Node000026" title=" " alt="" coords="420,865,482,866,477,868,421,870"/>
-<area shape="poly" id="edge30_Node000027_Node000007" title=" " alt="" coords="1164,713,1199,694,1231,668,1260,639,1305,586,1310,583,1264,642,1235,672,1201,699,1167,718"/>
-<area shape="rect" id="Node000029" href="$d5/d8b/cuda_2compressible__res__kernel_8h.html#a34fac66af9075182dc203cef5eb3a852" title=" " alt="" coords="495,914,663,959"/>
-<area shape="poly" id="edge32_Node000028_Node000029" title=" " alt="" coords="420,934,482,936,477,937,421,939"/>
-<area shape="poly" id="edge34_Node000030_Node000007" title=" " alt="" coords="904,21,974,8,1052,4,1092,7,1131,16,1168,30,1202,52,1216,67,1229,86,1252,139,1272,204,1289,277,1313,421,1325,530,1320,528,1307,422,1283,278,1267,206,1247,141,1224,89,1212,70,1198,56,1166,35,1130,21,1092,13,1052,9,975,13,907,25"/>
-<area shape="rect" id="Node000033" href="$d5/d8b/cuda_2compressible__res__kernel_8h.html#ac1350387e64546936bf2b9e46b3de1b9" title=" " alt="" coords="500,1034,659,1079"/>
-<area shape="poly" id="edge37_Node000032_Node000033" title=" " alt="" coords="416,1054,486,1056,481,1057,416,1059"/>
-<area shape="poly" id="edge39_Node000034_Node000007" title=" " alt="" coords="1169,595,1256,575,1251,577,1170,600"/>
-<area shape="rect" id="Node000036" href="$d5/d8b/cuda_2compressible__res__kernel_8h.html#a0e1ed1bfd0c42236e2432b9c31250ecb" title=" " alt="" coords="500,1104,659,1148"/>
-<area shape="poly" id="edge41_Node000035_Node000036" title=" " alt="" coords="416,1123,486,1126,481,1126,416,1129"/>
-<area shape="poly" id="edge43_Node000037_Node000007" title=" " alt="" coords="415,679,596,685,824,686,938,683,1043,677,1132,666,1199,650,1229,637,1256,619,1300,584,1304,581,1259,623,1231,641,1201,655,1133,671,1043,682,938,689,824,692,596,690,417,684"/>
-<area shape="rect" id="Node000039" href="$d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ef36c6dcc52ea7dc28615eade31134e" title=" " alt="" coords="500,1173,658,1218"/>
-<area shape="poly" id="edge45_Node000038_Node000039" title=" " alt="" coords="415,1193,487,1195,482,1195,415,1198"/>
-<area shape="poly" id="edge47_Node000040_Node000007" title=" " alt="" coords="415,802,599,815,829,821,944,818,1048,810,1136,794,1171,783,1199,770,1223,753,1244,731,1278,681,1301,629,1316,589,1320,585,1306,631,1282,684,1248,735,1226,757,1201,775,1173,788,1137,800,1049,815,944,824,829,826,599,820,416,808"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,756,191,800"/>
+<area shape="rect" id="Node000002" href="$df/dcd/namespacecompressible__res__device.html#ace767f94b7d0070906c0e98aef7f7dfc" title="Add the physical Navier&#45;Stokes flux contribution to the viscous residual." alt="" coords="243,343,428,405"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,754,307,416,310,420,115,756"/>
+<area shape="rect" id="Node000025" href="$d2/d7d/compressible__res_8cu.html#a7414ec6f69a812a35982755e0a119246" title=" " alt="" coords="240,790,432,835"/>
+<area shape="poly" id="edge27_Node000001_Node000025" title=" " alt="" coords="190,789,227,795,222,797,192,794"/>
+<area shape="rect" id="Node000026" href="$d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="240,721,432,766"/>
+<area shape="poly" id="edge28_Node000001_Node000026" title=" " alt="" coords="190,762,226,758,222,761,193,767"/>
+<area shape="rect" id="Node000041" href="$d2/d7d/compressible__res_8cu.html#a0d6a2a85cb0aff1b4243be279baa982a" title=" " alt="" coords="252,860,420,904"/>
+<area shape="poly" id="edge51_Node000001_Node000041" title=" " alt="" coords="142,798,240,845,257,853,252,854,238,850,142,803"/>
+<area shape="rect" id="Node000043" href="$d1/d5c/compressible__res_8c.html#abcd3caaa8932107105308022815c8f33" title=" " alt="" coords="252,572,420,616"/>
+<area shape="poly" id="edge53_Node000001_Node000043" title=" " alt="" coords="127,753,294,624,292,629,131,757"/>
+<area shape="rect" id="Node000044" href="$d2/d73/namespacedevice__math.html#a855e85405a5eb63227e1970691aa2a5a" title="Copy a vector ." alt="" coords="239,928,433,956"/>
+<area shape="poly" id="edge55_Node000001_Node000044" title=" " alt="" coords="116,798,168,857,202,888,240,914,251,921,246,922,237,919,199,892,165,861,116,803"/>
+<area shape="rect" id="Node000003" href="$dc/da9/namespacecompressible__ops__device.html#a597a887b09162829f92337891966d778" title="Finish physical Navier&#45;Stokes flux assembly." alt="" coords="481,223,677,285"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="391,341,480,294,493,290,489,293,482,299,395,344"/>
+<area shape="rect" id="Node000008" href="$dc/da9/namespacecompressible__ops__device.html#a48ed299c02a469f99c2927eac4a7cf19" title="Prepare physical Navier&#45;Stokes flux work arrays." alt="" coords="481,308,677,370"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="427,358,468,354,463,357,430,363"/>
+<area shape="rect" id="Node000012" href="$dc/da9/namespacecompressible__ops__device.html#ade5958b4b78ea420dfca766226cbb09f" title="Prepare temperature and conductivity coefficient for energy flux." alt="" coords="481,447,677,509"/>
+<area shape="poly" id="edge12_Node000002_Node000012" title=" " alt="" coords="409,403,494,439,489,441,411,408"/>
+<area shape="rect" id="Node000016" href="$d2/d73/namespacedevice__math.html#a2599f84bce1660a18c72dc3eddb17bfe" title="Vector addition ." alt="" coords="482,395,677,422"/>
+<area shape="poly" id="edge17_Node000002_Node000016" title=" " alt="" coords="428,385,468,391,464,394,430,389"/>
+<area shape="rect" id="Node000017" href="$dd/d30/namespaceoperators.html#a3bb0b2a911e0cd08e32a255510d65c84" title="Compute the weak gradient of a scalar field, i.e. the gradient multiplied by the mass matrix." alt="" coords="511,141,647,169"/>
+<area shape="poly" id="edge18_Node000002_Node000017" title=" " alt="" coords="358,341,410,277,444,242,479,209,536,175,532,179,483,213,447,245,414,280,362,344"/>
+<area shape="rect" id="Node000004" href="$df/d00/compressible__ops__update_8cu.html#a4c545cb29992c96b5f13d4a1626da9c3" title=" " alt="" coords="742,265,902,293"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="677,262,729,268,724,270,679,267"/>
+<area shape="rect" id="Node000006" href="$d4/d47/compressible__ops__update_8c.html#af11464bc020b04bac7ac1e6057d49984" title=" " alt="" coords="992,213,1163,241"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="677,246,978,231,974,234,679,251"/>
+<area shape="rect" id="Node000005" href="$df/d89/cuda_2compressible__ops__kernel_8h.html#af7e7e47e6bb4c384633993cc75037dd1" title=" " alt="" coords="993,265,1162,293"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="901,277,980,278,975,280,903,282"/>
+<area shape="rect" id="Node000007" href="$d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="1249,403,1380,430"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1163,239,1189,252,1227,282,1258,319,1302,389,1297,388,1254,322,1223,286,1187,256,1164,244"/>
+<area shape="rect" id="Node000009" href="$df/d00/compressible__ops__update_8cu.html#a22b9f758aabb20afee1349dce148454b" title=" " alt="" coords="741,368,903,396"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="677,354,728,364,723,366,679,359"/>
+<area shape="rect" id="Node000011" href="$d4/d47/compressible__ops__update_8c.html#a79ba4105bdb8283eabbada12968ad636" title=" " alt="" coords="990,317,1164,345"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="677,335,977,331,972,334,679,340"/>
+<area shape="rect" id="Node000010" href="$df/d89/cuda_2compressible__ops__kernel_8h.html#ababa54e93bb0d1a454faea2c295eccc3" title=" " alt="" coords="992,369,1163,397"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="903,380,978,382,973,384,904,385"/>
+<area shape="poly" id="edge11_Node000011_Node000007" title=" " alt="" coords="1147,343,1189,355,1276,395,1270,395,1187,360,1147,348"/>
+<area shape="rect" id="Node000013" href="$df/d00/compressible__ops__update_8cu.html#a97b993ba6ba1acb1db75ca4ac7ff5656" title=" " alt="" coords="725,432,919,460"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="677,462,712,459,707,462,679,467"/>
+<area shape="rect" id="Node000015" href="$d4/d47/compressible__ops__update_8c.html#ac6781d278b99c26c82bb4be963037b1d" title=" " alt="" coords="975,489,1180,517"/>
+<area shape="poly" id="edge15_Node000012_Node000015" title=" " alt="" coords="677,480,962,496,957,498,678,485"/>
+<area shape="rect" id="Node000014" href="$df/d89/cuda_2compressible__ops__kernel_8h.html#a45836eebdf653d0c02de53862f28c1aa" title=" " alt="" coords="1000,421,1155,466"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="918,442,986,443,981,445,920,447"/>
+<area shape="poly" id="edge16_Node000015_Node000007" title=" " alt="" coords="1151,486,1187,475,1233,456,1277,437,1272,439,1235,461,1189,480,1153,491"/>
+<area shape="rect" id="Node000018" href="$d3/d4d/namespaceopr__device.html#aff4b07360fbf23f86ec7e19ad579632b" title=" " alt="" coords="736,133,908,178"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="646,153,723,154,719,156,649,158"/>
+<area shape="rect" id="Node000021" href="$d9/d5a/namespaceopr__xsmm.html#ac368e7ac69182681cdbea4a3f378bc50" title=" " alt="" coords="738,49,906,94"/>
+<area shape="poly" id="edge23_Node000017_Node000021" title=" " alt="" coords="620,139,743,97,739,101,623,143"/>
+<area shape="rect" id="Node000019" href="$d6/d68/opr__opgrad_8cu.html#a47a2678dd1f3bc0187df518f5fce764d" title=" " alt="" coords="1025,109,1130,137"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="907,142,1012,130,1007,133,909,147"/>
+<area shape="rect" id="Node000020" href="$d0/d82/opr__opgrad_8c.html#a8844437d901cf613744a5f9b55d1a72c" title=" " alt="" coords="1019,161,1136,189"/>
+<area shape="poly" id="edge21_Node000018_Node000020" title=" " alt="" coords="907,159,1006,168,1001,170,909,164"/>
+<area shape="poly" id="edge22_Node000020_Node000007" title=" " alt="" coords="1135,178,1164,186,1190,200,1213,220,1233,243,1267,294,1292,345,1307,389,1302,387,1287,347,1262,297,1229,246,1209,224,1186,204,1162,191,1136,183"/>
+<area shape="rect" id="Node000022" href="$d9/d5a/namespaceopr__xsmm.html#afced4474e6070b5f75f9767b4b107aaf" title=" " alt="" coords="991,5,1164,33"/>
+<area shape="poly" id="edge24_Node000021_Node000022" title=" " alt="" coords="905,52,993,35,989,38,907,56"/>
+<area shape="rect" id="Node000024" href="$d9/d5a/namespaceopr__xsmm.html#a005ad99d806e0b64c65c52b0819b08ec" title=" " alt="" coords="967,57,1188,85"/>
+<area shape="poly" id="edge26_Node000021_Node000024" title=" " alt="" coords="905,69,954,70,949,72,907,74"/>
+<area shape="rect" id="Node000023" href="$d1/d15/namespacemxm__wrapper.html#ab3632911ec4db7f1ffe82b006aa287ed" title="Compute matrix&#45;matrix product &#160;for contiguously packed matrices A,B, and C." alt="" coords="1236,5,1393,33"/>
+<area shape="poly" id="edge25_Node000022_Node000023" title=" " alt="" coords="1163,17,1223,18,1218,20,1165,22"/>
+<area shape="poly" id="edge35_Node000026_Node000007" title=" " alt="" coords="405,718,551,673,725,627,796,615,858,610,964,611,1015,609,1067,601,1123,584,1187,554,1221,530,1251,501,1295,446,1299,442,1255,504,1224,534,1189,559,1125,589,1068,606,1015,614,964,616,858,616,796,620,726,632,553,678,407,723"/>
+<area shape="rect" id="Node000027" href="$d1/d5c/compressible__res_8c.html#ae858b1c399baf204375b954df415ca09" title=" " alt="" coords="748,1057,896,1085"/>
+<area shape="poly" id="edge29_Node000026_Node000027" title=" " alt="" coords="413,763,435,776,450,791,459,806,467,821,482,834,509,848,535,853,583,854,607,854,631,857,655,867,679,885,695,905,702,925,704,966,706,1005,713,1024,727,1043,736,1052,731,1051,723,1046,708,1026,701,1006,699,966,697,926,690,908,675,889,652,871,629,862,606,859,583,859,534,859,508,853,480,839,463,824,454,809,446,794,431,780,413,769"/>
+<area shape="rect" id="Node000032" href="$d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="512,797,646,825"/>
+<area shape="poly" id="edge36_Node000026_Node000032" title=" " alt="" coords="418,763,515,792,510,793,418,769"/>
+<area shape="rect" id="Node000028" href="$d1/d5c/compressible__res_8c.html#ab4630e3fb648d70c2b2a104336e8444e" title=" " alt="" coords="1441,719,1593,746"/>
+<area shape="poly" id="edge30_Node000027_Node000028" title=" " alt="" coords="882,1054,918,1042,1086,967,1247,885,1384,809,1477,756,1482,754,1386,813,1250,890,1089,972,920,1047,883,1059"/>
+<area shape="rect" id="Node000029" href="$d1/d5c/compressible__res_8c.html#ad5a6e1f5447a1428f5a4db57636204c4" title=" " alt="" coords="1014,719,1140,746"/>
+<area shape="poly" id="edge31_Node000027_Node000029" title=" " alt="" coords="896,1058,917,1043,939,1008,947,973,946,937,939,902,933,866,932,830,941,793,965,757,980,745,997,740,1002,738,983,749,969,761,945,796,937,830,938,865,945,901,951,937,953,973,944,1010,921,1046,898,1063"/>
+<area shape="rect" id="Node000031" href="$d1/d5c/compressible__res_8c.html#a36d40aef8b4a5a767b342af135336889" title=" " alt="" coords="1007,771,1148,798"/>
+<area shape="poly" id="edge34_Node000027_Node000031" title=" " alt="" coords="896,1055,917,1042,936,1021,945,999,952,975,964,946,1012,871,1054,812,1059,810,1016,874,969,948,957,977,950,1001,941,1024,920,1047,898,1060"/>
+<area shape="rect" id="Node000030" href="$d1/d5c/compressible__res_8c.html#a03c4ec9a9552d870d291af2a002fda78" title=" " alt="" coords="1252,719,1377,746"/>
+<area shape="poly" id="edge32_Node000029_Node000030" title=" " alt="" coords="1141,730,1239,732,1234,733,1141,735"/>
+<area shape="poly" id="edge33_Node000030_Node000028" title=" " alt="" coords="1377,730,1429,732,1423,733,1378,735"/>
+<area shape="poly" id="edge44_Node000032_Node000027" title=" " alt="" coords="647,820,665,829,679,841,697,867,705,893,706,919,703,945,701,970,702,994,710,1018,727,1043,737,1053,732,1051,723,1046,705,1021,697,995,696,969,698,944,700,919,699,894,692,870,675,845,662,834,647,826"/>
+<area shape="rect" id="Node000033" href="$d1/d5c/compressible__res_8c.html#aedcb01a592e9ca78b47a9f273719db48" title=" " alt="" coords="735,641,909,669"/>
+<area shape="poly" id="edge37_Node000032_Node000033" title=" " alt="" coords="591,795,644,739,682,707,724,680,742,674,737,676,727,684,685,711,648,743,594,799"/>
+<area shape="rect" id="Node000034" href="$d1/d5c/compressible__res_8c.html#a585c683692acfe6ab0b670f75de81234" title=" " alt="" coords="738,745,906,773"/>
+<area shape="poly" id="edge41_Node000032_Node000034" title=" " alt="" coords="646,794,741,776,736,778,648,799"/>
+<area shape="rect" id="Node000035" href="$d4/d8d/neko__log_8h.html#aa969e9a4786509252ce57451b36f9580" title=" " alt="" coords="759,953,885,981"/>
+<area shape="poly" id="edge45_Node000032_Node000035" title=" " alt="" coords="647,823,679,841,690,854,697,866,704,892,710,916,716,927,727,938,747,953,742,952,724,943,712,930,705,918,698,893,692,868,686,857,676,845,646,828"/>
+<area shape="rect" id="Node000036" href="$d4/d8d/neko__log_8h.html#a347ebadee5cc010bd2a7205296e939a1" title=" " alt="" coords="768,1005,876,1033"/>
+<area shape="poly" id="edge46_Node000032_Node000036" title=" " alt="" coords="647,821,665,830,679,841,694,861,701,880,704,918,706,955,713,973,727,990,756,1010,751,1009,724,995,709,976,701,956,698,918,696,881,689,863,675,845,662,834,647,826"/>
+<area shape="rect" id="Node000037" href="$d4/d8d/neko__log_8h.html#ab1629da16eb42a5e01533232e6eff57e" title=" " alt="" coords="774,693,870,721"/>
+<area shape="poly" id="edge47_Node000032_Node000037" title=" " alt="" coords="602,795,657,763,724,731,762,721,757,723,726,736,659,768,605,799"/>
+<area shape="rect" id="Node000038" href="$d1/d5c/compressible__res_8c.html#a68640521c4bede8ce57053efca318684" title=" " alt="" coords="740,797,904,825"/>
+<area shape="poly" id="edge48_Node000032_Node000038" title=" " alt="" coords="646,809,727,811,722,812,647,814"/>
+<area shape="rect" id="Node000039" href="$d1/d5c/compressible__res_8c.html#a91c802ec42f574bef27177a2b43c87a9" title=" " alt="" coords="760,849,884,877"/>
+<area shape="poly" id="edge49_Node000032_Node000039" title=" " alt="" coords="647,823,747,846,742,847,647,828"/>
+<area shape="rect" id="Node000040" href="$d1/d5c/compressible__res_8c.html#ae4ffad17f61e03b4323533985aca9439" title=" " alt="" coords="752,901,892,929"/>
+<area shape="poly" id="edge50_Node000032_Node000040" title=" " alt="" coords="638,823,679,841,694,853,703,864,712,876,727,886,742,896,737,895,724,891,709,879,699,868,690,856,676,845,638,828"/>
+<area shape="poly" id="edge38_Node000033_Node000028" title=" " alt="" coords="909,657,1129,674,1262,687,1394,705,1441,715,1436,715,1393,710,1261,693,1129,679,909,663"/>
+<area shape="poly" id="edge39_Node000033_Node000029" title=" " alt="" coords="878,667,920,679,968,698,1012,714,1006,714,966,703,918,684,879,672"/>
+<area shape="poly" id="edge40_Node000033_Node000031" title=" " alt="" coords="897,667,920,680,937,699,945,719,952,738,968,756,994,771,989,771,965,760,948,741,940,721,933,702,917,684,897,672"/>
+<area shape="poly" id="edge42_Node000034_Node000029" title=" " alt="" coords="906,748,1001,740,996,741,907,753"/>
+<area shape="poly" id="edge43_Node000034_Node000031" title=" " alt="" coords="906,765,994,776,989,776,906,770"/>
+<area shape="rect" id="Node000042" href="$d5/d8b/cuda_2compressible__res__kernel_8h.html#a4291a7c3066fafc8aeaa4604e62ec572" title=" " alt="" coords="495,900,663,944"/>
+<area shape="poly" id="edge52_Node000041_Node000042" title=" " alt="" coords="420,893,482,905,477,906,421,898"/>
+<area shape="poly" id="edge54_Node000043_Node000007" title=" " alt="" coords="420,586,869,557,1082,540,1187,526,1218,509,1247,487,1291,444,1295,441,1250,491,1221,513,1189,531,1083,545,869,562,421,591"/>
 </map>

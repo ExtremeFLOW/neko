@@ -31,6 +31,7 @@ var structentropy__viscosity_1_1entropy__viscosity__t =
     [ "les_model_registry_size", "da/d80/structentropy__viscosity_1_1entropy__viscosity__t.html#a377ac742e84732fa1c1447f76042f68c", null ],
     [ "max_wave_speed", "da/d80/structentropy__viscosity_1_1entropy__viscosity__t.html#a043ad4a0f6b785bed6a10a26a4d56d56", null ],
     [ "msh", "da/d80/structentropy__viscosity_1_1entropy__viscosity__t.html#a65a3cb5215147a97b5043f42d3ffd9f9", null ],
+    [ "n_points_glb", "da/d80/structentropy__viscosity_1_1entropy__viscosity__t.html#a07fd40e2580342d750332c724f84fbd0", null ],
     [ "p", "da/d80/structentropy__viscosity_1_1entropy__viscosity__t.html#ae3517e50ede463ce7edb344e58f30afa", null ],
     [ "reg_coeff", "da/d80/structentropy__viscosity_1_1entropy__viscosity__t.html#acbf2f80befbf81c50777ad45a69e168c", null ],
     [ "rho", "da/d80/structentropy__viscosity_1_1entropy__viscosity__t.html#a271df50073412dc8334bf7d4df6a9b5d", null ],

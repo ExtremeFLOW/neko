@@ -226,8 +226,7 @@ var namespaces_dup =
       [ "entropy_viscosity_apply_element_max_cpu", "d4/d05/namespaceentropy__viscosity__cpu.html#ad2f208edbdaeacbf93e34df9bfa0d7d8", null ],
       [ "entropy_viscosity_clamp_to_low_order_cpu", "d4/d05/namespaceentropy__viscosity__cpu.html#ab6b6dd61c1acde59f4e7303cc1690875", null ],
       [ "entropy_viscosity_compute_residual_cpu", "d4/d05/namespaceentropy__viscosity__cpu.html#a68ff8cecc853dfc5ec4f6d9a3c74318e", null ],
-      [ "entropy_viscosity_compute_viscosity_cpu", "d4/d05/namespaceentropy__viscosity__cpu.html#a628159169134365fed3bf1f085189cad", null ],
-      [ "entropy_viscosity_smooth_divide_cpu", "d4/d05/namespaceentropy__viscosity__cpu.html#a9ead36765ddba96b03e43e973a0dff3d", null ]
+      [ "entropy_viscosity_compute_viscosity_cpu", "d4/d05/namespaceentropy__viscosity__cpu.html#a628159169134365fed3bf1f085189cad", null ]
     ] ],
     [ "entropy_viscosity_device", "d0/d70/namespaceentropy__viscosity__device.html", "d0/d70/namespaceentropy__viscosity__device" ],
     [ "expression", "df/d95/namespaceexpression.html", "df/d95/namespaceexpression" ],
@@ -343,6 +342,7 @@ var namespaces_dup =
     [ "fluid_scheme_compressible", "d3/d66/namespacefluid__scheme__compressible.html", "d3/d66/namespacefluid__scheme__compressible" ],
     [ "fluid_scheme_compressible_ns", "d2/de6/namespacefluid__scheme__compressible__ns.html", "d2/de6/namespacefluid__scheme__compressible__ns" ],
     [ "fluid_scheme_incompressible", "d7/dff/namespacefluid__scheme__incompressible.html", "d7/dff/namespacefluid__scheme__incompressible" ],
+    [ "fluid_scheme_template", "d8/d01/namespacefluid__scheme__template.html", "d8/d01/namespacefluid__scheme__template" ],
     [ "fluid_sgs_stats", "d8/dc1/namespacefluid__sgs__stats.html", "d8/dc1/namespacefluid__sgs__stats" ],
     [ "fluid_sgs_stats_output", "d3/d4c/namespacefluid__sgs__stats__output.html", "d3/d4c/namespacefluid__sgs__stats__output" ],
     [ "fluid_sgs_stats_simcomp", "db/dba/namespacefluid__sgs__stats__simcomp.html", "db/dba/namespacefluid__sgs__stats__simcomp" ],

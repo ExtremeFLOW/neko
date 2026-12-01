@@ -313,11 +313,7 @@ var annotated_dup =
     [ "compressible_res_device", "df/dcd/namespacecompressible__res__device.html", [
       [ "compressible_res_device_t", "d9/d7c/structcompressible__res__device_1_1compressible__res__device__t.html", "d9/d7c/structcompressible__res__device_1_1compressible__res__device__t" ],
       [ "compressible_res_part_visc_hip", "dc/dfa/interfacecompressible__res__device_1_1compressible__res__part__visc__hip.html", "dc/dfa/interfacecompressible__res__device_1_1compressible__res__part__visc__hip" ],
-      [ "inviscid_res_part_mx_flux_hip", "d0/d80/interfacecompressible__res__device_1_1inviscid__res__part__mx__flux__hip.html", "d0/d80/interfacecompressible__res__device_1_1inviscid__res__part__mx__flux__hip" ],
-      [ "inviscid_res_part_my_flux_hip", "de/d75/interfacecompressible__res__device_1_1inviscid__res__part__my__flux__hip.html", "de/d75/interfacecompressible__res__device_1_1inviscid__res__part__my__flux__hip" ],
-      [ "inviscid_res_part_mz_flux_hip", "d3/d10/interfacecompressible__res__device_1_1inviscid__res__part__mz__flux__hip.html", "d3/d10/interfacecompressible__res__device_1_1inviscid__res__part__mz__flux__hip" ],
-      [ "inviscid_res_part_e_flux_hip", "dd/d88/interfacecompressible__res__device_1_1inviscid__res__part__e__flux__hip.html", "dd/d88/interfacecompressible__res__device_1_1inviscid__res__part__e__flux__hip" ],
-      [ "compressible_res_part_coef_mult_hip", "d4/d59/interfacecompressible__res__device_1_1compressible__res__part__coef__mult__hip.html", "d4/d59/interfacecompressible__res__device_1_1compressible__res__part__coef__mult__hip" ],
+      [ "compressible_res_inviscid_div_hip", "d0/d41/interfacecompressible__res__device_1_1compressible__res__inviscid__div__hip.html", "d0/d41/interfacecompressible__res__device_1_1compressible__res__inviscid__div__hip" ],
       [ "compressible_res_part_rk_sum_hip", "d6/d0d/interfacecompressible__res__device_1_1compressible__res__part__rk__sum__hip.html", "d6/d0d/interfacecompressible__res__device_1_1compressible__res__part__rk__sum__hip" ]
     ] ],
     [ "compressible_residual", "d7/d23/namespacecompressible__residual.html", [
@@ -629,8 +625,7 @@ var annotated_dup =
       [ "hip_entropy_visc_compute_residual", "d0/d5d/interfaceentropy__viscosity__device_1_1hip__entropy__visc__compute__residual.html", "d0/d5d/interfaceentropy__viscosity__device_1_1hip__entropy__visc__compute__residual" ],
       [ "hip_entropy_visc_compute_viscosity", "da/d1b/interfaceentropy__viscosity__device_1_1hip__entropy__visc__compute__viscosity.html", "da/d1b/interfaceentropy__viscosity__device_1_1hip__entropy__visc__compute__viscosity" ],
       [ "hip_entropy_visc_apply_element_max", "df/d26/interfaceentropy__viscosity__device_1_1hip__entropy__visc__apply__element__max.html", "df/d26/interfaceentropy__viscosity__device_1_1hip__entropy__visc__apply__element__max" ],
-      [ "hip_entropy_visc_clamp_to_low_order", "d3/dee/interfaceentropy__viscosity__device_1_1hip__entropy__visc__clamp__to__low__order.html", "d3/dee/interfaceentropy__viscosity__device_1_1hip__entropy__visc__clamp__to__low__order" ],
-      [ "hip_entropy_visc_smooth_divide", "dd/d60/interfaceentropy__viscosity__device_1_1hip__entropy__visc__smooth__divide.html", "dd/d60/interfaceentropy__viscosity__device_1_1hip__entropy__visc__smooth__divide" ]
+      [ "hip_entropy_visc_clamp_to_low_order", "d3/dee/interfaceentropy__viscosity__device_1_1hip__entropy__visc__clamp__to__low__order.html", "d3/dee/interfaceentropy__viscosity__device_1_1hip__entropy__visc__clamp__to__low__order" ]
     ] ],
     [ "expression", "df/d95/namespaceexpression.html", [
       [ "token_t", "dc/df0/structexpression_1_1token__t.html", "dc/df0/structexpression_1_1token__t" ],
@@ -753,7 +748,9 @@ var annotated_dup =
       [ "fluid_scheme_setup_bcs_intrf", "d7/d18/interfacefluid__scheme__base_1_1fluid__scheme__setup__bcs__intrf.html", "d7/d18/interfacefluid__scheme__base_1_1fluid__scheme__setup__bcs__intrf" ],
       [ "validate_intrf", "d8/d38/interfacefluid__scheme__base_1_1validate__intrf.html", "d8/d38/interfacefluid__scheme__base_1_1validate__intrf" ],
       [ "update_material_properties", "db/dfd/interfacefluid__scheme__base_1_1update__material__properties.html", "db/dfd/interfacefluid__scheme__base_1_1update__material__properties" ],
-      [ "fluid_scheme_base_compute_cfl_intrf", "de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf.html", "de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf" ]
+      [ "fluid_scheme_base_compute_cfl_intrf", "de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf.html", "de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf" ],
+      [ "fluid_scheme_allocate", "d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html", "d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate" ],
+      [ "fluid_scheme_allocator_entry", "d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html", "d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry" ]
     ] ],
     [ "fluid_scheme_compressible", "d3/d66/namespacefluid__scheme__compressible.html", [
       [ "fluid_scheme_compressible_t", "d1/dc1/structfluid__scheme__compressible_1_1fluid__scheme__compressible__t.html", "d1/dc1/structfluid__scheme__compressible_1_1fluid__scheme__compressible__t" ]
@@ -763,6 +760,9 @@ var annotated_dup =
     ] ],
     [ "fluid_scheme_incompressible", "d7/dff/namespacefluid__scheme__incompressible.html", [
       [ "fluid_scheme_incompressible_t", "d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html", "d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t" ]
+    ] ],
+    [ "fluid_scheme_template", "d8/d01/namespacefluid__scheme__template.html", [
+      [ "fluid_scheme_template_t", "df/d79/structfluid__scheme__template_1_1fluid__scheme__template__t.html", "df/d79/structfluid__scheme__template_1_1fluid__scheme__template__t" ]
     ] ],
     [ "fluid_sgs_stats", "d8/dc1/namespacefluid__sgs__stats.html", [
       [ "fluid_sgs_stats_t", "d9/d4c/structfluid__sgs__stats_1_1fluid__sgs__stats__t.html", "d9/d4c/structfluid__sgs__stats_1_1fluid__sgs__stats__t" ]

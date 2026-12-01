@@ -157,7 +157,7 @@ Quad record (<span class="tt">nmsh_quad_t</span>)</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">el_idx</span>  </td><td class="markdownTableBodyNone"><span class="tt">MPI_INTEGER</span>  </td><td class="markdownTableBodyNone">Global element id  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v(1:4)</a></span>  </td><td class="markdownTableBodyNone">4×<span class="tt">nmsh_vertex_t</span>  </td><td class="markdownTableBodyNone">Quad vertices  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v(1:4)</a></span>  </td><td class="markdownTableBodyNone">4×<span class="tt">nmsh_vertex_t</span>  </td><td class="markdownTableBodyNone">Quad vertices  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 Hex record (<span class="tt">nmsh_hex_t</span>)</h2>
@@ -167,7 +167,7 @@ Hex record (<span class="tt">nmsh_hex_t</span>)</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">el_idx</span>  </td><td class="markdownTableBodyNone"><span class="tt">MPI_INTEGER</span>  </td><td class="markdownTableBodyNone">Global element id  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v(1:8)</a></span>  </td><td class="markdownTableBodyNone">8×<span class="tt">nmsh_vertex_t</span>  </td><td class="markdownTableBodyNone">Hex vertices  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v(1:8)</a></span>  </td><td class="markdownTableBodyNone">8×<span class="tt">nmsh_vertex_t</span>  </td><td class="markdownTableBodyNone">Hex vertices  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 Vertex ordering</h2>
@@ -181,7 +181,7 @@ Zone records (boundary and periodic data)</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">MPI_INTEGER</span>  </td><td class="markdownTableBodyNone">Global element id  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">MPI_INTEGER</span>  </td><td class="markdownTableBodyNone">Global element id  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">f</span>  </td><td class="markdownTableBodyNone"><span class="tt">MPI_INTEGER</span>  </td><td class="markdownTableBodyNone">Facet number (1-based)  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -206,7 +206,7 @@ Curve records (curved edges/faces)</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Field  </th><th class="markdownTableHeadNone">Type  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">MPI_INTEGER</span>  </td><td class="markdownTableBodyNone">Global element id  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">MPI_INTEGER</span>  </td><td class="markdownTableBodyNone">Global element id  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">curve_data</span>  </td><td class="markdownTableBodyNone"><span class="tt">MPI_DOUBLE_PRECISION[5,12]</span>  </td><td class="markdownTableBodyNone">Curve parameters  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -218,7 +218,7 @@ Curve records (curved edges/faces)</h1>
 <li><span class="tt">3</span>: arc (<span class="tt">'C'</span> in <span class="tt">.<a class="el" href="../../dd/da1/namespacere2.html" title="NEKTON re2 format.">re2</a></span>)</li>
 <li><span class="tt">4</span>: mapped curve (<span class="tt">'m'</span> in <span class="tt">.<a class="el" href="../../dd/da1/namespacere2.html" title="NEKTON re2 format.">re2</a></span>)</li>
 </ul>
-<p>Other curve types (e.g. <span class="tt">1</span> / <span class="tt">2</span> from <span class="tt">'s'</span> / <span class="tt">'<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a>'</span>) are read but treated as unsupported by the importer.</p>
+<p>Other curve types (e.g. <span class="tt">1</span> / <span class="tt">2</span> from <span class="tt">'s'</span> / <span class="tt">'<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a>'</span>) are read but treated as unsupported by the importer.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 2D meshes</h1>
 <p>If the header <span class="tt">gdim</span> is <span class="tt">2</span>, the file stores <span class="tt">nmsh_quad_t</span> records. The reader in <span class="tt">nmsh_file_read_2d</span> extrudes these into a thin 3D slab:</p>

@@ -236,7 +236,7 @@ boundary_flux</h2>
 <p>Computes the total flux of a registered vector field through one or more labelled boundary zones. The computed value is the surface integral of the vector field dotted with the <em>inward</em> unit normal.</p>
 <p>Mandatory fields for this simcomp are:</p><ul>
 <li><span class="tt">zone_indices</span>: the labelled boundary zones to include.</li>
-<li><span class="tt">field_names</span>: the three registered field names containing the vector components, for example <span class="tt">["<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>", "<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>", "<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>"]</span>.</li>
+<li><span class="tt">field_names</span>: the three registered field names containing the vector components, for example <span class="tt">["<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>", "<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>", "<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>"]</span>.</li>
 </ul>
 <p>Optional fields for this simcomp are:</p><ul>
 <li><span class="tt">log</span>: if <span class="tt">true</span> (default), print the flux in the log each time the simcomp computes.</li>
@@ -293,7 +293,7 @@ Output files</h3>
 probes</h2>
 <p>Probes selected solution fields at a list of points. This list of points can be generated in a variety of ways, but the most common is to use the <span class="tt">csv</span> type.</p>
 <p>Mandatory fields for this simcomp are:</p><ul>
-<li><span class="tt">fields</span>: a list of fields to probe. Should be a list of field names that exist in the registry. Example: <span class="tt">"fields": ["<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>", "<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>", "p", "s"]</span>.</li>
+<li><span class="tt">fields</span>: a list of fields to probe. Should be a list of field names that exist in the registry. Example: <span class="tt">"fields": ["<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>", "<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>", "<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ed28fffee8eba9a650c36015871b6d5">p</a>", "s"]</span>.</li>
 <li><span class="tt">output_file</span>: Name of the file in which to output the probed fields. Must be <span class="tt">.csv</span> or <span class="tt">.hdf5</span>. By default, will be written in the <span class="tt">case.output_directory</span> folder.</li>
 </ul>
 <p>Optional arguments:</p><ul>

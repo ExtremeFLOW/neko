@@ -1,45 +1,47 @@
 <map id="device_math::device_col2" name="device_math::device_col2">
-<area shape="rect" id="Node000001" title="Vector multiplication ." alt="" coords="547,672,737,700"/>
+<area shape="rect" id="Node000001" title="Vector multiplication ." alt="" coords="547,727,737,755"/>
 <area shape="rect" id="Node000002" href="$d4/df3/namespacedeardorff__device.html#a073d32e5fcaf956d6de48b3cebe87d00" title="Compute eddy viscosity on the device." alt="" coords="288,23,485,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="638,656,634,559,627,492,615,418,597,340,572,261,539,186,497,116,471,90,443,70,441,65,474,86,501,113,544,183,577,259,602,339,620,417,632,491,639,558,644,658"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="639,711,637,606,631,532,620,451,603,364,577,277,543,193,497,116,471,90,443,70,442,65,475,86,501,113,547,191,582,276,608,363,626,450,637,532,642,605,644,713"/>
 <area shape="rect" id="Node000004" href="$d0/d6f/namespacedrag__torque.html#a70a6c2b95914784b94819fb918ff8b15" title="Calculate drag and torque from array of points." alt="" coords="311,127,462,171"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="639,656,636,566,629,506,618,440,600,372,575,304,541,241,497,186,480,173,463,163,461,158,483,168,501,182,546,238,580,302,605,370,623,439,634,505,641,566,644,657"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="635,712,618,598,588,439,569,359,548,286,523,226,497,185,480,172,463,163,461,158,483,168,501,182,528,224,553,284,575,358,594,438,623,597,640,713"/>
 <area shape="rect" id="Node000007" href="$d2/da7/namespacedevice__jacobi.html#abcae239f5ab6ef4a8a597e7cca1d804b" title=" " alt="" coords="306,196,467,241"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="637,656,630,577,609,469,591,412,567,355,536,302,497,255,468,235,466,230,501,251,540,299,572,352,596,410,614,468,635,577,643,657"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="639,711,635,623,628,565,616,501,598,435,573,370,540,309,497,255,483,243,468,235,467,230,486,239,501,251,545,306,578,367,603,433,621,500,633,564,640,623,644,712"/>
 <area shape="rect" id="Node000009" href="$dd/daf/namespacedynamic__smagorinsky__device.html#aad7c438416e36302a7eefa1042cd2529" title="Compute eddy viscosity on the device." alt="" coords="274,265,499,326"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="634,657,622,593,597,508,579,463,556,419,529,377,497,340,485,330,484,324,501,336,533,374,561,416,583,461,602,507,627,592,640,658"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="636,711,626,638,603,539,585,486,562,433,533,384,497,340,486,330,485,324,501,336,537,381,567,431,590,484,608,537,631,637,641,712"/>
 <area shape="rect" id="Node000010" href="$dd/d61/namespaceentropy__viscosity.html#a5344532c9a2f4d002d4f5a3d9c514c06" title="Compute the characteristic mesh size. Adapted from les_model_compute_delta in les_model...." alt="" coords="279,351,494,395"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="632,657,616,605,589,538,550,469,525,437,497,410,482,399,481,393,501,406,529,434,554,466,594,536,621,603,637,658"/>
-<area shape="rect" id="Node000011" href="$d4/d86/namespacefacet__normal.html#a93d2f3b5fd10d1a5338fc2b2712a4149" title="Apply in facet normal direction (vector valued, device version)." alt="" coords="285,420,488,465"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="627,658,607,619,579,570,542,521,497,479,480,468,479,463,501,475,546,518,583,567,612,617,632,658"/>
-<area shape="rect" id="Node000012" href="$d5/de6/namespacefield__math.html#a35c4acba25db9dc1e0193df356dc9dad" title="Vector multiplication ." alt="" coords="306,488,466,516"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="620,660,570,598,536,565,498,537,460,519,459,514,500,532,539,561,574,595,626,659"/>
-<area shape="rect" id="Node000015" href="$db/d94/namespacesource__term__handler.html#ac5a8a3a923ddcf827c238f3be8642749" title="Add source terms to the right&#45;hand side fields." alt="" coords="32,540,199,601"/>
-<area shape="poly" id="edge23_Node000001_Node000015" title=" " alt="" coords="615,661,565,618,533,597,498,581,421,562,342,554,266,555,201,560,198,556,265,550,342,549,422,557,500,576,535,592,568,614,620,661"/>
-<area shape="rect" id="Node000016" href="$dd/dd1/namespacehsmg.html#a1c5ebdeb1e0caae9ec828b3f7e5bd7a0" title="The h1mg preconditioner from Nek5000." alt="" coords="315,590,458,618"/>
-<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="592,667,498,633,455,621,454,616,500,628,597,665"/>
-<area shape="rect" id="Node000017" href="$dc/d12/namespacematrix__math.html#ad87b2df5d20a59259453c2a781debcf7" title="Vector multiplication ." alt="" coords="291,642,482,670"/>
-<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="529,674,483,670,481,665,534,672"/>
-<area shape="rect" id="Node000018" href="$d3/d4d/namespaceopr__device.html#a046cc3f2f0d5f27cc7b098b2085a717e" title=" " alt="" coords="301,693,472,738"/>
-<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="529,700,474,708,471,703,534,698"/>
-<area shape="rect" id="Node000019" href="$dd/d1f/namespacepnpn__res__stress__device.html#a9c09a9089caa70d30de4f4b7b087d19e" title=" " alt="" coords="298,762,474,824"/>
-<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="595,709,500,753,473,764,470,759,498,748,599,705"/>
-<area shape="rect" id="Node000020" href="$d4/d88/namespacesigma__device.html#a81c865394c4dff48cad4ebb1d6cbd5ff" title="Compute eddy viscosity on device." alt="" coords="307,848,466,893"/>
-<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="624,711,573,776,539,809,500,838,468,853,465,849,498,833,535,805,569,773,621,715"/>
-<area shape="rect" id="Node000022" href="$dd/d4e/namespacesmagorinsky__device.html#aca81097aab237ed87916a91e70ee0875" title="Compute eddy viscosity on the device." alt="" coords="298,917,474,978"/>
-<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="631,712,612,758,584,809,546,861,501,907,477,923,473,918,497,903,542,858,579,806,608,755,628,717"/>
-<area shape="rect" id="Node000024" href="$d5/d09/namespacesponge__source__term__device.html#a744e3d283e64e3848e1a8e01e4dab5d4" title="Computes the sponge source term on the device." alt="" coords="298,1002,474,1064"/>
-<area shape="poly" id="edge24_Node000001_Node000024" title=" " alt="" coords="636,713,622,773,596,847,556,924,530,960,501,992,476,1010,473,1005,497,988,526,957,551,921,591,845,617,772,634,718"/>
-<area shape="rect" id="Node000025" href="$db/d19/namespacespectral__vanishing__viscosity.html#a75e0477e83c8e78e458e07e7dd5a8f28" title="Copy the configured viscosity field and multiply it by density." alt="" coords="309,1138,464,1200"/>
-<area shape="poly" id="edge25_Node000001_Node000025" title=" " alt="" coords="640,713,633,794,611,902,592,960,569,1017,538,1072,501,1121,484,1136,465,1148,463,1143,481,1132,497,1118,534,1069,564,1015,587,958,605,900,628,794,638,718"/>
-<area shape="rect" id="Node000026" href="$db/d19/namespacespectral__vanishing__viscosity.html#a8c0bdf5b707bccf135352b810d4ad61c" title="Construct an SVV object from case parameters." alt="" coords="43,1070,188,1132"/>
-<area shape="poly" id="edge28_Node000001_Node000026" title=" " alt="" coords="641,714,636,792,628,840,615,891,597,944,573,994,541,1040,501,1078,477,1090,445,1099,362,1108,271,1110,189,1108,187,1103,271,1105,362,1103,444,1093,475,1085,497,1073,537,1036,568,991,592,942,610,890,623,839,631,791,639,718"/>
-<area shape="rect" id="Node000028" href="$d3/d0d/namespacevector__math.html#a6b7dd93eaf2a1c5a2530f03f83f5819e" title="Vector multiplication ." alt="" coords="293,1224,480,1252"/>
-<area shape="poly" id="edge29_Node000001_Node000028" title=" " alt="" coords="638,713,622,826,593,975,574,1051,552,1119,528,1175,501,1214,481,1227,479,1223,497,1210,523,1173,547,1117,569,1049,588,974,617,825,636,718"/>
-<area shape="rect" id="Node000030" href="$dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="297,1276,476,1321"/>
-<area shape="poly" id="edge31_Node000001_Node000030" title=" " alt="" coords="639,713,624,835,595,999,576,1083,554,1159,529,1222,501,1265,478,1283,475,1278,497,1262,524,1220,549,1157,571,1081,590,998,619,834,636,718"/>
-<area shape="rect" id="Node000032" href="$d0/d87/namespacewale__device.html#a500b74870423cb69a3ac86bc91974475" title="Compute eddy viscosity on the device." alt="" coords="284,1345,489,1390"/>
-<area shape="poly" id="edge33_Node000001_Node000032" title=" " alt="" coords="640,714,627,848,599,1033,580,1128,558,1214,531,1286,517,1313,501,1335,486,1347,484,1342,497,1331,512,1311,527,1283,553,1213,575,1126,594,1032,621,847,637,718"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="634,711,621,649,596,568,578,525,556,483,529,444,497,410,483,398,482,393,501,406,533,441,561,480,583,523,601,566,626,648,639,712"/>
+<area shape="rect" id="Node000011" href="$dd/d61/namespaceentropy__viscosity.html#a61bd45b0d923d7c027704cad17a6cbef" title="Cross&#45;element smoothing via gather&#45;scatter averaging. Averages viscosity values at shared nodes betwe..." alt="" coords="290,420,482,481"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="629,712,611,666,583,608,545,548,523,520,497,495,483,484,482,479,501,491,527,516,550,545,588,605,616,664,634,713"/>
+<area shape="rect" id="Node000012" href="$d4/d86/namespacefacet__normal.html#a93d2f3b5fd10d1a5338fc2b2712a4149" title="Apply in facet normal direction (vector valued, device version)." alt="" coords="285,505,488,550"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="623,713,574,640,539,599,497,565,479,553,477,548,501,560,542,595,578,636,629,713"/>
+<area shape="rect" id="Node000013" href="$d5/de6/namespacefield__math.html#a35c4acba25db9dc1e0193df356dc9dad" title="Vector multiplication ." alt="" coords="306,574,466,602"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="615,716,565,669,532,644,498,622,456,605,455,600,500,617,535,639,568,665,621,715"/>
+<area shape="rect" id="Node000016" href="$db/d94/namespacesource__term__handler.html#ac5a8a3a923ddcf827c238f3be8642749" title="Add source terms to the right&#45;hand side fields." alt="" coords="32,625,199,686"/>
+<area shape="poly" id="edge24_Node000001_Node000016" title=" " alt="" coords="607,719,558,690,498,666,420,651,341,645,265,645,201,648,198,644,265,640,341,640,421,646,500,661,561,686,612,718"/>
+<area shape="rect" id="Node000017" href="$dd/dd1/namespacehsmg.html#a1c5ebdeb1e0caae9ec828b3f7e5bd7a0" title="The h1mg preconditioner from Nek5000." alt="" coords="315,675,458,703"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="553,725,459,706,457,701,558,722"/>
+<area shape="rect" id="Node000018" href="$dc/d12/namespacematrix__math.html#ad87b2df5d20a59259453c2a781debcf7" title="Vector multiplication ." alt="" coords="291,727,482,755"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="529,742,483,743,481,739,534,740"/>
+<area shape="rect" id="Node000019" href="$d3/d4d/namespaceopr__device.html#a046cc3f2f0d5f27cc7b098b2085a717e" title=" " alt="" coords="301,779,472,823"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="563,761,474,783,471,779,567,757"/>
+<area shape="rect" id="Node000020" href="$dd/d1f/namespacepnpn__res__stress__device.html#a9c09a9089caa70d30de4f4b7b087d19e" title=" " alt="" coords="298,848,474,909"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="608,766,561,802,500,838,476,849,473,845,498,833,558,798,612,762"/>
+<area shape="rect" id="Node000021" href="$d4/d88/namespacesigma__device.html#a81c865394c4dff48cad4ebb1d6cbd5ff" title="Compute eddy viscosity on device." alt="" coords="307,933,466,978"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="628,766,579,846,543,887,500,923,468,940,465,936,498,919,539,884,574,843,625,771"/>
+<area shape="rect" id="Node000023" href="$dd/d4e/namespacesmagorinsky__device.html#aca81097aab237ed87916a91e70ee0875" title="Compute eddy viscosity on the device." alt="" coords="298,1002,474,1064"/>
+<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="633,767,616,818,588,877,550,939,527,967,501,992,477,1009,473,1004,497,988,523,963,545,935,583,875,611,816,630,772"/>
+<area shape="rect" id="Node000025" href="$d5/d09/namespacesponge__source__term__device.html#a744e3d283e64e3848e1a8e01e4dab5d4" title="Computes the sponge source term on the device." alt="" coords="298,1088,474,1149"/>
+<area shape="poly" id="edge25_Node000001_Node000025" title=" " alt="" coords="638,768,625,833,600,915,582,959,559,1001,533,1042,501,1078,477,1095,474,1091,497,1074,528,1038,555,999,577,956,595,913,620,832,635,773"/>
+<area shape="rect" id="Node000026" href="$db/d19/namespacespectral__vanishing__viscosity.html#a75e0477e83c8e78e458e07e7dd5a8f28" title="Copy the configured viscosity field and multiply it by density." alt="" coords="309,1224,464,1285"/>
+<area shape="poly" id="edge26_Node000001_Node000026" title=" " alt="" coords="641,768,635,854,614,969,596,1032,572,1094,540,1153,501,1207,484,1222,465,1234,462,1229,481,1218,497,1203,536,1151,567,1092,591,1030,609,968,630,853,639,773"/>
+<area shape="rect" id="Node000027" href="$db/d19/namespacespectral__vanishing__viscosity.html#a8c0bdf5b707bccf135352b810d4ad61c" title="Construct an SVV object from case parameters." alt="" coords="43,1156,188,1217"/>
+<area shape="poly" id="edge29_Node000001_Node000027" title=" " alt="" coords="642,768,639,851,632,903,620,959,602,1016,577,1071,543,1121,501,1163,477,1175,445,1184,363,1194,271,1196,189,1193,187,1188,271,1190,362,1188,444,1179,475,1170,497,1159,539,1118,572,1069,597,1014,615,958,626,902,634,850,640,773"/>
+<area shape="rect" id="Node000029" href="$d3/d0d/namespacevector__math.html#a6b7dd93eaf2a1c5a2530f03f83f5819e" title="Vector multiplication ." alt="" coords="293,1310,480,1338"/>
+<area shape="poly" id="edge30_Node000001_Node000029" title=" " alt="" coords="639,768,624,886,595,1044,576,1125,554,1198,529,1258,501,1299,481,1313,479,1308,497,1295,524,1255,549,1196,571,1123,590,1043,619,885,636,772"/>
+<area shape="rect" id="Node000031" href="$dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="297,1361,476,1406"/>
+<area shape="poly" id="edge32_Node000001_Node000031" title=" " alt="" coords="639,768,625,895,597,1069,578,1157,556,1238,530,1305,516,1331,501,1351,477,1368,475,1364,497,1347,511,1328,525,1303,551,1236,573,1156,592,1068,620,894,637,773"/>
+<area shape="rect" id="Node000033" href="$d0/d87/namespacewale__device.html#a500b74870423cb69a3ac86bc91974475" title="Compute eddy viscosity on the device." alt="" coords="284,1431,489,1475"/>
+<area shape="poly" id="edge34_Node000001_Node000033" title=" " alt="" coords="640,768,628,907,601,1102,582,1201,560,1293,533,1368,517,1398,501,1420,486,1433,484,1428,497,1417,513,1395,528,1366,555,1291,577,1200,596,1101,623,907,637,772"/>
 <area shape="rect" id="Node000003" href="$d2/dee/namespacedeardorff.html#a9017a40fe20a5f853ffcfb15310f07d7" title="Compute eddy viscosity." alt="" coords="42,5,189,50"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="270,39,191,35,188,30,274,36"/>
 <area shape="rect" id="Node000005" href="$d6/daa/namespaceforce__torque.html#a04fd3661b7bbe9d298cb5c3109ac9499" title="Compute the force_torque field." alt="" coords="43,75,188,119"/>
@@ -48,22 +50,22 @@
 <area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="294,157,222,162,219,158,298,153"/>
 <area shape="rect" id="Node000008" href="$d2/da7/namespacedevice__jacobi.html#aa94e2d1677d854254663e966f01ad9f4" title=" " alt="" coords="5,213,226,258"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="288,226,228,231,224,227,292,223"/>
-<area shape="rect" id="Node000013" href="$d3/d66/namespacefluid__scheme__compressible.html#aead24bdf8d441e371475ee0191f2d0f4" title="Validate field initialization and compute derived quantities." alt="" coords="11,369,220,430"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="289,485,272,479,248,462,224,445,204,433,202,429,227,440,251,458,275,475,294,483"/>
-<area shape="rect" id="Node000014" href="$da/de3/namespacescalar__scheme.html#a9f1e7d30e723418c67f7d22f72f0ace1" title="Call user material properties routine and update the values of lambda if necessary." alt="" coords="19,454,212,516"/>
-<area shape="poly" id="edge13_Node000012_Node000014" title=" " alt="" coords="289,498,214,493,211,489,293,495"/>
-<area shape="poly" id="edge14_Node000012_Node000015" title=" " alt="" coords="312,522,201,552,197,547,315,518"/>
-<area shape="rect" id="Node000021" href="$d6/dcd/namespacesigma.html#a4382f10d4f01fe94f14c5b63666c8a01" title="Compute eddy viscosity." alt="" coords="29,856,202,884"/>
-<area shape="poly" id="edge20_Node000020_Node000021" title=" " alt="" coords="289,872,204,873,201,868,293,869"/>
-<area shape="rect" id="Node000023" href="$d9/d9a/namespacesmagorinsky.html#a7e50d1b4992ed399dae8d96bed4a0d5b" title="Compute eddy viscosity." alt="" coords="18,925,213,970"/>
-<area shape="poly" id="edge22_Node000022_Node000023" title=" " alt="" coords="281,949,214,950,212,945,285,946"/>
-<area shape="poly" id="edge26_Node000025_Node000026" title=" " alt="" coords="292,1147,188,1122,188,1116,296,1145"/>
-<area shape="rect" id="Node000027" href="$db/d19/namespacespectral__vanishing__viscosity.html#a3d71df5785d40081cf59c00c6c20ef74" title="Update a time&#45;varying, field&#45;valued SVV viscosity." alt="" coords="20,1156,211,1201"/>
-<area shape="poly" id="edge27_Node000025_Node000027" title=" " alt="" coords="291,1174,212,1178,211,1172,296,1171"/>
-<area shape="rect" id="Node000029" href="$dd/d2c/namespacelpt.html#ae31979c0367c47ba95eda57175d6b370" title="Estimate particle acceleration from local carrier&#45;fluid velocity." alt="" coords="20,1224,211,1252"/>
-<area shape="poly" id="edge30_Node000028_Node000029" title=" " alt="" coords="275,1239,212,1241,211,1236,280,1237"/>
-<area shape="rect" id="Node000031" href="$d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="19,1284,212,1312"/>
-<area shape="poly" id="edge32_Node000030_Node000031" title=" " alt="" coords="278,1299,213,1301,212,1296,283,1298"/>
-<area shape="rect" id="Node000033" href="$d5/d8e/namespacewale.html#a4f65e01baf4d0d403fc12e795d1ab2c2" title="Compute eddy viscosity." alt="" coords="38,1354,193,1382"/>
-<area shape="poly" id="edge34_Node000032_Node000033" title=" " alt="" coords="265,1368,194,1370,193,1365,271,1367"/>
+<area shape="rect" id="Node000014" href="$d3/d66/namespacefluid__scheme__compressible.html#aead24bdf8d441e371475ee0191f2d0f4" title="Validate field initialization and compute derived quantities." alt="" coords="11,454,220,516"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="289,571,272,565,248,548,224,530,204,519,202,514,227,525,251,543,275,560,294,568"/>
+<area shape="rect" id="Node000015" href="$da/de3/namespacescalar__scheme.html#a9f1e7d30e723418c67f7d22f72f0ace1" title="Call user material properties routine and update the values of lambda if necessary." alt="" coords="19,540,212,601"/>
+<area shape="poly" id="edge14_Node000013_Node000015" title=" " alt="" coords="289,583,214,579,211,574,293,580"/>
+<area shape="poly" id="edge15_Node000013_Node000016" title=" " alt="" coords="312,608,201,637,197,633,315,604"/>
+<area shape="rect" id="Node000022" href="$d6/dcd/namespacesigma.html#a4382f10d4f01fe94f14c5b63666c8a01" title="Compute eddy viscosity." alt="" coords="29,942,202,970"/>
+<area shape="poly" id="edge21_Node000021_Node000022" title=" " alt="" coords="289,957,204,958,201,953,293,954"/>
+<area shape="rect" id="Node000024" href="$d9/d9a/namespacesmagorinsky.html#a7e50d1b4992ed399dae8d96bed4a0d5b" title="Compute eddy viscosity." alt="" coords="18,1011,213,1055"/>
+<area shape="poly" id="edge23_Node000023_Node000024" title=" " alt="" coords="281,1035,214,1035,212,1031,285,1031"/>
+<area shape="poly" id="edge27_Node000026_Node000027" title=" " alt="" coords="292,1233,188,1207,188,1202,296,1230"/>
+<area shape="rect" id="Node000028" href="$db/d19/namespacespectral__vanishing__viscosity.html#a3d71df5785d40081cf59c00c6c20ef74" title="Update a time&#45;varying, field&#45;valued SVV viscosity." alt="" coords="20,1241,211,1286"/>
+<area shape="poly" id="edge28_Node000026_Node000028" title=" " alt="" coords="291,1259,212,1263,211,1258,296,1256"/>
+<area shape="rect" id="Node000030" href="$dd/d2c/namespacelpt.html#ae31979c0367c47ba95eda57175d6b370" title="Estimate particle acceleration from local carrier&#45;fluid velocity." alt="" coords="20,1310,211,1338"/>
+<area shape="poly" id="edge31_Node000029_Node000030" title=" " alt="" coords="275,1325,212,1326,211,1321,280,1323"/>
+<area shape="rect" id="Node000032" href="$d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="19,1370,212,1398"/>
+<area shape="poly" id="edge33_Node000031_Node000032" title=" " alt="" coords="278,1384,213,1386,212,1381,283,1383"/>
+<area shape="rect" id="Node000034" href="$d5/d8e/namespacewale.html#a4f65e01baf4d0d403fc12e795d1ab2c2" title="Compute eddy viscosity." alt="" coords="38,1439,193,1467"/>
+<area shape="poly" id="edge35_Node000033_Node000034" title=" " alt="" coords="265,1453,194,1456,193,1450,271,1453"/>
 </map>

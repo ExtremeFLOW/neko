@@ -131,6 +131,10 @@ Data Types</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract interface to sets rho and mu.  <a href="../../db/dfd/interfacefluid__scheme__base_1_1update__material__properties.html#details">More...</a><br /></td></tr>
 <tr class="memitem:fluid_5Fscheme_5Fbase_3A_3Afluid_5Fscheme_5Fbase_5Fcompute_5Fcfl_5Fintrf" id="r_fluid_5Fscheme_5Fbase_3A_3Afluid_5Fscheme_5Fbase_5Fcompute_5Fcfl_5Fintrf"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf.html">fluid_scheme_base::fluid_scheme_base_compute_cfl_intrf</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the CFL number.  <a href="../../de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf.html#details">More...</a><br /></td></tr>
+<tr class="memitem:fluid_5Fscheme_5Fbase_3A_3Afluid_5Fscheme_5Fallocate" id="r_fluid_5Fscheme_5Fbase_3A_3Afluid_5Fscheme_5Fallocate"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html">fluid_scheme_base::fluid_scheme_allocate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fluid scheme factory. Both constructs and initializes the object.  <a href="../../d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html#details">More...</a><br /></td></tr>
+<tr class="memitem:fluid_5Fscheme_5Fbase_3A_3Afluid_5Fscheme_5Fallocator_5Fentry" id="r_fluid_5Fscheme_5Fbase_3A_3Afluid_5Fscheme_5Fallocator_5Fentry"><td class="memItemLeft" align="right" valign="top">type &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html">fluid_scheme_base::fluid_scheme_allocator_entry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called in user modules to add an allocator for custom types.  <a href="../../d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Modules</h2></td></tr>
@@ -139,7 +143,14 @@ Modules</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:adb7d37a62e4846e987c847379acf4875" id="r_adb7d37a62e4846e987c847379acf4875"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d6a/namespacefluid__scheme__base.html#adb7d37a62e4846e987c847379acf4875">fluid_scheme_base::fluid_scheme_base_set_initial_condition</a> (this, params, <a class="el" href="../../dc/d44/namespaceuser.html">user</a>, is_restart)</td></tr>
-<tr class="memdesc:adb7d37a62e4846e987c847379acf4875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise a fluid scheme.  <br /></td></tr>
+<tr class="memdesc:adb7d37a62e4846e987c847379acf4875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the initial condition of the velocity and pressure. A built-in initial condition is set here, a user one by <span class="tt">set_user_initial_condition</span>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a9eecc0cdb6ec9018a689cca716d14882" id="r_a9eecc0cdb6ec9018a689cca716d14882"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html">fluid_scheme_allocator_entry</a>), dimension(:), allocatable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d6a/namespacefluid__scheme__base.html#a9eecc0cdb6ec9018a689cca716d14882">fluid_scheme_base::fluid_scheme_registry</a></td></tr>
+<tr class="memdesc:a9eecc0cdb6ec9018a689cca716d14882"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registry of allocators for user-defined types.  <br /></td></tr>
+<tr class="memitem:af5b787c38450ca633e8264c49c759ebe" id="r_af5b787c38450ca633e8264c49c759ebe"><td class="memItemLeft" align="right" valign="top">integer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d6a/namespacefluid__scheme__base.html#af5b787c38450ca633e8264c49c759ebe">fluid_scheme_base::fluid_scheme_registry_size</a> = 0</td></tr>
+<tr class="memdesc:af5b787c38450ca633e8264c49c759ebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the <span class="tt"><a class="el" href="../../df/d6a/namespacefluid__scheme__base.html#a9eecc0cdb6ec9018a689cca716d14882" title="Registry of allocators for user-defined types.">fluid_scheme_registry</a></span>.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

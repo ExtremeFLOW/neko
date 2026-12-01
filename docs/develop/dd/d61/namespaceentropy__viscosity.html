@@ -122,10 +122,10 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a7c66cb381c6418f63ea5d9b8e9191df7" id="r_a7c66cb381c6418f63ea5d9b8e9191df7"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c66cb381c6418f63ea5d9b8e9191df7">entropy_viscosity_compute_viscosity</a> (this, tstep)</td></tr>
 <tr class="memdesc:a7c66cb381c6418f63ea5d9b8e9191df7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute and limit the entropy viscosity coefficient.  <br /></td></tr>
 <tr class="memitem:a61bd45b0d923d7c027704cad17a6cbef" id="r_a61bd45b0d923d7c027704cad17a6cbef"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61bd45b0d923d7c027704cad17a6cbef">entropy_viscosity_smooth_viscosity</a> (this)</td></tr>
-<tr class="memdesc:a61bd45b0d923d7c027704cad17a6cbef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cross-element smoothing via gather-scatter averaging. Averages viscosity values at shared nodes between elements.  <br /></td></tr>
+<tr class="memdesc:a61bd45b0d923d7c027704cad17a6cbef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cross-element smoothing via gather-scatter averaging. Averages viscosity values at shared nodes between elements: the sum over the elements sharing a node, divided by their number. The latter is the gather-scatter multiplicity, already held as coefmult, so one in-place exchange does the job (this used to copy the field, exchange the copy, and re-derive the multiplicity with a second exchange of a field of ones, every step).  <br /></td></tr>
 <tr class="memitem:a044170f89b565dcfee9bc8618bf2431a" id="r_a044170f89b565dcfee9bc8618bf2431a"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a044170f89b565dcfee9bc8618bf2431a">entropy_viscosity_apply_element_max</a> (this)</td></tr>
 <tr class="memdesc:a044170f89b565dcfee9bc8618bf2431a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace nodal viscosity values by the maximum in each element.  <br /></td></tr>
-<tr class="memitem:aed0ea64f61f9c3c2a5a772681ad55de7" id="r_aed0ea64f61f9c3c2a5a772681ad55de7"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed0ea64f61f9c3c2a5a772681ad55de7">entropy_viscosity_set_fields</a> (this, p, rho, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, max_wave_speed, msh, xh, gs, gamma)</td></tr>
+<tr class="memitem:aed0ea64f61f9c3c2a5a772681ad55de7" id="r_aed0ea64f61f9c3c2a5a772681ad55de7"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed0ea64f61f9c3c2a5a772681ad55de7">entropy_viscosity_set_fields</a> (this, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ed28fffee8eba9a650c36015871b6d5">p</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, max_wave_speed, msh, xh, gs, gamma)</td></tr>
 <tr class="memdesc:aed0ea64f61f9c3c2a5a772681ad55de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Associate the fields and discretization used by the model.  <br /></td></tr>
 <tr class="memitem:adb6bcd0b2fdc96d2add4d4f20a11466f" id="r_adb6bcd0b2fdc96d2add4d4f20a11466f"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb6bcd0b2fdc96d2add4d4f20a11466f">entropy_viscosity_compute_entropy</a> (this)</td></tr>
 <tr class="memdesc:adb6bcd0b2fdc96d2add4d4f20a11466f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute entropy from the current pressure and density.  <br /></td></tr>
@@ -133,7 +133,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:abf36e83d48a922c4ff63b6756e870cfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reinitialize entropy history from a restarted flow state.  <br /></td></tr>
 <tr class="memitem:a91529679adc0741cc556f99874b54c13" id="r_a91529679adc0741cc556f99874b54c13"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91529679adc0741cc556f99874b54c13">entropy_viscosity_update_lag</a> (this, time)</td></tr>
 <tr class="memdesc:a91529679adc0741cc556f99874b54c13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shift the entropy history and compute the new entropy.  <br /></td></tr>
-<tr class="memitem:a38f4b542c4afb59639d9d5866555ea06" id="r_a38f4b542c4afb59639d9d5866555ea06"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38f4b542c4afb59639d9d5866555ea06">entropy_viscosity_col3_vector_cpu</a> (us, vs, ws, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, s, n)</td></tr>
+<tr class="memitem:a38f4b542c4afb59639d9d5866555ea06" id="r_a38f4b542c4afb59639d9d5866555ea06"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38f4b542c4afb59639d9d5866555ea06">entropy_viscosity_col3_vector_cpu</a> (us, vs, ws, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, s, n)</td></tr>
 <tr class="memdesc:a38f4b542c4afb59639d9d5866555ea06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiply each velocity component by entropy on the CPU.  <br /></td></tr>
 <tr class="memitem:a2137cf7cecdea93e85c6ad0426e486d0" id="r_a2137cf7cecdea93e85c6ad0426e486d0"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2137cf7cecdea93e85c6ad0426e486d0">entropy_viscosity_abs_add_cpu</a> (entropy_residual, div_field, n)</td></tr>
 <tr class="memdesc:a2137cf7cecdea93e85c6ad0426e486d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the flux divergence to the residual and take its absolute value.  <br /></td></tr>
@@ -183,7 +183,7 @@ Functions/Subroutines</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00538">538</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00527">527</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -226,7 +226,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00413">413</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00402">402</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -322,7 +322,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00515">515</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00504">504</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -365,7 +365,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00465">465</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00454">454</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -419,7 +419,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00573">573</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00562">562</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -481,37 +481,35 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00233">233</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00238">238</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d61/namespaceentropy__viscosity_a829906b2ecb74b192bc9e759fdfe420d_cgraph.png" border="0" usemap="#add/d61/namespaceentropy__viscosity_a829906b2ecb74b192bc9e759fdfe420d_cgraph" loading="lazy" alt=""/></div>
 <map name="add/d61/namespaceentropy__viscosity_a829906b2ecb74b192bc9e759fdfe420d_cgraph" id="add/d61/namespaceentropy__viscosity_a829906b2ecb74b192bc9e759fdfe420d_cgraph">
-<area shape="rect" title="Compute the BDF entropy residual." alt="" coords="5,186,206,247"/>
-<area shape="rect" href="../../d2/d73/namespacedevice__math.html#ada32e4bb9b2ce2ff39e708510146ff23" title="Vector multiplication with 3 vectors ." alt="" coords="263,5,453,33"/>
-<area shape="poly" title=" " alt="" coords="123,184,175,113,211,75,252,44,268,37,264,41,255,48,215,79,179,116,128,187"/>
-<area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a2137cf7cecdea93e85c6ad0426e486d0" title="Add the flux divergence to the residual and take its absolute value." alt="" coords="275,58,441,119"/>
-<area shape="poly" title=" " alt="" coords="155,183,252,129,266,124,262,128,255,134,159,187"/>
-<area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a38f4b542c4afb59639d9d5866555ea06" title="Multiply each velocity component by entropy on the CPU." alt="" coords="273,143,443,205"/>
-<area shape="poly" title=" " alt="" coords="205,197,260,189,256,192,207,202"/>
-<area shape="rect" href="../../d4/d05/namespaceentropy__viscosity__cpu.html#a68ff8cecc853dfc5ec4f6d9a3c74318e" title="Compute entropy residual on CPU." alt="" coords="254,228,462,290"/>
-<area shape="poly" title=" " alt="" coords="205,231,241,238,236,240,207,236"/>
-<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#acf127351f0b6ee837c55c187bd5f01fb" title="Compute entropy residual on a device." alt="" coords="254,314,462,375"/>
-<area shape="poly" title=" " alt="" coords="157,245,255,299,267,307,261,307,252,304,157,250"/>
-<area shape="rect" href="../../d5/de6/namespacefield__math.html#a5f4fa1c48a8799a2d0d956fb7c9807e0" title="Set all elements to a constant c ." alt="" coords="280,400,436,428"/>
-<area shape="poly" title=" " alt="" coords="126,245,179,317,215,354,255,385,268,394,263,394,252,389,211,358,175,320,125,250"/>
-<area shape="rect" href="../../d8/d84/entropy__viscosity_8cu.html#aa3902b56acb5624462672bc4227f9113" title=" " alt="" coords="510,256,716,300"/>
-<area shape="poly" title=" " alt="" coords="462,315,513,304,508,305,463,320"/>
-<area shape="rect" href="../../dd/d01/entropy__viscosity_8c.html#a691fef02927008a3b78d1c367e055a2e" title=" " alt="" coords="536,325,690,370"/>
-<area shape="poly" title=" " alt="" coords="462,343,523,346,518,347,463,348"/>
-<area shape="rect" href="../../d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a98c53339f356551a81f74dc84dd00a41" title=" " alt="" coords="764,256,933,300"/>
-<area shape="poly" title=" " alt="" coords="717,275,751,277,746,278,717,280"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="783,333,914,361"/>
-<area shape="poly" title=" " alt="" coords="690,345,770,347,765,347,691,350"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#a7d6d8b6bc8f8caa027cb2ac482309121" title="Set all elements to a constant c ." alt="" coords="570,397,656,425"/>
-<area shape="poly" title=" " alt="" coords="436,410,557,411,552,412,437,416"/>
-<area shape="rect" href="../../d2/d73/namespacedevice__math.html#adc0c8effa3af098f18442b81edc6fc6e" title="Set all elements to a constant c ." alt="" coords="535,449,691,494"/>
-<area shape="poly" title=" " alt="" coords="423,426,523,450,517,450,423,431"/>
+<area shape="rect" title="Compute the BDF entropy residual." alt="" coords="5,178,206,240"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#aa55c9d4cfc4bba967eb08edb3f3193c0" title=" " alt="" coords="280,5,436,50"/>
+<area shape="poly" title=" " alt="" coords="128,176,181,118,215,87,252,60,268,54,264,57,255,65,219,91,185,121,133,179"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a2599f84bce1660a18c72dc3eddb17bfe" title="Vector addition ." alt="" coords="260,74,456,102"/>
+<area shape="poly" title=" " alt="" coords="145,176,195,142,253,112,276,105,272,108,255,117,198,147,149,180"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#ada32e4bb9b2ce2ff39e708510146ff23" title="Vector multiplication with 3 vectors ." alt="" coords="263,126,453,154"/>
+<area shape="poly" title=" " alt="" coords="205,177,253,164,287,156,283,159,254,169,208,182"/>
+<area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a2137cf7cecdea93e85c6ad0426e486d0" title="Add the flux divergence to the residual and take its absolute value." alt="" coords="275,178,441,240"/>
+<area shape="poly" title=" " alt="" coords="205,207,261,208,257,210,207,211"/>
+<area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a38f4b542c4afb59639d9d5866555ea06" title="Multiply each velocity component by entropy on the CPU." alt="" coords="273,264,443,325"/>
+<area shape="poly" title=" " alt="" coords="198,238,261,260,256,262,199,243"/>
+<area shape="rect" href="../../d4/d05/namespaceentropy__viscosity__cpu.html#a68ff8cecc853dfc5ec4f6d9a3c74318e" title="Compute entropy residual on CPU." alt="" coords="254,349,462,410"/>
+<area shape="poly" title=" " alt="" coords="137,237,191,287,255,335,263,341,258,341,252,339,187,291,136,243"/>
+<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#acf127351f0b6ee837c55c187bd5f01fb" title="Compute entropy residual on a device." alt="" coords="254,434,462,496"/>
+<area shape="poly" title=" " alt="" coords="121,238,145,280,174,328,211,377,255,420,260,426,255,425,252,424,207,381,170,331,140,282,121,243"/>
+<area shape="rect" href="../../d8/d84/entropy__viscosity_8cu.html#aa3902b56acb5624462672bc4227f9113" title=" " alt="" coords="510,408,716,453"/>
+<area shape="poly" title=" " alt="" coords="462,448,497,446,492,447,463,453"/>
+<area shape="rect" href="../../dd/d01/entropy__viscosity_8c.html#a691fef02927008a3b78d1c367e055a2e" title=" " alt="" coords="536,477,690,522"/>
+<area shape="poly" title=" " alt="" coords="463,477,523,487,518,487,463,482"/>
+<area shape="rect" href="../../d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a98c53339f356551a81f74dc84dd00a41" title=" " alt="" coords="764,408,933,453"/>
+<area shape="poly" title=" " alt="" coords="717,428,751,430,746,431,717,433"/>
+<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="783,486,914,514"/>
+<area shape="poly" title=" " alt="" coords="691,497,770,500,765,500,691,502"/>
 </map>
 </div>
 
@@ -551,66 +549,68 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00309">309</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00311">311</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d61/namespaceentropy__viscosity_a7c66cb381c6418f63ea5d9b8e9191df7_cgraph.png" border="0" usemap="#add/d61/namespaceentropy__viscosity_a7c66cb381c6418f63ea5d9b8e9191df7_cgraph" loading="lazy" alt=""/></div>
 <map name="add/d61/namespaceentropy__viscosity_a7c66cb381c6418f63ea5d9b8e9191df7_cgraph" id="add/d61/namespaceentropy__viscosity_a7c66cb381c6418f63ea5d9b8e9191df7_cgraph">
-<area shape="rect" title="Compute and limit the entropy viscosity coefficient." alt="" coords="5,382,206,443"/>
+<area shape="rect" title="Compute and limit the entropy viscosity coefficient." alt="" coords="5,408,206,470"/>
 <area shape="rect" href="../../dd/d47/namespacemath.html#a7f0feef1d5e8da2763f4d1e03a02ca49" title="Take the absolute value of an array." alt="" coords="305,5,411,33"/>
-<area shape="poly" title=" " alt="" coords="107,381,119,311,143,220,162,171,186,124,216,80,252,42,269,31,292,24,288,28,272,36,255,47,220,84,191,127,167,173,148,221,124,312,112,382"/>
+<area shape="poly" title=" " alt="" coords="106,408,116,333,140,235,158,182,183,131,214,84,252,42,269,31,291,24,288,28,272,36,255,47,218,87,188,134,163,184,145,236,121,334,111,409"/>
 <area shape="rect" href="../../d2/d73/namespacedevice__math.html#aa55c9d4cfc4bba967eb08edb3f3193c0" title=" " alt="" coords="280,57,436,102"/>
-<area shape="poly" title=" " alt="" coords="111,381,127,324,155,252,196,177,222,142,252,112,267,103,264,107,255,116,226,146,201,180,160,254,132,325,116,382"/>
-<area shape="rect" href="../../d4/d05/namespaceentropy__viscosity__cpu.html#ab6b6dd61c1acde59f4e7303cc1690875" title="Clamp regularization coefficient to low&#45;order viscosity on CPU." alt="" coords="262,126,454,187"/>
-<area shape="poly" title=" " alt="" coords="119,380,140,339,170,291,207,241,252,197,259,194,256,198,255,201,211,244,174,294,145,342,124,382"/>
-<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#a4a704c94514921f09cfca2e1141fb877" title="Clamp the coefficient to low&#45;order viscosity on a device." alt="" coords="262,211,454,273"/>
-<area shape="poly" title=" " alt="" coords="134,380,187,331,252,282,262,278,259,282,255,287,191,335,139,383"/>
-<area shape="rect" href="../../d4/d05/namespaceentropy__viscosity__cpu.html#a628159169134365fed3bf1f085189cad" title="Compute viscosity from entropy residual on CPU." alt="" coords="254,296,462,358"/>
-<area shape="poly" title=" " alt="" coords="197,379,252,362,248,365,200,383"/>
-<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#ae4e8e03d7a6b53f82b4143a03f66b0c9" title="Compute viscosity from an entropy residual on a device." alt="" coords="254,382,462,443"/>
-<area shape="poly" title=" " alt="" coords="205,410,240,411,236,414,208,415"/>
-<area shape="rect" href="../../d5/de6/namespacefield__math.html#a28c175a03f6a8174143bb2d488da7b6d" title="Add a scalar to vector ." alt="" coords="276,468,440,496"/>
-<area shape="poly" title=" " alt="" coords="205,439,254,453,288,463,283,465,253,458,207,444"/>
-<area shape="rect" href="../../d5/de6/namespacefield__math.html#a5f4fa1c48a8799a2d0d956fb7c9807e0" title="Set all elements to a constant c ." alt="" coords="280,520,436,548"/>
-<area shape="poly" title=" " alt="" coords="147,441,198,475,255,505,277,514,272,516,253,510,195,479,148,446"/>
-<area shape="rect" href="../../d5/de6/namespacefield__math.html#aa5845ed239a9f547eade8d05338cfbad" title="Copy a vector ." alt="" coords="276,615,440,642"/>
-<area shape="poly" title=" " alt="" coords="134,441,190,497,255,557,322,606,317,607,252,561,186,501,135,446"/>
-<area shape="rect" href="../../d5/de6/namespacefield__math.html#a695417ff1e9677f8de61d1d44c79d9c5" title=" " alt="" coords="271,697,444,725"/>
-<area shape="poly" title=" " alt="" coords="120,441,143,488,172,543,210,600,256,652,281,672,310,690,305,690,278,676,252,656,206,603,168,545,138,490,119,446"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#aa96bddc7b993fc15b1fa1263b875044d" title="Max of a vector of length n." alt="" coords="306,773,410,801"/>
-<area shape="poly" title=" " alt="" coords="114,441,132,503,160,580,201,662,226,700,256,735,276,751,300,767,295,766,273,756,252,738,222,703,196,664,155,582,127,505,113,446"/>
-<area shape="rect" href="../../d8/d84/entropy__viscosity_8cu.html#aab5f79145f1cf9300b124ecd868a4453" title=" " alt="" coords="518,166,708,211"/>
-<area shape="poly" title=" " alt="" coords="453,220,505,210,501,213,455,224"/>
-<area shape="rect" href="../../dd/d01/entropy__viscosity_8c.html#accdd3f16b84e8d1862fef9f157f52d83" title=" " alt="" coords="534,236,693,280"/>
-<area shape="poly" title=" " alt="" coords="453,245,520,251,516,253,455,250"/>
-<area shape="rect" href="../../d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a740f54dd3b41c6e02045fd1ac301cfde" title=" " alt="" coords="769,166,928,211"/>
-<area shape="poly" title=" " alt="" coords="708,186,756,187,751,190,709,191"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="783,279,914,306"/>
-<area shape="poly" title=" " alt="" coords="693,267,770,280,765,281,694,272"/>
-<area shape="rect" href="../../d8/d84/entropy__viscosity_8cu.html#af738e8d5bc0602b1753a347c9e26a6d2" title=" " alt="" coords="510,374,716,419"/>
-<area shape="poly" title=" " alt="" coords="462,403,497,403,492,405,464,408"/>
-<area shape="rect" href="../../dd/d01/entropy__viscosity_8c.html#a61db272758938fb59160aab35300463c" title=" " alt="" coords="536,305,690,350"/>
-<area shape="poly" title=" " alt="" coords="451,379,532,353,527,356,453,383"/>
-<area shape="rect" href="../../d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a7724a18b313fcfa062eef87a9bcee83c" title=" " alt="" coords="764,374,933,419"/>
-<area shape="poly" title=" " alt="" coords="716,394,751,396,746,397,718,399"/>
-<area shape="poly" title=" " alt="" coords="690,313,770,303,765,305,692,318"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#a439630d12cb3027eb78f58e0519b8bc6" title="Add a scalar to vector ." alt="" coords="566,443,660,470"/>
-<area shape="poly" title=" " alt="" coords="440,471,553,461,548,464,441,476"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#a7d6d8b6bc8f8caa027cb2ac482309121" title="Set all elements to a constant c ." alt="" coords="570,495,656,522"/>
-<area shape="poly" title=" " alt="" coords="436,524,557,513,552,515,437,529"/>
-<area shape="rect" href="../../d2/d73/namespacedevice__math.html#adc0c8effa3af098f18442b81edc6fc6e" title="Set all elements to a constant c ." alt="" coords="535,546,691,591"/>
-<area shape="poly" title=" " alt="" coords="436,542,522,555,517,557,437,547"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#aaa9e139d5611c1df894a7e88d240f602" title="Copy a vector ." alt="" coords="566,615,660,642"/>
-<area shape="poly" title=" " alt="" coords="440,626,553,628,548,629,441,631"/>
-<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a855e85405a5eb63227e1970691aa2a5a" title="Copy a vector ." alt="" coords="516,667,710,694"/>
-<area shape="poly" title=" " alt="" coords="429,640,529,662,524,663,430,646"/>
-<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a2bfbeed670b2e6b704a1a2c4e5bc03c4" title="Sum a vector of length n." alt="" coords="535,718,691,763"/>
-<area shape="poly" title=" " alt="" coords="445,718,522,730,517,730,445,724"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#a79605e1f64791cdd50be86db3e5bec75" title="Sum a vector of length n." alt="" coords="562,811,665,838"/>
-<area shape="poly" title=" " alt="" coords="430,723,463,735,488,754,511,773,567,804,562,804,509,777,485,758,461,740,430,728"/>
-<area shape="poly" title=" " alt="" coords="573,809,566,802,572,792,587,786,613,784,641,787,657,796,652,795,639,792,613,789,589,791,575,796,572,801,578,811"/>
-<area shape="poly" title=" " alt="" coords="315,772,308,764,313,755,330,749,358,747,387,749,405,758,400,758,386,754,358,752,331,754,317,759,313,764,320,774"/>
+<area shape="poly" title=" " alt="" coords="110,407,125,346,152,266,170,225,193,184,220,146,252,112,267,103,264,107,255,116,224,149,198,187,175,227,156,268,130,347,115,408"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a1ee50aeefd384889cdfcbec9e2c22eae" title="Max of a vector of length n." alt="" coords="280,126,436,171"/>
+<area shape="poly" title=" " alt="" coords="114,407,133,358,162,297,201,235,225,206,252,181,267,172,264,177,255,185,229,210,205,238,166,300,138,360,119,409"/>
+<area shape="rect" href="../../d4/d05/namespaceentropy__viscosity__cpu.html#ab6b6dd61c1acde59f4e7303cc1690875" title="Clamp regularization coefficient to low&#45;order viscosity on CPU." alt="" coords="262,195,454,257"/>
+<area shape="poly" title=" " alt="" coords="124,407,177,337,213,300,252,266,261,263,257,267,255,271,216,304,181,341,129,409"/>
+<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#a4a704c94514921f09cfca2e1141fb877" title="Clamp the coefficient to low&#45;order viscosity on a device." alt="" coords="262,280,454,342"/>
+<area shape="poly" title=" " alt="" coords="155,406,252,351,266,347,262,351,255,356,159,410"/>
+<area shape="rect" href="../../d4/d05/namespaceentropy__viscosity__cpu.html#a628159169134365fed3bf1f085189cad" title="Compute viscosity from entropy residual on CPU." alt="" coords="254,366,462,427"/>
+<area shape="poly" title=" " alt="" coords="205,420,240,415,236,418,208,424"/>
+<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#ae4e8e03d7a6b53f82b4143a03f66b0c9" title="Compute viscosity from an entropy residual on a device." alt="" coords="254,451,462,513"/>
+<area shape="poly" title=" " alt="" coords="205,454,241,460,236,463,207,459"/>
+<area shape="rect" href="../../d5/de6/namespacefield__math.html#a28c175a03f6a8174143bb2d488da7b6d" title="Add a scalar to vector ." alt="" coords="276,537,440,565"/>
+<area shape="poly" title=" " alt="" coords="153,468,202,496,255,522,278,531,273,533,253,527,200,501,154,473"/>
+<area shape="rect" href="../../d5/de6/namespacefield__math.html#a5f4fa1c48a8799a2d0d956fb7c9807e0" title="Set all elements to a constant c ." alt="" coords="280,589,436,617"/>
+<area shape="poly" title=" " alt="" coords="131,467,186,523,219,551,255,574,271,583,265,584,252,579,216,555,182,527,132,473"/>
+<area shape="rect" href="../../d5/de6/namespacefield__math.html#aa5845ed239a9f547eade8d05338cfbad" title="Copy a vector ." alt="" coords="276,684,440,712"/>
+<area shape="poly" title=" " alt="" coords="127,468,182,544,217,587,255,627,287,652,320,675,315,676,284,656,252,630,213,590,178,548,126,473"/>
+<area shape="rect" href="../../d5/de6/namespacefield__math.html#a695417ff1e9677f8de61d1d44c79d9c5" title=" " alt="" coords="271,767,444,794"/>
+<area shape="poly" title=" " alt="" coords="116,468,138,522,167,588,206,658,229,691,256,721,280,741,308,760,303,760,277,746,252,725,225,694,201,661,162,591,133,524,116,473"/>
+<area shape="rect" href="../../dd/d47/namespacemath.html#aa96bddc7b993fc15b1fa1263b875044d" title="Max of a vector of length n." alt="" coords="306,843,410,870"/>
+<area shape="poly" title=" " alt="" coords="112,468,128,537,155,625,173,673,196,719,224,764,256,804,275,821,299,836,294,836,272,825,252,808,219,767,192,722,169,675,150,627,123,538,111,473"/>
+<area shape="rect" href="../../d8/d84/entropy__viscosity_8cu.html#aab5f79145f1cf9300b124ecd868a4453" title=" " alt="" coords="518,236,708,280"/>
+<area shape="poly" title=" " alt="" coords="453,289,505,279,501,282,455,293"/>
+<area shape="rect" href="../../dd/d01/entropy__viscosity_8c.html#accdd3f16b84e8d1862fef9f157f52d83" title=" " alt="" coords="534,305,693,350"/>
+<area shape="poly" title=" " alt="" coords="453,315,520,320,516,322,455,320"/>
+<area shape="rect" href="../../d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a740f54dd3b41c6e02045fd1ac301cfde" title=" " alt="" coords="769,236,928,280"/>
+<area shape="poly" title=" " alt="" coords="708,255,756,257,751,259,709,260"/>
+<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="783,348,914,376"/>
+<area shape="poly" title=" " alt="" coords="693,336,770,349,765,351,694,342"/>
+<area shape="rect" href="../../d8/d84/entropy__viscosity_8cu.html#af738e8d5bc0602b1753a347c9e26a6d2" title=" " alt="" coords="510,444,716,488"/>
+<area shape="poly" title=" " alt="" coords="462,473,497,472,492,474,464,478"/>
+<area shape="rect" href="../../dd/d01/entropy__viscosity_8c.html#a61db272758938fb59160aab35300463c" title=" " alt="" coords="536,374,690,419"/>
+<area shape="poly" title=" " alt="" coords="451,448,532,423,527,426,453,453"/>
+<area shape="rect" href="../../d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a7724a18b313fcfa062eef87a9bcee83c" title=" " alt="" coords="764,444,933,488"/>
+<area shape="poly" title=" " alt="" coords="716,463,751,465,746,467,718,468"/>
+<area shape="poly" title=" " alt="" coords="690,383,770,373,765,375,692,388"/>
+<area shape="rect" href="../../dd/d47/namespacemath.html#a439630d12cb3027eb78f58e0519b8bc6" title="Add a scalar to vector ." alt="" coords="566,512,660,540"/>
+<area shape="poly" title=" " alt="" coords="440,540,553,531,548,533,441,546"/>
+<area shape="rect" href="../../dd/d47/namespacemath.html#a7d6d8b6bc8f8caa027cb2ac482309121" title="Set all elements to a constant c ." alt="" coords="570,564,656,592"/>
+<area shape="poly" title=" " alt="" coords="436,593,557,582,552,585,437,598"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#adc0c8effa3af098f18442b81edc6fc6e" title="Set all elements to a constant c ." alt="" coords="535,616,691,660"/>
+<area shape="poly" title=" " alt="" coords="436,611,522,624,517,626,437,616"/>
+<area shape="rect" href="../../dd/d47/namespacemath.html#aaa9e139d5611c1df894a7e88d240f602" title="Copy a vector ." alt="" coords="566,684,660,712"/>
+<area shape="poly" title=" " alt="" coords="440,695,553,697,548,699,441,700"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a855e85405a5eb63227e1970691aa2a5a" title="Copy a vector ." alt="" coords="516,736,710,764"/>
+<area shape="poly" title=" " alt="" coords="429,710,529,732,524,733,430,715"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a2bfbeed670b2e6b704a1a2c4e5bc03c4" title="Sum a vector of length n." alt="" coords="535,788,691,832"/>
+<area shape="poly" title=" " alt="" coords="445,788,522,799,517,799,445,793"/>
+<area shape="rect" href="../../dd/d47/namespacemath.html#a79605e1f64791cdd50be86db3e5bec75" title="Sum a vector of length n." alt="" coords="562,880,665,908"/>
+<area shape="poly" title=" " alt="" coords="430,792,463,805,488,823,511,842,567,874,562,873,509,847,485,827,461,810,430,798"/>
+<area shape="poly" title=" " alt="" coords="573,878,566,871,572,861,587,855,613,853,641,856,657,865,652,864,639,861,613,859,589,861,575,865,572,871,578,881"/>
+<area shape="poly" title=" " alt="" coords="315,841,308,834,313,824,330,818,358,816,387,818,405,828,400,827,386,824,358,821,331,823,317,828,313,833,320,843"/>
 </map>
 </div>
 
@@ -645,7 +645,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00192">192</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00197">197</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 
 </div>
 </div>
@@ -681,7 +681,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00152">152</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00153">153</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 
 </div>
 </div>
@@ -720,7 +720,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The low-order viscosity. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00559">559</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00548">548</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 
 </div>
 </div>
@@ -758,7 +758,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00216">216</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00221">221</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 
 </div>
 </div>
@@ -796,7 +796,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00484">484</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00473">473</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 
 </div>
 </div>
@@ -888,7 +888,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00441">441</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00430">430</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 
 </div>
 </div>
@@ -921,37 +921,17 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00380">380</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00384">384</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d61/namespaceentropy__viscosity_a61bd45b0d923d7c027704cad17a6cbef_cgraph.png" border="0" usemap="#add/d61/namespaceentropy__viscosity_a61bd45b0d923d7c027704cad17a6cbef_cgraph" loading="lazy" alt=""/></div>
 <map name="add/d61/namespaceentropy__viscosity_a61bd45b0d923d7c027704cad17a6cbef_cgraph" id="add/d61/namespaceentropy__viscosity_a61bd45b0d923d7c027704cad17a6cbef_cgraph">
-<area shape="rect" title="Cross&#45;element smoothing via gather&#45;scatter averaging. Averages viscosity values at shared nodes betwe..." alt="" coords="5,125,198,187"/>
-<area shape="rect" href="../../d4/d05/namespaceentropy__viscosity__cpu.html#a9ead36765ddba96b03e43e973a0dff3d" title="Divide by multiplicity for smoothing on CPU." alt="" coords="246,5,446,67"/>
-<area shape="poly" title=" " alt="" coords="157,123,244,76,258,72,254,76,247,81,160,127"/>
-<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#a2d4bb2fb5eeca11de9e0831e3b72a58b" title="Divide by gather&#45;scatter multiplicity on a device." alt="" coords="246,91,446,152"/>
-<area shape="poly" title=" " alt="" coords="197,140,232,137,228,139,199,145"/>
-<area shape="rect" href="../../d5/de6/namespacefield__math.html#a5f4fa1c48a8799a2d0d956fb7c9807e0" title="Set all elements to a constant c ." alt="" coords="268,177,424,205"/>
-<area shape="poly" title=" " alt="" coords="197,167,255,177,250,179,199,172"/>
-<area shape="rect" href="../../d5/de6/namespacefield__math.html#aa5845ed239a9f547eade8d05338cfbad" title="Copy a vector ." alt="" coords="264,288,428,315"/>
-<area shape="poly" title=" " alt="" coords="155,185,310,278,306,281,154,190"/>
-<area shape="rect" href="../../d8/d84/entropy__viscosity_8cu.html#a8d9e2c3150f6ca15c1efb9133f30fd91" title=" " alt="" coords="494,30,692,74"/>
-<area shape="poly" title=" " alt="" coords="445,91,499,78,494,80,447,96"/>
-<area shape="rect" href="../../dd/d01/entropy__viscosity_8c.html#ab607bd3d91c4ec935a5070fd793717ae" title=" " alt="" coords="516,99,670,144"/>
-<area shape="poly" title=" " alt="" coords="446,119,503,121,498,122,447,124"/>
-<area shape="rect" href="../../d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#aafe9161ec18aa0a26e7bc46e246d13c6" title=" " alt="" coords="740,30,901,74"/>
-<area shape="poly" title=" " alt="" coords="692,50,727,52,722,53,693,55"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="755,108,886,135"/>
-<area shape="poly" title=" " alt="" coords="670,119,742,121,737,122,671,124"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#a7d6d8b6bc8f8caa027cb2ac482309121" title="Set all elements to a constant c ." alt="" coords="550,168,636,195"/>
-<area shape="poly" title=" " alt="" coords="424,185,537,183,532,184,425,191"/>
-<area shape="rect" href="../../d2/d73/namespacedevice__math.html#adc0c8effa3af098f18442b81edc6fc6e" title="Set all elements to a constant c ." alt="" coords="515,219,671,264"/>
-<area shape="poly" title=" " alt="" coords="417,203,502,222,497,223,417,208"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#aaa9e139d5611c1df894a7e88d240f602" title="Copy a vector ." alt="" coords="546,288,640,315"/>
-<area shape="poly" title=" " alt="" coords="428,299,533,301,528,302,429,304"/>
-<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a855e85405a5eb63227e1970691aa2a5a" title="Copy a vector ." alt="" coords="496,340,690,367"/>
-<area shape="poly" title=" " alt="" coords="416,313,512,336,506,336,415,319"/>
+<area shape="rect" title="Cross&#45;element smoothing via gather&#45;scatter averaging. Averages viscosity values at shared nodes betwe..." alt="" coords="5,15,198,77"/>
+<area shape="rect" href="../../dd/d47/namespacemath.html#aa4aff8f68518460c91d81c9f905b2e2b" title="Vector multiplication ." alt="" coords="296,5,386,33"/>
+<area shape="poly" title=" " alt="" coords="198,32,283,25,278,26,198,38"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a94ac78fc9b96b2e3ac600603c1afafb1" title="Vector multiplication ." alt="" coords="246,57,436,85"/>
+<area shape="poly" title=" " alt="" coords="198,53,233,59,228,60,198,59"/>
 </map>
 </div>
 
@@ -991,7 +971,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00496">496</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html#l00485">485</a> of file <a class="el" href="../../da/db9/entropy__viscosity_8f90_source.html">entropy_viscosity.f90</a>.</p>
 
 </div>
 </div>

@@ -28,9 +28,9 @@
 <area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="62,421,74,461,92,513,120,568,139,593,160,614,189,631,184,633,157,619,135,596,116,571,87,515,69,463,62,426"/>
 <area shape="rect" id="Node000018" href="$db/d36/cuda_2elem__block__tune_8h.html#ac8dde0b8d9ebba281727a2ecc4cc08bb" title=" " alt="" coords="190,681,314,709"/>
 <area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="61,421,70,470,86,536,98,571,115,606,135,638,160,666,178,680,173,680,157,671,131,642,110,609,93,573,80,537,64,471,60,427"/>
-<area shape="rect" id="Node000019" href="$db/d36/cuda_2elem__block__tune_8h.html#a90ad1bd2cd38c6c82c13b8dbfbad4e63" title=" " alt="" coords="190,733,314,761"/>
+<area shape="rect" id="Node000019" href="$d1/d5c/compressible__res_8c.html#a91c802ec42f574bef27177a2b43c87a9" title=" " alt="" coords="190,733,314,761"/>
 <area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="60,422,66,479,79,558,92,601,109,644,132,684,160,719,179,733,174,733,157,722,127,687,104,646,87,603,74,560,60,480,59,427"/>
-<area shape="rect" id="Node000020" href="$db/d36/cuda_2elem__block__tune_8h.html#a43bb8b89362950c0edd57163c18933b1" title=" " alt="" coords="183,785,322,813"/>
+<area shape="rect" id="Node000020" href="$d1/d5c/compressible__res_8c.html#ae4ffad17f61e03b4323533985aca9439" title=" " alt="" coords="183,785,322,813"/>
 <area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="59,421,62,487,73,580,85,631,103,682,128,729,161,771,171,781,166,780,157,774,123,732,98,684,80,632,68,581,57,487,58,427"/>
 <area shape="rect" id="Node000003" href="$d3/d60/dmma__kernel_8h.html#a0bba1cfcea0eee33ae5698e88975b647" title=" " alt="" coords="400,5,565,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="322,17,386,18,382,21,324,21"/>

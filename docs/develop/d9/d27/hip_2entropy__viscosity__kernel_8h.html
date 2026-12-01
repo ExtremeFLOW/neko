@@ -134,8 +134,6 @@ Functions</h2></td></tr>
 <tr class="memitem:a9fc3da9f6e24d7e12688365e9b0b0165 template"><td class="memItemLeft" align="right" valign="top">__global__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fc3da9f6e24d7e12688365e9b0b0165">entropy_visc_apply_element_max_kernel</a> (T *__restrict__ reg_coeff, const int lx3, const int <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a4c9c3c00b1d32304b506cfb0b293818a">nelv</a>)</td></tr>
 <tr class="memitem:a740f54dd3b41c6e02045fd1ac301cfde" id="r_a740f54dd3b41c6e02045fd1ac301cfde"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a740f54dd3b41c6e02045fd1ac301cfde template"><td class="memItemLeft" align="right" valign="top">__global__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a740f54dd3b41c6e02045fd1ac301cfde">entropy_visc_clamp_to_low_order_kernel</a> (T *__restrict__ reg_coeff, const T *__restrict__ h, const T *__restrict__ max_wave_speed, const T c_avisc_low, const int n)</td></tr>
-<tr class="memitem:aafe9161ec18aa0a26e7bc46e246d13c6" id="r_aafe9161ec18aa0a26e7bc46e246d13c6"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:aafe9161ec18aa0a26e7bc46e246d13c6 template"><td class="memItemLeft" align="right" valign="top">__global__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafe9161ec18aa0a26e7bc46e246d13c6">entropy_visc_smooth_divide_kernel</a> (T *__restrict__ reg_coeff, const T *__restrict__ temp_field, const T *__restrict__ mult_field, const int n)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a9fc3da9f6e24d7e12688365e9b0b0165" name="a9fc3da9f6e24d7e12688365e9b0b0165"></a>
@@ -334,42 +332,6 @@ template&lt;typename T&gt; </div>
 <p>Kernel for computing viscosity from entropy residual </p>
 
 <p class="definition">Definition at line <a class="el" href="../../d9/d27/hip_2entropy__viscosity__kernel_8h_source.html#l00070">70</a> of file <a class="el" href="../../d9/d27/hip_2entropy__viscosity__kernel_8h_source.html">entropy_viscosity_kernel.h</a>.</p>
-
-</div>
-</div>
-<a id="aafe9161ec18aa0a26e7bc46e246d13c6" name="aafe9161ec18aa0a26e7bc46e246d13c6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aafe9161ec18aa0a26e7bc46e246d13c6">&#9670;&#160;</a></span>entropy_visc_smooth_divide_kernel()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">__global__ void entropy_visc_smooth_divide_kernel </td>
-          <td>(</td>
-          <td class="paramtype">T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>reg_coeff</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>temp_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>mult_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Kernel for dividing by multiplicity (smoothing) </p>
-
-<p class="definition">Definition at line <a class="el" href="../../d9/d27/hip_2entropy__viscosity__kernel_8h_source.html#l00149">149</a> of file <a class="el" href="../../d9/d27/hip_2entropy__viscosity__kernel_8h_source.html">entropy_viscosity_kernel.h</a>.</p>
 
 </div>
 </div>

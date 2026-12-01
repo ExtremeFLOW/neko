@@ -1,56 +1,58 @@
 <map id="entropy_viscosity::entropy_viscosity_compute_viscosity" name="entropy_viscosity::entropy_viscosity_compute_viscosity">
-<area shape="rect" id="Node000001" title="Compute and limit the entropy viscosity coefficient." alt="" coords="5,382,206,443"/>
+<area shape="rect" id="Node000001" title="Compute and limit the entropy viscosity coefficient." alt="" coords="5,408,206,470"/>
 <area shape="rect" id="Node000002" href="$dd/d47/namespacemath.html#a7f0feef1d5e8da2763f4d1e03a02ca49" title="Take the absolute value of an array." alt="" coords="305,5,411,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,381,119,311,143,220,162,171,186,124,216,80,252,42,269,31,292,24,288,28,272,36,255,47,220,84,191,127,167,173,148,221,124,312,112,382"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,408,116,333,140,235,158,182,183,131,214,84,252,42,269,31,291,24,288,28,272,36,255,47,218,87,188,134,163,184,145,236,121,334,111,409"/>
 <area shape="rect" id="Node000003" href="$d2/d73/namespacedevice__math.html#aa55c9d4cfc4bba967eb08edb3f3193c0" title=" " alt="" coords="280,57,436,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="111,381,127,324,155,252,196,177,222,142,252,112,267,103,264,107,255,116,226,146,201,180,160,254,132,325,116,382"/>
-<area shape="rect" id="Node000004" href="$d4/d05/namespaceentropy__viscosity__cpu.html#ab6b6dd61c1acde59f4e7303cc1690875" title="Clamp regularization coefficient to low&#45;order viscosity on CPU." alt="" coords="262,126,454,187"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="119,380,140,339,170,291,207,241,252,197,259,194,256,198,255,201,211,244,174,294,145,342,124,382"/>
-<area shape="rect" id="Node000005" href="$d0/d70/namespaceentropy__viscosity__device.html#a4a704c94514921f09cfca2e1141fb877" title="Clamp the coefficient to low&#45;order viscosity on a device." alt="" coords="262,211,454,273"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="134,380,187,331,252,282,262,278,259,282,255,287,191,335,139,383"/>
-<area shape="rect" id="Node000010" href="$d4/d05/namespaceentropy__viscosity__cpu.html#a628159169134365fed3bf1f085189cad" title="Compute viscosity from entropy residual on CPU." alt="" coords="254,296,462,358"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="197,379,252,362,248,365,200,383"/>
-<area shape="rect" id="Node000011" href="$d0/d70/namespaceentropy__viscosity__device.html#ae4e8e03d7a6b53f82b4143a03f66b0c9" title="Compute viscosity from an entropy residual on a device." alt="" coords="254,382,462,443"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="205,410,240,411,236,414,208,415"/>
-<area shape="rect" id="Node000015" href="$d5/de6/namespacefield__math.html#a28c175a03f6a8174143bb2d488da7b6d" title="Add a scalar to vector ." alt="" coords="276,468,440,496"/>
-<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="205,439,254,453,288,463,283,465,253,458,207,444"/>
-<area shape="rect" id="Node000017" href="$d5/de6/namespacefield__math.html#a5f4fa1c48a8799a2d0d956fb7c9807e0" title="Set all elements to a constant c ." alt="" coords="280,520,436,548"/>
-<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="147,441,198,475,255,505,277,514,272,516,253,510,195,479,148,446"/>
-<area shape="rect" id="Node000020" href="$d5/de6/namespacefield__math.html#aa5845ed239a9f547eade8d05338cfbad" title="Copy a vector ." alt="" coords="276,615,440,642"/>
-<area shape="poly" id="edge20_Node000001_Node000020" title=" " alt="" coords="134,441,190,497,255,557,322,606,317,607,252,561,186,501,135,446"/>
-<area shape="rect" id="Node000023" href="$d5/de6/namespacefield__math.html#a695417ff1e9677f8de61d1d44c79d9c5" title=" " alt="" coords="271,697,444,725"/>
-<area shape="poly" id="edge23_Node000001_Node000023" title=" " alt="" coords="120,441,143,488,172,543,210,600,256,652,281,672,310,690,305,690,278,676,252,656,206,603,168,545,138,490,119,446"/>
-<area shape="rect" id="Node000026" href="$dd/d47/namespacemath.html#aa96bddc7b993fc15b1fa1263b875044d" title="Max of a vector of length n." alt="" coords="306,773,410,801"/>
-<area shape="poly" id="edge27_Node000001_Node000026" title=" " alt="" coords="114,441,132,503,160,580,201,662,226,700,256,735,276,751,300,767,295,766,273,756,252,738,222,703,196,664,155,582,127,505,113,446"/>
-<area shape="rect" id="Node000006" href="$d8/d84/entropy__viscosity_8cu.html#aab5f79145f1cf9300b124ecd868a4453" title=" " alt="" coords="518,166,708,211"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="453,220,505,210,501,213,455,224"/>
-<area shape="rect" id="Node000008" href="$dd/d01/entropy__viscosity_8c.html#accdd3f16b84e8d1862fef9f157f52d83" title=" " alt="" coords="534,236,693,280"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="453,245,520,251,516,253,455,250"/>
-<area shape="rect" id="Node000007" href="$d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a740f54dd3b41c6e02045fd1ac301cfde" title=" " alt="" coords="769,166,928,211"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="708,186,756,187,751,190,709,191"/>
-<area shape="rect" id="Node000009" href="$d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="783,279,914,306"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="693,267,770,280,765,281,694,272"/>
-<area shape="rect" id="Node000012" href="$d8/d84/entropy__viscosity_8cu.html#af738e8d5bc0602b1753a347c9e26a6d2" title=" " alt="" coords="510,374,716,419"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="462,403,497,403,492,405,464,408"/>
-<area shape="rect" id="Node000014" href="$dd/d01/entropy__viscosity_8c.html#a61db272758938fb59160aab35300463c" title=" " alt="" coords="536,305,690,350"/>
-<area shape="poly" id="edge13_Node000011_Node000014" title=" " alt="" coords="451,379,532,353,527,356,453,383"/>
-<area shape="rect" id="Node000013" href="$d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a7724a18b313fcfa062eef87a9bcee83c" title=" " alt="" coords="764,374,933,419"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="716,394,751,396,746,397,718,399"/>
-<area shape="poly" id="edge14_Node000014_Node000009" title=" " alt="" coords="690,313,770,303,765,305,692,318"/>
-<area shape="rect" id="Node000016" href="$dd/d47/namespacemath.html#a439630d12cb3027eb78f58e0519b8bc6" title="Add a scalar to vector ." alt="" coords="566,443,660,470"/>
-<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="440,471,553,461,548,464,441,476"/>
-<area shape="rect" id="Node000018" href="$dd/d47/namespacemath.html#a7d6d8b6bc8f8caa027cb2ac482309121" title="Set all elements to a constant c ." alt="" coords="570,495,656,522"/>
-<area shape="poly" id="edge18_Node000017_Node000018" title=" " alt="" coords="436,524,557,513,552,515,437,529"/>
-<area shape="rect" id="Node000019" href="$d2/d73/namespacedevice__math.html#adc0c8effa3af098f18442b81edc6fc6e" title="Set all elements to a constant c ." alt="" coords="535,546,691,591"/>
-<area shape="poly" id="edge19_Node000017_Node000019" title=" " alt="" coords="436,542,522,555,517,557,437,547"/>
-<area shape="rect" id="Node000021" href="$dd/d47/namespacemath.html#aaa9e139d5611c1df894a7e88d240f602" title="Copy a vector ." alt="" coords="566,615,660,642"/>
-<area shape="poly" id="edge21_Node000020_Node000021" title=" " alt="" coords="440,626,553,628,548,629,441,631"/>
-<area shape="rect" id="Node000022" href="$d2/d73/namespacedevice__math.html#a855e85405a5eb63227e1970691aa2a5a" title="Copy a vector ." alt="" coords="516,667,710,694"/>
-<area shape="poly" id="edge22_Node000020_Node000022" title=" " alt="" coords="429,640,529,662,524,663,430,646"/>
-<area shape="rect" id="Node000024" href="$d2/d73/namespacedevice__math.html#a2bfbeed670b2e6b704a1a2c4e5bc03c4" title="Sum a vector of length n." alt="" coords="535,718,691,763"/>
-<area shape="poly" id="edge24_Node000023_Node000024" title=" " alt="" coords="445,718,522,730,517,730,445,724"/>
-<area shape="rect" id="Node000025" href="$dd/d47/namespacemath.html#a79605e1f64791cdd50be86db3e5bec75" title="Sum a vector of length n." alt="" coords="562,811,665,838"/>
-<area shape="poly" id="edge25_Node000023_Node000025" title=" " alt="" coords="430,723,463,735,488,754,511,773,567,804,562,804,509,777,485,758,461,740,430,728"/>
-<area shape="poly" id="edge26_Node000025_Node000025" title=" " alt="" coords="573,809,566,802,572,792,587,786,613,784,641,787,657,796,652,795,639,792,613,789,589,791,575,796,572,801,578,811"/>
-<area shape="poly" id="edge28_Node000026_Node000026" title=" " alt="" coords="315,772,308,764,313,755,330,749,358,747,387,749,405,758,400,758,386,754,358,752,331,754,317,759,313,764,320,774"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,407,125,346,152,266,170,225,193,184,220,146,252,112,267,103,264,107,255,116,224,149,198,187,175,227,156,268,130,347,115,408"/>
+<area shape="rect" id="Node000004" href="$d2/d73/namespacedevice__math.html#a1ee50aeefd384889cdfcbec9e2c22eae" title="Max of a vector of length n." alt="" coords="280,126,436,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="114,407,133,358,162,297,201,235,225,206,252,181,267,172,264,177,255,185,229,210,205,238,166,300,138,360,119,409"/>
+<area shape="rect" id="Node000005" href="$d4/d05/namespaceentropy__viscosity__cpu.html#ab6b6dd61c1acde59f4e7303cc1690875" title="Clamp regularization coefficient to low&#45;order viscosity on CPU." alt="" coords="262,195,454,257"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="124,407,177,337,213,300,252,266,261,263,257,267,255,271,216,304,181,341,129,409"/>
+<area shape="rect" id="Node000006" href="$d0/d70/namespaceentropy__viscosity__device.html#a4a704c94514921f09cfca2e1141fb877" title="Clamp the coefficient to low&#45;order viscosity on a device." alt="" coords="262,280,454,342"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="155,406,252,351,266,347,262,351,255,356,159,410"/>
+<area shape="rect" id="Node000011" href="$d4/d05/namespaceentropy__viscosity__cpu.html#a628159169134365fed3bf1f085189cad" title="Compute viscosity from entropy residual on CPU." alt="" coords="254,366,462,427"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="205,420,240,415,236,418,208,424"/>
+<area shape="rect" id="Node000012" href="$d0/d70/namespaceentropy__viscosity__device.html#ae4e8e03d7a6b53f82b4143a03f66b0c9" title="Compute viscosity from an entropy residual on a device." alt="" coords="254,451,462,513"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="205,454,241,460,236,463,207,459"/>
+<area shape="rect" id="Node000016" href="$d5/de6/namespacefield__math.html#a28c175a03f6a8174143bb2d488da7b6d" title="Add a scalar to vector ." alt="" coords="276,537,440,565"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="153,468,202,496,255,522,278,531,273,533,253,527,200,501,154,473"/>
+<area shape="rect" id="Node000018" href="$d5/de6/namespacefield__math.html#a5f4fa1c48a8799a2d0d956fb7c9807e0" title="Set all elements to a constant c ." alt="" coords="280,589,436,617"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="131,467,186,523,219,551,255,574,271,583,265,584,252,579,216,555,182,527,132,473"/>
+<area shape="rect" id="Node000021" href="$d5/de6/namespacefield__math.html#aa5845ed239a9f547eade8d05338cfbad" title="Copy a vector ." alt="" coords="276,684,440,712"/>
+<area shape="poly" id="edge21_Node000001_Node000021" title=" " alt="" coords="127,468,182,544,217,587,255,627,287,652,320,675,315,676,284,656,252,630,213,590,178,548,126,473"/>
+<area shape="rect" id="Node000024" href="$d5/de6/namespacefield__math.html#a695417ff1e9677f8de61d1d44c79d9c5" title=" " alt="" coords="271,767,444,794"/>
+<area shape="poly" id="edge24_Node000001_Node000024" title=" " alt="" coords="116,468,138,522,167,588,206,658,229,691,256,721,280,741,308,760,303,760,277,746,252,725,225,694,201,661,162,591,133,524,116,473"/>
+<area shape="rect" id="Node000027" href="$dd/d47/namespacemath.html#aa96bddc7b993fc15b1fa1263b875044d" title="Max of a vector of length n." alt="" coords="306,843,410,870"/>
+<area shape="poly" id="edge28_Node000001_Node000027" title=" " alt="" coords="112,468,128,537,155,625,173,673,196,719,224,764,256,804,275,821,299,836,294,836,272,825,252,808,219,767,192,722,169,675,150,627,123,538,111,473"/>
+<area shape="rect" id="Node000007" href="$d8/d84/entropy__viscosity_8cu.html#aab5f79145f1cf9300b124ecd868a4453" title=" " alt="" coords="518,236,708,280"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="453,289,505,279,501,282,455,293"/>
+<area shape="rect" id="Node000009" href="$dd/d01/entropy__viscosity_8c.html#accdd3f16b84e8d1862fef9f157f52d83" title=" " alt="" coords="534,305,693,350"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="453,315,520,320,516,322,455,320"/>
+<area shape="rect" id="Node000008" href="$d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a740f54dd3b41c6e02045fd1ac301cfde" title=" " alt="" coords="769,236,928,280"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="708,255,756,257,751,259,709,260"/>
+<area shape="rect" id="Node000010" href="$d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="783,348,914,376"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="693,336,770,349,765,351,694,342"/>
+<area shape="rect" id="Node000013" href="$d8/d84/entropy__viscosity_8cu.html#af738e8d5bc0602b1753a347c9e26a6d2" title=" " alt="" coords="510,444,716,488"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="462,473,497,472,492,474,464,478"/>
+<area shape="rect" id="Node000015" href="$dd/d01/entropy__viscosity_8c.html#a61db272758938fb59160aab35300463c" title=" " alt="" coords="536,374,690,419"/>
+<area shape="poly" id="edge14_Node000012_Node000015" title=" " alt="" coords="451,448,532,423,527,426,453,453"/>
+<area shape="rect" id="Node000014" href="$d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a7724a18b313fcfa062eef87a9bcee83c" title=" " alt="" coords="764,444,933,488"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="716,463,751,465,746,467,718,468"/>
+<area shape="poly" id="edge15_Node000015_Node000010" title=" " alt="" coords="690,383,770,373,765,375,692,388"/>
+<area shape="rect" id="Node000017" href="$dd/d47/namespacemath.html#a439630d12cb3027eb78f58e0519b8bc6" title="Add a scalar to vector ." alt="" coords="566,512,660,540"/>
+<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="440,540,553,531,548,533,441,546"/>
+<area shape="rect" id="Node000019" href="$dd/d47/namespacemath.html#a7d6d8b6bc8f8caa027cb2ac482309121" title="Set all elements to a constant c ." alt="" coords="570,564,656,592"/>
+<area shape="poly" id="edge19_Node000018_Node000019" title=" " alt="" coords="436,593,557,582,552,585,437,598"/>
+<area shape="rect" id="Node000020" href="$d2/d73/namespacedevice__math.html#adc0c8effa3af098f18442b81edc6fc6e" title="Set all elements to a constant c ." alt="" coords="535,616,691,660"/>
+<area shape="poly" id="edge20_Node000018_Node000020" title=" " alt="" coords="436,611,522,624,517,626,437,616"/>
+<area shape="rect" id="Node000022" href="$dd/d47/namespacemath.html#aaa9e139d5611c1df894a7e88d240f602" title="Copy a vector ." alt="" coords="566,684,660,712"/>
+<area shape="poly" id="edge22_Node000021_Node000022" title=" " alt="" coords="440,695,553,697,548,699,441,700"/>
+<area shape="rect" id="Node000023" href="$d2/d73/namespacedevice__math.html#a855e85405a5eb63227e1970691aa2a5a" title="Copy a vector ." alt="" coords="516,736,710,764"/>
+<area shape="poly" id="edge23_Node000021_Node000023" title=" " alt="" coords="429,710,529,732,524,733,430,715"/>
+<area shape="rect" id="Node000025" href="$d2/d73/namespacedevice__math.html#a2bfbeed670b2e6b704a1a2c4e5bc03c4" title="Sum a vector of length n." alt="" coords="535,788,691,832"/>
+<area shape="poly" id="edge25_Node000024_Node000025" title=" " alt="" coords="445,788,522,799,517,799,445,793"/>
+<area shape="rect" id="Node000026" href="$dd/d47/namespacemath.html#a79605e1f64791cdd50be86db3e5bec75" title="Sum a vector of length n." alt="" coords="562,880,665,908"/>
+<area shape="poly" id="edge26_Node000024_Node000026" title=" " alt="" coords="430,792,463,805,488,823,511,842,567,874,562,873,509,847,485,827,461,810,430,798"/>
+<area shape="poly" id="edge27_Node000026_Node000026" title=" " alt="" coords="573,878,566,871,572,861,587,855,613,853,641,856,657,865,652,864,639,861,613,859,589,861,575,865,572,871,578,881"/>
+<area shape="poly" id="edge29_Node000027_Node000027" title=" " alt="" coords="315,841,308,834,313,824,330,818,358,816,387,818,405,828,400,827,386,824,358,821,331,823,317,828,313,833,320,843"/>
 </map>

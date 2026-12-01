@@ -101,48 +101,218 @@ $(function(){initNavTree('d8/ded/compressible__res_8hip.html','../../',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;hip/hip_runtime.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="../../d8/dc8/device__config_8h_source.html">device/device_config.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="../../d4/d7a/hip_2check_8h_source.html">device/hip/check.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="../../d1/d1c/hip_2elem__block_8h_source.html">math/bcknd/device/hip/elem_block.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="../../d7/df2/hip_2elem__block__tune_8h_source.html">math/bcknd/device/hip/elem_block_tune.h</a>&gt;</code><br />
 <code>#include &quot;<a class="el" href="../../d9/d9c/hip_2compressible__res__kernel_8h_source.html">compressible_res_kernel.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="../../d4/d8d/neko__log_8h_source.html">common/neko_log.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for compressible_res.hip:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/df3/compressible__res_8hip__incl.png" border="0" usemap="#a_2home_2runner_2work_2neko_2neko_2src_2fluid_2bcknd_2device_2hip_2compressible__res_8hip" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2neko_2neko_2src_2fluid_2bcknd_2device_2hip_2compressible__res_8hip" id="a_2home_2runner_2work_2neko_2neko_2src_2fluid_2bcknd_2device_2hip_2compressible__res_8hip">
-<area shape="rect" title=" " alt="" coords="106,5,289,84"/>
-<area shape="rect" title=" " alt="" coords="69,208,204,235"/>
-<area shape="poly" title=" " alt="" coords="104,68,54,93,31,111,13,133,9,144,9,154,21,172,44,187,74,201,70,204,41,192,17,175,4,155,3,143,9,131,28,108,51,89,107,63"/>
-<area shape="rect" href="../../d8/dc8/device__config_8h.html" title=" " alt="" coords="24,132,193,160"/>
-<area shape="poly" title=" " alt="" coords="165,83,132,122,128,118,161,86"/>
-<area shape="rect" href="../../d4/d7a/hip_2check_8h.html" title=" " alt="" coords="217,132,359,160"/>
-<area shape="poly" title=" " alt="" coords="234,82,269,120,263,120,232,87"/>
-<area shape="rect" href="../../d9/d9c/hip_2compressible__res__kernel_8h.html" title=" " alt="" coords="383,132,577,160"/>
-<area shape="poly" title=" " alt="" coords="290,75,431,126,426,127,290,81"/>
-<area shape="poly" title=" " alt="" coords="264,160,178,203,176,198,259,161"/>
+<area shape="rect" title=" " alt="" coords="309,5,493,84"/>
+<area shape="rect" title=" " alt="" coords="155,300,290,328"/>
+<area shape="poly" title=" " alt="" coords="306,55,227,67,142,83,69,105,42,119,24,134,14,149,9,164,8,179,11,193,27,222,52,250,71,266,93,279,142,298,137,300,91,284,68,271,48,254,22,225,6,195,3,179,4,163,10,147,20,130,39,114,67,100,140,78,226,62,311,52"/>
+<area shape="rect" title=" " alt="" coords="62,225,127,252"/>
+<area shape="poly" title=" " alt="" coords="307,56,230,68,148,84,79,106,53,119,36,134,31,143,30,153,35,173,50,194,68,213,63,215,45,197,31,176,24,153,26,141,32,130,50,115,77,101,147,79,229,63,311,53"/>
+<area shape="rect" title=" " alt="" coords="458,225,528,252"/>
+<area shape="poly" title=" " alt="" coords="461,82,484,104,501,131,507,151,508,172,503,211,499,208,503,172,501,152,496,133,480,108,460,87"/>
+<area shape="rect" href="../../d8/dc8/device__config_8h.html" title=" " alt="" coords="552,225,722,252"/>
+<area shape="poly" title=" " alt="" coords="458,82,523,130,615,214,610,213,519,134,457,87"/>
+<area shape="rect" href="../../d4/d7a/hip_2check_8h.html" title=" " alt="" coords="151,225,293,252"/>
+<area shape="poly" title=" " alt="" coords="357,83,307,134,242,214,238,210,303,130,353,86"/>
+<area shape="rect" href="../../d1/d1c/hip_2elem__block_8h.html" title=" " alt="" coords="612,132,782,177"/>
+<area shape="poly" title=" " alt="" coords="493,77,626,126,620,127,493,82"/>
+<area shape="rect" href="../../d7/df2/hip_2elem__block__tune_8h.html" title=" " alt="" coords="316,132,486,177"/>
+<area shape="poly" title=" " alt="" coords="402,82,403,118,399,115,399,87"/>
+<area shape="rect" href="../../d9/d9c/hip_2compressible__res__kernel_8h.html" title=" " alt="" coords="46,140,241,168"/>
+<area shape="poly" title=" " alt="" coords="307,86,190,136,188,132,311,82"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html" title=" " alt="" coords="806,140,958,168"/>
+<area shape="poly" title=" " alt="" coords="493,63,795,129,816,136,810,136,794,135,493,68"/>
+<area shape="poly" title=" " alt="" coords="224,251,224,286,220,283,220,255"/>
+<area shape="rect" href="../../dc/d61/wave_8h.html" title=" " alt="" coords="745,225,814,252"/>
+<area shape="poly" title=" " alt="" coords="719,175,758,214,753,213,718,180"/>
+<area shape="poly" title=" " alt="" coords="384,176,307,254,255,294,253,289,303,250,379,178"/>
+<area shape="poly" title=" " alt="" coords="318,180,143,227,141,221,319,175"/>
+<area shape="poly" title=" " alt="" coords="426,175,470,215,464,214,424,180"/>
+<area shape="poly" title=" " alt="" coords="464,175,588,219,582,220,463,180"/>
+<area shape="poly" title=" " alt="" coords="356,176,266,220,264,215,351,178"/>
+<area shape="rect" title=" " alt="" coords="367,225,435,252"/>
+<area shape="poly" title=" " alt="" coords="403,175,403,210,399,208,399,179"/>
+<area shape="poly" title=" " alt="" coords="137,167,112,213,108,210,134,171"/>
 </map>
 </div>
 </div>
 <p><a href="../../d8/ded/compressible__res_8hip_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a689b757c7d835a6f366ce9b972f28ed1" id="r_a689b757c7d835a6f366ce9b972f28ed1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX,  C)</td></tr>
+<tr class="memitem:a386e0b6d6aa4bfdb7c4d91257c3089f0" id="r_a386e0b6d6aa4bfdb7c4d91257c3089f0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a386e0b6d6aa4bfdb7c4d91257c3089f0">CASE_CAND_SEL</a>(LX,  SEL)</td></tr>
+<tr class="memitem:a2866935c460d99727321a9f4a0c91949" id="r_a2866935c460d99727321a9f4a0c91949"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2866935c460d99727321a9f4a0c91949">CASE</a>(LX)</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a3d47df060ec1d6962b5da5f6bf7856b9" id="r_a3d47df060ec1d6962b5da5f6bf7856b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d47df060ec1d6962b5da5f6bf7856b9">compressible_res_part_visc_hip</a> (void *rhs_rho, void *rhs_m_x, void *rhs_m_y, void *rhs_m_z, void *rhs_E, void *visc_rho, void *visc_m_x, void *visc_m_y, void *visc_m_z, void *visc_E, void *Binv, void *<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aeec1fbbab01c6ab2ed4fa664230071c5">h1</a>, int *n)</td></tr>
-<tr class="memitem:a9de598ff86e1d620d2aaa02c14e9af30" id="r_a9de598ff86e1d620d2aaa02c14e9af30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9de598ff86e1d620d2aaa02c14e9af30">inviscid_res_part_mx_flux_hip</a> (void *f_x, void *f_y, void *f_z, void *m_x, void *m_y, void *m_z, void *rho_field, void *p, int *n)</td></tr>
-<tr class="memitem:a074374b9c4d700ae720beb3529709ace" id="r_a074374b9c4d700ae720beb3529709ace"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a074374b9c4d700ae720beb3529709ace">inviscid_res_part_my_flux_hip</a> (void *f_x, void *f_y, void *f_z, void *m_x, void *m_y, void *m_z, void *rho_field, void *p, int *n)</td></tr>
-<tr class="memitem:acef627246859f444b272ee736553fc72" id="r_acef627246859f444b272ee736553fc72"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acef627246859f444b272ee736553fc72">inviscid_res_part_mz_flux_hip</a> (void *f_x, void *f_y, void *f_z, void *m_x, void *m_y, void *m_z, void *rho_field, void *p, int *n)</td></tr>
-<tr class="memitem:abf7b1b64f6cfca8ac01b7318cfa2bf54" id="r_abf7b1b64f6cfca8ac01b7318cfa2bf54"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf7b1b64f6cfca8ac01b7318cfa2bf54">inviscid_res_part_E_flux_hip</a> (void *f_x, void *f_y, void *f_z, void *m_x, void *m_y, void *m_z, void *rho_field, void *p, void *E, int *n)</td></tr>
-<tr class="memitem:a8662524601b9b1782876df748b591f7f" id="r_a8662524601b9b1782876df748b591f7f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8662524601b9b1782876df748b591f7f">compressible_res_part_coef_mult_hip</a> (void *rhs_rho, void *rhs_m_x, void *rhs_m_y, void *rhs_m_z, void *rhs_E, void *mult, int *n)</td></tr>
-<tr class="memitem:afe031a9ae57b516f58d7b0c897a13419" id="r_afe031a9ae57b516f58d7b0c897a13419"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe031a9ae57b516f58d7b0c897a13419">compressible_res_part_rk_sum_hip</a> (void *rho, void *m_x, void *m_y, void *m_z, void *E, void *k_rho_i, void *k_m_x_i, void *k_m_y_i, void *k_m_z_i, void *k_E_i, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *<a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *c, int *n)</td></tr>
+<tr class="memitem:a8151f24e98c96010feb35d1c215aae7f" id="r_a8151f24e98c96010feb35d1c215aae7f"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8151f24e98c96010feb35d1c215aae7f">neko_inviscid_div_pin</a> ()</td></tr>
+<tr class="memitem:a8fb1c7a56058814badb3d9a1f6700832" id="r_a8fb1c7a56058814badb3d9a1f6700832"><td class="memTemplParams" colspan="2">template&lt;const int&gt; </td></tr>
+<tr class="memitem:a8fb1c7a56058814badb3d9a1f6700832 template"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8fb1c7a56058814badb3d9a1f6700832">tune_inviscid_div</a> (void *rhs_rho, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7385977360794f4987da76a3bdae3ceb">rhs_m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af798365b04dfa9d8eb2ebec0aa277592">rhs_m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a8c4852d93b6e147a0ddca21610d285de">rhs_m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c5647a8250ec0ff214894953b159a75">rhs_E</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac2bed967841b248165f87118eaad821f">m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a61f88e0edc574be5479481e127a4566e">m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a29233c4be0db8497fa8e0efa660ddb66">m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad229efb18a21268bcd938b911331699a">E</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ed28fffee8eba9a650c36015871b6d5">p</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa87813f817d99b0bdb6ede58887150d4">drdx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aaef41aef99cf27ef23623c0f77bad0b7">dsdx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0674fc3fcf58bef6ef229cfa0c390e63">dtdx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af02a8880613e4458fb8ffdfe1c7b85fd">drdy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ae9dca07d02c59225ba326b4119f0b4a0">dsdy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a04f05e48900974635dae1bd73d82ca17">dtdy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a9e2f89da215dbe99062df096d6c1cc92">drdz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7475f63c9be53e7d3cc2505d78bba6da">dsdz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a10cf1c71e1eb0ab67333ff8ec99adc30">dtdz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7a40eaef58fd6efcfcbc6a8dbb4f62e2">dx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a923af01e76dd7675398e7a85bbf37da2">dy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a6ce1ae97500e894a3bb4d0070667b0de">dz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a47a622d5bd18875ab38c9a0c77ab2cb2">jacinv</a>, int *nel, int *lx)</td></tr>
+<tr class="memitem:a8467289556b769242df0a54a2446bd90" id="r_a8467289556b769242df0a54a2446bd90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8467289556b769242df0a54a2446bd90">compressible_res_part_visc_hip</a> (void *rhs_rho, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7385977360794f4987da76a3bdae3ceb">rhs_m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af798365b04dfa9d8eb2ebec0aa277592">rhs_m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a8c4852d93b6e147a0ddca21610d285de">rhs_m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c5647a8250ec0ff214894953b159a75">rhs_E</a>, void *visc_rho, void *visc_m_x, void *visc_m_y, void *visc_m_z, void *visc_E, void *mult, void *Binv, void *<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aeec1fbbab01c6ab2ed4fa664230071c5">h1</a>, int *n)</td></tr>
+<tr class="memitem:a0246bc9910fa5967cb0d2e369ef7e713" id="r_a0246bc9910fa5967cb0d2e369ef7e713"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0246bc9910fa5967cb0d2e369ef7e713">compressible_res_inviscid_div_hip</a> (void *rhs_rho, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7385977360794f4987da76a3bdae3ceb">rhs_m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af798365b04dfa9d8eb2ebec0aa277592">rhs_m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a8c4852d93b6e147a0ddca21610d285de">rhs_m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c5647a8250ec0ff214894953b159a75">rhs_E</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac2bed967841b248165f87118eaad821f">m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a61f88e0edc574be5479481e127a4566e">m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a29233c4be0db8497fa8e0efa660ddb66">m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad229efb18a21268bcd938b911331699a">E</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ed28fffee8eba9a650c36015871b6d5">p</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa87813f817d99b0bdb6ede58887150d4">drdx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aaef41aef99cf27ef23623c0f77bad0b7">dsdx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0674fc3fcf58bef6ef229cfa0c390e63">dtdx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af02a8880613e4458fb8ffdfe1c7b85fd">drdy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ae9dca07d02c59225ba326b4119f0b4a0">dsdy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a04f05e48900974635dae1bd73d82ca17">dtdy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a9e2f89da215dbe99062df096d6c1cc92">drdz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7475f63c9be53e7d3cc2505d78bba6da">dsdz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a10cf1c71e1eb0ab67333ff8ec99adc30">dtdz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7a40eaef58fd6efcfcbc6a8dbb4f62e2">dx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a923af01e76dd7675398e7a85bbf37da2">dy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a6ce1ae97500e894a3bb4d0070667b0de">dz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a47a622d5bd18875ab38c9a0c77ab2cb2">jacinv</a>, int *nel, int *lx)</td></tr>
+<tr class="memitem:afe031a9ae57b516f58d7b0c897a13419" id="r_afe031a9ae57b516f58d7b0c897a13419"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe031a9ae57b516f58d7b0c897a13419">compressible_res_part_rk_sum_hip</a> (void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac2bed967841b248165f87118eaad821f">m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a61f88e0edc574be5479481e127a4566e">m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a29233c4be0db8497fa8e0efa660ddb66">m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad229efb18a21268bcd938b911331699a">E</a>, void *k_rho_i, void *k_m_x_i, void *k_m_y_i, void *k_m_z_i, void *k_E_i, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *<a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *c, int *n)</td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a8662524601b9b1782876df748b591f7f" name="a8662524601b9b1782876df748b591f7f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8662524601b9b1782876df748b591f7f">&#9670;&#160;</a></span>compressible_res_part_coef_mult_hip()</h2>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a2866935c460d99727321a9f4a0c91949" name="a2866935c460d99727321a9f4a0c91949"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2866935c460d99727321a9f4a0c91949">&#9670;&#160;</a></span>CASE</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void compressible_res_part_coef_mult_hip </td>
+          <td class="memname">#define CASE</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>LX</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">case</span> LX:                                                                  \</div>
+<div class="line">      if (autotune[LX] == 0) {                                                \</div>
+<div class="line">        autotune[LX] = 1 + <a class="code hl_function" href="../../d2/d7d/compressible__res_8cu.html#a8fb1c7a56058814badb3d9a1f6700832">tune_inviscid_div&lt;LX&gt;</a>(rhs_rho, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7385977360794f4987da76a3bdae3ceb">rhs_m_x</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af798365b04dfa9d8eb2ebec0aa277592">rhs_m_y</a>,   \</div>
+<div class="line">                                                 <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a8c4852d93b6e147a0ddca21610d285de">rhs_m_z</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c5647a8250ec0ff214894953b159a75">rhs_E</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac2bed967841b248165f87118eaad821f">m_x</a>,    \</div>
+<div class="line">                                                 <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a61f88e0edc574be5479481e127a4566e">m_y</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a29233c4be0db8497fa8e0efa660ddb66">m_z</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad229efb18a21268bcd938b911331699a">E</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ed28fffee8eba9a650c36015871b6d5">p</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>,     \</div>
+<div class="line">                                                 <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa87813f817d99b0bdb6ede58887150d4">drdx</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aaef41aef99cf27ef23623c0f77bad0b7">dsdx</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0674fc3fcf58bef6ef229cfa0c390e63">dtdx</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af02a8880613e4458fb8ffdfe1c7b85fd">drdy</a>,      \</div>
+<div class="line">                                                 <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ae9dca07d02c59225ba326b4119f0b4a0">dsdy</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a04f05e48900974635dae1bd73d82ca17">dtdy</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a9e2f89da215dbe99062df096d6c1cc92">drdz</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7475f63c9be53e7d3cc2505d78bba6da">dsdz</a>,      \</div>
+<div class="line">                                                 <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a10cf1c71e1eb0ab67333ff8ec99adc30">dtdz</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7a40eaef58fd6efcfcbc6a8dbb4f62e2">dx</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a923af01e76dd7675398e7a85bbf37da2">dy</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a6ce1ae97500e894a3bb4d0070667b0de">dz</a>, <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a47a622d5bd18875ab38c9a0c77ab2cb2">jacinv</a>,    \</div>
+<div class="line">                                                 nel, lx);                    \</div>
+<div class="line">      } <span class="keywordflow">else</span> {                                                                \</div>
+<div class="line">        CASE_CAND_SEL(LX, autotune[LX] - 1);                                  \</div>
+<div class="line">      }                                                                       \</div>
+<div class="line">      <span class="keywordflow">break</span></div>
+<div class="ttc" id="acompressible__res_8cu_html_a8fb1c7a56058814badb3d9a1f6700832"><div class="ttname"><a href="../../d2/d7d/compressible__res_8cu.html#a8fb1c7a56058814badb3d9a1f6700832">tune_inviscid_div</a></div><div class="ttdeci">int tune_inviscid_div(void *rhs_rho, void *rhs_m_x, void *rhs_m_y, void *rhs_m_z, void *rhs_E, void *rho, void *m_x, void *m_y, void *m_z, void *E, void *p, void *u, void *v, void *w, void *drdx, void *dsdx, void *dtdx, void *drdy, void *dsdy, void *dtdy, void *drdz, void *dsdz, void *dtdz, void *dx, void *dy, void *dz, void *jacinv, int *nel, int *lx)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d7d/compressible__res_8cu_source.html#l00235">compressible_res.cu:235</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a04f05e48900974635dae1bd73d82ca17"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a04f05e48900974635dae1bd73d82ca17">dtdy</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ dtdy</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00312">compressible_res_kernel.h:312</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a0674fc3fcf58bef6ef229cfa0c390e63"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0674fc3fcf58bef6ef229cfa0c390e63">dtdx</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ dtdx</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00309">compressible_res_kernel.h:309</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a10cf1c71e1eb0ab67333ff8ec99adc30"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a10cf1c71e1eb0ab67333ff8ec99adc30">dtdz</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ dtdz</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00315">compressible_res_kernel.h:315</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a29233c4be0db8497fa8e0efa660ddb66"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a29233c4be0db8497fa8e0efa660ddb66">m_z</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ m_z</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00301">compressible_res_kernel.h:301</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a43799c7789aa82c19649dc9f75f8a87f"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ w</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00306">compressible_res_kernel.h:306</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a47a622d5bd18875ab38c9a0c77ab2cb2"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a47a622d5bd18875ab38c9a0c77ab2cb2">jacinv</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ jacinv</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00319">compressible_res_kernel.h:319</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a4ed28fffee8eba9a650c36015871b6d5"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ed28fffee8eba9a650c36015871b6d5">p</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ p</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00303">compressible_res_kernel.h:303</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a61f88e0edc574be5479481e127a4566e"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a61f88e0edc574be5479481e127a4566e">m_y</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ m_y</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00300">compressible_res_kernel.h:300</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a6ce1ae97500e894a3bb4d0070667b0de"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a6ce1ae97500e894a3bb4d0070667b0de">dz</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ dz</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00318">compressible_res_kernel.h:318</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a7385977360794f4987da76a3bdae3ceb"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7385977360794f4987da76a3bdae3ceb">rhs_m_x</a></div><div class="ttdeci">__global__ void T *__restrict__ rhs_m_x</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00294">compressible_res_kernel.h:294</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a7475f63c9be53e7d3cc2505d78bba6da"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7475f63c9be53e7d3cc2505d78bba6da">dsdz</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ dsdz</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00314">compressible_res_kernel.h:314</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a7a40eaef58fd6efcfcbc6a8dbb4f62e2"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7a40eaef58fd6efcfcbc6a8dbb4f62e2">dx</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ dx</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00316">compressible_res_kernel.h:316</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a7c5647a8250ec0ff214894953b159a75"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c5647a8250ec0ff214894953b159a75">rhs_E</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ rhs_E</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00297">compressible_res_kernel.h:297</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a7c8003e3422abb0b6eec11f6ebf6e6fb"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ u</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00304">compressible_res_kernel.h:304</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a8c4852d93b6e147a0ddca21610d285de"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a8c4852d93b6e147a0ddca21610d285de">rhs_m_z</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ rhs_m_z</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00296">compressible_res_kernel.h:296</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a923af01e76dd7675398e7a85bbf37da2"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a923af01e76dd7675398e7a85bbf37da2">dy</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ dy</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00317">compressible_res_kernel.h:317</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a9e2f89da215dbe99062df096d6c1cc92"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a9e2f89da215dbe99062df096d6c1cc92">drdz</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ drdz</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00313">compressible_res_kernel.h:313</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_aa87813f817d99b0bdb6ede58887150d4"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa87813f817d99b0bdb6ede58887150d4">drdx</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ drdx</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00307">compressible_res_kernel.h:307</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_aaef41aef99cf27ef23623c0f77bad0b7"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aaef41aef99cf27ef23623c0f77bad0b7">dsdx</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ dsdx</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00308">compressible_res_kernel.h:308</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_ac2bed967841b248165f87118eaad821f"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac2bed967841b248165f87118eaad821f">m_x</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ m_x</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00299">compressible_res_kernel.h:299</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_ac51c8437cdac0ab6b0bbcfff998a17b7"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ rho</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00298">compressible_res_kernel.h:298</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_ad229efb18a21268bcd938b911331699a"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad229efb18a21268bcd938b911331699a">E</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ E</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00302">compressible_res_kernel.h:302</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_ad44828fa187c7f6962d8ef80a111c535"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ v</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00305">compressible_res_kernel.h:305</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_ae9dca07d02c59225ba326b4119f0b4a0"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ae9dca07d02c59225ba326b4119f0b4a0">dsdy</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ dsdy</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00311">compressible_res_kernel.h:311</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_af02a8880613e4458fb8ffdfe1c7b85fd"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af02a8880613e4458fb8ffdfe1c7b85fd">drdy</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ T *__restrict__ T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ drdy</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00310">compressible_res_kernel.h:310</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_af798365b04dfa9d8eb2ebec0aa277592"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af798365b04dfa9d8eb2ebec0aa277592">rhs_m_y</a></div><div class="ttdeci">__global__ void T *__restrict__ T *__restrict__ rhs_m_y</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00295">compressible_res_kernel.h:295</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a689b757c7d835a6f366ce9b972f28ed1" name="a689b757c7d835a6f366ce9b972f28ed1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a689b757c7d835a6f366ce9b972f28ed1">&#9670;&#160;</a></span>CASE_CAND</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CASE_CAND</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>LX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>C</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    hipLaunchKernelGGL(HIP_KERNEL_NAME(                                       \</div>
+<div class="line">      compressible_res_inviscid_div_kernel&lt;<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>, LX,                          \</div>
+<div class="line">                                           <a class="code hl_function" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa81dd3210304fbba274e7742828340cf">inviscid_div_chunks</a>(LX, C),        \</div>
+<div class="line">                                           <a class="code hl_function" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af009690b22ec27bfb77919f53bd0a4ad">inviscid_div_stage</a>(LX, C,          \</div>
+<div class="line">                                                              <span class="keyword">sizeof</span>(<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>)),  \</div>
+<div class="line">                                           <a class="code hl_function" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0709048770301ee60c2893e334b8bd60">inviscid_div_regs</a>(LX, C),          \</div>
+<div class="line">                                           <a class="code hl_function" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a486eee501fae432a8f3ecedc158d17c9">inviscid_div_regm</a>(LX, C)&gt;),        \</div>
+<div class="line">      nblcks, dim3(<a class="code hl_function" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa81dd3210304fbba274e7742828340cf">inviscid_div_chunks</a>(LX, C)), 0, stream,                    \</div>
+<div class="line">      (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) rhs_rho, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7385977360794f4987da76a3bdae3ceb">rhs_m_x</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af798365b04dfa9d8eb2ebec0aa277592">rhs_m_y</a>,                   \</div>
+<div class="line">      (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a8c4852d93b6e147a0ddca21610d285de">rhs_m_z</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c5647a8250ec0ff214894953b159a75">rhs_E</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac2bed967841b248165f87118eaad821f">m_x</a>,           \</div>
+<div class="line">      (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a61f88e0edc574be5479481e127a4566e">m_y</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a29233c4be0db8497fa8e0efa660ddb66">m_z</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad229efb18a21268bcd938b911331699a">E</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ed28fffee8eba9a650c36015871b6d5">p</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>,         \</div>
+<div class="line">      (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa87813f817d99b0bdb6ede58887150d4">drdx</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aaef41aef99cf27ef23623c0f77bad0b7">dsdx</a>,                   \</div>
+<div class="line">      (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0674fc3fcf58bef6ef229cfa0c390e63">dtdx</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af02a8880613e4458fb8ffdfe1c7b85fd">drdy</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ae9dca07d02c59225ba326b4119f0b4a0">dsdy</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a04f05e48900974635dae1bd73d82ca17">dtdy</a>,             \</div>
+<div class="line">      (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a9e2f89da215dbe99062df096d6c1cc92">drdz</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7475f63c9be53e7d3cc2505d78bba6da">dsdz</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a10cf1c71e1eb0ab67333ff8ec99adc30">dtdz</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7a40eaef58fd6efcfcbc6a8dbb4f62e2">dx</a>,               \</div>
+<div class="line">      (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a923af01e76dd7675398e7a85bbf37da2">dy</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a6ce1ae97500e894a3bb4d0070667b0de">dz</a>, (<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *) <a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a47a622d5bd18875ab38c9a0c77ab2cb2">jacinv</a>);                             \</div>
+<div class="line">    HIP_CHECK(hipGetLastError());</div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a0709048770301ee60c2893e334b8bd60"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0709048770301ee60c2893e334b8bd60">inviscid_div_regs</a></div><div class="ttdeci">__host__ __device__ constexpr bool inviscid_div_regs(const int lx, const int c)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00186">compressible_res_kernel.h:186</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a486eee501fae432a8f3ecedc158d17c9"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a486eee501fae432a8f3ecedc158d17c9">inviscid_div_regm</a></div><div class="ttdeci">__host__ __device__ constexpr bool inviscid_div_regm(const int lx, const int c)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00192">compressible_res_kernel.h:192</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_aa81dd3210304fbba274e7742828340cf"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa81dd3210304fbba274e7742828340cf">inviscid_div_chunks</a></div><div class="ttdeci">__host__ __device__ constexpr int inviscid_div_chunks(const int lx, const int c)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00165">compressible_res_kernel.h:165</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_af009690b22ec27bfb77919f53bd0a4ad"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af009690b22ec27bfb77919f53bd0a4ad">inviscid_div_stage</a></div><div class="ttdeci">__host__ __device__ constexpr int inviscid_div_stage(const int lx, const int c, const int tsize)</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00177">compressible_res_kernel.h:177</a></div></div>
+<div class="ttc" id="adevice__config_8h_html_a11d147c64891830c9e79b3315b1b2e21"><div class="ttname"><a href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a></div><div class="ttdeci">double real</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dc8/device__config_8h_source.html#l00012">device_config.h:12</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a386e0b6d6aa4bfdb7c4d91257c3089f0" name="a386e0b6d6aa4bfdb7c4d91257c3089f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a386e0b6d6aa4bfdb7c4d91257c3089f0">&#9670;&#160;</a></span>CASE_CAND_SEL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CASE_CAND_SEL</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>LX</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>SEL</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">switch</span> (<span class="keywordtype">SEL</span>) {                                                            \</div>
+<div class="line">    <span class="keywordflow">case</span> 0:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 0); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 1:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 1); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 2:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 2); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 3:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 3); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 4:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 4); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 5:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 5); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 6:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 6); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 7:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 7); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 8:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 8); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 9:  <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 9); <span class="keywordflow">break</span>;                                         \</div>
+<div class="line">    <span class="keywordflow">case</span> 10: <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 10); <span class="keywordflow">break</span>;                                        \</div>
+<div class="line">    <span class="keywordflow">case</span> 11: <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 11); <span class="keywordflow">break</span>;                                        \</div>
+<div class="line">    <span class="keywordflow">case</span> 12: <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 12); <span class="keywordflow">break</span>;                                        \</div>
+<div class="line">    <span class="keywordflow">case</span> 13: <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 13); <span class="keywordflow">break</span>;                                        \</div>
+<div class="line">    <span class="keywordflow">case</span> 14: <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 14); <span class="keywordflow">break</span>;                                        \</div>
+<div class="line">    <span class="keywordflow">default</span>: <a class="code hl_define" href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a>(LX, 15); <span class="keywordflow">break</span>;                                        \</div>
+<div class="line">    }</div>
+<div class="ttc" id="acompressible__res_8cu_html_a689b757c7d835a6f366ce9b972f28ed1"><div class="ttname"><a href="../../d2/d7d/compressible__res_8cu.html#a689b757c7d835a6f366ce9b972f28ed1">CASE_CAND</a></div><div class="ttdeci">#define CASE_CAND(LX, C)</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a0246bc9910fa5967cb0d2e369ef7e713" name="a0246bc9910fa5967cb0d2e369ef7e713"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0246bc9910fa5967cb0d2e369ef7e713">&#9670;&#160;</a></span>compressible_res_inviscid_div_hip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void compressible_res_inviscid_div_hip </td>
           <td>(</td>
           <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rhs_rho</em></span>, </td>
         </tr>
@@ -169,27 +339,128 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>mult</em></span>, </td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>E</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>u</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>drdx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dsdx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dtdx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>drdy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dsdy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dtdy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>drdz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dsdz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dtdz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>jacinv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>nel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Fused inviscid divergence of the compressible residual: one block per element, see compressible_res_inviscid_div_kernel. The block geometry is autotuned on the first call at each order. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00123">123</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/ded/compressible__res_8hip_a8662524601b9b1782876df748b591f7f_cgraph.png" border="0" usemap="#ad8/ded/compressible__res_8hip_a8662524601b9b1782876df748b591f7f_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/ded/compressible__res_8hip_a8662524601b9b1782876df748b591f7f_cgraph" id="ad8/ded/compressible__res_8hip_a8662524601b9b1782876df748b591f7f_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,174,50"/>
-<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a04fe4459fc633f61ff4681fda3d8f8dc" title=" " alt="" coords="222,5,390,50"/>
-<area shape="poly" title=" " alt="" coords="174,25,209,27,203,28,174,30"/>
-</map>
-</div>
+<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00102">102</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
 
 </div>
 </div>
@@ -267,7 +538,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00137">137</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00203">203</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -281,8 +552,8 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<a id="a3d47df060ec1d6962b5da5f6bf7856b9" name="a3d47df060ec1d6962b5da5f6bf7856b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3d47df060ec1d6962b5da5f6bf7856b9">&#9670;&#160;</a></span>compressible_res_part_visc_hip()</h2>
+<a id="a8467289556b769242df0a54a2446bd90" name="a8467289556b769242df0a54a2446bd90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8467289556b769242df0a54a2446bd90">&#9670;&#160;</a></span>compressible_res_part_visc_hip()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -340,6 +611,11 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>mult</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>Binv</em></span>, </td>
         </tr>
         <tr>
@@ -355,40 +631,94 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00043">43</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00078">78</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d8/ded/compressible__res_8hip_a3d47df060ec1d6962b5da5f6bf7856b9_cgraph.png" border="0" usemap="#ad8/ded/compressible__res_8hip_a3d47df060ec1d6962b5da5f6bf7856b9_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/ded/compressible__res_8hip_a3d47df060ec1d6962b5da5f6bf7856b9_cgraph" id="ad8/ded/compressible__res_8hip_a3d47df060ec1d6962b5da5f6bf7856b9_cgraph">
+<div class="center"><img src="../../d8/ded/compressible__res_8hip_a8467289556b769242df0a54a2446bd90_cgraph.png" border="0" usemap="#ad8/ded/compressible__res_8hip_a8467289556b769242df0a54a2446bd90_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/ded/compressible__res_8hip_a8467289556b769242df0a54a2446bd90_cgraph" id="ad8/ded/compressible__res_8hip_a8467289556b769242df0a54a2446bd90_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,174,50"/>
-<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a34fac66af9075182dc203cef5eb3a852" title=" " alt="" coords="222,5,390,50"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4291a7c3066fafc8aeaa4604e62ec572" title=" " alt="" coords="222,5,390,50"/>
 <area shape="poly" title=" " alt="" coords="174,25,209,27,203,28,174,30"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="abf7b1b64f6cfca8ac01b7318cfa2bf54" name="abf7b1b64f6cfca8ac01b7318cfa2bf54"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abf7b1b64f6cfca8ac01b7318cfa2bf54">&#9670;&#160;</a></span>inviscid_res_part_E_flux_hip()</h2>
+<a id="a8151f24e98c96010feb35d1c215aae7f" name="a8151f24e98c96010feb35d1c215aae7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8151f24e98c96010feb35d1c215aae7f">&#9670;&#160;</a></span>neko_inviscid_div_pin()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void inviscid_res_part_E_flux_hip </td>
+          <td class="memname">int neko_inviscid_div_pin </td>
           <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_x</em></span>, </td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00051">51</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/ded/compressible__res_8hip_a8151f24e98c96010feb35d1c215aae7f_icgraph.png" border="0" usemap="#ad8/ded/compressible__res_8hip_a8151f24e98c96010feb35d1c215aae7f_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/ded/compressible__res_8hip_a8151f24e98c96010feb35d1c215aae7f_icgraph" id="ad8/ded/compressible__res_8hip_a8151f24e98c96010feb35d1c215aae7f_icgraph">
+<area shape="rect" title=" " alt="" coords="188,5,351,33"/>
+<area shape="rect" href="../../d8/ded/compressible__res_8hip.html#a8fb1c7a56058814badb3d9a1f6700832" title=" " alt="" coords="5,5,140,33"/>
+<area shape="poly" title=" " alt="" coords="169,19,140,22,140,17,175,19"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a8fb1c7a56058814badb3d9a1f6700832" name="a8fb1c7a56058814badb3d9a1f6700832"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fb1c7a56058814badb3d9a1f6700832">&#9670;&#160;</a></span>tune_inviscid_div()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;const int&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int tune_inviscid_div </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rhs_rho</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_y</em></span>, </td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rhs_m_x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_z</em></span>, </td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rhs_m_y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rhs_m_z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rhs_E</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -404,16 +734,6 @@ Here is the call graph for this function:</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -423,224 +743,163 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00107">107</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/ded/compressible__res_8hip_abf7b1b64f6cfca8ac01b7318cfa2bf54_cgraph.png" border="0" usemap="#ad8/ded/compressible__res_8hip_abf7b1b64f6cfca8ac01b7318cfa2bf54_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/ded/compressible__res_8hip_abf7b1b64f6cfca8ac01b7318cfa2bf54_cgraph" id="ad8/ded/compressible__res_8hip_abf7b1b64f6cfca8ac01b7318cfa2bf54_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,152,50"/>
-<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ab621f41ea412295a0004bf2c9c16f699" title=" " alt="" coords="200,5,346,50"/>
-<area shape="poly" title=" " alt="" coords="152,25,187,27,182,28,152,30"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a9de598ff86e1d620d2aaa02c14e9af30" name="a9de598ff86e1d620d2aaa02c14e9af30"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9de598ff86e1d620d2aaa02c14e9af30">&#9670;&#160;</a></span>inviscid_res_part_mx_flux_hip()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void inviscid_res_part_mx_flux_hip </td>
-          <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>u</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>drdx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dsdx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dtdx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>drdy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dsdy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dtdy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>drdz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dsdz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dtdz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>jacinv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>nel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00062">62</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00237">237</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d8/ded/compressible__res_8hip_a9de598ff86e1d620d2aaa02c14e9af30_cgraph.png" border="0" usemap="#ad8/ded/compressible__res_8hip_a9de598ff86e1d620d2aaa02c14e9af30_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/ded/compressible__res_8hip_a9de598ff86e1d620d2aaa02c14e9af30_cgraph" id="ad8/ded/compressible__res_8hip_a9de598ff86e1d620d2aaa02c14e9af30_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,165,50"/>
-<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac1350387e64546936bf2b9e46b3de1b9" title=" " alt="" coords="213,5,372,50"/>
-<area shape="poly" title=" " alt="" coords="165,25,200,27,195,28,165,30"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a074374b9c4d700ae720beb3529709ace" name="a074374b9c4d700ae720beb3529709ace"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a074374b9c4d700ae720beb3529709ace">&#9670;&#160;</a></span>inviscid_res_part_my_flux_hip()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void inviscid_res_part_my_flux_hip </td>
-          <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00077">77</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/ded/compressible__res_8hip_a074374b9c4d700ae720beb3529709ace_cgraph.png" border="0" usemap="#ad8/ded/compressible__res_8hip_a074374b9c4d700ae720beb3529709ace_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/ded/compressible__res_8hip_a074374b9c4d700ae720beb3529709ace_cgraph" id="ad8/ded/compressible__res_8hip_a074374b9c4d700ae720beb3529709ace_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,165,50"/>
-<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0e1ed1bfd0c42236e2432b9c31250ecb" title=" " alt="" coords="213,5,372,50"/>
-<area shape="poly" title=" " alt="" coords="165,25,200,27,195,28,165,30"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="acef627246859f444b272ee736553fc72" name="acef627246859f444b272ee736553fc72"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acef627246859f444b272ee736553fc72">&#9670;&#160;</a></span>inviscid_res_part_mz_flux_hip()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void inviscid_res_part_mz_flux_hip </td>
-          <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/ded/compressible__res_8hip_source.html#l00092">92</a> of file <a class="el" href="../../d8/ded/compressible__res_8hip_source.html">compressible_res.hip</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/ded/compressible__res_8hip_acef627246859f444b272ee736553fc72_cgraph.png" border="0" usemap="#ad8/ded/compressible__res_8hip_acef627246859f444b272ee736553fc72_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/ded/compressible__res_8hip_acef627246859f444b272ee736553fc72_cgraph" id="ad8/ded/compressible__res_8hip_acef627246859f444b272ee736553fc72_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,164,50"/>
-<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ef36c6dcc52ea7dc28615eade31134e" title=" " alt="" coords="212,5,370,50"/>
-<area shape="poly" title=" " alt="" coords="164,25,199,27,193,28,164,30"/>
+<div class="center"><img src="../../d8/ded/compressible__res_8hip_a8fb1c7a56058814badb3d9a1f6700832_cgraph.png" border="0" usemap="#ad8/ded/compressible__res_8hip_a8fb1c7a56058814badb3d9a1f6700832_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/ded/compressible__res_8hip_a8fb1c7a56058814badb3d9a1f6700832_cgraph" id="ad8/ded/compressible__res_8hip_a8fb1c7a56058814badb3d9a1f6700832_cgraph">
+<area shape="rect" title=" " alt="" coords="5,349,140,376"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a79478fdecfe15f6f94b79b32753b62bc" title=" " alt="" coords="189,62,362,90"/>
+<area shape="poly" title=" " alt="" coords="73,348,83,301,103,234,136,163,159,130,186,101,195,96,192,100,189,104,163,133,141,165,108,236,88,302,78,349"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a025fe0596979255634c8f08601f4bb68" title=" " alt="" coords="192,114,359,142"/>
+<area shape="poly" title=" " alt="" coords="75,348,87,309,109,257,142,201,162,175,186,152,196,147,193,151,189,157,166,179,146,204,114,259,92,311,80,349"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html#aa969e9a4786509252ce57451b36f9580" title=" " alt="" coords="212,166,338,194"/>
+<area shape="poly" title=" " alt="" coords="78,347,117,279,148,239,186,204,200,198,196,202,189,209,152,242,121,282,83,349"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html#a347ebadee5cc010bd2a7205296e939a1" title=" " alt="" coords="222,218,329,246"/>
+<area shape="poly" title=" " alt="" coords="83,347,126,302,155,278,186,256,209,247,205,251,189,261,158,282,130,306,88,350"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html#ab1629da16eb42a5e01533232e6eff57e" title=" " alt="" coords="228,270,323,298"/>
+<area shape="poly" title=" " alt="" coords="101,346,187,308,215,300,211,303,189,313,104,350"/>
+<area shape="rect" href="../../d8/ded/compressible__res_8hip.html#a8151f24e98c96010feb35d1c215aae7f" title=" " alt="" coords="194,322,357,350"/>
+<area shape="poly" title=" " alt="" coords="139,351,180,347,176,350,141,356"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a91c802ec42f574bef27177a2b43c87a9" title=" " alt="" coords="213,374,338,402"/>
+<area shape="poly" title=" " alt="" coords="139,368,200,377,196,380,141,373"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ae4ffad17f61e03b4323533985aca9439" title=" " alt="" coords="206,426,345,454"/>
+<area shape="poly" title=" " alt="" coords="103,374,189,411,212,420,207,422,187,416,104,379"/>
+<area shape="rect" href="../../d7/df2/hip_2elem__block__tune_8h.html#a7fd579448a17f7f9bcede136f0675ba4" title=" " alt="" coords="188,478,363,506"/>
+<area shape="poly" title=" " alt="" coords="86,374,130,418,158,442,189,463,204,471,198,472,186,467,155,446,126,422,86,380"/>
+<area shape="rect" href="../../d7/df2/hip_2elem__block__tune_8h.html#a5d27ed74b1c7d3bf0b54c0b778e67ad4" title=" " alt="" coords="412,530,568,558"/>
+<area shape="poly" title=" " alt="" coords="79,374,96,406,119,445,150,484,189,515,239,536,293,548,347,552,400,554,394,555,347,558,292,553,237,541,186,519,146,488,115,448,91,409,79,379"/>
+<area shape="rect" href="../../d7/df2/hip_2elem__block__tune_8h.html#a5be7dd33767b22ddd9558c1a6dd8b29c" title=" " alt="" coords="194,579,357,607"/>
+<area shape="poly" title=" " alt="" coords="78,374,94,412,116,461,148,514,168,538,189,559,206,572,201,572,186,563,164,541,144,517,112,464,89,414,78,379"/>
+<area shape="rect" href="../../d7/df2/hip_2elem__block__tune_8h.html#a37426ad23d433132b6d12bb40a8a40da" title=" " alt="" coords="197,631,354,659"/>
+<area shape="poly" title=" " alt="" coords="76,374,88,422,108,487,141,557,163,589,189,617,196,624,191,623,186,620,159,592,136,559,103,489,83,423,76,379"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa81dd3210304fbba274e7742828340cf" title=" " alt="" coords="617,127,769,155"/>
+<area shape="poly" title=" " alt="" coords="300,59,352,34,421,11,459,5,498,3,535,9,571,23,590,40,598,60,605,80,619,101,644,120,639,120,615,104,600,83,593,62,585,43,568,27,534,14,497,9,460,10,423,17,354,39,303,63"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a486eee501fae432a8f3ecedc158d17c9" title=" " alt="" coords="420,89,560,116"/>
+<area shape="poly" title=" " alt="" coords="361,84,408,91,403,93,363,89"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0709048770301ee60c2893e334b8bd60" title=" " alt="" coords="424,37,557,64"/>
+<area shape="poly" title=" " alt="" coords="361,63,410,59,406,62,364,68"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af009690b22ec27bfb77919f53bd0a4ad" title=" " alt="" coords="420,141,561,168"/>
+<area shape="poly" title=" " alt="" coords="328,88,364,100,412,125,431,134,426,136,410,130,362,105,330,93"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a30d560158b70b9a28404b0bdb5ba0627" title=" " alt="" coords="817,101,976,128"/>
+<area shape="poly" title=" " alt="" coords="768,129,804,126,799,128,770,134"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a6787977c7c85682eaa48283da9bed9bb" title=" " alt="" coords="1255,101,1430,128"/>
+<area shape="poly" title=" " alt="" coords="769,143,968,147,1087,145,1207,137,1265,131,1260,133,1208,142,1088,150,968,152,770,148"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4994b727fbae8a8a838fe394b5a79e13" title=" " alt="" coords="1024,101,1207,128"/>
+<area shape="poly" title=" " alt="" coords="976,112,1011,114,1006,115,977,117"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a025e3cb6e457aaa68ba149db76276196" title=" " alt="" coords="1043,49,1188,76"/>
+<area shape="poly" title=" " alt="" coords="957,98,1042,80,1037,82,959,103"/>
+<area shape="poly" title=" " alt="" coords="1179,74,1266,96,1261,97,1180,80"/>
+<area shape="rect" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af09fad40f03eedfae3ba629672607f73" title=" " alt="" coords="630,63,756,91"/>
+<area shape="poly" title=" " alt="" coords="559,91,618,86,613,88,561,96"/>
+<area shape="poly" title=" " alt="" coords="756,86,805,97,800,98,757,91"/>
+<area shape="poly" title=" " alt="" coords="756,72,1030,64,1025,67,757,78"/>
+<area shape="poly" title=" " alt="" coords="556,57,617,66,612,68,558,62"/>
+<area shape="poly" title=" " alt="" coords="328,140,364,152,388,166,412,177,455,186,490,188,569,177,644,160,639,162,570,182,490,193,454,191,410,182,385,171,362,157,330,145"/>
+<area shape="poly" title=" " alt="" coords="358,116,408,111,403,114,361,120"/>
+<area shape="poly" title=" " alt="" coords="327,111,362,99,410,75,431,68,427,72,412,80,364,104,330,116"/>
+<area shape="poly" title=" " alt="" coords="358,136,406,143,402,145,360,141"/>
+<area shape="rect" href="../../d7/df2/hip_2elem__block__tune_8h.html#a6b63134651726348f883c1dff835f06f" title=" " alt="" coords="411,426,569,454"/>
+<area shape="poly" title=" " alt="" coords="335,475,417,457,412,459,337,480"/>
+<area shape="poly" title=" " alt="" coords="336,504,417,525,412,526,336,509"/>
+<area shape="rect" href="../../d7/df2/hip_2elem__block__tune_8h.html#a39a700f749f1ed5e69b4cb619a038a84" title=" " alt="" coords="412,478,568,506"/>
+<area shape="poly" title=" " alt="" coords="363,489,399,491,394,492,364,494"/>
 </map>
 </div>
 

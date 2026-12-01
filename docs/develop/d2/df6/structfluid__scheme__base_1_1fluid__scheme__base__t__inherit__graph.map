@@ -1,13 +1,15 @@
 <map id="fluid_scheme_base::fluid_scheme_base_t" name="fluid_scheme_base::fluid_scheme_base_t">
-<area shape="rect" id="Node000001" title="Base type of all fluid formulations." alt="" coords="5,40,163,85"/>
-<area shape="rect" id="Node000002" href="$d1/dc1/structfluid__scheme__compressible_1_1fluid__scheme__compressible__t.html" title="Base type of compressible fluid formulations." alt="" coords="217,5,438,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,46,219,42,214,45,179,52"/>
-<area shape="rect" id="Node000004" href="$d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html" title="Base type of all fluid formulations." alt="" coords="211,75,444,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="178,73,213,80,208,81,178,78"/>
+<area shape="rect" id="Node000001" title="Base type of all fluid formulations." alt="" coords="5,71,163,115"/>
+<area shape="rect" id="Node000002" href="$d1/dc1/structfluid__scheme__compressible_1_1fluid__scheme__compressible__t.html" title="Base type of compressible fluid formulations." alt="" coords="217,21,438,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,72,219,65,214,68,179,77"/>
+<area shape="rect" id="Node000004" href="$d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html" title="Base type of all fluid formulations." alt="" coords="211,105,444,150"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="178,104,213,110,208,112,178,109"/>
 <area shape="rect" id="Node000003" href="$d1/db3/structfluid__scheme__compressible__ns_1_1fluid__scheme__compressible__ns__t.html" title=" " alt="" coords="492,5,757,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="453,25,494,27,489,28,454,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="453,34,494,34,489,35,454,39"/>
 <area shape="rect" id="Node000005" href="$dc/d90/structfluid__plan1_1_1fluid__plan1__t.html" title=" " alt="" coords="560,75,689,119"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="459,94,563,97,557,97,460,100"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="459,111,562,103,557,104,460,117"/>
 <area shape="rect" id="Node000006" href="$da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html" title=" " alt="" coords="537,143,712,171"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="450,120,493,129,550,143,544,142,491,134,450,126"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="459,138,539,148,534,149,459,143"/>
+<area shape="rect" id="Node000007" href="$df/d79/structfluid__scheme__template_1_1fluid__scheme__template__t.html" title=" " alt="" coords="528,195,721,239"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="409,153,493,180,536,194,531,194,491,185,408,158"/>
 </map>

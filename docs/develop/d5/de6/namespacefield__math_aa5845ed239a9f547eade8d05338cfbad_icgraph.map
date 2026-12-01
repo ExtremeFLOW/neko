@@ -1,23 +1,21 @@
 <map id="field_math::field_copy" name="field_math::field_copy">
-<area shape="rect" id="Node000001" title="Copy a vector ." alt="" coords="283,406,447,434"/>
+<area shape="rect" id="Node000001" title="Copy a vector ." alt="" coords="283,364,447,391"/>
 <area shape="rect" id="Node000002" href="$d7/d6b/namespaceartificial__viscosity.html#abcdc3fc1dfdc1f024dea3225b961efa5" title="Update the effective viscosity with artificial and physical viscosity." alt="" coords="46,5,194,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="358,390,347,328,326,245,309,201,289,157,263,117,233,81,214,66,195,55,193,51,217,62,237,77,268,114,293,155,314,199,331,243,353,327,363,391"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="356,348,343,293,320,221,284,146,260,112,233,81,214,67,195,56,193,51,217,62,236,77,265,108,289,144,325,219,349,292,361,349"/>
 <area shape="rect" id="Node000003" href="$d0/d7b/namespacebrinkman__source__term.html#a642671680ad9713699170537d417d410" title="The common constructor using a JSON object." alt="" coords="30,91,210,152"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="354,391,339,343,314,283,279,220,258,192,233,166,211,150,209,145,236,162,262,188,284,218,319,281,344,342,359,391"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="351,349,334,310,308,260,275,210,233,166,211,151,209,145,236,162,279,207,313,258,339,307,356,350"/>
 <area shape="rect" id="Node000004" href="$dd/d61/namespaceentropy__viscosity.html#a7c66cb381c6418f63ea5d9b8e9191df7" title="Compute and limit the entropy viscosity coefficient." alt="" coords="20,176,220,238"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="347,393,302,324,270,285,233,252,218,241,216,236,236,247,274,281,306,320,352,393"/>
-<area shape="rect" id="Node000005" href="$dd/d61/namespaceentropy__viscosity.html#a61bd45b0d923d7c027704cad17a6cbef" title="Cross&#45;element smoothing via gather&#45;scatter averaging. Averages viscosity values at shared nodes betwe..." alt="" coords="24,261,216,323"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="330,397,286,368,233,337,211,326,210,321,236,332,289,363,335,396"/>
-<area shape="rect" id="Node000006" href="$d7/dff/namespacefluid__scheme__incompressible.html#a052a68c343e9896c679cece6f6d400f5" title="Sets rho and mu." alt="" coords="13,347,227,408"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="265,405,228,399,226,394,270,402"/>
-<area shape="rect" id="Node000007" href="$d7/dff/namespacefluid__scheme__incompressible.html#a10bd65597fdbf95e50f22222c9699bfd" title="Call user material properties routine and update the values of mu if necessary." alt="" coords="5,432,235,494"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="265,439,237,445,234,441,270,436"/>
-<area shape="rect" id="Node000008" href="$d8/da5/namespacepde__filter.html#aed804b27a5deacc75f58d30f5b2bd65d" title="Apply the filter." alt="" coords="44,518,196,562"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="332,445,290,477,236,508,198,523,195,518,234,503,287,473,336,442"/>
-<area shape="rect" id="Node000009" href="$da/de3/namespacescalar__scheme.html#ab72269e4be11d711d345d540ff333415" title="Set lamdba and cp." alt="" coords="36,587,204,648"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="349,445,303,512,272,547,236,577,206,594,203,590,233,573,268,543,299,509,346,449"/>
-<area shape="rect" id="Node000010" href="$db/d94/namespacesource__term__handler.html#ac5a8a3a923ddcf827c238f3be8642749" title="Add source terms to the right&#45;hand side fields." alt="" coords="37,672,203,734"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="357,446,342,495,317,552,282,611,261,638,236,662,205,682,202,678,233,658,257,634,278,608,312,550,337,493,354,451"/>
-<area shape="rect" id="Node000011" href="$d2/dd5/namespacespatial__average__output.html#a7c9a16eeecdcc358205d80567a127f64" title="Sample the current fields, spatially average, and write." alt="" coords="29,757,211,819"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="361,447,351,511,329,590,312,632,292,674,266,713,236,747,213,765,210,760,233,744,262,710,287,671,307,630,324,588,346,510,359,452"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="340,352,295,302,265,275,233,252,215,241,214,236,236,247,269,271,298,299,346,351"/>
+<area shape="rect" id="Node000005" href="$d7/dff/namespacefluid__scheme__incompressible.html#a052a68c343e9896c679cece6f6d400f5" title="Sets rho and mu." alt="" coords="13,261,227,323"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="306,359,211,326,210,321,310,357"/>
+<area shape="rect" id="Node000006" href="$d7/dff/namespacefluid__scheme__incompressible.html#a10bd65597fdbf95e50f22222c9699bfd" title="Call user material properties routine and update the values of mu if necessary." alt="" coords="5,347,235,408"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="265,379,236,380,234,375,269,376"/>
+<area shape="rect" id="Node000007" href="$d8/da5/namespacepde__filter.html#aed804b27a5deacc75f58d30f5b2bd65d" title="Apply the filter." alt="" coords="44,432,196,477"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="304,398,235,423,197,435,194,430,234,418,309,395"/>
+<area shape="rect" id="Node000008" href="$da/de3/namespacescalar__scheme.html#ab72269e4be11d711d345d540ff333415" title="Set lamdba and cp." alt="" coords="36,501,204,563"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="338,405,295,448,236,492,206,507,203,503,233,487,292,444,342,401"/>
+<area shape="rect" id="Node000009" href="$db/d94/namespacesource__term__handler.html#ac5a8a3a923ddcf827c238f3be8642749" title="Add source terms to the right&#45;hand side fields." alt="" coords="37,587,203,648"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="354,403,337,444,311,490,277,536,236,577,205,596,202,592,233,573,273,533,306,487,332,442,351,407"/>
+<area shape="rect" id="Node000010" href="$d2/dd5/namespacespatial__average__output.html#a7c9a16eeecdcc358205d80567a127f64" title="Sample the current fields, spatially average, and write." alt="" coords="29,672,211,734"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="360,404,347,461,323,529,287,600,264,633,236,662,213,679,210,674,233,658,259,629,282,597,318,527,342,459,356,409"/>
 </map>

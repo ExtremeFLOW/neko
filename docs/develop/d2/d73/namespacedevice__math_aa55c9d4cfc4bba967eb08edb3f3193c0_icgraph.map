@@ -1,7 +1,9 @@
 <map id="device_math::device_absval" name="device_math::device_absval">
-<area shape="rect" id="Node000001" title=" " alt="" coords="254,52,410,97"/>
-<area shape="rect" id="Node000002" href="$dd/d61/namespaceentropy__viscosity.html#a7c66cb381c6418f63ea5d9b8e9191df7" title="Compute and limit the entropy viscosity coefficient." alt="" coords="5,5,206,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,59,206,56,206,51,241,59"/>
-<area shape="rect" id="Node000003" href="$d3/d0d/namespacevector__math.html#a690f5adb95a72c23f1badaa0ea9a461b" title="Compute the pointwise absolute value of a vector ." alt="" coords="29,91,182,136"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,91,183,103,182,98,241,90"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="254,99,410,144"/>
+<area shape="rect" id="Node000002" href="$dd/d61/namespaceentropy__viscosity.html#a829906b2ecb74b192bc9e759fdfe420d" title="Compute the BDF entropy residual." alt="" coords="5,5,206,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="254,94,189,70,189,65,259,93"/>
+<area shape="rect" id="Node000003" href="$dd/d61/namespaceentropy__viscosity.html#a7c66cb381c6418f63ea5d9b8e9191df7" title="Compute and limit the entropy viscosity coefficient." alt="" coords="5,91,206,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,122,207,124,206,119,241,121"/>
+<area shape="rect" id="Node000004" href="$d3/d0d/namespacevector__math.html#a690f5adb95a72c23f1badaa0ea9a461b" title="Compute the pointwise absolute value of a vector ." alt="" coords="29,176,182,221"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="252,149,174,178,172,173,247,150"/>
 </map>

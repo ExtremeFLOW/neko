@@ -1,9 +1,21 @@
 <map id="/home/runner/work/neko/neko/src/fluid/bcknd/device/cuda/compressible_res.cu" name="/home/runner/work/neko/neko/src/fluid/bcknd/device/cuda/compressible_res.cu">
-<area shape="rect" id="Node000001" title=" " alt="" coords="155,5,396,67"/>
-<area shape="rect" id="Node000002" href="$d8/dc8/device__config_8h.html" title=" " alt="" coords="5,115,175,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,67,132,110,130,105,211,68"/>
-<area shape="rect" id="Node000003" href="$d5/d08/cuda_2check_8h.html" title=" " alt="" coords="199,115,352,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="277,66,278,101,273,98,273,69"/>
-<area shape="rect" id="Node000004" href="$d5/d8b/cuda_2compressible__res__kernel_8h.html" title=" " alt="" coords="376,115,570,143"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="342,65,433,108,428,108,340,70"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="520,5,760,67"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="138,208,203,235"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="517,43,458,53,392,67,326,88,264,117,229,150,191,197,188,193,225,147,261,113,324,83,390,62,457,48,522,42"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="893,208,962,235"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="746,65,795,86,840,113,882,152,914,196,909,194,878,156,837,117,792,91,745,70"/>
+<area shape="rect" id="Node000004" href="$d8/dc8/device__config_8h.html" title=" " alt="" coords="275,124,444,151"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="557,67,412,120,411,115,552,68"/>
+<area shape="rect" id="Node000005" href="$d5/d08/cuda_2check_8h.html" title=" " alt="" coords="468,124,622,151"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="613,66,569,115,567,110,609,69"/>
+<area shape="rect" id="Node000006" href="$d9/d87/cuda_2elem__block_8h.html" title=" " alt="" coords="646,115,826,160"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="670,65,707,105,702,103,668,70"/>
+<area shape="rect" id="Node000007" href="$db/d36/cuda_2elem__block__tune_8h.html" title=" " alt="" coords="902,115,1082,160"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="748,65,902,110,897,110,747,70"/>
+<area shape="rect" id="Node000008" href="$d5/d8b/cuda_2compressible__res__kernel_8h.html" title=" " alt="" coords="5,124,200,151"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="519,62,190,123,188,118,519,57"/>
+<area shape="rect" id="Node000009" href="$d4/d8d/neko__log_8h.html" title=" " alt="" coords="1106,124,1259,151"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="760,53,920,80,1095,112,1118,120,1113,119,1094,118,919,85,760,59"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="977,159,949,197,946,193,973,161"/>
+<area shape="poly" id="edge9_Node000008_Node000002" title=" " alt="" coords="115,149,153,196,147,196,112,154"/>
 </map>

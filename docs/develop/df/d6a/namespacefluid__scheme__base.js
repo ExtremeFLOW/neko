@@ -13,5 +13,9 @@ var namespacefluid__scheme__base =
     [ "validate_intrf", "d8/d38/interfacefluid__scheme__base_1_1validate__intrf.html", "d8/d38/interfacefluid__scheme__base_1_1validate__intrf" ],
     [ "update_material_properties", "db/dfd/interfacefluid__scheme__base_1_1update__material__properties.html", "db/dfd/interfacefluid__scheme__base_1_1update__material__properties" ],
     [ "fluid_scheme_base_compute_cfl_intrf", "de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf.html", "de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf" ],
-    [ "fluid_scheme_base_set_initial_condition", "df/d6a/namespacefluid__scheme__base.html#adb7d37a62e4846e987c847379acf4875", null ]
+    [ "fluid_scheme_allocate", "d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html", "d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate" ],
+    [ "fluid_scheme_allocator_entry", "d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html", "d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry" ],
+    [ "fluid_scheme_base_set_initial_condition", "df/d6a/namespacefluid__scheme__base.html#adb7d37a62e4846e987c847379acf4875", null ],
+    [ "fluid_scheme_registry", "df/d6a/namespacefluid__scheme__base.html#a9eecc0cdb6ec9018a689cca716d14882", null ],
+    [ "fluid_scheme_registry_size", "df/d6a/namespacefluid__scheme__base.html#af5b787c38450ca633e8264c49c759ebe", null ]
 ];

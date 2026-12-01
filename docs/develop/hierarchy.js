@@ -176,7 +176,7 @@ var hierarchy =
     [ "opencl_intf::clwaitforevents", "db/d99/interfaceopencl__intf_1_1clwaitforevents.html", null ],
     [ "coefs::coef_t", "d0/dea/structcoefs_1_1coef__t.html", null ],
     [ "pfunit_comm_utils::comm_init_test", "dc/d36/interfacepfunit__comm__utils_1_1comm__init__test.html", null ],
-    [ "compressible_res_device::compressible_res_part_coef_mult_hip", "d4/d59/interfacecompressible__res__device_1_1compressible__res__part__coef__mult__hip.html", null ],
+    [ "compressible_res_device::compressible_res_inviscid_div_hip", "d0/d41/interfacecompressible__res__device_1_1compressible__res__inviscid__div__hip.html", null ],
     [ "compressible_res_device::compressible_res_part_rk_sum_hip", "d6/d0d/interfacecompressible__res__device_1_1compressible__res__part__rk__sum__hip.html", null ],
     [ "compressible_res_device::compressible_res_part_visc_hip", "dc/dfa/interfacecompressible__res__device_1_1compressible__res__part__visc__hip.html", null ],
     [ "compressible_residual::compressible_rhs", "de/d93/interfacecompressible__residual_1_1compressible__rhs.html", null ],
@@ -402,6 +402,8 @@ var hierarchy =
     [ "fluid_scheme_base::fluid_base_init_common_intrf", "d8/d51/interfacefluid__scheme__base_1_1fluid__base__init__common__intrf.html", null ],
     [ "fluid_pnpn::fluid_pnpn_bc_allocate", "df/d5d/interfacefluid__pnpn_1_1fluid__pnpn__bc__allocate.html", null ],
     [ "fluid_pnpn::fluid_pnpn_bc_allocator_entry", "d0/d45/structfluid__pnpn_1_1fluid__pnpn__bc__allocator__entry.html", null ],
+    [ "fluid_scheme_base::fluid_scheme_allocate", "d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html", null ],
+    [ "fluid_scheme_base::fluid_scheme_allocator_entry", "d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html", null ],
     [ "fluid_scheme_base::fluid_scheme_base_compute_cfl_intrf", "de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf.html", null ],
     [ "fluid_scheme_base::fluid_scheme_base_free_intrf", "df/d23/interfacefluid__scheme__base_1_1fluid__scheme__base__free__intrf.html", null ],
     [ "fluid_scheme_base::fluid_scheme_base_init_intrf", "de/df3/interfacefluid__scheme__base_1_1fluid__scheme__base__init__intrf.html", null ],
@@ -414,7 +416,8 @@ var hierarchy =
       ] ],
       [ "fluid_scheme_incompressible::fluid_scheme_incompressible_t", "d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html", [
         [ "fluid_plan1::fluid_plan1_t", "dc/d90/structfluid__plan1_1_1fluid__plan1__t.html", null ],
-        [ "fluid_pnpn::fluid_pnpn_t", "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html", null ]
+        [ "fluid_pnpn::fluid_pnpn_t", "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html", null ],
+        [ "fluid_scheme_template::fluid_scheme_template_t", "df/d79/structfluid__scheme__template_1_1fluid__scheme__template__t.html", null ]
       ] ]
     ] ],
     [ "fluid_scheme_base::fluid_scheme_setup_bcs_intrf", "d7/d18/interfacefluid__scheme__base_1_1fluid__scheme__setup__bcs__intrf.html", null ],
@@ -555,7 +558,6 @@ var hierarchy =
     [ "entropy_viscosity_device::hip_entropy_visc_clamp_to_low_order", "d3/dee/interfaceentropy__viscosity__device_1_1hip__entropy__visc__clamp__to__low__order.html", null ],
     [ "entropy_viscosity_device::hip_entropy_visc_compute_residual", "d0/d5d/interfaceentropy__viscosity__device_1_1hip__entropy__visc__compute__residual.html", null ],
     [ "entropy_viscosity_device::hip_entropy_visc_compute_viscosity", "da/d1b/interfaceentropy__viscosity__device_1_1hip__entropy__visc__compute__viscosity.html", null ],
-    [ "entropy_viscosity_device::hip_entropy_visc_smooth_divide", "dd/d60/interfaceentropy__viscosity__device_1_1hip__entropy__visc__smooth__divide.html", null ],
     [ "hip_math::hip_face_masked_gather_copy", "d6/d57/interfacehip__math_1_1hip__face__masked__gather__copy.html", null ],
     [ "device_facet_normal::hip_facet_normal_apply_surfvec", "d3/da7/interfacedevice__facet__normal_1_1hip__facet__normal__apply__surfvec.html", null ],
     [ "fdm_device::hip_fdm_do_fast", "dd/d18/interfacefdm__device_1_1hip__fdm__do__fast.html", null ],
@@ -718,10 +720,6 @@ var hierarchy =
     [ "interpolation::interpolator_t", "db/d74/structinterpolation_1_1interpolator__t.html", null ],
     [ "intersection_detector::intersect_detector_t", "d8/d91/structintersection__detector_1_1intersect__detector__t.html", null ],
     [ "aabb::intersection", "d4/d5b/interfaceaabb_1_1intersection.html", null ],
-    [ "compressible_res_device::inviscid_res_part_e_flux_hip", "dd/d88/interfacecompressible__res__device_1_1inviscid__res__part__e__flux__hip.html", null ],
-    [ "compressible_res_device::inviscid_res_part_mx_flux_hip", "d0/d80/interfacecompressible__res__device_1_1inviscid__res__part__mx__flux__hip.html", null ],
-    [ "compressible_res_device::inviscid_res_part_my_flux_hip", "de/d75/interfacecompressible__res__device_1_1inviscid__res__part__my__flux__hip.html", null ],
-    [ "compressible_res_device::inviscid_res_part_mz_flux_hip", "d3/d10/interfacecompressible__res__device_1_1inviscid__res__part__mz__flux__hip.html", null ],
     [ "jobctrl::jobctrl_set_time_limit", "da/d39/interfacejobctrl_1_1jobctrl__set__time__limit.html", null ],
     [ "json_utils::json_extract_item", "d9/d2b/interfacejson__utils_1_1json__extract__item.html", null ],
     [ "json_utils::json_get", "d7/d48/interfacejson__utils_1_1json__get.html", null ],

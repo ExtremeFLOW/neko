@@ -101,7 +101,7 @@ $(function(){initNavTree('da/db6/code-style.html','../../',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_pages_2developer-guide_2code-style"></a></p>
-<p>Fortran code should conform to the Fortran 2008 standard and should use an indentation level of 2, except for the extra indentation within <span class="tt">do</span> <span class="tt"><a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#adf142115b93071739e1781f314da00cb">if</a></span>, <span class="tt">select</span> or <span class="tt">where</span> statements and for each level inside a structure e.g. <span class="tt">type</span>, <span class="tt">interface</span>, where the indentation level is 3, continuation statements, which should be indented by 5 and a 0 indentation is used for <span class="tt">module</span> or <span class="tt">contains</span> (except for <span class="tt">contains</span> inside a derived type, where a single indentation level is used). It should be noted that no indentation should be applied to the <span class="tt"><a class="el" href="../../dd/da8/namespacecase.html" title="Defines a simulation case.">case</a></span> statements contained in a <span class="tt">select <a class="el" href="../../dd/da8/namespacecase.html" title="Defines a simulation case.">case</a></span> block.</p>
+<p>Fortran code should conform to the Fortran 2008 standard and should use an indentation level of 2, except for the extra indentation within <span class="tt">do</span> <span class="tt"><a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ace71a8330105b032ab384860199bee5a">if</a></span>, <span class="tt">select</span> or <span class="tt">where</span> statements and for each level inside a structure e.g. <span class="tt">type</span>, <span class="tt">interface</span>, where the indentation level is 3, continuation statements, which should be indented by 5 and a 0 indentation is used for <span class="tt">module</span> or <span class="tt">contains</span> (except for <span class="tt">contains</span> inside a derived type, where a single indentation level is used). It should be noted that no indentation should be applied to the <span class="tt"><a class="el" href="../../dd/da8/namespacecase.html" title="Defines a simulation case.">case</a></span> statements contained in a <span class="tt">select <a class="el" href="../../dd/da8/namespacecase.html" title="Defines a simulation case.">case</a></span> block.</p>
 <p>These are the default rules in Emacs' Fortran mode, an example is given below, additional information on the Emacs' Fortran mode can be found at <a href="https://emacsdocs.org/docs/emacs/Fortran">https://emacsdocs.org</a> and the full formatting script for emacs can be found at the <a href="https://github.com/emacs-mirror/emacs/blob/master/lisp/progmodes/f90.el">Emacs' GitHub</a>.</p>
 <div class="fragment"><div class="line"><span class="keyword">module</span> example</div>
 <div class="line">  <span class="keywordtype">use </span>mod</div>
@@ -153,14 +153,14 @@ Enforcing rules</h1>
 <li>Logical operators must have spaces around them <span class="tt">a .eq. b</span>.</li>
 <li>The separator <span class="tt">::</span> must have a spaces around it when declaring variables.</li>
 <li>Punctuations must have spaces after them <span class="tt">foo(b, c)</span>.</li>
-<li>Context blocks must have a space before the parenthesis <span class="tt"><a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#adf142115b93071739e1781f314da00cb">if</a> (a .eq. b)</span>.</li>
+<li>Context blocks must have a space before the parenthesis <span class="tt"><a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ace71a8330105b032ab384860199bee5a">if</a> (a .eq. b)</span>.</li>
 <li>Usage of OpenMP should be prepended with <span class="tt">!$</span>.</li>
 <li>Indentation should be done with spaces, not tabs.</li>
 <li>Use new syntax <span class="tt">type(kind)</span> instead of <span class="tt">type*8</span>.</li>
 <li>Comment operator <span class="tt">!</span> must have a space before and after them <span class="tt">! This is a comment</span>.</li>
 <li>Lines may not be terminated with a semicolon.</li>
-<li>End statement should have a context block <span class="tt">end <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#adf142115b93071739e1781f314da00cb">if</a></span>.</li>
-<li>End statement should have a space before context specification <span class="tt">end <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#adf142115b93071739e1781f314da00cb">if</a></span>.</li>
+<li>End statement should have a context block <span class="tt">end <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ace71a8330105b032ab384860199bee5a">if</a></span>.</li>
+<li>End statement should have a space before context specification <span class="tt">end <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ace71a8330105b032ab384860199bee5a">if</a></span>.</li>
 <li>Assignment operators must have spaces around them <span class="tt">a = b</span>.</li>
 <li>Trailing white spaces is not allowed.</li>
 <li>Double spaces are not allowed.</li>

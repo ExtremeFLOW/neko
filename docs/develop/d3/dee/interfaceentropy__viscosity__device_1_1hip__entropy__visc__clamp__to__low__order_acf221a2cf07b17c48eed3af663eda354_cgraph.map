@@ -1,0 +1,42 @@
+<map id="entropy_viscosity_device::hip_entropy_visc_clamp_to_low_order::hip_entropy_visc_clamp_to_low_order" name="entropy_viscosity_device::hip_entropy_visc_clamp_to_low_order::hip_entropy_visc_clamp_to_low_order">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,231,203,310"/>
+<area shape="rect" id="Node000002" href="$d0/d70/namespaceentropy__viscosity__device.html#aa5c7b1e697f359ba494c7d53ab9832f1" title="Apply the element&#45;wise maximum on a device." alt="" coords="261,197,448,258"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,251,248,245,244,248,204,256"/>
+<area shape="rect" id="Node000008" href="$d0/d70/namespaceentropy__viscosity__device.html#a4a704c94514921f09cfca2e1141fb877" title="Clamp the coefficient to low&#45;order viscosity on a device." alt="" coords="259,66,450,128"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="160,229,297,135,294,140,164,233"/>
+<area shape="rect" id="Node000012" href="$d0/d70/namespaceentropy__viscosity__device.html#acf127351f0b6ee837c55c187bd5f01fb" title="Compute entropy residual on a device." alt="" coords="251,413,459,474"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="163,308,298,402,293,405,162,313"/>
+<area shape="rect" id="Node000016" href="$d0/d70/namespaceentropy__viscosity__device.html#ae4e8e03d7a6b53f82b4143a03f66b0c9" title="Compute viscosity from an entropy residual on a device." alt="" coords="251,282,459,344"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="202,285,238,292,233,294,204,290"/>
+<area shape="rect" id="Node000003" href="$d8/d84/entropy__viscosity_8cu.html#a435574cf967d0ba5061e55cc73ac20eb" title=" " alt="" coords="518,144,703,189"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="448,203,505,191,500,193,450,208"/>
+<area shape="rect" id="Node000006" href="$dd/d01/entropy__viscosity_8c.html#af40ac49be044b9526aa67727e40745c6" title=" " alt="" coords="530,213,691,258"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="448,228,516,232,511,234,449,233"/>
+<area shape="rect" id="Node000004" href="$d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a9fc3da9f6e24d7e12688365e9b0b0165" title=" " alt="" coords="763,144,928,189"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="703,164,750,166,745,167,704,169"/>
+<area shape="rect" id="Node000005" href="$db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae687dbe50139c5805369b59554bddc67" title=" " alt="" coords="978,152,1092,180"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="928,164,965,166,960,167,929,169"/>
+<area shape="rect" id="Node000007" href="$d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="780,256,911,284"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="691,245,767,258,762,259,691,250"/>
+<area shape="rect" id="Node000009" href="$d8/d84/entropy__viscosity_8cu.html#aab5f79145f1cf9300b124ecd868a4453" title=" " alt="" coords="516,5,705,50"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="450,69,513,53,508,56,452,73"/>
+<area shape="rect" id="Node000011" href="$dd/d01/entropy__viscosity_8c.html#accdd3f16b84e8d1862fef9f157f52d83" title=" " alt="" coords="530,75,690,119"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="450,94,517,96,513,98,452,100"/>
+<area shape="rect" id="Node000010" href="$d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a740f54dd3b41c6e02045fd1ac301cfde" title=" " alt="" coords="766,5,925,50"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="705,25,753,27,748,29,706,30"/>
+<area shape="poly" id="edge11_Node000011_Node000007" title=" " alt="" coords="690,115,715,130,732,147,741,163,750,180,763,199,815,247,809,246,759,203,745,183,737,166,728,150,712,134,690,121"/>
+<area shape="rect" id="Node000013" href="$d8/d84/entropy__viscosity_8cu.html#aa3902b56acb5624462672bc4227f9113" title=" " alt="" coords="507,491,713,535"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="460,469,513,486,508,486,459,475"/>
+<area shape="rect" id="Node000015" href="$dd/d01/entropy__viscosity_8c.html#a691fef02927008a3b78d1c367e055a2e" title=" " alt="" coords="533,421,687,466"/>
+<area shape="poly" id="edge15_Node000012_Node000015" title=" " alt="" coords="459,441,520,443,515,444,460,446"/>
+<area shape="rect" id="Node000014" href="$d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a98c53339f356551a81f74dc84dd00a41" title=" " alt="" coords="761,491,930,535"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="714,510,748,513,743,513,714,516"/>
+<area shape="poly" id="edge16_Node000015_Node000007" title=" " alt="" coords="687,421,712,407,728,391,737,375,745,358,759,338,810,295,814,293,763,341,750,360,741,377,732,394,715,411,689,426"/>
+<area shape="rect" id="Node000017" href="$d8/d84/entropy__viscosity_8cu.html#af738e8d5bc0602b1753a347c9e26a6d2" title=" " alt="" coords="507,352,713,397"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="460,335,502,348,497,348,460,341"/>
+<area shape="rect" id="Node000019" href="$dd/d01/entropy__viscosity_8c.html#a61db272758938fb59160aab35300463c" title=" " alt="" coords="533,283,687,327"/>
+<area shape="poly" id="edge20_Node000016_Node000019" title=" " alt="" coords="459,307,520,307,515,309,460,312"/>
+<area shape="rect" id="Node000018" href="$d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#a7724a18b313fcfa062eef87a9bcee83c" title=" " alt="" coords="761,352,930,397"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="714,372,748,374,743,375,714,377"/>
+<area shape="poly" id="edge21_Node000019_Node000007" title=" " alt="" coords="687,291,767,282,762,283,688,296"/>
+</map>

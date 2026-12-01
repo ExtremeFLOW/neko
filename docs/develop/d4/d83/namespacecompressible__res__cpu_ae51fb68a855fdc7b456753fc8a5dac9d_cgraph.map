@@ -1,23 +1,51 @@
 <map id="compressible_res_cpu::evaluate_rhs_cpu" name="compressible_res_cpu::evaluate_rhs_cpu">
-<area shape="rect" id="Node000001" title="Evaluates the right&#45;hand side of the compressible equations. Inviscid terms are evaluated through div..." alt="" coords="5,80,171,124"/>
-<area shape="rect" id="Node000002" href="$d4/d83/namespacecompressible__res__cpu.html#a157c7aac3b25131e4e2b34085f9b4705" title="Add the physical Navier&#45;Stokes flux contribution to the viscous residual." alt="" coords="219,80,430,124"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,99,206,101,200,103,172,104"/>
-<area shape="rect" id="Node000003" href="$dd/d30/namespaceoperators.html#a3bb0b2a911e0cd08e32a255510d65c84" title="Compute the weak gradient of a scalar field, i.e. the gradient multiplied by the mass matrix." alt="" coords="478,88,614,116"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="430,99,465,102,460,102,430,104"/>
-<area shape="rect" id="Node000004" href="$d3/d4d/namespaceopr__device.html#aff4b07360fbf23f86ec7e19ad579632b" title=" " alt="" coords="662,45,834,90"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="614,87,650,84,645,85,615,93"/>
-<area shape="rect" id="Node000008" href="$d9/d5a/namespaceopr__xsmm.html#ac368e7ac69182681cdbea4a3f378bc50" title=" " alt="" coords="664,114,832,159"/>
-<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="615,111,651,119,646,119,615,116"/>
-<area shape="rect" id="Node000005" href="$d6/d68/opr__opgrad_8cu.html#a47a2678dd1f3bc0187df518f5fce764d" title=" " alt="" coords="940,5,1044,33"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="834,48,922,33,927,32,835,53"/>
-<area shape="rect" id="Node000006" href="$d0/d82/opr__opgrad_8c.html#a8844437d901cf613744a5f9b55d1a72c" title=" " alt="" coords="934,57,1050,85"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="834,66,921,70,916,70,834,71"/>
-<area shape="rect" id="Node000007" href="$d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="1164,57,1295,85"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1051,69,1151,71,1146,71,1051,74"/>
-<area shape="rect" id="Node000009" href="$d9/d5a/namespaceopr__xsmm.html#afced4474e6070b5f75f9767b4b107aaf" title=" " alt="" coords="906,117,1079,145"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="832,132,893,133,887,134,832,137"/>
-<area shape="rect" id="Node000011" href="$d9/d5a/namespaceopr__xsmm.html#a005ad99d806e0b64c65c52b0819b08ec" title=" " alt="" coords="882,169,1103,197"/>
-<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="832,150,904,166,899,166,832,155"/>
-<area shape="rect" id="Node000010" href="$d1/d15/namespacemxm__wrapper.html#ab3632911ec4db7f1ffe82b006aa287ed" title="Compute matrix&#45;matrix product &#160;for contiguously packed matrices A,B, and C." alt="" coords="1151,117,1308,145"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1079,129,1138,131,1132,131,1079,134"/>
+<area shape="rect" id="Node000001" title="Evaluates the right&#45;hand side of the compressible equations. Inviscid terms are evaluated through div..." alt="" coords="5,283,171,327"/>
+<area shape="rect" id="Node000002" href="$d4/d83/namespacecompressible__res__cpu.html#a157c7aac3b25131e4e2b34085f9b4705" title="Add the physical Navier&#45;Stokes flux contribution to the viscous residual." alt="" coords="219,205,430,250"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,280,241,253,238,257,161,284"/>
+<area shape="rect" id="Node000003" href="$d4/d83/namespacecompressible__res__cpu.html#a9bb80fead54f19398c0a43044b755423" title="Inviscid part of the compressible residual: the divergence of the density, momentum and energy fluxes..." alt="" coords="224,274,424,336"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,303,210,303,206,307,173,307"/>
+<area shape="rect" id="Node000025" href="$dd/d47/namespacemath.html#aaa9e139d5611c1df894a7e88d240f602" title="Copy a vector ." alt="" coords="277,360,372,388"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="154,325,219,345,264,358,260,361,218,350,157,330"/>
+<area shape="rect" id="Node000004" href="$d4/d83/namespacecompressible__res__cpu.html#acfaf20e13bd91ff2800bf3bb18974689" title="Fused inviscid divergence of one element, see compressible_res_inviscid_div_cpu. The 12 fluxes are ta..." alt="" coords="478,283,645,327"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="424,303,465,304,460,306,426,307"/>
+<area shape="rect" id="Node000005" href="$d4/d83/namespacecompressible__res__cpu.html#a82e8e166f00dc69814d1aeb453bdbe0a" title="One direction of a divergence from the local derivatives of a flux, out = ((fr dr + fs ds) + ft dt) j..." alt="" coords="693,109,859,154"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="578,280,625,224,657,192,692,164,702,160,698,164,695,168,661,196,629,227,582,284"/>
+<area shape="rect" id="Node000006" href="$d4/d83/namespacecompressible__res__cpu.html#adb8be6b807bb74d3e38b6663d1d629e9" title="As div_term, added to the divergence accumulated so far." alt="" coords="693,179,859,223"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="602,280,692,233,707,229,703,232,695,238,605,284"/>
+<area shape="rect" id="Node000007" href="$d4/d83/namespacecompressible__res__cpu.html#ac6cf79aa37fbc2b4dd695d2cea492a73" title="Energy flux component f = (E + p) u." alt="" coords="693,248,859,293"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="644,289,680,285,675,287,647,294"/>
+<area shape="rect" id="Node000008" href="$d4/d83/namespacecompressible__res__cpu.html#a7a8af611e309b57038dbe43c0107c377" title="Momentum flux component f = a b / rho." alt="" coords="693,317,859,362"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="645,316,680,323,675,325,646,321"/>
+<area shape="rect" id="Node000009" href="$d4/d83/namespacecompressible__res__cpu.html#a20689602401db6871f3ec27424b7150b" title="Diagonal momentum flux component f = a b / rho + p." alt="" coords="693,387,859,431"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="603,325,695,372,708,380,703,380,692,377,604,330"/>
+<area shape="rect" id="Node000010" href="$d4/d83/namespacecompressible__res__cpu.html#af83dea34fde4c8a26cf94765d3552442" title="Local derivatives of an element field, fr = D_r f, fs = D_s f and ft = D_t f, in one sweep...." alt="" coords="693,456,859,501"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="580,325,629,383,661,414,695,442,703,448,697,448,692,446,657,418,625,386,579,331"/>
+<area shape="rect" id="Node000011" href="$d4/d83/namespacecompressible__res__cpu.html#a17572729d4f67f0063da913d386bd32d" title=" " alt="" coords="912,5,1077,50"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="845,453,857,442,873,417,883,393,892,345,889,299,880,253,870,207,867,160,876,111,888,86,905,61,906,63,909,59,909,64,892,89,881,113,872,160,875,206,885,252,894,298,898,346,889,394,877,420,861,445,848,458"/>
+<area shape="rect" id="Node000012" href="$d4/d83/namespacecompressible__res__cpu.html#a6caf81a8bfaf0352e1a9fe0b515f964e" title=" " alt="" coords="907,75,1082,119"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="845,453,857,442,879,402,888,363,886,326,880,288,873,250,872,211,881,171,904,130,906,132,910,129,909,133,886,173,877,211,878,249,885,287,891,325,893,364,884,404,861,445,848,458"/>
+<area shape="rect" id="Node000013" href="$d4/d83/namespacecompressible__res__cpu.html#a8cd9a00774ab6cf4dfd6d8bb1f86a913" title=" " alt="" coords="907,144,1082,189"/>
+<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="844,453,857,442,875,411,883,381,883,352,880,322,876,293,877,262,885,231,905,199,906,201,910,197,909,203,890,233,882,263,882,292,885,322,888,352,888,382,880,413,861,445,847,458"/>
+<area shape="rect" id="Node000014" href="$d4/d83/namespacecompressible__res__cpu.html#a9f221955a6c911cb02c1f39f5c84711f" title=" " alt="" coords="907,213,1082,258"/>
+<area shape="poly" id="edge13_Node000010_Node000014" title=" " alt="" coords="844,453,857,442,871,420,878,399,880,357,881,314,889,291,905,269,907,270,911,267,909,272,894,294,887,315,885,357,884,400,876,423,861,445,847,458"/>
+<area shape="rect" id="Node000015" href="$d4/d83/namespacecompressible__res__cpu.html#a587078076a16b5f56844ae733f28bdf1" title=" " alt="" coords="907,283,1082,327"/>
+<area shape="poly" id="edge14_Node000010_Node000015" title=" " alt="" coords="842,453,857,442,874,416,880,391,886,365,905,338,908,338,912,335,909,341,891,367,885,392,879,418,861,445,845,458"/>
+<area shape="rect" id="Node000016" href="$d4/d83/namespacecompressible__res__cpu.html#a48ee69ff8ea6841300c2423dc0f982d5" title=" " alt="" coords="907,352,1082,397"/>
+<area shape="poly" id="edge15_Node000010_Node000016" title=" " alt="" coords="834,453,857,441,881,424,905,407,919,402,915,405,908,411,884,428,860,446,837,458"/>
+<area shape="rect" id="Node000017" href="$d4/d83/namespacecompressible__res__cpu.html#aef71589d8d8e157782d3823f560a7f59" title=" " alt="" coords="911,421,1078,466"/>
+<area shape="poly" id="edge16_Node000010_Node000017" title=" " alt="" coords="858,463,898,458,893,460,860,468"/>
+<area shape="rect" id="Node000018" href="$d4/d83/namespacecompressible__res__cpu.html#a8d9cefebec40cc561aac96eb4e76dd93" title=" " alt="" coords="911,491,1078,535"/>
+<area shape="poly" id="edge17_Node000010_Node000018" title=" " alt="" coords="858,489,898,497,893,498,859,494"/>
+<area shape="rect" id="Node000019" href="$d4/d83/namespacecompressible__res__cpu.html#a1e4f2adf796ba38e29ada13254d11f62" title=" " alt="" coords="911,560,1078,605"/>
+<area shape="poly" id="edge18_Node000010_Node000019" title=" " alt="" coords="817,498,908,545,922,553,917,554,906,550,817,504"/>
+<area shape="rect" id="Node000020" href="$d4/d83/namespacecompressible__res__cpu.html#ae93dec9edfe9c3217d767dcf28ddf1c6" title=" " alt="" coords="911,629,1078,674"/>
+<area shape="poly" id="edge19_Node000010_Node000020" title=" " alt="" coords="794,498,842,556,874,587,908,615,917,622,911,621,905,619,870,591,838,560,793,503"/>
+<area shape="rect" id="Node000021" href="$d4/d83/namespacecompressible__res__cpu.html#abb3efeae3fa7f53cc61671aa0312e552" title=" " alt="" coords="911,699,1078,743"/>
+<area shape="poly" id="edge20_Node000010_Node000021" title=" " alt="" coords="787,499,806,540,832,589,866,640,908,684,914,690,909,689,905,688,862,643,827,591,801,542,785,504"/>
+<area shape="rect" id="Node000022" href="$d4/d83/namespacecompressible__res__cpu.html#aece622e20a78608737a10c615e185b58" title=" " alt="" coords="911,768,1078,813"/>
+<area shape="poly" id="edge21_Node000010_Node000022" title=" " alt="" coords="783,499,798,552,822,619,858,691,882,724,909,754,913,760,908,758,905,758,877,727,854,694,817,621,793,553,781,503"/>
+<area shape="rect" id="Node000023" href="$d4/d83/namespacecompressible__res__cpu.html#a7affc2d8f5a1a984ce45120279222c80" title=" " alt="" coords="911,837,1078,882"/>
+<area shape="poly" id="edge22_Node000010_Node000023" title=" " alt="" coords="781,499,792,563,813,649,830,696,851,742,877,785,909,823,912,829,907,827,905,827,873,788,846,744,825,698,808,651,787,565,778,503"/>
+<area shape="rect" id="Node000024" href="$d4/d83/namespacecompressible__res__cpu.html#a0c5efdca236df098cc5b60f8f6b7b76f" title=" " alt="" coords="911,907,1078,951"/>
+<area shape="poly" id="edge23_Node000010_Node000024" title=" " alt="" coords="779,499,787,574,805,679,822,735,844,792,872,845,909,893,912,898,907,896,905,896,868,848,839,794,816,737,800,680,781,575,776,503"/>
 </map>

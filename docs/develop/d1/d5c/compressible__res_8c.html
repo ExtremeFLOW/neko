@@ -102,57 +102,179 @@ $(function(){initNavTree('d1/d5c/compressible__res_8c.html','../../',''); });
 <div class="contents">
 <div class="textblock"><code>#include &lt;CL/cl.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;math.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="../../d8/dc8/device__config_8h_source.html">device/device_config.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="../../d4/d0f/jit_8h_source.html">device/opencl/jit.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="../../d1/df7/prgm__lib_8h_source.html">device/opencl/prgm_lib.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="../../d0/d05/opencl_2check_8h_source.html">device/opencl/check.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="../../d4/d8d/neko__log_8h_source.html">common/neko_log.h</a>&gt;</code><br />
 <code>#include &quot;compressible_res_kernel.cl.h&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for compressible_res.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/dc2/compressible__res_8c__incl.png" border="0" usemap="#a_2home_2runner_2work_2neko_2neko_2src_2fluid_2bcknd_2device_2opencl_2compressible__res_8c" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2neko_2neko_2src_2fluid_2bcknd_2device_2opencl_2compressible__res_8c" id="a_2home_2runner_2work_2neko_2neko_2src_2fluid_2bcknd_2device_2opencl_2compressible__res_8c">
-<area shape="rect" title=" " alt="" coords="265,5,510,67"/>
-<area shape="rect" title=" " alt="" coords="355,208,420,235"/>
-<area shape="poly" title=" " alt="" coords="263,42,161,53,111,61,67,73,33,88,13,107,9,118,9,130,14,143,24,158,45,173,77,186,163,204,258,213,343,219,337,220,258,219,162,209,75,191,42,178,20,162,9,145,4,131,3,117,8,104,30,84,66,68,110,56,160,47,267,39"/>
-<area shape="rect" title=" " alt="" coords="35,124,100,151"/>
-<area shape="poly" title=" " alt="" coords="263,69,189,92,112,118,108,119,105,115,111,112,188,86,267,66"/>
-<area shape="rect" href="../../d8/dc8/device__config_8h.html" title=" " alt="" coords="124,124,294,151"/>
-<area shape="poly" title=" " alt="" coords="335,66,247,118,245,113,331,69"/>
-<area shape="rect" href="../../d4/d0f/jit_8h.html" title=" " alt="" coords="317,124,458,151"/>
-<area shape="poly" title=" " alt="" coords="389,66,390,109,385,106,386,70"/>
-<area shape="rect" href="../../d1/df7/prgm__lib_8h.html" title=" " alt="" coords="482,115,632,160"/>
-<area shape="poly" title=" " alt="" coords="440,65,510,107,505,107,439,70"/>
-<area shape="rect" href="../../d0/d05/opencl_2check_8h.html" title=" " alt="" coords="656,124,821,151"/>
-<area shape="poly" title=" " alt="" coords="495,65,680,118,675,119,494,70"/>
-<area shape="rect" title=" " alt="" coords="846,124,1055,151"/>
-<area shape="poly" title=" " alt="" coords="510,56,833,112,865,120,859,120,832,118,510,61"/>
-<area shape="poly" title=" " alt="" coords="389,150,390,194,385,191,386,154"/>
-<area shape="poly" title=" " alt="" coords="685,152,435,212,434,207,679,152"/>
+<area shape="rect" title=" " alt="" coords="354,5,599,67"/>
+<area shape="rect" title=" " alt="" coords="534,208,598,235"/>
+<area shape="poly" title=" " alt="" coords="351,42,256,51,155,64,70,86,38,100,17,117,10,127,8,137,10,148,17,158,42,170,90,181,231,198,390,210,520,218,515,219,390,215,231,204,89,186,40,175,13,162,5,150,3,137,5,125,13,113,36,95,68,81,154,59,255,45,356,40"/>
+<area shape="rect" title=" " alt="" coords="28,124,93,151"/>
+<area shape="poly" title=" " alt="" coords="352,57,233,83,107,118,101,119,98,115,105,112,232,78,356,55"/>
+<area shape="rect" title=" " alt="" coords="118,124,187,151"/>
+<area shape="poly" title=" " alt="" coords="352,69,200,118,195,119,193,115,198,112,356,66"/>
+<area shape="rect" title=" " alt="" coords="211,124,278,151"/>
+<area shape="poly" title=" " alt="" coords="400,69,291,117,287,119,285,114,289,113,405,67"/>
+<area shape="rect" href="../../d8/dc8/device__config_8h.html" title=" " alt="" coords="302,124,472,151"/>
+<area shape="poly" title=" " alt="" coords="451,66,411,114,407,110,447,69"/>
+<area shape="rect" href="../../d4/d0f/jit_8h.html" title=" " alt="" coords="496,124,636,151"/>
+<area shape="poly" title=" " alt="" coords="505,65,547,112,541,111,503,70"/>
+<area shape="rect" href="../../d1/df7/prgm__lib_8h.html" title=" " alt="" coords="660,115,810,160"/>
+<area shape="poly" title=" " alt="" coords="556,65,667,109,662,109,555,70"/>
+<area shape="rect" href="../../d0/d05/opencl_2check_8h.html" title=" " alt="" coords="834,124,999,151"/>
+<area shape="poly" title=" " alt="" coords="599,62,845,119,840,120,599,68"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html" title=" " alt="" coords="1023,124,1175,151"/>
+<area shape="poly" title=" " alt="" coords="599,49,794,76,1012,112,1035,120,1030,119,1011,118,793,81,599,55"/>
+<area shape="rect" title=" " alt="" coords="1200,124,1409,151"/>
+<area shape="poly" title=" " alt="" coords="599,46,869,73,1188,112,1224,120,1218,120,1187,118,869,78,599,51"/>
+<area shape="poly" title=" " alt="" coords="568,150,568,194,564,191,564,154"/>
+<area shape="poly" title=" " alt="" coords="863,152,614,212,613,207,857,152"/>
 </map>
 </div>
 </div>
 <p><a href="../../d1/d5c/compressible__res_8c_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a6eb310248a60cca45cfd167df445cf44" id="r_a6eb310248a60cca45cfd167df445cf44"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6eb310248a60cca45cfd167df445cf44">INVISCID_DIV_CANDIDATES</a>&#160;&#160;&#160;16</td></tr>
+<tr class="memitem:a32f3b1922da6b806b083021c27271634" id="r_a32f3b1922da6b806b083021c27271634"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32f3b1922da6b806b083021c27271634">INVISCID_DIV_WARP</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memitem:a6f419e1ed711e59b3b65eaac6d0e591f" id="r_a6f419e1ed711e59b3b65eaac6d0e591f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f419e1ed711e59b3b65eaac6d0e591f">INVISCID_DIV_MAX_BLOCK</a>&#160;&#160;&#160;256</td></tr>
+<tr class="memitem:a97be1c784d6d856e1f3617e2d2788860" id="r_a97be1c784d6d856e1f3617e2d2788860"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97be1c784d6d856e1f3617e2d2788860">INVISCID_DIV_MAX_SMEM</a>&#160;&#160;&#160;49152</td></tr>
+<tr class="memitem:a800efed3cc1c30eabcbeb31a2fed55a4" id="r_a800efed3cc1c30eabcbeb31a2fed55a4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a800efed3cc1c30eabcbeb31a2fed55a4">INVISCID_DIV_MAX_REG_PTS</a>&#160;&#160;&#160;4</td></tr>
+<tr class="memitem:a9e3fc83d0bb82babe6840d0624cfd5e3" id="r_a9e3fc83d0bb82babe6840d0624cfd5e3"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e3fc83d0bb82babe6840d0624cfd5e3">INVISCID_DIV_TUNE_WARMUP</a>&#160;&#160;&#160;20</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a0c85ca3378153cc781950f3d9a36e1e5" id="r_a0c85ca3378153cc781950f3d9a36e1e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c85ca3378153cc781950f3d9a36e1e5">compressible_res_part_visc_opencl</a> (void *rhs_rho, void *rhs_m_x, void *rhs_m_y, void *rhs_m_z, void *rhs_E, void *visc_rho, void *visc_m_x, void *visc_m_y, void *visc_m_z, void *visc_E, void *Binv, void *<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aeec1fbbab01c6ab2ed4fa664230071c5">h1</a>, int *n)</td></tr>
-<tr class="memitem:afa84cfb61f739054b4c5dbf51e3ea38f" id="r_afa84cfb61f739054b4c5dbf51e3ea38f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa84cfb61f739054b4c5dbf51e3ea38f">inviscid_res_part_mx_flux_opencl</a> (void *f_x, void *f_y, void *f_z, void *m_x, void *m_y, void *m_z, void *rho_field, void *p, int *n)</td></tr>
-<tr class="memitem:a78620399ebebf5ea4a1e8f0130e46152" id="r_a78620399ebebf5ea4a1e8f0130e46152"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78620399ebebf5ea4a1e8f0130e46152">inviscid_res_part_my_flux_opencl</a> (void *f_x, void *f_y, void *f_z, void *m_x, void *m_y, void *m_z, void *rho_field, void *p, int *n)</td></tr>
-<tr class="memitem:a7810718737edd5ee1862399f7c314a24" id="r_a7810718737edd5ee1862399f7c314a24"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7810718737edd5ee1862399f7c314a24">inviscid_res_part_mz_flux_opencl</a> (void *f_x, void *f_y, void *f_z, void *m_x, void *m_y, void *m_z, void *rho_field, void *p, int *n)</td></tr>
-<tr class="memitem:a5aa9a68544a75f5cd5d97b2a0ba4e895" id="r_a5aa9a68544a75f5cd5d97b2a0ba4e895"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5aa9a68544a75f5cd5d97b2a0ba4e895">inviscid_res_part_E_flux_opencl</a> (void *f_x, void *f_y, void *f_z, void *m_x, void *m_y, void *m_z, void *rho_field, void *p, void *E, int *n)</td></tr>
-<tr class="memitem:aeec7929aa9ec8c9ab0507244914d00fa" id="r_aeec7929aa9ec8c9ab0507244914d00fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeec7929aa9ec8c9ab0507244914d00fa">compressible_res_part_coef_mult_opencl</a> (void *rhs_rho, void *rhs_m_x, void *rhs_m_y, void *rhs_m_z, void *rhs_E, void *mult, int *n)</td></tr>
-<tr class="memitem:a9c0f830dbacb48d6eeb579909eeef2f1" id="r_a9c0f830dbacb48d6eeb579909eeef2f1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c0f830dbacb48d6eeb579909eeef2f1">compressible_res_part_rk_sum_opencl</a> (void *rho, void *m_x, void *m_y, void *m_z, void *E, void *k_rho_i, void *k_m_x_i, void *k_m_y_i, void *k_m_z_i, void *k_E_i, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *<a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *c, int *n)</td></tr>
+<tr class="memitem:ab4630e3fb648d70c2b2a104336e8444e" id="r_ab4630e3fb648d70c2b2a104336e8444e"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4630e3fb648d70c2b2a104336e8444e">inviscid_div_chunks</a> (const int lx)</td></tr>
+<tr class="memitem:a03c4ec9a9552d870d291af2a002fda78" id="r_a03c4ec9a9552d870d291af2a002fda78"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03c4ec9a9552d870d291af2a002fda78">inviscid_div_pts</a> (const int lx)</td></tr>
+<tr class="memitem:a36d40aef8b4a5a767b342af135336889" id="r_a36d40aef8b4a5a767b342af135336889"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36d40aef8b4a5a767b342af135336889">inviscid_div_stage</a> (const int lx, const int c)</td></tr>
+<tr class="memitem:ad5a6e1f5447a1428f5a4db57636204c4" id="r_ad5a6e1f5447a1428f5a4db57636204c4"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5a6e1f5447a1428f5a4db57636204c4">inviscid_div_reg</a> (const int lx, const int c)</td></tr>
+<tr class="memitem:a585c683692acfe6ab0b670f75de81234" id="r_a585c683692acfe6ab0b670f75de81234"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a585c683692acfe6ab0b670f75de81234">inviscid_div_cand_dup</a> (const int lx, const int c)</td></tr>
+<tr class="memitem:aedcb01a592e9ca78b47a9f273719db48" id="r_aedcb01a592e9ca78b47a9f273719db48"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedcb01a592e9ca78b47a9f273719db48">inviscid_div_cand_desc</a> (const int lx, const int c, char *buf, const int len)</td></tr>
+<tr class="memitem:a68640521c4bede8ce57053efca318684" id="r_a68640521c4bede8ce57053efca318684"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68640521c4bede8ce57053efca318684">neko_inviscid_div_pin</a> (void)</td></tr>
+<tr class="memitem:ae4ffad17f61e03b4323533985aca9439" id="r_ae4ffad17f61e03b4323533985aca9439"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4ffad17f61e03b4323533985aca9439">neko_tune_rounds</a> (void)</td></tr>
+<tr class="memitem:a91c802ec42f574bef27177a2b43c87a9" id="r_a91c802ec42f574bef27177a2b43c87a9"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91c802ec42f574bef27177a2b43c87a9">neko_tune_iters</a> (void)</td></tr>
+<tr class="memitem:ae858b1c399baf204375b954df415ca09" id="r_ae858b1c399baf204375b954df415ca09"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae858b1c399baf204375b954df415ca09">inviscid_div_launch</a> (const int lx, const int c, void **bufs, const int nel, cl_command_queue queue, cl_event *event)</td></tr>
+<tr class="memitem:af645250ca2e73a4d8215d2b27b69d403" id="r_af645250ca2e73a4d8215d2b27b69d403"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af645250ca2e73a4d8215d2b27b69d403">tune_inviscid_div</a> (const int lx, void **bufs, const int nel)</td></tr>
+<tr class="memitem:abcd3caaa8932107105308022815c8f33" id="r_abcd3caaa8932107105308022815c8f33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcd3caaa8932107105308022815c8f33">compressible_res_part_visc_opencl</a> (void *rhs_rho, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7385977360794f4987da76a3bdae3ceb">rhs_m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af798365b04dfa9d8eb2ebec0aa277592">rhs_m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a8c4852d93b6e147a0ddca21610d285de">rhs_m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c5647a8250ec0ff214894953b159a75">rhs_E</a>, void *visc_rho, void *visc_m_x, void *visc_m_y, void *visc_m_z, void *visc_E, void *mult, void *Binv, void *<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aeec1fbbab01c6ab2ed4fa664230071c5">h1</a>, int *n)</td></tr>
+<tr class="memitem:ac4d4ee999d630196b32863b02cd6e8f2" id="r_ac4d4ee999d630196b32863b02cd6e8f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4d4ee999d630196b32863b02cd6e8f2">compressible_res_inviscid_div_opencl</a> (void *rhs_rho, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7385977360794f4987da76a3bdae3ceb">rhs_m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af798365b04dfa9d8eb2ebec0aa277592">rhs_m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a8c4852d93b6e147a0ddca21610d285de">rhs_m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c5647a8250ec0ff214894953b159a75">rhs_E</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac2bed967841b248165f87118eaad821f">m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a61f88e0edc574be5479481e127a4566e">m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a29233c4be0db8497fa8e0efa660ddb66">m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad229efb18a21268bcd938b911331699a">E</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ed28fffee8eba9a650c36015871b6d5">p</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aa87813f817d99b0bdb6ede58887150d4">drdx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#aaef41aef99cf27ef23623c0f77bad0b7">dsdx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a0674fc3fcf58bef6ef229cfa0c390e63">dtdx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#af02a8880613e4458fb8ffdfe1c7b85fd">drdy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ae9dca07d02c59225ba326b4119f0b4a0">dsdy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a04f05e48900974635dae1bd73d82ca17">dtdy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a9e2f89da215dbe99062df096d6c1cc92">drdz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7475f63c9be53e7d3cc2505d78bba6da">dsdz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a10cf1c71e1eb0ab67333ff8ec99adc30">dtdz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7a40eaef58fd6efcfcbc6a8dbb4f62e2">dx</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a923af01e76dd7675398e7a85bbf37da2">dy</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a6ce1ae97500e894a3bb4d0070667b0de">dz</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a47a622d5bd18875ab38c9a0c77ab2cb2">jacinv</a>, int *nel, int *lx)</td></tr>
+<tr class="memitem:a9c0f830dbacb48d6eeb579909eeef2f1" id="r_a9c0f830dbacb48d6eeb579909eeef2f1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c0f830dbacb48d6eeb579909eeef2f1">compressible_res_part_rk_sum_opencl</a> (void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac2bed967841b248165f87118eaad821f">m_x</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a61f88e0edc574be5479481e127a4566e">m_y</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a29233c4be0db8497fa8e0efa660ddb66">m_z</a>, void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad229efb18a21268bcd938b911331699a">E</a>, void *k_rho_i, void *k_m_x_i, void *k_m_y_i, void *k_m_z_i, void *k_E_i, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *<a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *c, int *n)</td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="aeec7929aa9ec8c9ab0507244914d00fa" name="aeec7929aa9ec8c9ab0507244914d00fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeec7929aa9ec8c9ab0507244914d00fa">&#9670;&#160;</a></span>compressible_res_part_coef_mult_opencl()</h2>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a6eb310248a60cca45cfd167df445cf44" name="a6eb310248a60cca45cfd167df445cf44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6eb310248a60cca45cfd167df445cf44">&#9670;&#160;</a></span>INVISCID_DIV_CANDIDATES</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void compressible_res_part_coef_mult_opencl </td>
+          <td class="memname">#define INVISCID_DIV_CANDIDATES&#160;&#160;&#160;16</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00068">68</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+
+</div>
+</div>
+<a id="a6f419e1ed711e59b3b65eaac6d0e591f" name="a6f419e1ed711e59b3b65eaac6d0e591f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f419e1ed711e59b3b65eaac6d0e591f">&#9670;&#160;</a></span>INVISCID_DIV_MAX_BLOCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INVISCID_DIV_MAX_BLOCK&#160;&#160;&#160;256</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00070">70</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+
+</div>
+</div>
+<a id="a800efed3cc1c30eabcbeb31a2fed55a4" name="a800efed3cc1c30eabcbeb31a2fed55a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a800efed3cc1c30eabcbeb31a2fed55a4">&#9670;&#160;</a></span>INVISCID_DIV_MAX_REG_PTS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INVISCID_DIV_MAX_REG_PTS&#160;&#160;&#160;4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00072">72</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+
+</div>
+</div>
+<a id="a97be1c784d6d856e1f3617e2d2788860" name="a97be1c784d6d856e1f3617e2d2788860"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97be1c784d6d856e1f3617e2d2788860">&#9670;&#160;</a></span>INVISCID_DIV_MAX_SMEM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INVISCID_DIV_MAX_SMEM&#160;&#160;&#160;49152</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00071">71</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+
+</div>
+</div>
+<a id="a9e3fc83d0bb82babe6840d0624cfd5e3" name="a9e3fc83d0bb82babe6840d0624cfd5e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e3fc83d0bb82babe6840d0624cfd5e3">&#9670;&#160;</a></span>INVISCID_DIV_TUNE_WARMUP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INVISCID_DIV_TUNE_WARMUP&#160;&#160;&#160;20</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00073">73</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+
+</div>
+</div>
+<a id="a32f3b1922da6b806b083021c27271634" name="a32f3b1922da6b806b083021c27271634"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32f3b1922da6b806b083021c27271634">&#9670;&#160;</a></span>INVISCID_DIV_WARP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INVISCID_DIV_WARP&#160;&#160;&#160;64</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00069">69</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ac4d4ee999d630196b32863b02cd6e8f2" name="ac4d4ee999d630196b32863b02cd6e8f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4d4ee999d630196b32863b02cd6e8f2">&#9670;&#160;</a></span>compressible_res_inviscid_div_opencl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void compressible_res_inviscid_div_opencl </td>
           <td>(</td>
           <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rhs_rho</em></span>, </td>
         </tr>
@@ -179,35 +301,181 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>mult</em></span>, </td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>E</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>u</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>drdx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dsdx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dtdx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>drdy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dsdy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dtdy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>drdz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dsdz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dtdz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>jacinv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>nel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Work-group size of the fused divergence: the lx^3 points of an element are split over as few chunks of at most 256 work-items as needed, rounded up to 64. Must match the instantiation table in the kernel source. Fused inviscid divergence of the compressible residual: one work-group per element, see compressible_res_inviscid_div_kernel. The geometry is autotuned on the first call at each order. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00216">216</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00342">342</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_aeec7929aa9ec8c9ab0507244914d00fa_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_aeec7929aa9ec8c9ab0507244914d00fa_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_aeec7929aa9ec8c9ab0507244914d00fa_cgraph" id="ad1/d5c/compressible__res_8c_aeec7929aa9ec8c9ab0507244914d00fa_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,174,50"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="222,14,353,42"/>
-<area shape="poly" title=" " alt="" coords="174,25,209,27,203,28,174,30"/>
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_ac4d4ee999d630196b32863b02cd6e8f2_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_ac4d4ee999d630196b32863b02cd6e8f2_cgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_ac4d4ee999d630196b32863b02cd6e8f2_cgraph" id="ad1/d5c/compressible__res_8c_ac4d4ee999d630196b32863b02cd6e8f2_cgraph">
+<area shape="rect" title=" " alt="" coords="5,180,198,224"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ae858b1c399baf204375b954df415ca09" title=" " alt="" coords="440,5,589,33"/>
+<area shape="poly" title=" " alt="" coords="144,177,270,113,427,43,451,37,446,40,429,48,272,118,147,181"/>
+<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="247,240,378,268"/>
+<area shape="poly" title=" " alt="" coords="194,222,241,235,236,237,195,227"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="246,188,380,216"/>
+<area shape="poly" title=" " alt="" coords="197,199,232,201,228,203,199,204"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ab4630e3fb648d70c2b2a104336e8444e" title=" " alt="" coords="1012,215,1163,242"/>
+<area shape="poly" title=" " alt="" coords="564,31,602,43,847,132,1039,208,1033,209,845,137,600,48,564,36"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ad5a6e1f5447a1428f5a4db57636204c4" title=" " alt="" coords="657,215,783,242"/>
+<area shape="poly" title=" " alt="" coords="584,31,603,44,618,64,626,84,629,123,631,162,638,181,651,200,656,206,650,205,647,204,633,183,626,163,623,123,621,85,614,66,599,48,584,36"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a36d40aef8b4a5a767b342af135336889" title=" " alt="" coords="649,163,791,190"/>
+<area shape="poly" title=" " alt="" coords="576,31,603,44,650,89,701,151,696,150,646,93,600,48,577,36"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a03c4ec9a9552d870d291af2a002fda78" title=" " alt="" coords="839,215,964,242"/>
+<area shape="poly" title=" " alt="" coords="783,226,826,228,821,229,784,231"/>
+<area shape="poly" title=" " alt="" coords="964,226,999,228,994,229,965,231"/>
+<area shape="poly" title=" " alt="" coords="319,186,357,118,389,78,426,44,439,39,435,42,430,48,392,82,362,121,323,189"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#aedcb01a592e9ca78b47a9f273719db48" title=" " alt="" coords="428,265,601,293"/>
+<area shape="poly" title=" " alt="" coords="351,214,381,226,429,250,451,260,446,260,427,255,379,231,351,219"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a585c683692acfe6ab0b670f75de81234" title=" " alt="" coords="431,213,598,241"/>
+<area shape="poly" title=" " alt="" coords="380,208,418,214,413,215,381,213"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html#aa969e9a4786509252ce57451b36f9580" title=" " alt="" coords="452,317,578,345"/>
+<area shape="poly" title=" " alt="" coords="361,214,382,226,398,246,406,266,414,285,430,302,440,311,435,311,426,307,409,287,401,268,394,249,378,231,360,219"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html#a347ebadee5cc010bd2a7205296e939a1" title=" " alt="" coords="461,369,568,397"/>
+<area shape="poly" title=" " alt="" coords="363,214,382,227,395,243,402,260,406,293,410,324,417,339,430,355,449,369,444,369,426,358,413,342,405,326,401,294,397,262,390,246,378,230,363,219"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html#ab1629da16eb42a5e01533232e6eff57e" title=" " alt="" coords="467,421,562,449"/>
+<area shape="poly" title=" " alt="" coords="364,213,382,227,398,250,405,274,406,319,407,363,414,385,430,407,455,425,450,424,426,410,409,387,401,364,400,319,400,275,393,253,378,230,364,219"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a68640521c4bede8ce57053efca318684" title=" " alt="" coords="433,57,596,85"/>
+<area shape="poly" title=" " alt="" coords="324,186,366,142,395,117,427,96,443,90,439,93,429,100,398,121,370,146,328,190"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a91c802ec42f574bef27177a2b43c87a9" title=" " alt="" coords="452,109,577,137"/>
+<area shape="poly" title=" " alt="" coords="342,185,427,147,451,141,447,144,429,152,344,190"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ae4ffad17f61e03b4323533985aca9439" title=" " alt="" coords="445,161,584,189"/>
+<area shape="poly" title=" " alt="" coords="380,190,432,185,427,187,381,195"/>
+<area shape="poly" title=" " alt="" coords="602,275,770,269,964,251,1014,245,1008,246,964,256,770,274,602,281"/>
+<area shape="poly" title=" " alt="" coords="573,262,649,246,644,247,574,267"/>
+<area shape="poly" title=" " alt="" coords="575,262,600,250,614,239,623,227,633,214,648,201,657,198,662,196,651,205,637,218,628,230,618,242,603,255,577,267"/>
+<area shape="poly" title=" " alt="" coords="598,225,644,227,639,228,599,230"/>
+<area shape="poly" title=" " alt="" coords="573,210,649,194,644,196,574,215"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_aeec7929aa9ec8c9ab0507244914d00fa_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_aeec7929aa9ec8c9ab0507244914d00fa_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_aeec7929aa9ec8c9ab0507244914d00fa_icgraph" id="ad1/d5c/compressible__res_8c_aeec7929aa9ec8c9ab0507244914d00fa_icgraph">
-<area shape="rect" title=" " alt="" coords="504,14,672,58"/>
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_ac4d4ee999d630196b32863b02cd6e8f2_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_ac4d4ee999d630196b32863b02cd6e8f2_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_ac4d4ee999d630196b32863b02cd6e8f2_icgraph" id="ad1/d5c/compressible__res_8c_ac4d4ee999d630196b32863b02cd6e8f2_icgraph">
+<area shape="rect" title=" " alt="" coords="504,14,696,58"/>
 <area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,14,456,58"/>
-<area shape="poly" title=" " alt="" coords="485,36,456,39,456,34,491,36"/>
+<area shape="poly" title=" " alt="" coords="486,36,456,39,456,34,491,36"/>
 <area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,5,223,67"/>
 <area shape="poly" title=" " alt="" coords="252,36,223,39,223,34,258,36"/>
 </map>
@@ -289,7 +557,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00246">246</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00375">375</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -313,8 +581,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a0c85ca3378153cc781950f3d9a36e1e5" name="a0c85ca3378153cc781950f3d9a36e1e5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0c85ca3378153cc781950f3d9a36e1e5">&#9670;&#160;</a></span>compressible_res_part_visc_opencl()</h2>
+<a id="abcd3caaa8932107105308022815c8f33" name="abcd3caaa8932107105308022815c8f33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcd3caaa8932107105308022815c8f33">&#9670;&#160;</a></span>compressible_res_part_visc_opencl()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -372,6 +640,11 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>mult</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>Binv</em></span>, </td>
         </tr>
         <tr>
@@ -387,12 +660,12 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00049">49</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00293">293</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_a0c85ca3378153cc781950f3d9a36e1e5_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a0c85ca3378153cc781950f3d9a36e1e5_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_a0c85ca3378153cc781950f3d9a36e1e5_cgraph" id="ad1/d5c/compressible__res_8c_a0c85ca3378153cc781950f3d9a36e1e5_cgraph">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_abcd3caaa8932107105308022815c8f33_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_abcd3caaa8932107105308022815c8f33_cgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_abcd3caaa8932107105308022815c8f33_cgraph" id="ad1/d5c/compressible__res_8c_abcd3caaa8932107105308022815c8f33_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,174,50"/>
 <area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="222,14,353,42"/>
 <area shape="poly" title=" " alt="" coords="174,25,209,27,203,28,174,30"/>
@@ -401,8 +674,8 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_a0c85ca3378153cc781950f3d9a36e1e5_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a0c85ca3378153cc781950f3d9a36e1e5_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_a0c85ca3378153cc781950f3d9a36e1e5_icgraph" id="ad1/d5c/compressible__res_8c_a0c85ca3378153cc781950f3d9a36e1e5_icgraph">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_abcd3caaa8932107105308022815c8f33_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_abcd3caaa8932107105308022815c8f33_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_abcd3caaa8932107105308022815c8f33_icgraph" id="ad1/d5c/compressible__res_8c_abcd3caaa8932107105308022815c8f33_icgraph">
 <area shape="rect" title=" " alt="" coords="504,14,672,58"/>
 <area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,14,456,58"/>
 <area shape="poly" title=" " alt="" coords="485,36,456,39,456,34,491,36"/>
@@ -413,152 +686,510 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a5aa9a68544a75f5cd5d97b2a0ba4e895" name="a5aa9a68544a75f5cd5d97b2a0ba4e895"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5aa9a68544a75f5cd5d97b2a0ba4e895">&#9670;&#160;</a></span>inviscid_res_part_E_flux_opencl()</h2>
+<a id="aedcb01a592e9ca78b47a9f273719db48" name="aedcb01a592e9ca78b47a9f273719db48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedcb01a592e9ca78b47a9f273719db48">&#9670;&#160;</a></span>inviscid_div_cand_desc()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void inviscid_res_part_E_flux_opencl </td>
+          <td class="memname">const char * inviscid_div_cand_desc </td>
           <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_x</em></span>, </td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_y</em></span>, </td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_z</em></span>, </td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>E</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00183">183</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00117">117</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_a5aa9a68544a75f5cd5d97b2a0ba4e895_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a5aa9a68544a75f5cd5d97b2a0ba4e895_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_a5aa9a68544a75f5cd5d97b2a0ba4e895_cgraph" id="ad1/d5c/compressible__res_8c_a5aa9a68544a75f5cd5d97b2a0ba4e895_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,152,50"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="200,14,331,42"/>
-<area shape="poly" title=" " alt="" coords="152,25,187,27,181,28,152,30"/>
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_aedcb01a592e9ca78b47a9f273719db48_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_aedcb01a592e9ca78b47a9f273719db48_cgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_aedcb01a592e9ca78b47a9f273719db48_cgraph" id="ad1/d5c/compressible__res_8c_aedcb01a592e9ca78b47a9f273719db48_cgraph">
+<area shape="rect" title=" " alt="" coords="5,31,179,58"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ab4630e3fb648d70c2b2a104336e8444e" title=" " alt="" coords="589,5,741,33"/>
+<area shape="poly" title=" " alt="" coords="156,27,226,17,319,10,412,8,577,14,571,15,412,14,319,16,227,22,157,33"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ad5a6e1f5447a1428f5a4db57636204c4" title=" " alt="" coords="234,31,360,58"/>
+<area shape="poly" title=" " alt="" coords="179,42,221,44,216,45,180,47"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a36d40aef8b4a5a767b342af135336889" title=" " alt="" coords="227,83,368,110"/>
+<area shape="poly" title=" " alt="" coords="150,56,228,78,222,79,150,62"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a03c4ec9a9552d870d291af2a002fda78" title=" " alt="" coords="416,31,541,58"/>
+<area shape="poly" title=" " alt="" coords="361,42,403,44,398,45,361,47"/>
+<area shape="poly" title=" " alt="" coords="541,33,577,31,572,32,542,39"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_aedcb01a592e9ca78b47a9f273719db48_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_aedcb01a592e9ca78b47a9f273719db48_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_aedcb01a592e9ca78b47a9f273719db48_icgraph" id="ad1/d5c/compressible__res_8c_aedcb01a592e9ca78b47a9f273719db48_icgraph">
+<area shape="rect" title=" " alt="" coords="927,22,1100,50"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="744,22,879,50"/>
+<area shape="poly" title=" " alt="" coords="908,36,879,39,879,34,914,36"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,14,696,58"/>
+<area shape="poly" title=" " alt="" coords="726,36,697,39,697,34,732,36"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,14,456,58"/>
+<area shape="poly" title=" " alt="" coords="486,36,456,39,456,34,491,36"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,5,223,67"/>
+<area shape="poly" title=" " alt="" coords="252,36,223,39,223,34,258,36"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="afa84cfb61f739054b4c5dbf51e3ea38f" name="afa84cfb61f739054b4c5dbf51e3ea38f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afa84cfb61f739054b4c5dbf51e3ea38f">&#9670;&#160;</a></span>inviscid_res_part_mx_flux_opencl()</h2>
+<a id="a585c683692acfe6ab0b670f75de81234" name="a585c683692acfe6ab0b670f75de81234"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a585c683692acfe6ab0b670f75de81234">&#9670;&#160;</a></span>inviscid_div_cand_dup()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void inviscid_res_part_mx_flux_opencl </td>
+          <td class="memname">int inviscid_div_cand_dup </td>
           <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_x</em></span>, </td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00106">106</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_a585c683692acfe6ab0b670f75de81234_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a585c683692acfe6ab0b670f75de81234_cgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_a585c683692acfe6ab0b670f75de81234_cgraph" id="ad1/d5c/compressible__res_8c_a585c683692acfe6ab0b670f75de81234_cgraph">
+<area shape="rect" title=" " alt="" coords="5,32,173,60"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ad5a6e1f5447a1428f5a4db57636204c4" title=" " alt="" coords="228,5,354,33"/>
+<area shape="poly" title=" " alt="" coords="173,32,215,29,210,30,174,37"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a36d40aef8b4a5a767b342af135336889" title=" " alt="" coords="221,57,362,85"/>
+<area shape="poly" title=" " alt="" coords="173,54,208,60,202,61,173,59"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a03c4ec9a9552d870d291af2a002fda78" title=" " alt="" coords="410,5,535,33"/>
+<area shape="poly" title=" " alt="" coords="355,17,397,19,392,19,355,22"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ab4630e3fb648d70c2b2a104336e8444e" title=" " alt="" coords="583,5,735,33"/>
+<area shape="poly" title=" " alt="" coords="536,17,570,19,565,19,536,22"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_a585c683692acfe6ab0b670f75de81234_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a585c683692acfe6ab0b670f75de81234_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_a585c683692acfe6ab0b670f75de81234_icgraph" id="ad1/d5c/compressible__res_8c_a585c683692acfe6ab0b670f75de81234_icgraph">
+<area shape="rect" title=" " alt="" coords="927,22,1094,50"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="744,22,879,50"/>
+<area shape="poly" title=" " alt="" coords="909,36,879,39,879,34,914,36"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,14,696,58"/>
+<area shape="poly" title=" " alt="" coords="726,36,697,39,697,34,732,36"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,14,456,58"/>
+<area shape="poly" title=" " alt="" coords="486,36,456,39,456,34,491,36"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,5,223,67"/>
+<area shape="poly" title=" " alt="" coords="252,36,223,39,223,34,258,36"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab4630e3fb648d70c2b2a104336e8444e" name="ab4630e3fb648d70c2b2a104336e8444e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4630e3fb648d70c2b2a104336e8444e">&#9670;&#160;</a></span>inviscid_div_chunks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int inviscid_div_chunks </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00077">77</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_ab4630e3fb648d70c2b2a104336e8444e_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_ab4630e3fb648d70c2b2a104336e8444e_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_ab4630e3fb648d70c2b2a104336e8444e_icgraph" id="ad1/d5c/compressible__res_8c_ab4630e3fb648d70c2b2a104336e8444e_icgraph">
+<area shape="rect" title=" " alt="" coords="1496,57,1647,85"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#aedcb01a592e9ca78b47a9f273719db48" title=" " alt="" coords="927,5,1100,33"/>
+<area shape="poly" title=" " alt="" coords="1491,54,1447,48,1262,31,1100,24,1100,18,1262,26,1448,43,1496,54"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ae858b1c399baf204375b954df415ca09" title=" " alt="" coords="939,109,1088,137"/>
+<area shape="poly" title=" " alt="" coords="1496,88,1448,99,1253,117,1088,124,1088,119,1253,112,1447,94,1491,89"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a03c4ec9a9552d870d291af2a002fda78" title=" " alt="" coords="1322,57,1448,85"/>
+<area shape="poly" title=" " alt="" coords="1477,71,1448,74,1448,69,1483,71"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="744,59,879,86"/>
+<area shape="poly" title=" " alt="" coords="946,37,867,61,866,55,941,38"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,76,696,120"/>
+<area shape="poly" title=" " alt="" coords="732,82,697,89,697,84,726,83"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,76,456,120"/>
+<area shape="poly" title=" " alt="" coords="486,98,457,100,456,95,491,98"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,67,223,129"/>
+<area shape="poly" title=" " alt="" coords="252,98,223,100,223,95,258,98"/>
+<area shape="poly" title=" " alt="" coords="939,105,869,90,870,84,944,105"/>
+<area shape="poly" title=" " alt="" coords="921,118,697,106,697,101,926,118"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ad5a6e1f5447a1428f5a4db57636204c4" title=" " alt="" coords="1148,57,1274,85"/>
+<area shape="poly" title=" " alt="" coords="1304,71,1275,74,1275,69,1310,71"/>
+<area shape="poly" title=" " alt="" coords="1138,53,1069,36,1069,31,1143,53"/>
+<area shape="poly" title=" " alt="" coords="1143,89,1069,111,1069,106,1138,90"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a585c683692acfe6ab0b670f75de81234" title=" " alt="" coords="930,57,1097,85"/>
+<area shape="poly" title=" " alt="" coords="1130,71,1097,74,1097,69,1135,71"/>
+<area shape="poly" title=" " alt="" coords="912,72,879,75,879,69,917,72"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae858b1c399baf204375b954df415ca09" name="ae858b1c399baf204375b954df415ca09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae858b1c399baf204375b954df415ca09">&#9670;&#160;</a></span>inviscid_div_launch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void inviscid_div_launch </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **</td>          <td class="paramname"><span class="paramname"><em>bufs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>nel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">cl_command_queue</td>          <td class="paramname"><span class="paramname"><em>queue</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">cl_event *</td>          <td class="paramname"><span class="paramname"><em>event</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00157">157</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_ae858b1c399baf204375b954df415ca09_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_ae858b1c399baf204375b954df415ca09_cgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_ae858b1c399baf204375b954df415ca09_cgraph" id="ad1/d5c/compressible__res_8c_ae858b1c399baf204375b954df415ca09_cgraph">
+<area shape="rect" title=" " alt="" coords="5,31,154,58"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ab4630e3fb648d70c2b2a104336e8444e" title=" " alt="" coords="564,5,716,33"/>
+<area shape="poly" title=" " alt="" coords="137,28,201,17,294,10,387,8,552,13,546,14,387,13,294,15,202,22,138,33"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ad5a6e1f5447a1428f5a4db57636204c4" title=" " alt="" coords="209,31,336,58"/>
+<area shape="poly" title=" " alt="" coords="153,42,196,44,191,45,154,47"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a36d40aef8b4a5a767b342af135336889" title=" " alt="" coords="202,83,343,110"/>
+<area shape="poly" title=" " alt="" coords="134,56,206,77,201,79,134,62"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a03c4ec9a9552d870d291af2a002fda78" title=" " alt="" coords="391,31,516,58"/>
+<area shape="poly" title=" " alt="" coords="336,42,378,44,373,45,336,47"/>
+<area shape="poly" title=" " alt="" coords="516,33,552,31,547,32,517,39"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_ae858b1c399baf204375b954df415ca09_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_ae858b1c399baf204375b954df415ca09_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_ae858b1c399baf204375b954df415ca09_icgraph" id="ad1/d5c/compressible__res_8c_ae858b1c399baf204375b954df415ca09_icgraph">
+<area shape="rect" title=" " alt="" coords="927,22,1075,50"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,14,696,58"/>
+<area shape="poly" title=" " alt="" coords="908,36,697,39,697,34,913,36"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="744,48,879,75"/>
+<area shape="poly" title=" " alt="" coords="914,48,879,55,879,50,909,48"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,14,456,58"/>
+<area shape="poly" title=" " alt="" coords="486,36,457,39,456,34,491,36"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,5,223,67"/>
+<area shape="poly" title=" " alt="" coords="252,36,223,39,223,34,258,36"/>
+<area shape="poly" title=" " alt="" coords="726,52,697,50,697,45,732,52"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a03c4ec9a9552d870d291af2a002fda78" name="a03c4ec9a9552d870d291af2a002fda78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03c4ec9a9552d870d291af2a002fda78">&#9670;&#160;</a></span>inviscid_div_pts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int inviscid_div_pts </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00087">87</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_afa84cfb61f739054b4c5dbf51e3ea38f_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_afa84cfb61f739054b4c5dbf51e3ea38f_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_afa84cfb61f739054b4c5dbf51e3ea38f_cgraph" id="ad1/d5c/compressible__res_8c_afa84cfb61f739054b4c5dbf51e3ea38f_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,165,50"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="213,14,344,42"/>
-<area shape="poly" title=" " alt="" coords="165,25,200,27,194,28,165,30"/>
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_a03c4ec9a9552d870d291af2a002fda78_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a03c4ec9a9552d870d291af2a002fda78_cgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_a03c4ec9a9552d870d291af2a002fda78_cgraph" id="ad1/d5c/compressible__res_8c_a03c4ec9a9552d870d291af2a002fda78_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,131,33"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ab4630e3fb648d70c2b2a104336e8444e" title=" " alt="" coords="179,5,330,33"/>
+<area shape="poly" title=" " alt="" coords="131,17,166,19,160,19,131,22"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_afa84cfb61f739054b4c5dbf51e3ea38f_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_afa84cfb61f739054b4c5dbf51e3ea38f_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_afa84cfb61f739054b4c5dbf51e3ea38f_icgraph" id="ad1/d5c/compressible__res_8c_afa84cfb61f739054b4c5dbf51e3ea38f_icgraph">
-<area shape="rect" title=" " alt="" coords="504,14,663,58"/>
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_a03c4ec9a9552d870d291af2a002fda78_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a03c4ec9a9552d870d291af2a002fda78_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_a03c4ec9a9552d870d291af2a002fda78_icgraph" id="ad1/d5c/compressible__res_8c_a03c4ec9a9552d870d291af2a002fda78_icgraph">
+<area shape="rect" title=" " alt="" coords="1322,57,1448,85"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ad5a6e1f5447a1428f5a4db57636204c4" title=" " alt="" coords="1148,57,1274,85"/>
+<area shape="poly" title=" " alt="" coords="1304,71,1275,74,1275,69,1310,71"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#aedcb01a592e9ca78b47a9f273719db48" title=" " alt="" coords="927,5,1100,33"/>
+<area shape="poly" title=" " alt="" coords="1138,53,1069,36,1069,31,1143,53"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a585c683692acfe6ab0b670f75de81234" title=" " alt="" coords="930,57,1097,85"/>
+<area shape="poly" title=" " alt="" coords="1130,71,1097,74,1097,69,1135,71"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ae858b1c399baf204375b954df415ca09" title=" " alt="" coords="939,109,1088,137"/>
+<area shape="poly" title=" " alt="" coords="1143,89,1069,111,1069,106,1138,90"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="744,59,879,86"/>
+<area shape="poly" title=" " alt="" coords="946,37,867,61,866,55,941,38"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,76,696,120"/>
+<area shape="poly" title=" " alt="" coords="732,82,697,89,697,84,726,83"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,76,456,120"/>
+<area shape="poly" title=" " alt="" coords="486,98,457,100,456,95,491,98"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,67,223,129"/>
+<area shape="poly" title=" " alt="" coords="252,98,223,100,223,95,258,98"/>
+<area shape="poly" title=" " alt="" coords="912,72,879,75,879,69,917,72"/>
+<area shape="poly" title=" " alt="" coords="939,105,869,90,870,84,944,105"/>
+<area shape="poly" title=" " alt="" coords="921,118,697,106,697,101,926,118"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad5a6e1f5447a1428f5a4db57636204c4" name="ad5a6e1f5447a1428f5a4db57636204c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5a6e1f5447a1428f5a4db57636204c4">&#9670;&#160;</a></span>inviscid_div_reg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int inviscid_div_reg </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00101">101</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_ad5a6e1f5447a1428f5a4db57636204c4_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_ad5a6e1f5447a1428f5a4db57636204c4_cgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_ad5a6e1f5447a1428f5a4db57636204c4_cgraph" id="ad1/d5c/compressible__res_8c_ad5a6e1f5447a1428f5a4db57636204c4_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,132,33"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a03c4ec9a9552d870d291af2a002fda78" title=" " alt="" coords="180,5,305,33"/>
+<area shape="poly" title=" " alt="" coords="132,17,166,19,161,19,132,22"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ab4630e3fb648d70c2b2a104336e8444e" title=" " alt="" coords="353,5,504,33"/>
+<area shape="poly" title=" " alt="" coords="305,17,340,19,335,19,305,22"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_ad5a6e1f5447a1428f5a4db57636204c4_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_ad5a6e1f5447a1428f5a4db57636204c4_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_ad5a6e1f5447a1428f5a4db57636204c4_icgraph" id="ad1/d5c/compressible__res_8c_ad5a6e1f5447a1428f5a4db57636204c4_icgraph">
+<area shape="rect" title=" " alt="" coords="1148,57,1274,85"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#aedcb01a592e9ca78b47a9f273719db48" title=" " alt="" coords="927,5,1100,33"/>
+<area shape="poly" title=" " alt="" coords="1138,53,1069,36,1069,31,1143,53"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a585c683692acfe6ab0b670f75de81234" title=" " alt="" coords="930,57,1097,85"/>
+<area shape="poly" title=" " alt="" coords="1130,71,1097,74,1097,69,1135,71"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ae858b1c399baf204375b954df415ca09" title=" " alt="" coords="939,109,1088,137"/>
+<area shape="poly" title=" " alt="" coords="1143,89,1069,111,1069,106,1138,90"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="744,59,879,86"/>
+<area shape="poly" title=" " alt="" coords="946,37,867,61,866,55,941,38"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,76,696,120"/>
+<area shape="poly" title=" " alt="" coords="732,82,697,89,697,84,726,83"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,76,456,120"/>
+<area shape="poly" title=" " alt="" coords="486,98,457,100,456,95,491,98"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,67,223,129"/>
+<area shape="poly" title=" " alt="" coords="252,98,223,100,223,95,258,98"/>
+<area shape="poly" title=" " alt="" coords="912,72,879,75,879,69,917,72"/>
+<area shape="poly" title=" " alt="" coords="939,105,869,90,870,84,944,105"/>
+<area shape="poly" title=" " alt="" coords="921,118,697,106,697,101,926,118"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a36d40aef8b4a5a767b342af135336889" name="a36d40aef8b4a5a767b342af135336889"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36d40aef8b4a5a767b342af135336889">&#9670;&#160;</a></span>inviscid_div_stage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int inviscid_div_stage </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00093">93</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_a36d40aef8b4a5a767b342af135336889_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a36d40aef8b4a5a767b342af135336889_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_a36d40aef8b4a5a767b342af135336889_icgraph" id="ad1/d5c/compressible__res_8c_a36d40aef8b4a5a767b342af135336889_icgraph">
+<area shape="rect" title=" " alt="" coords="1148,57,1289,85"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#aedcb01a592e9ca78b47a9f273719db48" title=" " alt="" coords="927,5,1100,33"/>
+<area shape="poly" title=" " alt="" coords="1144,53,1071,36,1071,31,1149,53"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a585c683692acfe6ab0b670f75de81234" title=" " alt="" coords="930,57,1097,85"/>
+<area shape="poly" title=" " alt="" coords="1130,71,1098,74,1097,69,1135,71"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ae858b1c399baf204375b954df415ca09" title=" " alt="" coords="939,109,1088,137"/>
+<area shape="poly" title=" " alt="" coords="1149,89,1072,111,1071,106,1144,90"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="744,59,879,86"/>
+<area shape="poly" title=" " alt="" coords="946,37,867,61,866,55,941,38"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,76,696,120"/>
+<area shape="poly" title=" " alt="" coords="732,82,697,89,697,84,726,83"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,76,456,120"/>
+<area shape="poly" title=" " alt="" coords="486,98,457,100,456,95,491,98"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,67,223,129"/>
+<area shape="poly" title=" " alt="" coords="252,98,223,100,223,95,258,98"/>
+<area shape="poly" title=" " alt="" coords="912,72,879,75,879,69,917,72"/>
+<area shape="poly" title=" " alt="" coords="939,105,869,90,870,84,944,105"/>
+<area shape="poly" title=" " alt="" coords="921,118,697,106,697,101,926,118"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a68640521c4bede8ce57053efca318684" name="a68640521c4bede8ce57053efca318684"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68640521c4bede8ce57053efca318684">&#9670;&#160;</a></span>neko_inviscid_div_pin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neko_inviscid_div_pin </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00126">126</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_a68640521c4bede8ce57053efca318684_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a68640521c4bede8ce57053efca318684_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_a68640521c4bede8ce57053efca318684_icgraph" id="ad1/d5c/compressible__res_8c_a68640521c4bede8ce57053efca318684_icgraph">
+<area shape="rect" title=" " alt="" coords="927,22,1090,50"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="744,22,879,50"/>
+<area shape="poly" title=" " alt="" coords="908,36,879,39,879,34,914,36"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,14,696,58"/>
+<area shape="poly" title=" " alt="" coords="726,36,697,39,697,34,732,36"/>
 <area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,14,456,58"/>
-<area shape="poly" title=" " alt="" coords="486,36,457,39,456,34,491,36"/>
+<area shape="poly" title=" " alt="" coords="486,36,456,39,456,34,491,36"/>
 <area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,5,223,67"/>
 <area shape="poly" title=" " alt="" coords="252,36,223,39,223,34,258,36"/>
 </map>
@@ -566,159 +1197,283 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a78620399ebebf5ea4a1e8f0130e46152" name="a78620399ebebf5ea4a1e8f0130e46152"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a78620399ebebf5ea4a1e8f0130e46152">&#9670;&#160;</a></span>inviscid_res_part_my_flux_opencl()</h2>
+<a id="a91c802ec42f574bef27177a2b43c87a9" name="a91c802ec42f574bef27177a2b43c87a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91c802ec42f574bef27177a2b43c87a9">&#9670;&#160;</a></span>neko_tune_iters()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void inviscid_res_part_my_flux_opencl </td>
+          <td class="memname">int neko_tune_iters </td>
           <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00119">119</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00149">149</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_a91c802ec42f574bef27177a2b43c87a9_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a91c802ec42f574bef27177a2b43c87a9_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_a91c802ec42f574bef27177a2b43c87a9_icgraph" id="ad1/d5c/compressible__res_8c_a91c802ec42f574bef27177a2b43c87a9_icgraph">
+<area shape="rect" title=" " alt="" coords="994,708,1118,736"/>
+<area shape="rect" href="../../db/d49/ax__helm_8cu.html#ab4687a68902932658eafcf1e3cbe7013" title=" " alt="" coords="820,5,870,33"/>
+<area shape="poly" title=" " alt="" coords="1051,692,1045,556,1029,362,1015,263,997,172,973,98,959,69,944,48,928,35,909,27,872,21,869,16,910,22,931,31,948,44,964,67,978,96,1002,171,1020,262,1034,362,1051,556,1056,694"/>
+<area shape="rect" href="../../de/d11/ax__helm_8hip.html#afb4c4d97ea42bd24a727371cd9f84eac" title=" " alt="" coords="820,57,870,85"/>
+<area shape="poly" title=" " alt="" coords="1051,692,1043,566,1026,387,1012,296,994,213,971,145,958,119,944,100,928,87,909,79,872,73,869,68,910,74,930,83,948,96,963,117,976,143,999,212,1017,296,1031,387,1049,565,1056,694"/>
+<area shape="rect" href="../../df/d14/opr__cdtp_8cu.html#a28e73d4e87cc184c3b4df2668c58e372" title=" " alt="" coords="802,109,888,137"/>
+<area shape="poly" title=" " alt="" coords="1050,691,1041,575,1022,412,1008,330,991,254,969,193,957,169,944,152,918,135,889,127,887,122,920,130,947,148,961,167,974,191,996,253,1013,328,1028,411,1047,574,1055,693"/>
+<area shape="rect" href="../../d9/d63/opr__cdtp_8hip.html#a0d38f9975f774767f5cb78e7e357b71b" title=" " alt="" coords="802,161,888,189"/>
+<area shape="poly" title=" " alt="" coords="1050,692,1039,585,1019,438,1005,364,988,296,967,241,944,204,918,187,889,179,887,174,920,182,948,200,972,239,993,294,1010,363,1024,437,1045,585,1055,694"/>
+<area shape="rect" href="../../da/d91/ax__helm__compr_8cu.html#a3dcc526c985b2e6fb0620655c39e3da4" title=" " alt="" coords="796,213,894,241"/>
+<area shape="poly" title=" " alt="" coords="1049,692,1037,595,1016,463,1001,397,984,337,965,289,944,256,921,240,895,232,894,227,923,236,948,252,970,286,990,336,1006,396,1021,462,1042,594,1054,694"/>
+<area shape="rect" href="../../d1/d13/ax__helm__compr_8hip.html#a648183f379cafa54bea6159dbc149df3" title=" " alt="" coords="796,265,894,293"/>
+<area shape="poly" title=" " alt="" coords="1048,692,1035,605,1012,489,981,379,963,336,944,308,921,293,895,285,894,279,923,288,948,304,968,334,986,377,1017,488,1040,604,1053,694"/>
+<area shape="rect" href="../../da/d91/ax__helm__compr_8cu.html#ac82f5bc4163454392de497e8e26e660a" title=" " alt="" coords="768,317,922,345"/>
+<area shape="poly" title=" " alt="" coords="1052,691,1048,624,1033,535,1019,487,1000,441,976,398,944,360,922,345,922,340,947,356,980,395,1005,438,1024,485,1038,533,1053,624,1057,693"/>
+<area shape="rect" href="../../d1/d13/ax__helm__compr_8hip.html#aa2db044b5cd27a0d6199ddc3b7407f20" title=" " alt="" coords="768,369,922,397"/>
+<area shape="poly" title=" " alt="" coords="1051,691,1043,634,1026,558,1012,518,994,479,972,443,944,412,922,398,922,392,947,408,976,440,999,477,1017,516,1031,556,1049,633,1056,693"/>
+<area shape="rect" href="../../da/d91/ax__helm__compr_8cu.html#ad92d6de5648716adb8d1372b44dd99e1" title=" " alt="" coords="772,421,918,449"/>
+<area shape="poly" title=" " alt="" coords="1048,692,1038,643,1019,581,988,518,968,489,944,464,919,449,918,443,947,460,972,486,993,515,1024,579,1043,642,1053,693"/>
+<area shape="rect" href="../../d1/d13/ax__helm__compr_8hip.html#aef2610762bc28b51ab970327cd5b93be" title=" " alt="" coords="772,473,918,501"/>
+<area shape="poly" title=" " alt="" coords="1045,692,1032,654,1011,605,982,557,944,516,919,502,918,496,947,512,987,554,1016,603,1037,652,1050,694"/>
+<area shape="rect" href="../../da/d91/ax__helm__compr_8cu.html#a297fa2a52cb68033c96435a1c9bb9a1b" title=" " alt="" coords="744,525,946,553"/>
+<area shape="poly" title=" " alt="" coords="1040,693,1003,630,976,597,944,568,923,556,922,551,947,564,980,593,1008,627,1045,694"/>
+<area shape="rect" href="../../d1/d13/ax__helm__compr_8hip.html#a536becc723a1611aecc30e5fc84f2f09" title=" " alt="" coords="744,577,946,605"/>
+<area shape="poly" title=" " alt="" coords="1032,696,994,658,970,637,944,620,918,608,917,603,947,615,973,633,998,654,1037,696"/>
+<area shape="rect" href="../../d2/d79/opr__conv1_8cu.html#acc04f92291e81d9fbe0a55336da2d082" title=" " alt="" coords="797,629,893,657"/>
+<area shape="poly" title=" " alt="" coords="1012,701,945,672,894,657,893,651,947,667,1017,700"/>
+<area shape="rect" href="../../d3/d39/opr__conv1_8hip.html#a2a3b3c0bf96f55962b7f372d555da50b" title=" " alt="" coords="797,681,893,709"/>
+<area shape="poly" title=" " alt="" coords="976,713,894,704,893,699,981,711"/>
+<area shape="rect" href="../../da/daa/opr__convect__scalar_8cu.html#af477c3e24e538a16c75439061804fb62" title=" " alt="" coords="768,733,922,761"/>
+<area shape="poly" title=" " alt="" coords="976,732,924,740,922,735,981,730"/>
+<area shape="rect" href="../../d3/d13/opr__dudxyz_8cu.html#a6575106a70bdf4c82e4ca661e9b8cfdb" title=" " alt="" coords="793,785,897,813"/>
+<area shape="poly" title=" " alt="" coords="1011,744,947,775,899,790,896,785,945,770,1016,742"/>
+<area shape="rect" href="../../d6/d27/opr__dudxyz_8hip.html#a73c17196cecbf8834e29974fcd6e65b5" title=" " alt="" coords="793,837,897,865"/>
+<area shape="poly" title=" " alt="" coords="1036,746,997,789,973,809,947,827,899,845,897,840,944,822,970,805,994,785,1032,749"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="778,889,912,917"/>
+<area shape="poly" title=" " alt="" coords="1044,748,1007,816,980,850,947,879,914,895,912,890,944,874,976,846,1003,813,1040,752"/>
+<area shape="rect" href="../../d2/d7d/compressible__res_8cu.html#a8fb1c7a56058814badb3d9a1f6700832" title=" " alt="" coords="778,941,912,969"/>
+<area shape="poly" title=" " alt="" coords="1049,748,1037,791,1016,840,987,889,947,931,914,948,911,943,944,926,982,886,1011,838,1032,790,1046,752"/>
+<area shape="rect" href="../../df/d96/opr__lambda2_8cu.html#a8089acb58db0fd17b46bb8757d59b65e" title=" " alt="" coords="788,993,902,1021"/>
+<area shape="poly" title=" " alt="" coords="1052,749,1043,801,1024,864,993,928,972,957,947,983,927,996,904,1004,902,999,924,991,944,978,968,954,988,925,1019,862,1038,800,1049,753"/>
+<area shape="rect" href="../../d6/d68/opr__opgrad_8cu.html#a4043b6da359a9fb309fdf700acf7473c" title=" " alt="" coords="794,1045,896,1073"/>
+<area shape="poly" title=" " alt="" coords="1054,749,1048,811,1031,887,1017,927,999,966,976,1003,947,1035,924,1050,897,1058,896,1053,921,1045,944,1030,972,999,994,964,1012,925,1026,885,1043,810,1052,753"/>
+<area shape="rect" href="../../d5/dc3/opr__opgrad_8hip.html#a227e2e09e0c7121f3a1467ab6a232f7a" title=" " alt="" coords="794,1097,896,1125"/>
+<area shape="poly" title=" " alt="" coords="1056,749,1053,820,1038,910,1024,957,1005,1004,980,1048,947,1086,924,1102,898,1110,896,1105,922,1097,944,1083,975,1045,1000,1002,1019,956,1033,908,1048,819,1053,753"/>
+<area shape="rect" href="../../db/d49/ax__helm_8cu.html#a5067b6c7d22c0fa794b7d72582b72e39" title=" " alt="" coords="792,1149,898,1177"/>
+<area shape="poly" title=" " alt="" coords="1052,749,1040,839,1017,955,986,1066,968,1109,948,1138,925,1154,899,1162,897,1157,922,1149,944,1135,963,1106,981,1064,1012,954,1035,838,1049,753"/>
+<area shape="rect" href="../../de/d11/ax__helm_8hip.html#a08725d38ae5955a49d9a8b463ba14fd5" title=" " alt="" coords="792,1201,898,1229"/>
+<area shape="poly" title=" " alt="" coords="1053,749,1042,850,1021,981,1006,1047,989,1107,970,1156,948,1190,925,1206,899,1214,897,1209,923,1201,944,1187,965,1154,984,1105,1001,1046,1015,980,1037,849,1050,753"/>
+<area shape="rect" href="../../db/d49/ax__helm_8cu.html#a406e27f1a0b961496e1d753296d41669" title=" " alt="" coords="796,1253,894,1281"/>
+<area shape="poly" title=" " alt="" coords="1054,748,1045,859,1024,1006,1010,1080,993,1148,972,1204,948,1242,923,1259,895,1267,894,1262,921,1254,944,1239,967,1202,987,1146,1005,1079,1019,1005,1039,858,1051,753"/>
+<area shape="rect" href="../../de/d11/ax__helm_8hip.html#aaca534b20fb02eb3de09f449bf029bb1" title=" " alt="" coords="796,1305,894,1333"/>
+<area shape="poly" title=" " alt="" coords="1054,749,1047,869,1028,1032,1013,1114,996,1190,974,1252,961,1276,948,1294,923,1311,895,1320,894,1314,921,1306,944,1291,957,1273,969,1249,990,1188,1008,1113,1022,1031,1041,869,1051,754"/>
+<area shape="rect" href="../../db/d49/ax__helm_8cu.html#afc03536acb82bb517bf0abeb6980e0af" title=" " alt="" coords="768,1357,922,1385"/>
+<area shape="poly" title=" " alt="" coords="1055,749,1049,878,1031,1057,1017,1148,999,1231,976,1299,962,1326,948,1346,923,1363,921,1358,944,1343,958,1323,971,1297,994,1229,1012,1147,1026,1056,1043,878,1052,753"/>
+<area shape="rect" href="../../de/d11/ax__helm_8hip.html#afd7b6aa27b4b11f8491b8abf19d131c7" title=" " alt="" coords="768,1409,922,1437"/>
+<area shape="poly" title=" " alt="" coords="1055,749,1051,887,1034,1081,1020,1181,1002,1272,978,1347,964,1376,948,1398,923,1415,921,1410,944,1395,959,1373,973,1345,997,1270,1015,1180,1029,1081,1045,887,1052,753"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,881,696,926"/>
+<area shape="poly" title=" " alt="" coords="760,904,697,906,696,901,765,902"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,881,456,926"/>
+<area shape="poly" title=" " alt="" coords="486,904,457,906,455,901,491,902"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,872,223,934"/>
+<area shape="poly" title=" " alt="" coords="253,905,224,905,222,901,257,902"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ae4ffad17f61e03b4323533985aca9439" name="ae4ffad17f61e03b4323533985aca9439"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4ffad17f61e03b4323533985aca9439">&#9670;&#160;</a></span>neko_tune_rounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neko_tune_rounds </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00142">142</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_ae4ffad17f61e03b4323533985aca9439_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_ae4ffad17f61e03b4323533985aca9439_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_ae4ffad17f61e03b4323533985aca9439_icgraph" id="ad1/d5c/compressible__res_8c_ae4ffad17f61e03b4323533985aca9439_icgraph">
+<area shape="rect" title=" " alt="" coords="994,708,1133,736"/>
+<area shape="rect" href="../../db/d49/ax__helm_8cu.html#ab4687a68902932658eafcf1e3cbe7013" title=" " alt="" coords="820,5,870,33"/>
+<area shape="poly" title=" " alt="" coords="1059,692,1051,556,1032,362,1017,263,998,172,973,98,959,69,944,48,928,35,909,27,872,21,869,16,910,22,930,31,948,44,964,66,978,96,1003,171,1023,262,1038,362,1056,556,1064,694"/>
+<area shape="rect" href="../../de/d11/ax__helm_8hip.html#afb4c4d97ea42bd24a727371cd9f84eac" title=" " alt="" coords="820,57,870,85"/>
+<area shape="poly" title=" " alt="" coords="1058,692,1049,566,1029,387,1014,296,995,213,971,145,958,119,944,100,928,87,909,79,871,73,869,68,910,74,930,83,948,96,963,117,976,143,1000,212,1019,295,1034,387,1054,565,1063,694"/>
+<area shape="rect" href="../../df/d14/opr__cdtp_8cu.html#a28e73d4e87cc184c3b4df2668c58e372" title=" " alt="" coords="802,109,888,137"/>
+<area shape="poly" title=" " alt="" coords="1058,691,1047,574,1026,412,1010,329,992,254,969,193,957,169,944,152,918,135,889,127,887,122,920,130,947,148,962,167,974,191,997,253,1016,328,1031,411,1052,574,1063,693"/>
+<area shape="rect" href="../../d9/d63/opr__cdtp_8hip.html#a0d38f9975f774767f5cb78e7e357b71b" title=" " alt="" coords="802,161,888,189"/>
+<area shape="poly" title=" " alt="" coords="1057,692,1045,585,1022,438,1007,364,989,296,968,241,944,204,918,187,889,179,887,174,920,182,948,200,972,238,994,294,1012,362,1028,437,1050,585,1062,694"/>
+<area shape="rect" href="../../da/d91/ax__helm__compr_8cu.html#a3dcc526c985b2e6fb0620655c39e3da4" title=" " alt="" coords="796,213,894,241"/>
+<area shape="poly" title=" " alt="" coords="1056,692,1042,595,1019,463,1003,397,986,337,966,289,944,256,921,240,895,232,894,227,923,236,948,252,970,286,991,336,1009,396,1024,462,1048,594,1061,694"/>
+<area shape="rect" href="../../d1/d13/ax__helm__compr_8hip.html#a648183f379cafa54bea6159dbc149df3" title=" " alt="" coords="796,265,894,293"/>
+<area shape="poly" title=" " alt="" coords="1061,691,1058,615,1043,512,1029,457,1008,402,980,352,944,308,921,293,896,285,894,280,923,288,947,304,984,349,1013,400,1034,455,1048,511,1063,615,1065,693"/>
+<area shape="rect" href="../../da/d91/ax__helm__compr_8cu.html#ac82f5bc4163454392de497e8e26e660a" title=" " alt="" coords="768,317,922,345"/>
+<area shape="poly" title=" " alt="" coords="1059,691,1053,624,1036,535,1022,487,1002,441,976,397,944,360,923,345,922,340,947,356,981,394,1007,438,1027,485,1042,533,1059,624,1064,693"/>
+<area shape="rect" href="../../d1/d13/ax__helm__compr_8hip.html#aa2db044b5cd27a0d6199ddc3b7407f20" title=" " alt="" coords="768,369,922,397"/>
+<area shape="poly" title=" " alt="" coords="1057,691,1049,633,1029,558,1015,518,996,479,972,443,944,412,922,398,922,392,947,408,977,440,1001,476,1020,516,1035,556,1054,632,1062,693"/>
+<area shape="rect" href="../../da/d91/ax__helm__compr_8cu.html#ad92d6de5648716adb8d1372b44dd99e1" title=" " alt="" coords="772,421,918,449"/>
+<area shape="poly" title=" " alt="" coords="1055,692,1043,643,1022,581,990,518,969,489,944,464,919,449,918,444,947,460,973,485,994,515,1027,579,1048,642,1060,693"/>
+<area shape="rect" href="../../d1/d13/ax__helm__compr_8hip.html#aef2610762bc28b51ab970327cd5b93be" title=" " alt="" coords="772,473,918,501"/>
+<area shape="poly" title=" " alt="" coords="1051,692,1037,654,1015,605,984,557,944,516,919,502,918,496,947,512,988,554,1019,603,1042,652,1056,694"/>
+<area shape="rect" href="../../da/d91/ax__helm__compr_8cu.html#a297fa2a52cb68033c96435a1c9bb9a1b" title=" " alt="" coords="744,525,946,553"/>
+<area shape="poly" title=" " alt="" coords="1046,694,1007,631,978,597,944,568,922,556,922,551,947,564,982,593,1011,628,1051,695"/>
+<area shape="rect" href="../../d1/d13/ax__helm__compr_8hip.html#a536becc723a1611aecc30e5fc84f2f09" title=" " alt="" coords="744,577,946,605"/>
+<area shape="poly" title=" " alt="" coords="1037,696,997,658,944,620,917,608,916,603,947,616,1000,654,1043,696"/>
+<area shape="rect" href="../../d2/d79/opr__conv1_8cu.html#acc04f92291e81d9fbe0a55336da2d082" title=" " alt="" coords="797,629,893,657"/>
+<area shape="poly" title=" " alt="" coords="1017,702,945,672,894,657,893,652,947,667,1023,701"/>
+<area shape="rect" href="../../d3/d39/opr__conv1_8hip.html#a2a3b3c0bf96f55962b7f372d555da50b" title=" " alt="" coords="797,681,893,709"/>
+<area shape="poly" title=" " alt="" coords="975,712,894,704,893,698,981,711"/>
+<area shape="rect" href="../../da/daa/opr__convect__scalar_8cu.html#af477c3e24e538a16c75439061804fb62" title=" " alt="" coords="768,733,922,761"/>
+<area shape="poly" title=" " alt="" coords="976,733,924,741,922,736,981,731"/>
+<area shape="rect" href="../../d3/d13/opr__dudxyz_8cu.html#a6575106a70bdf4c82e4ca661e9b8cfdb" title=" " alt="" coords="793,785,897,813"/>
+<area shape="poly" title=" " alt="" coords="1017,744,947,775,899,789,897,784,945,770,1021,741"/>
+<area shape="rect" href="../../d6/d27/opr__dudxyz_8hip.html#a73c17196cecbf8834e29974fcd6e65b5" title=" " alt="" coords="793,837,897,865"/>
+<area shape="poly" title=" " alt="" coords="1042,746,1000,789,947,827,899,845,896,840,944,822,997,785,1038,749"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#af645250ca2e73a4d8215d2b27b69d403" title=" " alt="" coords="778,889,912,917"/>
+<area shape="poly" title=" " alt="" coords="1050,748,1010,816,981,850,947,879,914,894,911,890,944,874,978,846,1006,812,1047,752"/>
+<area shape="rect" href="../../d2/d7d/compressible__res_8cu.html#a8fb1c7a56058814badb3d9a1f6700832" title=" " alt="" coords="778,941,912,969"/>
+<area shape="poly" title=" " alt="" coords="1056,748,1042,792,1019,840,988,889,947,931,914,948,911,943,944,926,984,886,1015,838,1037,790,1052,752"/>
+<area shape="rect" href="../../df/d96/opr__lambda2_8cu.html#a8089acb58db0fd17b46bb8757d59b65e" title=" " alt="" coords="788,993,902,1021"/>
+<area shape="poly" title=" " alt="" coords="1059,749,1048,802,1027,864,994,928,973,957,947,983,926,996,904,1004,902,999,924,991,944,978,969,954,990,925,1022,862,1043,800,1056,753"/>
+<area shape="rect" href="../../d6/d68/opr__opgrad_8cu.html#a4043b6da359a9fb309fdf700acf7473c" title=" " alt="" coords="794,1045,896,1073"/>
+<area shape="poly" title=" " alt="" coords="1061,749,1054,811,1034,887,1020,927,1000,966,977,1003,947,1035,924,1049,898,1058,896,1053,922,1045,944,1030,972,999,996,964,1015,925,1029,885,1048,810,1058,753"/>
+<area shape="rect" href="../../d5/dc3/opr__opgrad_8hip.html#a227e2e09e0c7121f3a1467ab6a232f7a" title=" " alt="" coords="794,1097,896,1125"/>
+<area shape="poly" title=" " alt="" coords="1063,749,1059,820,1041,910,1027,958,1007,1004,980,1048,947,1087,924,1102,897,1110,896,1105,922,1097,944,1082,976,1045,1002,1002,1022,956,1036,908,1053,819,1060,753"/>
+<area shape="rect" href="../../db/d49/ax__helm_8cu.html#a5067b6c7d22c0fa794b7d72582b72e39" title=" " alt="" coords="792,1149,898,1177"/>
+<area shape="poly" title=" " alt="" coords="1064,749,1063,828,1048,932,1034,988,1013,1042,984,1094,947,1138,925,1154,899,1162,897,1157,922,1149,944,1135,980,1091,1008,1040,1028,986,1043,931,1058,828,1062,754"/>
+<area shape="rect" href="../../de/d11/ax__helm_8hip.html#a08725d38ae5955a49d9a8b463ba14fd5" title=" " alt="" coords="792,1201,898,1229"/>
+<area shape="poly" title=" " alt="" coords="1060,749,1048,850,1024,981,1008,1047,991,1107,970,1157,948,1190,925,1206,899,1214,897,1209,922,1201,944,1187,966,1154,986,1105,1003,1046,1019,980,1042,849,1057,753"/>
+<area shape="rect" href="../../db/d49/ax__helm_8cu.html#a406e27f1a0b961496e1d753296d41669" title=" " alt="" coords="796,1253,894,1281"/>
+<area shape="poly" title=" " alt="" coords="1061,748,1050,859,1028,1006,1012,1080,994,1148,972,1204,948,1242,923,1259,895,1267,894,1262,921,1254,944,1239,968,1202,989,1147,1007,1079,1022,1005,1045,858,1058,753"/>
+<area shape="rect" href="../../de/d11/ax__helm_8hip.html#aaca534b20fb02eb3de09f449bf029bb1" title=" " alt="" coords="796,1305,894,1333"/>
+<area shape="poly" title=" " alt="" coords="1062,749,1052,869,1031,1032,1016,1114,997,1190,974,1252,962,1276,948,1294,923,1311,895,1319,894,1314,921,1306,944,1291,957,1273,969,1250,992,1188,1010,1113,1026,1031,1047,869,1058,754"/>
+<area shape="rect" href="../../db/d49/ax__helm_8cu.html#afc03536acb82bb517bf0abeb6980e0af" title=" " alt="" coords="768,1357,922,1385"/>
+<area shape="poly" title=" " alt="" coords="1062,749,1054,879,1034,1057,1019,1148,1000,1231,976,1299,963,1326,948,1346,923,1363,921,1358,944,1343,958,1323,971,1297,995,1229,1014,1147,1029,1056,1049,878,1059,753"/>
+<area shape="rect" href="../../de/d11/ax__helm_8hip.html#afd7b6aa27b4b11f8491b8abf19d131c7" title=" " alt="" coords="768,1409,922,1437"/>
+<area shape="poly" title=" " alt="" coords="1063,749,1056,888,1037,1081,1022,1181,1003,1272,978,1347,964,1376,948,1398,923,1415,921,1410,944,1395,959,1373,973,1345,998,1270,1017,1180,1032,1081,1051,887,1059,753"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,881,696,926"/>
+<area shape="poly" title=" " alt="" coords="760,904,697,906,696,901,765,902"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,881,456,926"/>
+<area shape="poly" title=" " alt="" coords="486,904,457,906,455,901,491,902"/>
+<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,872,223,934"/>
+<area shape="poly" title=" " alt="" coords="253,905,224,905,222,901,257,902"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af645250ca2e73a4d8215d2b27b69d403" name="af645250ca2e73a4d8215d2b27b69d403"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af645250ca2e73a4d8215d2b27b69d403">&#9670;&#160;</a></span>tune_inviscid_div()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int tune_inviscid_div </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void **</td>          <td class="paramname"><span class="paramname"><em>bufs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>nel</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00194">194</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_a78620399ebebf5ea4a1e8f0130e46152_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a78620399ebebf5ea4a1e8f0130e46152_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_a78620399ebebf5ea4a1e8f0130e46152_cgraph" id="ad1/d5c/compressible__res_8c_a78620399ebebf5ea4a1e8f0130e46152_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,165,50"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="213,14,344,42"/>
-<area shape="poly" title=" " alt="" coords="165,25,200,27,194,28,165,30"/>
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_af645250ca2e73a4d8215d2b27b69d403_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_af645250ca2e73a4d8215d2b27b69d403_cgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_af645250ca2e73a4d8215d2b27b69d403_cgraph" id="ad1/d5c/compressible__res_8c_af645250ca2e73a4d8215d2b27b69d403_cgraph">
+<area shape="rect" title=" " alt="" coords="5,213,140,241"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#aedcb01a592e9ca78b47a9f273719db48" title=" " alt="" coords="188,5,361,33"/>
+<area shape="poly" title=" " alt="" coords="76,212,90,178,113,133,145,85,186,44,198,38,194,42,189,48,149,88,118,135,95,180,81,214"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a585c683692acfe6ab0b670f75de81234" title=" " alt="" coords="191,57,358,85"/>
+<area shape="poly" title=" " alt="" coords="80,211,121,155,152,123,186,96,200,90,197,94,189,100,155,127,125,159,85,214"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ae858b1c399baf204375b954df415ca09" title=" " alt="" coords="200,109,348,137"/>
+<area shape="poly" title=" " alt="" coords="89,211,132,179,186,147,206,141,202,144,189,152,135,184,93,215"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html#aa969e9a4786509252ce57451b36f9580" title=" " alt="" coords="211,161,338,189"/>
+<area shape="poly" title=" " alt="" coords="128,210,205,192,201,195,131,215"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html#a347ebadee5cc010bd2a7205296e939a1" title=" " alt="" coords="221,213,328,241"/>
+<area shape="poly" title=" " alt="" coords="139,225,207,226,203,229,141,230"/>
+<area shape="rect" href="../../d4/d8d/neko__log_8h.html#ab1629da16eb42a5e01533232e6eff57e" title=" " alt="" coords="227,265,322,293"/>
+<area shape="poly" title=" " alt="" coords="129,239,214,262,210,265,130,244"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a68640521c4bede8ce57053efca318684" title=" " alt="" coords="193,317,356,345"/>
+<area shape="poly" title=" " alt="" coords="91,239,135,271,189,302,207,311,202,312,186,307,132,275,91,244"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a91c802ec42f574bef27177a2b43c87a9" title=" " alt="" coords="212,369,336,397"/>
+<area shape="poly" title=" " alt="" coords="83,239,125,296,155,327,189,354,201,363,196,363,186,359,152,331,121,299,82,244"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ae4ffad17f61e03b4323533985aca9439" title=" " alt="" coords="205,421,344,449"/>
+<area shape="poly" title=" " alt="" coords="79,239,95,274,118,319,149,366,189,406,199,415,193,414,186,411,145,369,113,322,90,276,78,244"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ab4630e3fb648d70c2b2a104336e8444e" title=" " alt="" coords="772,32,923,60"/>
+<area shape="poly" title=" " alt="" coords="361,12,529,8,627,11,724,18,776,28,771,29,723,23,627,16,529,14,362,17"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ad5a6e1f5447a1428f5a4db57636204c4" title=" " alt="" coords="416,32,543,60"/>
+<area shape="poly" title=" " alt="" coords="361,28,404,35,399,37,362,33"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a36d40aef8b4a5a767b342af135336889" title=" " alt="" coords="409,84,550,112"/>
+<area shape="poly" title=" " alt="" coords="327,31,362,43,410,69,427,77,422,78,408,74,360,48,328,36"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#a03c4ec9a9552d870d291af2a002fda78" title=" " alt="" coords="598,32,724,60"/>
+<area shape="poly" title=" " alt="" coords="543,43,585,45,580,47,544,48"/>
+<area shape="poly" title=" " alt="" coords="723,43,759,45,754,47,725,48"/>
+<area shape="poly" title=" " alt="" coords="357,58,403,54,399,57,359,63"/>
+<area shape="poly" title=" " alt="" coords="357,79,397,86,392,88,359,85"/>
+<area shape="poly" title=" " alt="" coords="348,126,445,127,550,121,615,110,679,95,793,64,788,66,681,100,616,115,551,126,445,133,350,131"/>
+<area shape="poly" title=" " alt="" coords="325,106,360,94,408,70,427,64,423,67,410,75,362,99,328,111"/>
+<area shape="poly" title=" " alt="" coords="348,112,396,107,391,110,350,116"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_a78620399ebebf5ea4a1e8f0130e46152_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a78620399ebebf5ea4a1e8f0130e46152_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_a78620399ebebf5ea4a1e8f0130e46152_icgraph" id="ad1/d5c/compressible__res_8c_a78620399ebebf5ea4a1e8f0130e46152_icgraph">
-<area shape="rect" title=" " alt="" coords="504,14,663,58"/>
+<div class="center"><img src="../../d1/d5c/compressible__res_8c_af645250ca2e73a4d8215d2b27b69d403_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_af645250ca2e73a4d8215d2b27b69d403_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d5c/compressible__res_8c_af645250ca2e73a4d8215d2b27b69d403_icgraph" id="ad1/d5c/compressible__res_8c_af645250ca2e73a4d8215d2b27b69d403_icgraph">
+<area shape="rect" title=" " alt="" coords="744,22,879,50"/>
+<area shape="rect" href="../../d1/d5c/compressible__res_8c.html#ac4d4ee999d630196b32863b02cd6e8f2" title=" " alt="" coords="504,14,696,58"/>
+<area shape="poly" title=" " alt="" coords="726,36,697,39,697,34,732,36"/>
 <area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,14,456,58"/>
-<area shape="poly" title=" " alt="" coords="486,36,457,39,456,34,491,36"/>
-<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,5,223,67"/>
-<area shape="poly" title=" " alt="" coords="252,36,223,39,223,34,258,36"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a7810718737edd5ee1862399f7c314a24" name="a7810718737edd5ee1862399f7c314a24"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7810718737edd5ee1862399f7c314a24">&#9670;&#160;</a></span>inviscid_res_part_mz_flux_opencl()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void inviscid_res_part_mz_flux_opencl </td>
-          <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>f_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>m_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rho_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d1/d5c/compressible__res_8c_source.html#l00151">151</a> of file <a class="el" href="../../d1/d5c/compressible__res_8c_source.html">compressible_res.c</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_a7810718737edd5ee1862399f7c314a24_cgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a7810718737edd5ee1862399f7c314a24_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_a7810718737edd5ee1862399f7c314a24_cgraph" id="ad1/d5c/compressible__res_8c_a7810718737edd5ee1862399f7c314a24_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,164,50"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="212,14,343,42"/>
-<area shape="poly" title=" " alt="" coords="164,25,199,27,193,28,164,30"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d5c/compressible__res_8c_a7810718737edd5ee1862399f7c314a24_icgraph.png" border="0" usemap="#ad1/d5c/compressible__res_8c_a7810718737edd5ee1862399f7c314a24_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d5c/compressible__res_8c_a7810718737edd5ee1862399f7c314a24_icgraph" id="ad1/d5c/compressible__res_8c_a7810718737edd5ee1862399f7c314a24_icgraph">
-<area shape="rect" title=" " alt="" coords="504,14,662,58"/>
-<area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a903fd97843ea532a9268469191340aa8" title=" " alt="" coords="271,14,456,58"/>
-<area shape="poly" title=" " alt="" coords="486,36,457,39,457,34,491,36"/>
+<area shape="poly" title=" " alt="" coords="486,36,456,39,456,34,491,36"/>
 <area shape="rect" href="../../df/dcd/namespacecompressible__res__device.html#a4cd55df45e21856441b4b2520e65055a" title=" " alt="" coords="5,5,223,67"/>
 <area shape="poly" title=" " alt="" coords="252,36,223,39,223,34,258,36"/>
 </map>

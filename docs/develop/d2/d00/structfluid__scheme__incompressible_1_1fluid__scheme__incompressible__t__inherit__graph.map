@@ -1,9 +1,11 @@
 <map id="fluid_scheme_incompressible::fluid_scheme_incompressible_t" name="fluid_scheme_incompressible::fluid_scheme_incompressible_t">
-<area shape="rect" id="Node000001" title="Base type of all fluid formulations." alt="" coords="41,98,274,143"/>
-<area shape="rect" id="Node000003" href="$dc/d90/structfluid__plan1_1_1fluid__plan1__t.html" title=" " alt="" coords="5,191,134,235"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="129,152,92,192,88,188,124,155"/>
-<area shape="rect" id="Node000004" href="$da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html" title=" " alt="" coords="158,199,333,227"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="190,151,235,199,230,198,188,156"/>
-<area shape="rect" id="Node000002" href="$db/dda/structfluid__scheme__base_1_1fluid__scheme__base__t.html" title="Base type of all fluid formulations." alt="" coords="79,5,236,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,63,160,99,155,97,156,68"/>
+<area shape="rect" id="Node000001" title="Base type of all fluid formulations." alt="" coords="211,65,444,110"/>
+<area shape="rect" id="Node000003" href="$dc/d90/structfluid__plan1_1_1fluid__plan1__t.html" title=" " alt="" coords="524,5,653,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="442,59,527,42,521,43,443,64"/>
+<area shape="rect" id="Node000004" href="$da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html" title=" " alt="" coords="501,74,676,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="459,85,503,87,498,88,460,90"/>
+<area shape="rect" id="Node000005" href="$df/d79/structfluid__scheme__template_1_1fluid__scheme__template__t.html" title=" " alt="" coords="492,125,685,170"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="443,111,494,126,489,125,442,117"/>
+<area shape="rect" id="Node000002" href="$db/dda/structfluid__scheme__base_1_1fluid__scheme__base__t.html" title="Base type of all fluid formulations." alt="" coords="5,65,163,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,85,213,87,208,88,178,90"/>
 </map>

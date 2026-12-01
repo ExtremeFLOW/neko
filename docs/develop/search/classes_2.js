@@ -58,7 +58,7 @@ var searchData=
   ['comm_5finit_5ftest_55',['comm_init_test',['../dc/d36/interfacepfunit__comm__utils_1_1comm__init__test.html',1,'pfunit_comm_utils']]],
   ['compressible_5fres_5fcpu_5ft_56',['compressible_res_cpu_t',['../d9/da2/structcompressible__res__cpu_1_1compressible__res__cpu__t.html',1,'compressible_res_cpu']]],
   ['compressible_5fres_5fdevice_5ft_57',['compressible_res_device_t',['../d9/d7c/structcompressible__res__device_1_1compressible__res__device__t.html',1,'compressible_res_device']]],
-  ['compressible_5fres_5fpart_5fcoef_5fmult_5fhip_58',['compressible_res_part_coef_mult_hip',['../d4/d59/interfacecompressible__res__device_1_1compressible__res__part__coef__mult__hip.html',1,'compressible_res_device']]],
+  ['compressible_5fres_5finviscid_5fdiv_5fhip_58',['compressible_res_inviscid_div_hip',['../d0/d41/interfacecompressible__res__device_1_1compressible__res__inviscid__div__hip.html',1,'compressible_res_device']]],
   ['compressible_5fres_5fpart_5frk_5fsum_5fhip_59',['compressible_res_part_rk_sum_hip',['../d6/d0d/interfacecompressible__res__device_1_1compressible__res__part__rk__sum__hip.html',1,'compressible_res_device']]],
   ['compressible_5fres_5fpart_5fvisc_5fhip_60',['compressible_res_part_visc_hip',['../dc/dfa/interfacecompressible__res__device_1_1compressible__res__part__visc__hip.html',1,'compressible_res_device']]],
   ['compressible_5frhs_61',['compressible_rhs',['../de/d93/interfacecompressible__residual_1_1compressible__rhs.html',1,'compressible_residual']]],

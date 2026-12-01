@@ -1,27 +1,7 @@
 <map id="entropy_viscosity::entropy_viscosity_smooth_viscosity" name="entropy_viscosity::entropy_viscosity_smooth_viscosity">
-<area shape="rect" id="Node000001" title="Cross&#45;element smoothing via gather&#45;scatter averaging. Averages viscosity values at shared nodes betwe..." alt="" coords="5,125,198,187"/>
-<area shape="rect" id="Node000002" href="$d4/d05/namespaceentropy__viscosity__cpu.html#a9ead36765ddba96b03e43e973a0dff3d" title="Divide by multiplicity for smoothing on CPU." alt="" coords="246,5,446,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,123,244,76,258,72,254,76,247,81,160,127"/>
-<area shape="rect" id="Node000003" href="$d0/d70/namespaceentropy__viscosity__device.html#a2d4bb2fb5eeca11de9e0831e3b72a58b" title="Divide by gather&#45;scatter multiplicity on a device." alt="" coords="246,91,446,152"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="197,140,232,137,228,139,199,145"/>
-<area shape="rect" id="Node000008" href="$d5/de6/namespacefield__math.html#a5f4fa1c48a8799a2d0d956fb7c9807e0" title="Set all elements to a constant c ." alt="" coords="268,177,424,205"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="197,167,255,177,250,179,199,172"/>
-<area shape="rect" id="Node000011" href="$d5/de6/namespacefield__math.html#aa5845ed239a9f547eade8d05338cfbad" title="Copy a vector ." alt="" coords="264,288,428,315"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="155,185,310,278,306,281,154,190"/>
-<area shape="rect" id="Node000004" href="$d8/d84/entropy__viscosity_8cu.html#a8d9e2c3150f6ca15c1efb9133f30fd91" title=" " alt="" coords="494,30,692,74"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="445,91,499,78,494,80,447,96"/>
-<area shape="rect" id="Node000006" href="$dd/d01/entropy__viscosity_8c.html#ab607bd3d91c4ec935a5070fd793717ae" title=" " alt="" coords="516,99,670,144"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="446,119,503,121,498,122,447,124"/>
-<area shape="rect" id="Node000005" href="$d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#aafe9161ec18aa0a26e7bc46e246d13c6" title=" " alt="" coords="740,30,901,74"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="692,50,727,52,722,53,693,55"/>
-<area shape="rect" id="Node000007" href="$d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="755,108,886,135"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="670,119,742,121,737,122,671,124"/>
-<area shape="rect" id="Node000009" href="$dd/d47/namespacemath.html#a7d6d8b6bc8f8caa027cb2ac482309121" title="Set all elements to a constant c ." alt="" coords="550,168,636,195"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="424,185,537,183,532,184,425,191"/>
-<area shape="rect" id="Node000010" href="$d2/d73/namespacedevice__math.html#adc0c8effa3af098f18442b81edc6fc6e" title="Set all elements to a constant c ." alt="" coords="515,219,671,264"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="417,203,502,222,497,223,417,208"/>
-<area shape="rect" id="Node000012" href="$dd/d47/namespacemath.html#aaa9e139d5611c1df894a7e88d240f602" title="Copy a vector ." alt="" coords="546,288,640,315"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="428,299,533,301,528,302,429,304"/>
-<area shape="rect" id="Node000013" href="$d2/d73/namespacedevice__math.html#a855e85405a5eb63227e1970691aa2a5a" title="Copy a vector ." alt="" coords="496,340,690,367"/>
-<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="416,313,512,336,506,336,415,319"/>
+<area shape="rect" id="Node000001" title="Cross&#45;element smoothing via gather&#45;scatter averaging. Averages viscosity values at shared nodes betwe..." alt="" coords="5,15,198,77"/>
+<area shape="rect" id="Node000002" href="$dd/d47/namespacemath.html#aa4aff8f68518460c91d81c9f905b2e2b" title="Vector multiplication ." alt="" coords="296,5,386,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,32,283,25,278,26,198,38"/>
+<area shape="rect" id="Node000003" href="$d2/d73/namespacedevice__math.html#a94ac78fc9b96b2e3ac600603c1afafb1" title="Vector multiplication ." alt="" coords="246,57,436,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="198,53,233,59,228,60,198,59"/>
 </map>

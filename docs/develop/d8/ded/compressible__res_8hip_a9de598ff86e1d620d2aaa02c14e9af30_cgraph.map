@@ -1,5 +1,0 @@
-<map id="inviscid_res_part_mx_flux_hip" name="inviscid_res_part_mx_flux_hip">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,165,50"/>
-<area shape="rect" id="Node000002" href="$d5/d8b/cuda_2compressible__res__kernel_8h.html#ac1350387e64546936bf2b9e46b3de1b9" title=" " alt="" coords="213,5,372,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,25,200,27,195,28,165,30"/>
-</map>

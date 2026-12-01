@@ -144,7 +144,7 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a38e1ee6ab4b76b8f0bb0e763e0d76700" id="r_a38e1ee6ab4b76b8f0bb0e763e0d76700"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38e1ee6ab4b76b8f0bb0e763e0d76700">opencl_fdm_do_fast</a> (void *<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a>, void *r, void *s, void *d, int *nl, int *nel, cl_command_queue cmd_queue)</td></tr>
+<tr class="memitem:a38e1ee6ab4b76b8f0bb0e763e0d76700" id="r_a38e1ee6ab4b76b8f0bb0e763e0d76700"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38e1ee6ab4b76b8f0bb0e763e0d76700">opencl_fdm_do_fast</a> (void *<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a>, void *r, void *s, void *d, int *nl, int *nel, cl_command_queue cmd_queue)</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="ad4e70dfe7a27f9912db93f6093cc2b9e" name="ad4e70dfe7a27f9912db93f6093cc2b9e"></a>
@@ -167,7 +167,7 @@ Functions</h2></td></tr>
 <div class="line">                                        <a class="code hl_define" href="../../d6/d6b/pc__jacobi_8c.html#aae57f17e11e61cf0519e2004414f5629">STR</a>(fdm_do_fast_kernel_nl##NL), &amp;err); \</div>
 <div class="line">      CL_CHECK(err);                                                           \</div>
 <div class="line">                                                                               \</div>
-<div class="line">      CL_CHECK(clSetKernelArg(kernel, 0, <span class="keyword">sizeof</span>(cl_mem), (<span class="keywordtype">void</span> *) &amp;<a class="code hl_variable" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a>));        \</div>
+<div class="line">      CL_CHECK(clSetKernelArg(kernel, 0, <span class="keyword">sizeof</span>(cl_mem), (<span class="keywordtype">void</span> *) &amp;<a class="code hl_variable" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a>));        \</div>
 <div class="line">      CL_CHECK(clSetKernelArg(kernel, 1, <span class="keyword">sizeof</span>(cl_mem), (<span class="keywordtype">void</span> *) &amp;r));        \</div>
 <div class="line">      CL_CHECK(clSetKernelArg(kernel, 2, <span class="keyword">sizeof</span>(cl_mem), (<span class="keywordtype">void</span> *) &amp;s));        \</div>
 <div class="line">      CL_CHECK(clSetKernelArg(kernel, 3, <span class="keyword">sizeof</span>(cl_mem), (<span class="keywordtype">void</span> *) &amp;d));        \</div>
@@ -178,7 +178,7 @@ Functions</h2></td></tr>
 <div class="line">      CL_CHECK(clReleaseKernel(kernel));                                       \</div>
 <div class="line">    }                                                                          \</div>
 <div class="line">   <span class="keywordflow">break</span></div>
-<div class="ttc" id="acuda_2ax__helm__compr__kernel_8h_html_a83e52139e060d0c1ba0475539f657304"><div class="ttname"><a href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a></div><div class="ttdeci">const int e</div><div class="ttdef"><b>Definition</b> <a href="../../db/da1/cuda_2ax__helm__compr__kernel_8h_source.html#l00244">ax_helm_compr_kernel.h:244</a></div></div>
+<div class="ttc" id="acuda_2compressible__res__kernel_8h_html_a83e52139e060d0c1ba0475539f657304"><div class="ttname"><a href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a></div><div class="ttdeci">const int e</div><div class="ttdef"><b>Definition</b> <a href="../../d5/d8b/cuda_2compressible__res__kernel_8h_source.html#l00330">compressible_res_kernel.h:330</a></div></div>
 <div class="ttc" id="apc__jacobi_8c_html_aae57f17e11e61cf0519e2004414f5629"><div class="ttname"><a href="../../d6/d6b/pc__jacobi_8c.html#aae57f17e11e61cf0519e2004414f5629">STR</a></div><div class="ttdeci">#define STR(X)</div></div>
 <div class="ttc" id="aprgm__lib_8h_html_a61a425b33d465bba7397980ea4bff37b"><div class="ttname"><a href="../../d1/df7/prgm__lib_8h.html#a61a425b33d465bba7397980ea4bff37b">fdm_program</a></div><div class="ttdeci">void * fdm_program</div></div>
 </div><!-- fragment -->

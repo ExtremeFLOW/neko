@@ -121,8 +121,9 @@ $(function(){initNavTree('d4/d1b/extending.html','../../',''); });
 <li>Matrix-vector products (<span class="tt">ax_t</span> descendants).</li>
 <li>Scalar schemes (<span class="tt">scalar_scheme_t</span> descendants).</li>
 <li>Scalar boundary conditions (<a class="el" href="../../d6/db3/structbc_1_1bc__t.html">bc_t</a> descendants).</li>
+<li>Fluid schemes (<span class="tt">fluid_scheme_base_t</span> descendants). In practice, extend <span class="tt">fluid_scheme_incompressible_t</span>, <span class="tt">fluid_scheme_compressible_t</span> or <span class="tt">fluid_pnpn_t</span>, since parts of Neko outside the fluid, such as the scalars and the LES models, rely on the components these types set up.</li>
 </ul>
-<p>This list will hopefully be extended later. Fluid schemes are a notable omission.</p>
+<p>This list will hopefully be extended later.</p>
 <p>To implement a new type, the easiest thing is to start by copying over the <span class="tt">.f90</span> of an already existing type, renaming things inside and then adding the functionality you want (e.g. the particular form of the source term). When you are done, two special subroutines have to be added to your module. To make explaining easier, let us assume that your module is called <span class="tt">mymodule</span> and the new type <span class="tt">mytype</span>.</p>
 <ul>
 <li>All the types in the list above have a routine called <span class="tt">register_*</span>, where the <span class="tt">*</span> is replaced by the name of the type, for example, <span class="tt">register_source_term</span>.</li>

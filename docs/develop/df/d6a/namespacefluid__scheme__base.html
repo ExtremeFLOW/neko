@@ -129,11 +129,22 @@ Data Types</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract interface to sets rho and mu.  <a href="../../db/dfd/interfacefluid__scheme__base_1_1update__material__properties.html#details">More...</a><br /></td></tr>
 <tr class="memitem:fluid_5Fscheme_5Fbase_5Fcompute_5Fcfl_5Fintrf" id="r_fluid_5Fscheme_5Fbase_5Fcompute_5Fcfl_5Fintrf"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf.html">fluid_scheme_base_compute_cfl_intrf</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the CFL number.  <a href="../../de/dc0/interfacefluid__scheme__base_1_1fluid__scheme__base__compute__cfl__intrf.html#details">More...</a><br /></td></tr>
+<tr class="memitem:fluid_5Fscheme_5Fallocate" id="r_fluid_5Fscheme_5Fallocate"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html">fluid_scheme_allocate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fluid scheme factory. Both constructs and initializes the object.  <a href="../../d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html#details">More...</a><br /></td></tr>
+<tr class="memitem:fluid_5Fscheme_5Fallocator_5Fentry" id="r_fluid_5Fscheme_5Fallocator_5Fentry"><td class="memItemLeft" align="right" valign="top">type &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html">fluid_scheme_allocator_entry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called in user modules to add an allocator for custom types.  <a href="../../d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:adb7d37a62e4846e987c847379acf4875" id="r_adb7d37a62e4846e987c847379acf4875"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb7d37a62e4846e987c847379acf4875">fluid_scheme_base_set_initial_condition</a> (this, params, <a class="el" href="../../dc/d44/namespaceuser.html">user</a>, is_restart)</td></tr>
-<tr class="memdesc:adb7d37a62e4846e987c847379acf4875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise a fluid scheme.  <br /></td></tr>
+<tr class="memdesc:adb7d37a62e4846e987c847379acf4875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the initial condition of the velocity and pressure. A built-in initial condition is set here, a user one by <span class="tt">set_user_initial_condition</span>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a9eecc0cdb6ec9018a689cca716d14882" id="r_a9eecc0cdb6ec9018a689cca716d14882"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html">fluid_scheme_allocator_entry</a>), dimension(:), allocatable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9eecc0cdb6ec9018a689cca716d14882">fluid_scheme_registry</a></td></tr>
+<tr class="memdesc:a9eecc0cdb6ec9018a689cca716d14882"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registry of allocators for user-defined types.  <br /></td></tr>
+<tr class="memitem:af5b787c38450ca633e8264c49c759ebe" id="r_af5b787c38450ca633e8264c49c759ebe"><td class="memItemLeft" align="right" valign="top">integer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5b787c38450ca633e8264c49c759ebe">fluid_scheme_registry_size</a> = 0</td></tr>
+<tr class="memdesc:af5b787c38450ca633e8264c49c759ebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the <span class="tt"><a class="el" href="#a9eecc0cdb6ec9018a689cca716d14882" title="Registry of allocators for user-defined types.">fluid_scheme_registry</a></span>.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
 <a id="adb7d37a62e4846e987c847379acf4875" name="adb7d37a62e4846e987c847379acf4875"></a>
@@ -172,7 +183,7 @@ Functions/Subroutines</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Set the initial condition of the velocity and pressure. A built-in initial condition is set here, a user one by <span class="tt">set_user_initial_condition</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">params</td><td>The fluid parameters, i.e. <span class="tt">case.fluid</span>. </td></tr>
     <tr><td class="paramname">user</td><td>Type with user-defined procedures. </td></tr>
@@ -181,17 +192,58 @@ Functions/Subroutines</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html#l00332">332</a> of file <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html">fluid_scheme_base.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html#l00394">394</a> of file <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html">fluid_scheme_base.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../df/d6a/namespacefluid__scheme__base_adb7d37a62e4846e987c847379acf4875_cgraph.png" border="0" usemap="#adf/d6a/namespacefluid__scheme__base_adb7d37a62e4846e987c847379acf4875_cgraph" loading="lazy" alt=""/></div>
 <map name="adf/d6a/namespacefluid__scheme__base_adb7d37a62e4846e987c847379acf4875_cgraph" id="adf/d6a/namespacefluid__scheme__base_adb7d37a62e4846e987c847379acf4875_cgraph">
-<area shape="rect" title="Initialise a fluid scheme." alt="" coords="5,5,178,67"/>
+<area shape="rect" title="Set the initial condition of the velocity and pressure. A built&#45;in initial condition is set here,..." alt="" coords="5,5,178,67"/>
 <area shape="rect" href="../../d2/d13/namespaceflow__ic.html#ac665b5adf5860cde5164b2f2fc3f3aa7" title="Set initial flow condition (builtin)." alt="" coords="226,14,372,58"/>
 <area shape="poly" title=" " alt="" coords="178,34,213,36,208,36,178,39"/>
 </map>
 </div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a9eecc0cdb6ec9018a689cca716d14882" name="a9eecc0cdb6ec9018a689cca716d14882"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eecc0cdb6ec9018a689cca716d14882">&#9670;&#160;</a></span>fluid_scheme_registry</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="../../d6/d84/structfluid__scheme__base_1_1fluid__scheme__allocator__entry.html">fluid_scheme_allocator_entry</a>), dimension(:), allocatable fluid_scheme_base::fluid_scheme_registry</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html#l00382">382</a> of file <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html">fluid_scheme_base.f90</a>.</p>
+
+</div>
+</div>
+<a id="af5b787c38450ca633e8264c49c759ebe" name="af5b787c38450ca633e8264c49c759ebe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5b787c38450ca633e8264c49c759ebe">&#9670;&#160;</a></span>fluid_scheme_registry_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer fluid_scheme_base::fluid_scheme_registry_size = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html#l00385">385</a> of file <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html">fluid_scheme_base.f90</a>.</p>
 
 </div>
 </div>

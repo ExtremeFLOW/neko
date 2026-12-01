@@ -127,7 +127,6 @@ Functions</h2></td></tr>
 <tr class="memitem:af738e8d5bc0602b1753a347c9e26a6d2" id="r_af738e8d5bc0602b1753a347c9e26a6d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af738e8d5bc0602b1753a347c9e26a6d2">cuda_entropy_visc_compute_viscosity</a> (void *reg_coeff, void *entropy_residual, void *h, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *c_avisc_entropy, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *n_S, int *n)</td></tr>
 <tr class="memitem:a435574cf967d0ba5061e55cc73ac20eb" id="r_a435574cf967d0ba5061e55cc73ac20eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a435574cf967d0ba5061e55cc73ac20eb">cuda_entropy_visc_apply_element_max</a> (void *reg_coeff, int *lx, int *<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a4c9c3c00b1d32304b506cfb0b293818a">nelv</a>)</td></tr>
 <tr class="memitem:aab5f79145f1cf9300b124ecd868a4453" id="r_aab5f79145f1cf9300b124ecd868a4453"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab5f79145f1cf9300b124ecd868a4453">cuda_entropy_visc_clamp_to_low_order</a> (void *reg_coeff, void *h, void *max_wave_speed, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *c_avisc_low, int *n)</td></tr>
-<tr class="memitem:a8d9e2c3150f6ca15c1efb9133f30fd91" id="r_a8d9e2c3150f6ca15c1efb9133f30fd91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d9e2c3150f6ca15c1efb9133f30fd91">cuda_entropy_visc_smooth_divide</a> (void *reg_coeff, void *temp_field, void *mult_field, int *n)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a435574cf967d0ba5061e55cc73ac20eb" name="a435574cf967d0ba5061e55cc73ac20eb"></a>
@@ -172,13 +171,13 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d8/d84/entropy__viscosity_8cu_a435574cf967d0ba5061e55cc73ac20eb_icgraph.png" border="0" usemap="#ad8/d84/entropy__viscosity_8cu_a435574cf967d0ba5061e55cc73ac20eb_icgraph" loading="lazy" alt=""/></div>
 <map name="ad8/d84/entropy__viscosity_8cu_a435574cf967d0ba5061e55cc73ac20eb_icgraph" id="ad8/d84/entropy__viscosity_8cu_a435574cf967d0ba5061e55cc73ac20eb_icgraph">
-<area shape="rect" title=" " alt="" coords="484,62,669,106"/>
-<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#aa5c7b1e697f359ba494c7d53ab9832f1" title="Apply the element&#45;wise maximum on a device." alt="" coords="249,53,436,115"/>
-<area shape="poly" title=" " alt="" coords="466,84,437,87,436,82,471,84"/>
-<area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a044170f89b565dcfee9bc8618bf2431a" title="Replace nodal viscosity values by the maximum in each element." alt="" coords="13,5,193,67"/>
-<area shape="poly" title=" " alt="" coords="231,63,193,57,193,52,236,62"/>
-<area shape="rect" href="../../dd/d60/interfaceentropy__viscosity__device_1_1hip__entropy__visc__smooth__divide.html#a739adbea8d0deced8d606a95ce8d3415" title=" " alt="" coords="5,92,201,170"/>
-<area shape="poly" title=" " alt="" coords="231,106,202,114,201,109,236,105"/>
+<area shape="rect" title=" " alt="" coords="486,62,671,106"/>
+<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#aa5c7b1e697f359ba494c7d53ab9832f1" title="Apply the element&#45;wise maximum on a device." alt="" coords="251,53,438,115"/>
+<area shape="poly" title=" " alt="" coords="468,84,439,87,438,82,473,84"/>
+<area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a044170f89b565dcfee9bc8618bf2431a" title="Replace nodal viscosity values by the maximum in each element." alt="" coords="14,5,194,67"/>
+<area shape="poly" title=" " alt="" coords="233,63,194,57,194,51,238,62"/>
+<area shape="rect" href="../../d3/dee/interfaceentropy__viscosity__device_1_1hip__entropy__visc__clamp__to__low__order.html#acf221a2cf07b17c48eed3af663eda354" title=" " alt="" coords="5,92,203,170"/>
+<area shape="poly" title=" " alt="" coords="233,106,204,114,203,109,238,105"/>
 </map>
 </div>
 
@@ -239,8 +238,8 @@ Here is the caller graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="475,84,446,87,445,82,480,84"/>
 <area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a7c66cb381c6418f63ea5d9b8e9191df7" title="Compute and limit the entropy viscosity coefficient." alt="" coords="5,5,206,67"/>
 <area shape="poly" title=" " alt="" coords="235,63,206,59,206,53,241,62"/>
-<area shape="rect" href="../../dd/d60/interfaceentropy__viscosity__device_1_1hip__entropy__visc__smooth__divide.html#a739adbea8d0deced8d606a95ce8d3415" title=" " alt="" coords="8,92,203,170"/>
-<area shape="poly" title=" " alt="" coords="235,106,204,115,203,109,241,105"/>
+<area shape="rect" href="../../d3/dee/interfaceentropy__viscosity__device_1_1hip__entropy__visc__clamp__to__low__order.html#acf221a2cf07b17c48eed3af663eda354" title=" " alt="" coords="7,92,204,170"/>
+<area shape="poly" title=" " alt="" coords="236,106,205,115,204,109,241,105"/>
 </map>
 </div>
 
@@ -331,8 +330,8 @@ Here is the caller graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="491,84,463,87,462,82,497,84"/>
 <area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a829906b2ecb74b192bc9e759fdfe420d" title="Compute the BDF entropy residual." alt="" coords="5,5,206,67"/>
 <area shape="poly" title=" " alt="" coords="235,62,206,58,206,53,241,61"/>
-<area shape="rect" href="../../dd/d60/interfaceentropy__viscosity__device_1_1hip__entropy__visc__smooth__divide.html#a739adbea8d0deced8d606a95ce8d3415" title=" " alt="" coords="8,92,203,170"/>
-<area shape="poly" title=" " alt="" coords="235,107,204,115,203,110,241,106"/>
+<area shape="rect" href="../../d3/dee/interfaceentropy__viscosity__device_1_1hip__entropy__visc__clamp__to__low__order.html#acf221a2cf07b17c48eed3af663eda354" title=" " alt="" coords="7,92,204,170"/>
+<area shape="poly" title=" " alt="" coords="236,107,205,115,204,110,241,106"/>
 </map>
 </div>
 
@@ -398,65 +397,8 @@ Here is the caller graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="491,84,463,87,462,82,497,84"/>
 <area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a7c66cb381c6418f63ea5d9b8e9191df7" title="Compute and limit the entropy viscosity coefficient." alt="" coords="5,5,206,67"/>
 <area shape="poly" title=" " alt="" coords="235,62,206,58,206,53,241,61"/>
-<area shape="rect" href="../../dd/d60/interfaceentropy__viscosity__device_1_1hip__entropy__visc__smooth__divide.html#a739adbea8d0deced8d606a95ce8d3415" title=" " alt="" coords="8,92,203,170"/>
-<area shape="poly" title=" " alt="" coords="235,107,204,115,203,110,241,106"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a8d9e2c3150f6ca15c1efb9133f30fd91" name="a8d9e2c3150f6ca15c1efb9133f30fd91"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d9e2c3150f6ca15c1efb9133f30fd91">&#9670;&#160;</a></span>cuda_entropy_visc_smooth_divide()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void cuda_entropy_visc_smooth_divide </td>
-          <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>reg_coeff</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>temp_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>mult_field</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d84/entropy__viscosity_8cu_source.html#l00108">108</a> of file <a class="el" href="../../d8/d84/entropy__viscosity_8cu_source.html">entropy_viscosity.cu</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d84/entropy__viscosity_8cu_a8d9e2c3150f6ca15c1efb9133f30fd91_cgraph.png" border="0" usemap="#ad8/d84/entropy__viscosity_8cu_a8d9e2c3150f6ca15c1efb9133f30fd91_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d84/entropy__viscosity_8cu_a8d9e2c3150f6ca15c1efb9133f30fd91_cgraph" id="ad8/d84/entropy__viscosity_8cu_a8d9e2c3150f6ca15c1efb9133f30fd91_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,204,50"/>
-<area shape="rect" href="../../d1/d7a/cuda_2entropy__viscosity__kernel_8h.html#aafe9161ec18aa0a26e7bc46e246d13c6" title=" " alt="" coords="252,5,412,50"/>
-<area shape="poly" title=" " alt="" coords="204,25,238,27,233,28,204,30"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d84/entropy__viscosity_8cu_a8d9e2c3150f6ca15c1efb9133f30fd91_icgraph.png" border="0" usemap="#ad8/d84/entropy__viscosity_8cu_a8d9e2c3150f6ca15c1efb9133f30fd91_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d84/entropy__viscosity_8cu_a8d9e2c3150f6ca15c1efb9133f30fd91_icgraph" id="ad8/d84/entropy__viscosity_8cu_a8d9e2c3150f6ca15c1efb9133f30fd91_icgraph">
-<area shape="rect" title=" " alt="" coords="497,62,695,106"/>
-<area shape="rect" href="../../d0/d70/namespaceentropy__viscosity__device.html#a2d4bb2fb5eeca11de9e0831e3b72a58b" title="Divide by gather&#45;scatter multiplicity on a device." alt="" coords="249,53,449,115"/>
-<area shape="poly" title=" " alt="" coords="478,84,450,87,449,82,484,84"/>
-<area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a61bd45b0d923d7c027704cad17a6cbef" title="Cross&#45;element smoothing via gather&#45;scatter averaging. Averages viscosity values at shared nodes betwe..." alt="" coords="7,5,199,67"/>
-<area shape="poly" title=" " alt="" coords="231,62,200,58,200,52,236,61"/>
-<area shape="rect" href="../../dd/d60/interfaceentropy__viscosity__device_1_1hip__entropy__visc__smooth__divide.html#a739adbea8d0deced8d606a95ce8d3415" title=" " alt="" coords="5,92,201,170"/>
-<area shape="poly" title=" " alt="" coords="231,107,202,115,201,110,236,105"/>
+<area shape="rect" href="../../d3/dee/interfaceentropy__viscosity__device_1_1hip__entropy__visc__clamp__to__low__order.html#acf221a2cf07b17c48eed3af663eda354" title=" " alt="" coords="7,92,204,170"/>
+<area shape="poly" title=" " alt="" coords="236,107,205,115,204,110,241,106"/>
 </map>
 </div>
 
