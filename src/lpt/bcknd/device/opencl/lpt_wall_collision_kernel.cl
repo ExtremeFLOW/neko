@@ -43,7 +43,15 @@
  * The statistics counters are 32-bit and accumulated per launch.
  */
 
-inline real3 lw_v3(real a, real b, real c) { return (real3)(a, b, c); }
+typedef struct {
+  real x, y, z;
+} lw_vec3;
+
+inline lw_vec3 lw_v3(real a, real b, real c) {
+  lw_vec3 r;
+  r.x = a; r.y = b; r.z = c;
+  return r;
+}
 
 /*
  * Trajectory-based collision of particles with the high-order wall facets.
@@ -110,28 +118,28 @@ inline real lw_min(real a, real b) { return a < b ? a : b; }
 inline real lw_clamp(real v, real lo, real hi) {
   return lw_max(lo, lw_min(hi, v));
 }
-inline real lw_dot(real3 a, real3 b) {
+inline real lw_dot(lw_vec3 a, lw_vec3 b) {
   return a.x * b.x + a.y * b.y + a.z * b.z;
 }
-inline real lw_nrm(real3 a) { return sqrt(lw_dot(a, a)); }
-inline real3 lw_cross(real3 a, real3 b) {
+inline real lw_nrm(lw_vec3 a) { return sqrt(lw_dot(a, a)); }
+inline lw_vec3 lw_cross(lw_vec3 a, lw_vec3 b) {
   return lw_v3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z,
                 a.x * b.y - a.y * b.x);
 }
-inline real3 lw_scale(real s, real3 a) {
+inline lw_vec3 lw_scale(real s, lw_vec3 a) {
   return lw_v3(s * a.x, s * a.y, s * a.z);
 }
-inline real3 lw_add(real3 a, real3 b) {
+inline lw_vec3 lw_add(lw_vec3 a, lw_vec3 b) {
   return lw_v3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
-inline real3 lw_sub(real3 a, real3 b) {
+inline lw_vec3 lw_sub(lw_vec3 a, lw_vec3 b) {
   return lw_v3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
 inline real lw_fr(lw_geom g, int f, int off) {
   return g.fr[LPT_NFR * (f - 1) + off];
 }
-inline real3 lw_fr3(lw_geom g, int f, int off) {
+inline lw_vec3 lw_fr3(lw_geom g, int f, int off) {
   const int i = LPT_NFR * (f - 1) + off;
   return lw_v3(g.fr[i], g.fr[i + 1], g.fr[i + 2]);
 }
@@ -166,24 +174,24 @@ inline void lw_fd_weights(real xi, __global const real *zg, int lx, int m,
   }
 }
 
-inline real3 lw_node(lw_geom g, int f, int a, int b) {
+inline lw_vec3 lw_node(lw_geom g, int f, int a, int b) {
   const int i = 3 * ((a - 1) + g.lx * ((b - 1) + g.lx * (f - 1)));
   return lw_v3(g.xf[i], g.xf[i + 1], g.xf[i + 2]);
 }
 
 /* eval_local / eval_nodes */
-inline void lw_eval2(lw_geom g, int f, real s, real t, real3 *x,
-                         real3 *xs, real3 *xt, real3 *xss,
-                         real3 *xst, real3 *xtt) {
+inline void lw_eval2(lw_geom g, int f, real s, real t, lw_vec3 *x,
+                         lw_vec3 *xs, lw_vec3 *xt, lw_vec3 *xss,
+                         lw_vec3 *xst, lw_vec3 *xtt) {
   real cs[3 * LPT_WALL_MAX_LX], ct[3 * LPT_WALL_MAX_LX];
   lw_fd_weights(s, g.zg, g.lx, 2, cs);
   lw_fd_weights(t, g.zg, g.lx, 2, ct);
-  const real3 z = lw_v3(0.0, 0.0, 0.0);
+  const lw_vec3 z = lw_v3(0.0, 0.0, 0.0);
   *x = z; *xs = z; *xt = z; *xss = z; *xst = z; *xtt = z;
   for (int b = 1; b <= g.lx; b++) {
-    real3 a0 = z, a1 = z, a2 = z;
+    lw_vec3 a0 = z, a1 = z, a2 = z;
     for (int a = 1; a <= g.lx; a++) {
-      const real3 p = lw_node(g, f, a, b);
+      const lw_vec3 p = lw_node(g, f, a, b);
       a0 = lw_add(a0, lw_scale(cs[3 * (a - 1)], p));
       a1 = lw_add(a1, lw_scale(cs[3 * (a - 1) + 1], p));
       a2 = lw_add(a2, lw_scale(cs[3 * (a - 1) + 2], p));
@@ -198,17 +206,17 @@ inline void lw_eval2(lw_geom g, int f, real s, real t, real3 *x,
 }
 
 /* eval_first */
-inline void lw_eval1(lw_geom g, int f, real s, real t, real3 *x,
-                         real3 *xs, real3 *xt) {
+inline void lw_eval1(lw_geom g, int f, real s, real t, lw_vec3 *x,
+                         lw_vec3 *xs, lw_vec3 *xt) {
   real cs[3 * LPT_WALL_MAX_LX], ct[3 * LPT_WALL_MAX_LX];
   lw_fd_weights(s, g.zg, g.lx, 1, cs);
   lw_fd_weights(t, g.zg, g.lx, 1, ct);
-  const real3 z = lw_v3(0.0, 0.0, 0.0);
+  const lw_vec3 z = lw_v3(0.0, 0.0, 0.0);
   *x = z; *xs = z; *xt = z;
   for (int b = 1; b <= g.lx; b++) {
-    real3 a0 = z, a1 = z;
+    lw_vec3 a0 = z, a1 = z;
     for (int a = 1; a <= g.lx; a++) {
-      const real3 p = lw_node(g, f, a, b);
+      const lw_vec3 p = lw_node(g, f, a, b);
       a0 = lw_add(a0, lw_scale(cs[3 * (a - 1)], p));
       a1 = lw_add(a1, lw_scale(cs[3 * (a - 1) + 1], p));
     }
@@ -219,26 +227,26 @@ inline void lw_eval1(lw_geom g, int f, real s, real t, real3 *x,
 }
 
 /* surface_frame; returns 0 if the normal is degenerate */
-inline int lw_frame(lw_geom g, int f, real s, real t, real3 *x,
-                        real3 *xs, real3 *xt, real3 *n,
-                        int deriv, real3 *ns, real3 *nt) {
-  real3 xss, xst, xtt;
+inline int lw_frame(lw_geom g, int f, real s, real t, lw_vec3 *x,
+                        lw_vec3 *xs, lw_vec3 *xt, lw_vec3 *n,
+                        int deriv, lw_vec3 *ns, lw_vec3 *nt) {
+  lw_vec3 xss, xst, xtt;
   if (deriv)
     lw_eval2(g, f, s, t, x, xs, xt, &xss, &xst, &xtt);
   else
     lw_eval1(g, f, s, t, x, xs, xt);
-  const real3 nv = lw_cross(*xs, *xt);
+  const lw_vec3 nv = lw_cross(*xs, *xt);
   const real nlen = lw_nrm(nv);
   const real orient = lw_fr(g, f, LPT_FR_ORIENT);
   if (!(nlen > 0.0)) {
     *n = lw_v3(0.0, 0.0, 0.0); *ns = *n; *nt = *n;
     return 0;
   }
-  const real3 nu = lw_scale(1.0 / nlen, nv);
+  const lw_vec3 nu = lw_scale(1.0 / nlen, nv);
   *n = lw_scale(orient, nu);
   if (deriv) {
-    const real3 ds = lw_add(lw_cross(xss, *xt), lw_cross(*xs, xst));
-    const real3 dt = lw_add(lw_cross(xst, *xt), lw_cross(*xs, xtt));
+    const lw_vec3 ds = lw_add(lw_cross(xss, *xt), lw_cross(*xs, xst));
+    const lw_vec3 dt = lw_add(lw_cross(xst, *xt), lw_cross(*xs, xtt));
     *ns = lw_scale(orient / nlen, lw_sub(ds, lw_scale(lw_dot(nu, ds), nu)));
     *nt = lw_scale(orient / nlen, lw_sub(dt, lw_scale(lw_dot(nu, dt), nu)));
   } else {
@@ -247,20 +255,20 @@ inline int lw_frame(lw_geom g, int f, real s, real t, real3 *x,
   return 1;
 }
 
-inline real lw_angle(real3 u, real3 v) {
+inline real lw_angle(lw_vec3 u, lw_vec3 v) {
   return atan2(lw_nrm(lw_cross(u, v)), lw_dot(u, v));
 }
 
 /* patch_bounds, two passes over the samples */
 inline void lw_patch_bounds(lw_geom g, int f, const real *box,
-                                real3 *c, real *r,
-                                real3 *axis, real *theta,
+                                lw_vec3 *c, real *r,
+                                lw_vec3 *axis, real *theta,
                                 real *slab) {
   const int m = 2 * g.lx - 1 > 3 ? 2 * g.lx - 1 : 3;
   const real hs = (box[1] - box[0]) / (m - 1);
   const real ht = (box[3] - box[2]) / (m - 1);
   const real orient = lw_fr(g, f, LPT_FR_ORIENT);
-  real3 sx = lw_v3(0.0, 0.0, 0.0), sn = sx, x, xs, xt;
+  lw_vec3 sx = lw_v3(0.0, 0.0, 0.0), sn = sx, x, xs, xt;
   real gs = 0.0, gt = 0.0;
   int degenerate = 0;
   for (int b = 1; b <= m; b++) {
@@ -269,7 +277,7 @@ inline void lw_patch_bounds(lw_geom g, int f, const real *box,
                &xt);
       gs = lw_max(gs, lw_nrm(xs));
       gt = lw_max(gt, lw_nrm(xt));
-      const real3 nv = lw_cross(xs, xt);
+      const lw_vec3 nv = lw_cross(xs, xt);
       const real nl = lw_nrm(nv);
       if (nl > 0.0) sn = lw_add(sn, lw_scale(orient / nl, nv));
       else degenerate = 1;
@@ -299,9 +307,9 @@ inline void lw_patch_bounds(lw_geom g, int f, const real *box,
   real dmax = 0.0;
   slab[0] = LPT_HUGE;
   slab[1] = -LPT_HUGE;
-  real3 prev_row[2 * LPT_WALL_MAX_LX + 1];
+  lw_vec3 prev_row[2 * LPT_WALL_MAX_LX + 1];
   for (int b = 1; b <= m; b++) {
-    real3 left = lw_v3(0.0, 0.0, 0.0);
+    lw_vec3 left = lw_v3(0.0, 0.0, 0.0);
     for (int a = 1; a <= m; a++) {
       lw_eval1(g, f, box[0] + (a - 1) * hs, box[2] + (b - 1) * ht, &x, &xs,
                &xt);
@@ -309,8 +317,8 @@ inline void lw_patch_bounds(lw_geom g, int f, const real *box,
       const real h = lw_dot(lw_sub(x, *c), *axis);
       slab[0] = lw_min(slab[0], h);
       slab[1] = lw_max(slab[1], h);
-      const real3 nv = lw_cross(xs, xt);
-      const real3 nn = lw_scale(orient / lw_nrm(nv), nv);
+      const lw_vec3 nv = lw_cross(xs, xt);
+      const lw_vec3 nn = lw_scale(orient / lw_nrm(nv), nv);
       *theta = lw_max(*theta, lw_angle(nn, *axis));
       if (a > 1) dmax = lw_max(dmax, lw_angle(nn, left));
       if (b > 1) dmax = lw_max(dmax, lw_angle(nn, prev_row[a - 1]));
@@ -325,11 +333,11 @@ inline void lw_patch_bounds(lw_geom g, int f, const real *box,
 }
 
 /* segment_sphere_interval */
-inline int lw_seg_sphere(real3 x0, real3 dx, real3 c, real r,
+inline int lw_seg_sphere(lw_vec3 x0, lw_vec3 dx, lw_vec3 c, real r,
                              real *a_in, real *a_out) {
   *a_in = 0.0;
   *a_out = 0.0;
-  const real3 w = lw_sub(x0, c);
+  const lw_vec3 w = lw_sub(x0, c);
   const real qa = lw_dot(dx, dx);
   const real qb = lw_dot(dx, w);
   const real qc = lw_dot(w, w) - r * r;
@@ -352,10 +360,10 @@ inline int lw_at_bound(real s, real t, real al, const real *lo,
 }
 
 /* newton_intersect */
-inline int lw_newton(lw_geom g, int f, real3 x0, real3 dx, real a,
+inline int lw_newton(lw_geom g, int f, lw_vec3 x0, lw_vec3 dx, real a,
                          const real *box, real s0, real t0,
                          real alpha0, int exact, real *s,
-                         real *t, real *alpha, real3 *n,
+                         real *t, real *alpha, lw_vec3 *n,
                          int *iters) {
   const real eps = LPT_EPS;
   const real ext = 0.5 * lw_max(box[1] - box[0], box[3] - box[2]);
@@ -373,10 +381,10 @@ inline int lw_newton(lw_geom g, int f, real3 x0, real3 dx, real a,
   *alpha = lw_clamp(alpha0, -0.5, 1.5);
   *iters = 0;
 
-  real3 x, xs, xt, ns, nt;
+  lw_vec3 x, xs, xt, ns, nt;
   if (!lw_frame(g, f, *s, *t, &x, &xs, &xt, n, exact, &ns, &nt))
     return LPT_NEWTON_SINGULAR;
-  real3 fv = lw_add(lw_sub(lw_add(x0, lw_scale(*alpha, dx)), x),
+  lw_vec3 fv = lw_add(lw_sub(lw_add(x0, lw_scale(*alpha, dx)), x),
                     lw_scale(a, *n));
   real fn = lw_nrm(fv);
 
@@ -384,13 +392,13 @@ inline int lw_newton(lw_geom g, int f, real3 x0, real3 dx, real a,
     *iters = it;
     if (fn <= tolh) return LPT_NEWTON_CONVERGED;
 
-    const real3 c1 = dx;
-    real3 c2 = lw_scale(-1.0, xs), c3 = lw_scale(-1.0, xt);
+    const lw_vec3 c1 = dx;
+    lw_vec3 c2 = lw_scale(-1.0, xs), c3 = lw_scale(-1.0, xt);
     if (exact && a > 0.0) {
       c2 = lw_add(c2, lw_scale(a, ns));
       c3 = lw_add(c3, lw_scale(a, nt));
     }
-    const real3 c23 = lw_cross(c2, c3);
+    const lw_vec3 c23 = lw_cross(c2, c3);
     const real det = lw_dot(c1, c23);
     const real dscale = lw_nrm(c1) * lw_nrm(c2) * lw_nrm(c3);
     if (fabs(det) <= 1.0e3 * eps * dscale)
@@ -400,7 +408,7 @@ inline int lw_newton(lw_geom g, int f, real3 x0, real3 dx, real a,
     const real d3 = -lw_dot(c1, lw_cross(c2, fv)) / det;
 
     real lam = 1.0, atry = *alpha, stry = *s, ttry = *t, fntry = LPT_HUGE;
-    real3 xtry, xstry, xttry, ntry, nstry, nttry, ftry;
+    lw_vec3 xtry, xstry, xttry, ntry, nstry, nttry, ftry;
     int oktry = 0;
     for (int ih = 1; ih <= LPT_NEWTON_MAX_HALVINGS; ih++) {
       atry = lw_clamp(*alpha + lam * d1, -0.5, 1.5);
@@ -444,17 +452,17 @@ inline void lw_edge_st(int k, real u, real *s, real *t) {
 }
 
 inline void lw_edge_point(lw_geom g, int f, int k, real u,
-                              real3 *e, real3 *ep,
-                              real3 *epp) {
+                              lw_vec3 *e, lw_vec3 *ep,
+                              lw_vec3 *epp) {
   real s, t;
   lw_edge_st(k, u, &s, &t);
-  real3 xs, xt, xss, xst, xtt;
+  lw_vec3 xs, xt, xss, xst, xtt;
   lw_eval2(g, f, s, t, e, &xs, &xt, &xss, &xst, &xtt);
   if (k <= 2) { *ep = xt; *epp = xtt; }
   else { *ep = xs; *epp = xss; }
 }
 
-inline real3 lw_edge_node(lw_geom g, int f, int k, int i) {
+inline lw_vec3 lw_edge_node(lw_geom g, int f, int k, int i) {
   if (k == 1) return lw_node(g, f, 1, i);
   if (k == 2) return lw_node(g, f, g.lx, i);
   if (k == 3) return lw_node(g, f, i, 1);
@@ -462,10 +470,10 @@ inline real3 lw_edge_node(lw_geom g, int f, int k, int i) {
 }
 
 /* segment_segment */
-inline void lw_seg_seg(real3 p0, real3 d0, real3 q0, real3 d1,
+inline void lw_seg_seg(lw_vec3 p0, lw_vec3 d0, lw_vec3 q0, lw_vec3 d1,
                            real *s, real *t, real *dist) {
   const real eps = LPT_EPS;
-  const real3 w = lw_sub(p0, q0);
+  const lw_vec3 w = lw_sub(p0, q0);
   const real a = lw_dot(d0, d0), b = lw_dot(d0, d1), c = lw_dot(d1, d1);
   const real d = lw_dot(d0, w), e = lw_dot(d1, w);
   const real den = a * c - b * b;
@@ -480,17 +488,17 @@ inline void lw_seg_seg(real3 p0, real3 d0, real3 q0, real3 d1,
 }
 
 /* rim_intersect, x0 facet-local */
-inline void lw_rim(lw_geom g, int f, real3 x0, real3 dx, real a,
+inline void lw_rim(lw_geom g, int f, lw_vec3 x0, lw_vec3 dx, real a,
                        real *alpha, int *found,
-                       real3 *nc, uint *cnt) {
+                       lw_vec3 *nc, uint *cnt) {
   const real eps = LPT_EPS;
   const real xmax = lw_max(fabs(x0.x), lw_max(fabs(x0.y), fabs(x0.z)));
   const real tolf = 64.0 * eps * (lw_fr(g, f, LPT_FR_SCALE) + xmax);
 
   for (int k = 1; k <= 4; k++) {
-    const real3 e0 = lw_fr3(g, f, LPT_FR_CX + 3 * (k - 1));
-    const real3 nf = lw_fr3(g, f, LPT_FR_CN + 3 * (k - 1));
-    const real3 w = lw_sub(x0, e0);
+    const lw_vec3 e0 = lw_fr3(g, f, LPT_FR_CX + 3 * (k - 1));
+    const lw_vec3 nf = lw_fr3(g, f, LPT_FR_CN + 3 * (k - 1));
+    const lw_vec3 w = lw_sub(x0, e0);
     const real qa = lw_dot(dx, dx);
     const real qb = 2.0 * lw_dot(dx, w);
     const real qc = lw_dot(w, w) - a * a;
@@ -499,7 +507,7 @@ inline void lw_rim(lw_geom g, int f, real3 x0, real3 dx, real a,
     if (disc < 0.0) continue;
     const real al = lw_max(0.0, (-qb - sqrt(disc)) / (2.0 * qa));
     if (al > 1.0 || al >= *alpha) continue;
-    const real3 x = lw_add(x0, lw_scale(al, dx));
+    const lw_vec3 x = lw_add(x0, lw_scale(al, dx));
     if (lw_dot(lw_sub(x, e0), nf) > tolf) continue;
     *alpha = al;
     *found = 1;
@@ -516,10 +524,10 @@ inline void lw_rim(lw_geom g, int f, real3 x0, real3 dx, real a,
       continue;
 
     real dm = LPT_HUGE, al_close = 0.0, u_close = 0.0;
-    real3 ed = lw_v3(0.0, 0.0, 0.0);
+    lw_vec3 ed = lw_v3(0.0, 0.0, 0.0);
     for (int i = 1; i <= g.lx - 1; i++) {
-      const real3 p = lw_edge_node(g, f, k, i);
-      const real3 q = lw_edge_node(g, f, k, i + 1);
+      const lw_vec3 p = lw_edge_node(g, f, k, i);
+      const lw_vec3 q = lw_edge_node(g, f, k, i + 1);
       real al, v, b1;
       lw_seg_seg(x0, dx, p, lw_sub(q, p), &al, &v, &b1);
       if (b1 < dm) {
@@ -531,7 +539,7 @@ inline void lw_rim(lw_geom g, int f, real3 x0, real3 dx, real a,
       }
     }
     if (dm > a + lw_fr(g, f, LPT_FR_EB + k - 1)) continue;
-    const real3 dperp = lw_sub(dx, lw_scale(lw_dot(dx, ed), ed));
+    const lw_vec3 dperp = lw_sub(dx, lw_scale(lw_dot(dx, ed), ed));
     if (lw_nrm(dperp) <= eps * lw_nrm(dx)) continue;
     const real al_entry = al_close -
       sqrt(lw_max(a * a - dm * dm, 0.0)) / lw_nrm(dperp);
@@ -539,13 +547,13 @@ inline void lw_rim(lw_geom g, int f, real3 x0, real3 dx, real a,
     int status = LPT_NEWTON_NOT_CONVERGED;
     int conv = 0;
     real al = 0.0, u = 0.0;
-    real3 rr = lw_v3(0.0, 0.0, 0.0);
+    lw_vec3 rr = lw_v3(0.0, 0.0, 0.0);
     for (int attempt = 1; attempt <= 2; attempt++) {
       u = u_close;
       al = lw_clamp(attempt == 1 ? al_entry : al_close, -0.5, 1.5);
       conv = 0;
       status = LPT_NEWTON_NOT_CONVERGED;
-      real3 e, ep, epp;
+      lw_vec3 e, ep, epp;
       lw_edge_point(g, f, k, u, &e, &ep, &epp);
       rr = lw_sub(lw_add(x0, lw_scale(al, dx)), e);
       real g1 = (lw_dot(rr, rr) - a * a) / (2.0 * a);
@@ -571,7 +579,7 @@ inline void lw_rim(lw_geom g, int f, real3 x0, real3 dx, real a,
         const real dal = -(j22 * g1 - j12 * g2) / det;
         const real du = -(j11 * g2 - j21 * g1) / det;
         real lam = 1.0, altry = al, utry = u, g1t = g1, g2t = g2, gnt = gn;
-        real3 e1, ept, eppt, rtry = rr;
+        lw_vec3 e1, ept, eppt, rtry = rr;
         for (int ih = 1; ih <= LPT_NEWTON_MAX_HALVINGS; ih++) {
           altry = lw_clamp(al + lam * dal, -0.5, 1.5);
           utry = lw_clamp(u + lam * du, -1.25, 1.25);
@@ -601,7 +609,7 @@ inline void lw_rim(lw_geom g, int f, real3 x0, real3 dx, real a,
     if (lw_dot(dx, rr) >= 0.0) continue;
     real s, t;
     lw_edge_st(k, u, &s, &t);
-    real3 x, xs, xt, nfe, ns, nt;
+    lw_vec3 x, xs, xt, nfe, ns, nt;
     if (!lw_frame(g, f, s, t, &x, &xs, &xt, &nfe, 0, &ns, &nt) ||
         lw_dot(rr, nfe) > tolf)
       continue;
@@ -612,9 +620,9 @@ inline void lw_rim(lw_geom g, int f, real3 x0, real3 dx, real a,
 }
 
 /* accept_root */
-inline int lw_accept(real s, real t, real al, real3 n, real3 dx,
+inline int lw_accept(real s, real t, real al, lw_vec3 n, lw_vec3 dx,
                          real tol_st, real tol_al, real *alpha,
-                         int *found, real3 *nc) {
+                         int *found, lw_vec3 *nc) {
   const int ok = fabs(s) <= 1.0 + tol_st && fabs(t) <= 1.0 + tol_st &&
     al >= -tol_al && al <= 1.0 && lw_dot(dx, n) > 0.0;
   if (ok && lw_max(0.0, al) < *alpha) {
@@ -626,10 +634,10 @@ inline int lw_accept(real s, real t, real al, real3 n, real3 dx,
 }
 
 /* lpt_wall_facet_intersect, x0g in global coordinates */
-inline void lw_facet_intersect(lw_geom g, int f, real3 x0g, real3 dx,
+inline void lw_facet_intersect(lw_geom g, int f, lw_vec3 x0g, lw_vec3 dx,
                                    real a, real sg, real tg, int have_guess,
                                    real *alpha, int *found,
-                                   real3 *nc, int *is_rim,
+                                   lw_vec3 *nc, int *is_rim,
                                    real tie, uint *cnt) {
   const real eps = LPT_EPS;
   const real half_pi = 1.5707963267948966;
@@ -638,12 +646,12 @@ inline void lw_facet_intersect(lw_geom g, int f, real3 x0g, real3 dx,
   *nc = lw_v3(0.0, 0.0, 0.0);
   const real dxl = lw_nrm(dx);
   if (!(dxl > 0.0)) return;
-  const real3 dxn = lw_scale(1.0 / dxl, dx);
+  const lw_vec3 dxn = lw_scale(1.0 / dxl, dx);
   const real tol_st = 1.0e3 * eps;
   const real tol_al = 64.0 * eps * lw_fr(g, f, LPT_FR_SCALE) / dxl;
-  const real3 x0 = lw_sub(x0g, lw_fr3(g, f, LPT_FR_ORIGIN));
-  const real3 cl = lw_fr3(g, f, LPT_FR_CENTER);
-  const real3 ax0 = lw_fr3(g, f, LPT_FR_AXIS);
+  const lw_vec3 x0 = lw_sub(x0g, lw_fr3(g, f, LPT_FR_ORIGIN));
+  const lw_vec3 cl = lw_fr3(g, f, LPT_FR_CENTER);
+  const lw_vec3 ax0 = lw_fr3(g, f, LPT_FR_AXIS);
 
   real a_in, a_out;
   if (!lw_seg_sphere(x0, dx, cl, lw_fr(g, f, LPT_FR_RADIUS) + a, &a_in,
@@ -655,7 +663,7 @@ inline void lw_facet_intersect(lw_geom g, int f, real3 x0g, real3 dx,
 
   real al_r = *alpha;
   int fd_r = 0;
-  real3 nc_r = lw_v3(0.0, 0.0, 0.0);
+  lw_vec3 nc_r = lw_v3(0.0, 0.0, 0.0);
   if (a > 0.0) lw_rim(g, f, x0, dx, a, &al_r, &fd_r, &nc_r, cnt);
 
   real boxes[4 * LPT_PATCH_STACK];
@@ -669,7 +677,7 @@ inline void lw_facet_intersect(lw_geom g, int f, real3 x0g, real3 dx,
     const int dep = depth[top];
     top--;
 
-    real3 c, axis;
+    lw_vec3 c, axis;
     real r, theta, slab[2];
     if (dep == 0) {
       c = cl;
@@ -704,7 +712,7 @@ inline void lw_facet_intersect(lw_geom g, int f, real3 x0g, real3 dx,
         s0 = lw_clamp(sg, -1.0, 1.0);
         t0 = lw_clamp(tg, -1.0, 1.0);
       }
-      real3 xg, xs, xt, ng, ns, nt;
+      lw_vec3 xg, xs, xt, ng, ns, nt;
       real al0 = 0.5 * (a_in + a_out);
       if (lw_frame(g, f, s0, t0, &xg, &xs, &xt, &ng, 0, &ns, &nt)) {
         const real den = lw_dot(dx, ng);
@@ -712,7 +720,7 @@ inline void lw_facet_intersect(lw_geom g, int f, real3 x0g, real3 dx,
           al0 = lw_dot(lw_sub(lw_sub(xg, lw_scale(a, ng)), x0), ng) / den;
       }
       real s, t, al;
-      real3 nrm;
+      lw_vec3 nrm;
       int iters;
       int status = lw_newton(g, f, x0, dx, a, box, s0, t0, al0, 0, &s, &t,
                              &al, &nrm, &iters);
@@ -778,8 +786,8 @@ inline void lw_st_from_rst(int facet, real r, real s, real t,
 }
 
 /* lpt_wall_collide: el is 1-based; returns the number of hits */
-inline int lw_collide(lw_geom g, int el, real3 p0, real3 *p1,
-                          real a, real e_n, real3 *normals,
+inline int lw_collide(lw_geom g, int el, lw_vec3 p0, lw_vec3 *p1,
+                          real a, real e_n, lw_vec3 *normals,
                           int has_rst, real r0, real r1, real r2,
                           uint *cnt) {
   const real eps = LPT_EPS;
@@ -789,14 +797,14 @@ inline int lw_collide(lw_geom g, int el, real3 p0, real3 *p1,
   if (lw_nrm(lw_sub(*p1, p0)) + a > g.el_radius[el - 1])
     cnt[LPT_ST_REACH] += 1;
 
-  real3 q0 = p0, q1 = *p1;
+  lw_vec3 q0 = p0, q1 = *p1;
   for (int bounce = 1; bounce <= LPT_WALL_MAX_BOUNCES + 1; bounce++) {
-    const real3 dx = lw_sub(q1, q0);
+    const lw_vec3 dx = lw_sub(q1, q0);
     if (!(lw_nrm(dx) > 0.0)) break;
     real alpha = LPT_HUGE;
     int fbest = 0;
     int rim_best = 0;
-    real3 nbest = lw_v3(0.0, 0.0, 0.0);
+    lw_vec3 nbest = lw_v3(0.0, 0.0, 0.0);
     const real qmax = lw_max(fabs(q0.x), lw_max(fabs(q0.y), fabs(q0.z)));
     const real a_tie = (128.0 * eps * (qmax + lw_nrm(dx)) + 1.0e-3 * a) /
       lw_nrm(dx);
@@ -811,7 +819,7 @@ inline int lw_collide(lw_geom g, int el, real3 p0, real3 *p1,
       }
       real al_c = rim_best ? alpha + a_tie : alpha;
       int found, rim;
-      real3 nc;
+      lw_vec3 nc;
       lw_facet_intersect(g, f, q0, dx, a, sg, tg, have_guess, &al_c, &found,
                          &nc, &rim, a_tie, cnt);
       if (found) {
@@ -833,7 +841,7 @@ inline int lw_collide(lw_geom g, int el, real3 p0, real3 *p1,
       q1 = lw_sub(lw_add(q0, lw_scale(alpha, dx)), lw_scale(tol_off, nbest));
       break;
     }
-    real3 rem = lw_scale(1.0 - alpha, dx);
+    lw_vec3 rem = lw_scale(1.0 - alpha, dx);
     q0 = lw_sub(lw_add(q0, lw_scale(alpha, dx)), lw_scale(tol_off, nbest));
     const real rn = lw_dot(rem, nbest);
     if (rn > 0.0) rem = lw_sub(rem, lw_scale((1.0 + e_n) * rn, nbest));
@@ -888,8 +896,8 @@ __kernel void lpt_wall_collide_kernel(__global const real *xf,
     for (int i = 0; i < LPT_NSTATS; i++) cnt[i] = 0;
     hits[p] = 0;
     if (el_list[p] >= 0) {
-      real3 p1 = lw_v3(x[p], y[p], z[p]);
-      real3 nrm[LPT_WALL_MAX_BOUNCES];
+      lw_vec3 p1 = lw_v3(x[p], y[p], z[p]);
+      lw_vec3 nrm[LPT_WALL_MAX_BOUNCES];
       const int nh = lw_collide(g, el_list[p] + 1,
                                 lw_v3(x_old[p], y_old[p], z_old[p]), &p1,
                                 0.5 * d[p], e_n, nrm, has_rst,
