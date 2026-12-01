@@ -333,7 +333,7 @@ contains
   subroutine opr_cpu_rotate_cyc_r1(vx, vy, vz, idir, coef)
     real(kind=rp), dimension(:), intent(inout) :: vx, vy, vz
     integer, intent(in) :: idir
-    type(coef_t), intent(in) :: coef
+    type(coef_t), intent(in), target :: coef
     integer :: i, j, ncyc
     integer, pointer :: msk(:)
     real(kind=rp) :: vnor, vtan
@@ -367,7 +367,7 @@ contains
   subroutine opr_cpu_rotate_cyc_r4(vx, vy, vz, idir, coef)
     real(kind=rp), dimension(:,:,:,:), intent(inout) :: vx, vy, vz
     integer, intent(in) :: idir
-    type(coef_t), intent(in) :: coef
+    type(coef_t), intent(in), target :: coef
     integer :: i, j, ncyc
     integer, pointer :: msk(:)
     real(kind=rp) :: vnor, vtan
