@@ -38,6 +38,7 @@ module coefs
        NEKO_BCKND_SX, NEKO_BCKND_XSMM
   use num_types, only : rp, sp, dp
   use dofmap, only : dofmap_t
+  use cyclic_rotation, only : cyclic_rotation_t
   use space, only : space_t
   use math, only : rone, invcol1, addcol3, subcol3, copy, &
        chsign, rzero, invers2, glsum, glmax, NEKO_EPS, NEKO_EPS_SP, &
@@ -52,8 +53,7 @@ module coefs
   use mxm_wrapper, only : mxm
   use device, only : device_map, device_memcpy, DEVICE_TO_HOST, &
        HOST_TO_DEVICE, device_unmap
-  use utils, only : index_is_on_facet, linear_index, &
-       neko_error
+  use utils, only : neko_error
   use comm, only : NEKO_COMM
   use neko_config, only : NEKO_BCKND_DEVICE
   use mpi_f08, only : MPI_Allreduce, MPI_INTEGER, MPI_SUM
@@ -228,10 +228,8 @@ module coefs
      real(kind=rp), allocatable :: nx(:,:,:,:) !< x-direction of facet normal
      real(kind=rp), allocatable :: ny(:,:,:,:) !< y-direction of facet normal
      real(kind=rp), allocatable :: nz(:,:,:,:) !< z-direction of facet normal
-     logical :: cyclic = .false.
-     integer, allocatable :: cyc_msk(:)
-     real(kind=rp), allocatable :: R11(:) !< entry of 2D rotation matrix at index (1,1)
-     real(kind=rp), allocatable :: R12(:) !< entry of 2D rotation matrix at index (1,2)
+     !> Rotation data of cyclic (rotationally periodic) boundaries.
+     type(cyclic_rotation_t) :: cyclic
 
      !! True if geometric metrics have been initialized
      logical, private :: coef_metrics_initialized = .false.
@@ -297,9 +295,6 @@ module coefs
      type(c_ptr) :: nx_d = C_NULL_PTR
      type(c_ptr) :: ny_d = C_NULL_PTR
      type(c_ptr) :: nz_d = C_NULL_PTR
-     type(c_ptr) :: cyc_msk_d = C_NULL_PTR
-     type(c_ptr) :: R11_d = C_NULL_PTR
-     type(c_ptr) :: R12_d = C_NULL_PTR
 
      !> Version of the current geometry. Incremented by recompute_metrics.
      integer :: metrics_version = 0
@@ -377,7 +372,7 @@ contains
     class(coef_t), intent(inout), target :: this
     type(gs_t), intent(inout), target :: gs_h
     integer, intent(in), optional :: scope
-    integer :: n, m, ncyc
+    integer :: n, m
 
     call this%free()
 
@@ -567,31 +562,6 @@ contains
        call invcol1(this%mult, n)
     end if
 
-    ncyc = this%msh%periodic%size * this%Xh%lx * this%Xh%lx
-    allocate(this%cyc_msk(0:ncyc))
-    this%cyc_msk(0) = ncyc + 1
-    if (ncyc .gt. 0) then
-       allocate(this%R11(ncyc))
-       allocate(this%R12(ncyc))
-
-       !>Default values correspond to no rotation
-       call rone(this%R11, ncyc)
-       call rzero(this%R12, ncyc)
-
-       if (NEKO_BCKND_DEVICE .eq. 1) then
-          call device_map(this%cyc_msk, this%cyc_msk_d, ncyc+1)
-          call device_map(this%R11, this%R11_d, ncyc)
-          call device_map(this%R12, this%R12_d, ncyc)
-
-          call device_memcpy(this%cyc_msk, this%cyc_msk_d, ncyc+1, &
-               HOST_TO_DEVICE, sync = .false.)
-          call device_memcpy(this%R11, this%R11_d, ncyc, &
-               HOST_TO_DEVICE, sync = .false.)
-          call device_memcpy(this%R12, this%R12_d, ncyc, &
-               HOST_TO_DEVICE, sync = .false.)
-       end if
-
-    end if
 
     call coef_release_scratch(this)
 
@@ -816,22 +786,7 @@ contains
        deallocate(this%nz)
     end if
 
-    if (allocated(this%cyc_msk)) then
-       if (NEKO_BCKND_DEVICE .eq. 1) then
-          call device_unmap(this%cyc_msk, this%cyc_msk_d)
-       end if
-       deallocate(this%cyc_msk)
-    end if
-
-    if (allocated(this%R11)) then
-       if (NEKO_BCKND_DEVICE .eq. 1) call device_unmap(this%R11, this%R11_d)
-       deallocate(this%R11)
-    end if
-
-    if (allocated(this%R12)) then
-       if (NEKO_BCKND_DEVICE .eq. 1) call device_unmap(this%R12, this%R12_d)
-       deallocate(this%R12)
-    end if
+    call this%cyclic%free()
 
 
     nullify(this%msh)
@@ -2112,77 +2067,19 @@ contains
 
   end subroutine coef_generate_area_and_normal
 
+  !> Compute the rotation data of the cyclic boundaries from the facet
+  !! normals. Does nothing unless `cyclic%enabled` is set.
   subroutine coef_generate_cyclic_bc(this)
     class(coef_t), intent(inout) :: this
-    real(kind=rp) :: un(3), len, d
-    integer :: lx, ly, lz, np, np_glb, ierr
-    integer :: i, j, k, pf, pe, n, nc, ncyc
 
-    if (.not. this%cyclic) return
+    if (.not. this%cyclic%enabled) return
 
-    ! Builds the rotation matrices from get_normal()
     if (this%scope .ne. COEF_FULL) then
        call neko_error('Cyclic boundaries need the facet normals, ' // &
             'which COEF_OPERATOR does not build')
     end if
 
-    np = this%msh%periodic%size
-    call MPI_Allreduce(np, np_glb, 1, &
-         MPI_INTEGER, MPI_SUM, NEKO_COMM, ierr)
-
-    if (np_glb .eq. 0) then
-       call neko_error("There are no periodic boundaries. " // &
-            "Switch cyclic off in the case file.")
-    end if
-
-    if (np .eq. 0) return
-
-    lx = this%Xh%lx
-    ly = this%Xh%ly
-    lz = this%Xh%lz
-    ncyc = this%cyc_msk(0) - 1
-    nc = 1
-    do n = 1, np
-       pf = this%msh%periodic%facet_el(n)%x(1)
-       pe = this%msh%periodic%facet_el(n)%x(2)
-       do k = 1, lz
-          do j = 1, ly
-             do i = 1, lx
-                if (index_is_on_facet(i, j, k, lx, ly, lz, pf)) then
-                   un = this%get_normal(i, j, k, pe, pf)
-                   len = sqrt(un(1) * un(1) + un(2) * un(2))
-                   if (len .gt. NEKO_EPS) then
-                      d = this%dof%y%x(i, j, k, pe) * un(1) &
-                           - this%dof%x%x(i, j, k, pe) * un(2)
-
-                      this%cyc_msk(nc) = linear_index(i, j, k, pe, lx, ly, lz)
-                      this%R11(nc) = un(1) / len * sign(1.0_rp, d)
-                      this%R12(nc) = un(2) / len * sign(1.0_rp, d)
-                      nc = nc + 1
-                   else
-                      call neko_error("x and y components of surface " // &
-                           "normals are zero. Cyclic rotations must be " // &
-                           "around z-axis.")
-                   end if
-                end if
-             end do
-          end do
-       end do
-    end do
-
-    if (nc - 1 /= ncyc) then
-       call neko_error("The number of cyclic GLL points were " // &
-            "not estimated correctly.")
-    end if
-
-    if (NEKO_BCKND_DEVICE .eq. 1) then
-       call device_memcpy(this%cyc_msk, this%cyc_msk_d, ncyc+1, &
-            HOST_TO_DEVICE, sync = .false.)
-       call device_memcpy(this%R11, this%R11_d, ncyc, &
-            HOST_TO_DEVICE, sync = .false.)
-       call device_memcpy(this%R12, this%R12_d, ncyc, &
-            HOST_TO_DEVICE, sync = .false.)
-    end if
+    call this%cyclic%generate(this%msh, this%Xh, this%dof, this%nx, this%ny)
 
   end subroutine coef_generate_cyclic_bc
 
@@ -2203,7 +2100,7 @@ contains
     end if
     call coef_generate_area_and_normal(this)
     call coef_generate_mass(this)
-    if (this%cyclic) then
+    if (this%cyclic%enabled) then
        call coef_generate_cyclic_bc(this)
     end if
     this%metrics_version = this%metrics_version + 1
