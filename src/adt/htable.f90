@@ -520,7 +520,7 @@ contains
        do i = 1, this%n
           if (this%live(i)) then
              j = j + 1
-             if (j .ne. i) call htable_move_entry(this, i, j)
+             if (j .ne. i) call htable_copy_entry(this, i, j)
           end if
        end do
        this%n = j
@@ -707,8 +707,8 @@ contains
 
   end subroutine h_store_grow
 
-  !> Move the entry at @a from to position @a to
-  subroutine h_store_move(s, from, to)
+  !> Copy the entry at @a from to position @a to
+  subroutine h_store_copy(s, from, to)
     type(h_store_t), intent(inout) :: s
     integer, intent(in) :: from, to
 
@@ -730,10 +730,10 @@ contains
     case (HT_CPTR)
        s%v_cptr(to) = s%v_cptr(from)
     case default
-       call neko_error('Invalid htable type (move)')
+       call neko_error('Invalid htable type (copy)')
     end select
 
-  end subroutine h_store_move
+  end subroutine h_store_copy
 
   !> Store @a val at position @a idx
   !! @details A value of another type than the storage is not stored.
@@ -797,15 +797,15 @@ contains
 
   end subroutine h_store_get
 
-  !> Move entry @a from to position @a to
-  subroutine htable_move_entry(this, from, to)
+  !> Copy entry @a from to position @a to
+  subroutine htable_copy_entry(this, from, to)
     class(htable_t), intent(inout) :: this
     integer, intent(in) :: from, to
 
-    call h_store_move(this%key, from, to)
-    call h_store_move(this%data, from, to)
+    call h_store_copy(this%key, from, to)
+    call h_store_copy(this%data, from, to)
 
-  end subroutine htable_move_entry
+  end subroutine htable_copy_entry
 
   !> Hash of the key of entry @a idx
   function htable_hash_entry(this, idx) result(h)
