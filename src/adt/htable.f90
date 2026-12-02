@@ -55,7 +55,7 @@ module htable
   use num_types, only: sp, dp, i4, i8
   use utils, only: neko_error
   use point, only : point_t
-  use tuple, only : tuple_i4_t, tuple4_i4_t, tuple_t
+  use tuple, only : tuple_i4_t, tuple4_i4_t
   use math, only : NEKO_M_LN2
   use, intrinsic :: iso_c_binding, only : c_ptr, c_associated
   implicit none
@@ -392,7 +392,7 @@ contains
        if (this%entries .le. this%n / 2) then
           call htable_rebuild(this, this%size)
        else
-          call htable_grow(this, 2 * this%cap)
+          call htable_grow(this)
        end if
     end if
 
@@ -566,11 +566,22 @@ contains
 
   end subroutine htable_rebuild
 
-  !> Grow the entry arrays to hold @a cap entries
-  subroutine htable_grow(this, cap)
+  !> Double the capacity of the entry arrays
+  subroutine htable_grow(this)
     class(htable_t), intent(inout) :: this
-    integer, intent(in) :: cap
     logical, allocatable :: tmp_live(:)
+    character(len=160) :: msg
+    integer :: cap
+
+    ! Checked before doubling, an overflowed capacity is not guaranteed
+    ! to be detectable afterwards
+    if (this%cap .gt. huge(this%cap) - this%cap) then
+       write(msg, '(a,4(a,i0),a)') 'Hash table too large', &
+            ' (size=', this%size, ' entries=', this%entries, &
+            ' n=', this%n, ' cap=', this%cap, ')'
+       call neko_error(trim(msg))
+    end if
+    cap = 2 * this%cap
 
     call h_store_grow(this%key, this%n, cap)
     call h_store_grow(this%data, this%n, cap)
@@ -651,6 +662,8 @@ contains
     type(tuple4_i4_t), allocatable :: t_i4t4(:)
     type(h_cptr_t), allocatable :: t_cptr(:)
     integer :: i
+
+    if (cap .lt. n) call neko_error('Invalid htable capacity (grow)')
 
     select case (s%tid)
     case (HT_I4)
@@ -753,12 +766,10 @@ contains
        if (s%tid .eq. HT_R8) s%v_r8(idx) = val
     type is (point_t)
        if (s%tid .eq. HT_PT) s%v_pt(idx) = val
-    class is (tuple_t)
-       if (s%tid .eq. HT_I4T2) then
-          s%v_i4t2(idx) = val
-       else if (s%tid .eq. HT_I4T4) then
-          s%v_i4t4(idx) = val
-       end if
+    type is (tuple_i4_t)
+       if (s%tid .eq. HT_I4T2) s%v_i4t2(idx) = val
+    type is (tuple4_i4_t)
+       if (s%tid .eq. HT_I4T4) s%v_i4t4(idx) = val
     type is (h_cptr_t)
        if (s%tid .eq. HT_CPTR) s%v_cptr(idx) = val
     class default
