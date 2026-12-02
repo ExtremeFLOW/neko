@@ -36,6 +36,7 @@
 !! Public types:
 !!   htable_i4_t         | hash table keyed by 32-bit ints
 !!   htable_i8_t         | hash table keyed by 64-bit ints
+!!   htable_r4_t         | hash table keyed by 32-bit real values
 !!   htable_r8_t         | hash table keyed by 64-bit real values
 !!   htable_pt_t         | hash table keyed by point_t
 !!   htable_i4t2_t       | hash table keyed by tuple_i4_t
@@ -43,6 +44,7 @@
 !!   htable_cptr_t       | hash table keyed by C pointers
 !!   htable_iter_i4_t    | iterator for 32-bit integer hash tables
 !!   htable_iter_i8_t    | iterator for 64-bit integer hash tables
+!!   htable_iter_r4_t    | iterator for 32-bit real hash tables
 !!   htable_iter_r8_t    | iterator for 64-bit real hash tables
 !!   htable_iter_pt_t    | iterator for point_t hash tables
 !!   htable_iter_i4t2_t  | iterator for tuple_i4_t hash tables
@@ -50,7 +52,7 @@
 !!   htable_iter_cptr_t  | iterator for C pointer hash tables
 !!   h_cptr_t            | wrapper for C pointers used as hash keys
 module htable
-  use num_types, only: dp, i4, i8
+  use num_types, only: sp, dp, i4, i8
   use utils, only: neko_error
   use point, only : point_t
   use tuple, only : tuple_i4_t, tuple4_i4_t, tuple_t
@@ -67,8 +69,11 @@ module htable
   end type h_cptr_t
 
   ! Types of entry storage
-  integer, parameter :: HT_NONE = 0, HT_I4 = 1, HT_I8 = 2, HT_R8 = 3, &
-       HT_PT = 4, HT_I4T2 = 5, HT_I4T4 = 6, HT_CPTR = 7
+  integer, parameter :: HT_NONE = 0
+  integer, parameter :: HT_I4 = 1, HT_I8 = 2
+  integer, parameter :: HT_R4 = 3, HT_R8 = 4
+  integer, parameter :: HT_PT = 5, HT_CPTR = 6
+  integer, parameter :: HT_I4T2 = 7, HT_I4T4 = 8
 
   !> Typed, contiguous storage for the keys or the data of a hash table
   !! @details Only the array selected by @a tid is allocated. The storage
@@ -78,6 +83,7 @@ module htable
      integer :: tid = HT_NONE
      integer, allocatable :: v_i4(:)
      integer(kind=i8), allocatable :: v_i8(:)
+     real(kind=sp), allocatable :: v_r4(:)
      real(kind=dp), allocatable :: v_r8(:)
      type(point_t), allocatable :: v_pt(:)
      type(tuple_i4_t), allocatable :: v_i4t2(:)
@@ -141,6 +147,16 @@ module htable
      procedure, pass(this) :: hash => htable_i8_hash
      procedure, pass(this) :: remove => htable_i8_remove
   end type htable_i8_t
+
+  !> Single precision based hash table
+  type, public, extends(htable_t) :: htable_r4_t
+   contains
+     procedure, pass(this) :: init => htable_r4_init
+     procedure, pass(this) :: set => htable_r4_set
+     procedure, pass(this) :: get => htable_r4_get
+     procedure, pass(this) :: hash => htable_r4_hash
+     procedure, pass(this) :: remove => htable_r4_remove
+  end type htable_r4_t
 
   !> Double precision based hash table
   type, public, extends(htable_t) :: htable_r8_t
@@ -223,6 +239,15 @@ module htable
      procedure, pass(this) :: key => htable_iter_i8_key
      final :: htable_iter_i8_free
   end type htable_iter_i8_t
+
+  !> Iterator for a single precision based hash table
+  type, public, extends(htable_iter_t) :: htable_iter_r4_t
+   contains
+     procedure, pass(this) :: init => htable_iter_r4_init
+     procedure, pass(this) :: value => htable_iter_r4_value
+     procedure, pass(this) :: key => htable_iter_r4_key
+     final :: htable_iter_r4_free
+  end type htable_iter_r4_t
 
   !> Iterator for a double precision based hash table
   type, public, extends(htable_iter_t) :: htable_iter_r8_t
@@ -573,6 +598,9 @@ contains
     type is (integer(i8))
        s%tid = HT_I8
        allocate(s%v_i8(cap))
+    type is (real(sp))
+       s%tid = HT_R4
+       allocate(s%v_r4(cap))
     type is (double precision)
        s%tid = HT_R8
        allocate(s%v_r8(cap))
@@ -600,6 +628,7 @@ contains
 
     if (allocated(s%v_i4)) deallocate(s%v_i4)
     if (allocated(s%v_i8)) deallocate(s%v_i8)
+    if (allocated(s%v_r4)) deallocate(s%v_r4)
     if (allocated(s%v_r8)) deallocate(s%v_r8)
     if (allocated(s%v_pt)) deallocate(s%v_pt)
     if (allocated(s%v_i4t2)) deallocate(s%v_i4t2)
@@ -615,6 +644,7 @@ contains
     integer, intent(in) :: n, cap
     integer, allocatable :: t_i4(:)
     integer(kind=i8), allocatable :: t_i8(:)
+    real(kind=sp), allocatable :: t_r4(:)
     real(kind=dp), allocatable :: t_r8(:)
     type(point_t), allocatable :: t_pt(:)
     type(tuple_i4_t), allocatable :: t_i4t2(:)
@@ -635,6 +665,12 @@ contains
           t_i8(i) = s%v_i8(i)
        end do
        call move_alloc(t_i8, s%v_i8)
+    case (HT_R4)
+       allocate(t_r4(cap))
+       do i = 1, n
+          t_r4(i) = s%v_r4(i)
+       end do
+       call move_alloc(t_r4, s%v_r4)
     case (HT_R8)
        allocate(t_r8(cap))
        do i = 1, n
@@ -681,6 +717,8 @@ contains
        s%v_i4(to) = s%v_i4(from)
     case (HT_I8)
        s%v_i8(to) = s%v_i8(from)
+    case (HT_R4)
+       s%v_r4(to) = s%v_r4(from)
     case (HT_R8)
        s%v_r8(to) = s%v_r8(from)
     case (HT_PT)
@@ -709,6 +747,8 @@ contains
        if (s%tid .eq. HT_I4) s%v_i4(idx) = val
     type is (integer(i8))
        if (s%tid .eq. HT_I8) s%v_i8(idx) = val
+    type is (real(sp))
+       if (s%tid .eq. HT_R4) s%v_r4(idx) = val
     type is (double precision)
        if (s%tid .eq. HT_R8) s%v_r8(idx) = val
     type is (point_t)
@@ -739,6 +779,8 @@ contains
        if (s%tid .eq. HT_I4) val = s%v_i4(idx)
     type is (integer(i8))
        if (s%tid .eq. HT_I8) val = s%v_i8(idx)
+    type is (real(sp))
+       if (s%tid .eq. HT_R4) val = s%v_r4(idx)
     type is (double precision)
        if (s%tid .eq. HT_R8) val = s%v_r8(idx)
     type is (point_t)
@@ -777,6 +819,8 @@ contains
        h = this%hash(this%key%v_i4(idx), 0)
     case (HT_I8)
        h = this%hash(this%key%v_i8(idx), 0)
+    case (HT_R4)
+       h = this%hash(this%key%v_r4(idx), 0)
     case (HT_R8)
        h = this%hash(this%key%v_r8(idx), 0)
     case (HT_PT)
@@ -825,6 +869,8 @@ contains
        res = (this%key%v_i4(idx) .eq. key)
     type is (integer(i8))
        res = (this%key%v_i8(idx) .eq. key)
+    type is (real(sp))
+       res = abs(this%key%v_r4(idx) - key) .lt. epsilon(1.0_sp)
     type is (double precision)
        res = abs(this%key%v_r8(idx) - key) .lt. epsilon(1.0_dp)
     type is (point_t)
@@ -1129,6 +1175,121 @@ contains
 
   end function htable_iter_i8_key
 
+
+  !
+  ! Single precision based implementation
+  !
+  !> Initialize a single precision based hash table
+  subroutine htable_r4_init(this, size, data)
+    class(htable_r4_t), intent(inout) :: this
+    integer, value :: size !< Initial size of the table
+    class(*), intent(inout), optional :: data !< Data to associate with @a key
+    real(kind=sp) :: key
+
+    if (present(data)) then
+       call htable_init(this, size, key, data)
+    else
+       call htable_init(this, size, key)
+    end if
+
+  end subroutine htable_r4_init
+
+  !> Insert a single precision @a key (with @a data) into the hash table
+  subroutine htable_r4_set(this, key, data)
+    class(htable_r4_t), intent(inout) :: this
+    real(kind=sp), intent(inout) :: key !< Table key
+    class(*), intent(inout) :: data !< Data associated with @a key
+
+    call htable_set(this, key, data)
+
+  end subroutine htable_r4_set
+
+  !> Retrive a single precision float with key @a key from the hash table
+  function htable_r4_get(this, key, data) result(rcode)
+    class(htable_r4_t), intent(inout) :: this
+    real(kind=sp), intent(inout) :: key !< Key to retrieve
+    class(*), intent(inout) :: data !< Retrieved data
+    integer :: rcode
+
+    rcode = htable_get(this, key, data)
+
+  end function htable_r4_get
+
+  !> Hash function for a single precision based hash table
+  pure function htable_r4_hash(this, k, c) result(hash)
+    class(htable_r4_t), intent(in) :: this
+    class(*), intent(in) :: k
+    integer, value :: c
+    integer :: hash
+    integer(kind=i4) :: bits
+    integer(kind=i8) :: tmp
+    select type(k)
+    type is (real(sp))
+       ! Zero extended bit pattern of the key, mixed as for an r8 key
+       bits = transfer(k, bits)
+       tmp = iand(int(bits, i8), int(Z'ffffffff', i8))
+       tmp = tmp * 2685821657736338717_i8
+       tmp = ieor(tmp, ishft(tmp, -32))
+       hash = int(iand(tmp + int(c, i8), int(this%size - 1, i8)), i4)
+    class default
+       hash = -1
+    end select
+  end function htable_r4_hash
+
+  !> Remove a single precision key @a key from the hash table
+  subroutine htable_r4_remove(this, key)
+    class(htable_r4_t), intent(inout) :: this
+    real(kind=sp), intent(inout) :: key !< Table key
+
+    call htable_remove(this, key)
+
+  end subroutine htable_r4_remove
+
+
+  !> Initialize a single precision based hash table iterator
+  subroutine htable_iter_r4_init(this, t)
+    class(htable_iter_r4_t), intent(inout) :: this
+    type(htable_r4_t), target, intent(inout) :: t
+
+    this%t => t
+    this%n = 0
+
+  end subroutine htable_iter_r4_init
+
+  !> Destroy a single precision based hash table iterator
+  subroutine htable_iter_r4_free(this)
+    type(htable_iter_r4_t), intent(inout) :: this
+    nullify(this%t)
+    this%n = 0
+  end subroutine htable_iter_r4_free
+
+  !> Return the current value of the single precision based hash table iterator
+  function htable_iter_r4_value(this) result(value)
+    class(htable_iter_r4_t), target, intent(inout) :: this
+    real(kind=sp), pointer :: value
+
+    value => null()
+    if (this%t%data%tid .eq. HT_R4) then
+       value => this%t%data%v_r4(this%n)
+    else
+       call neko_error('Key and data of different kind (r4)')
+    end if
+
+  end function htable_iter_r4_value
+
+  !> Return the current key of the single precision based hash table iterator
+  function htable_iter_r4_key(this) result(key)
+    class(htable_iter_r4_t), target, intent(inout) :: this
+    real(kind=sp), pointer :: key
+
+    key => null()
+    if (this%t%key%tid .eq. HT_R4) then
+       key => this%t%key%v_r4(this%n)
+    else
+       call neko_error('Invalid key (r4)')
+    end if
+
+  end function htable_iter_r4_key
 
   !
   ! Double precision based implementation
