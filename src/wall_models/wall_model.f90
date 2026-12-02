@@ -49,6 +49,8 @@ module wall_model
   use, intrinsic :: iso_c_binding, only : c_ptr, C_NULL_PTR
   use device, only : device_get_ptr
   use wall_model_device, only : wall_model_compute_mag_field_device
+  use math, only : masked_scatter_copy_0
+  use device_math, only : device_masked_scatter_copy_0
   use json_utils, only : json_get, json_get_or_lookup
   implicit none
   private
@@ -78,6 +80,10 @@ module wall_model
      type(vector_t) :: tau_y
      !> The z component of the shear stress.
      type(vector_t) :: tau_z
+     !> The kinematic wall-normal scalar flux at the boundary nodes, e.g. the
+     !! heat flux in K m/s, positive into the domain. Only computed by wall
+     !! models that also treat a scalar, e.g. `most_t` and `richardson_t`.
+     type(vector_t) :: q
      !> The x component of the normal.
      type(vector_t) :: n_x
      !> The y component of the normal.
@@ -90,6 +96,10 @@ module wall_model
      integer :: n_nodes = 0
      !> The 3D field with the computed stress magnitude at the boundary.
      type(field_t), pointer :: tau_field => null()
+     !> The 3D field with the scalar flux `q` at the boundary, registered as
+     !! `<scalar_name>_wm_flux`. Read by `wall_model_flux_t` to apply the flux
+     !! to the scalar equation. Only associated after `init_q_field`.
+     type(field_t), pointer :: q_field => null()
    contains
      !> Constructor for the wall_model_t (base) class.
      procedure, pass(this) :: init_base => wall_model_init_base
@@ -101,6 +111,10 @@ module wall_model
      procedure, pass(this) :: free_base => wall_model_free_base
      !> Compute the wall shear stress's magnitude.
      procedure, pass(this) :: compute_mag_field => wall_model_compute_mag_field
+     !> Register the 3D field holding the scalar flux at the boundary.
+     procedure, pass(this) :: init_q_field => wall_model_init_q_field
+     !> Copy the scalar flux `q` to the 3D field `q_field`.
+     procedure, pass(this) :: compute_q_field => wall_model_compute_q_field
      !> The common constructor.
      procedure(wall_model_init), pass(this), deferred :: init
      !> A part of the constructor that parses the JSON without initializing the
@@ -335,6 +349,8 @@ contains
     call this%tau_y%init(this%msk(0))
     call this%tau_z%init(this%msk(0))
 
+    call this%q%init(this%msk(0))
+
     call this%n_x%init(this%msk(0))
     call this%n_y%init(this%msk(0))
     call this%n_z%init(this%msk(0))
@@ -369,6 +385,7 @@ contains
     nullify(this%msk)
     nullify(this%facet)
     nullify(this%tau_field)
+    nullify(this%q_field)
     nullify(this%mu)
     nullify(this%rho)
     this%msk_d = C_NULL_PTR
@@ -376,6 +393,8 @@ contains
     call this%tau_x%free()
     call this%tau_y%free()
     call this%tau_z%free()
+
+    call this%q%free()
 
     if (allocated(this%sampler)) then
        call this%sampler%free()
@@ -460,5 +479,45 @@ contains
     end if
 
   end subroutine wall_model_compute_mag_field
+
+  !> Register the 3D field holding the scalar flux at the boundary.
+  !! @param scalar_name The name of the scalar the flux belongs to. The field
+  !! is registered as `<scalar_name>_wm_flux`.
+  !! @note `wall_model_flux_t` requires this field to exist when the scalar
+  !! boundary conditions are built, which relies on the fluid being
+  !! initialized before the scalars. `ignore_existing` allows several wall
+  !! model boundary conditions for the same scalar, e.g. on different zones.
+  subroutine wall_model_init_q_field(this, scalar_name)
+    class(wall_model_t), intent(inout) :: this
+    character(len=*), intent(in) :: scalar_name
+
+    call neko_registry%add_field(this%dof, trim(scalar_name) // "_wm_flux", &
+         ignore_existing = .true.)
+    this%q_field => neko_registry%get_field(trim(scalar_name) // "_wm_flux")
+  end subroutine wall_model_init_q_field
+
+  !> Copy the scalar flux `q` from the boundary nodes to the 3D field
+  !! `q_field`. Nodes outside the boundary mask are not touched.
+  subroutine wall_model_compute_q_field(this)
+    class(wall_model_t), intent(inout) :: this
+    integer :: m
+
+    if (.not. associated(this%q_field)) then
+       call neko_error("Wall model: the scalar flux field is not " // &
+            "initialized, call init_q_field first")
+    end if
+
+    m = this%msk(0)
+    if (m > 0) then
+       if (NEKO_BCKND_DEVICE .eq. 1) then
+          call device_masked_scatter_copy_0(this%q_field%x_d, this%q%x_d, &
+               this%msk_d, this%q_field%size(), m)
+       else
+          call masked_scatter_copy_0(this%q_field%x, this%q%x, this%msk, &
+               this%q_field%size(), m)
+       end if
+    end if
+
+  end subroutine wall_model_compute_q_field
 
 end module wall_model

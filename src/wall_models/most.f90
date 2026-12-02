@@ -83,7 +83,7 @@ module most
      !> The name of the temperature variable
      character(len=:), allocatable :: scalar_name
      !> Diagnostics
-     type(vector_t) :: Ri_b, L_ob, utau, magu, ti, ts, q
+     type(vector_t) :: Ri_b, L_ob, utau, magu, ti, ts
      !> Model-owned sampled fields and wall temperature.
      type(vector_t) :: u_s, v_s, w_s, temp_s, temp_w
    contains
@@ -184,6 +184,7 @@ contains
     call json_get_or_lookup_or_default(json, "z0h", this%z0h_in, this%z0)
     call json_get(json, "type_of_temp_bc", this%bc_type)
     call json_get(json, "scalar_field", this%scalar_name)
+    call this%init_q_field(this%scalar_name)
     call json_get_or_lookup(json, "bottom_bc_flux_or_temp", this%bc_value)
     call json_get_or_default(json, "time_dependent_temp_bc", &
          if_time_dependent, .false.)
@@ -243,7 +244,6 @@ contains
     call this%magu%init(this%n_nodes)
     call this%ti%init(this%n_nodes)
     call this%ts%init(this%n_nodes)
-    call this%q%init(this%n_nodes)
 
     call this%mu_w%init(this%n_nodes)
     call this%rho_w%init(this%n_nodes)
@@ -317,6 +317,7 @@ contains
     this%bc_type = bc_type
     this%bc_value = bc_value
     this%scalar_name = scalar_name
+    call this%init_q_field(this%scalar_name)
 
     call this%mu_w%init(this%n_nodes)
     call this%rho_w%init(this%n_nodes)
@@ -398,7 +399,6 @@ contains
     call this%magu%free()
     call this%ti%free()
     call this%ts%free()
-    call this%q%free()
 
   end subroutine most_free
 
@@ -462,6 +462,9 @@ contains
             this%utau%x, this%magu%x, this%ti%x, this%ts%x, &
             this%q%x)
     end if
+
+    ! Make the scalar flux available to the scalar boundary condition.
+    call this%compute_q_field()
 
     call most_log_diagnostics(this%Ri_b, this%L_ob, &
          this%utau, this%magu, this%ti, this%ts, this%q, &

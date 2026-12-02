@@ -619,7 +619,7 @@ The `most` model is based on Monin-Obukhov similarity theory (Monin and Obukhov,
 
 </details>
 
- @attention This wall model uses a `neumann` or `dirichlet` value for the scalar field to compute the surface shear stress, but it does not set the boundary condition for the scalar. The same boundary condition should be set separately for the scalar (see [Boundary conditions](#boundary-conditions)).
+ @attention The wall model computes the surface heat flux, but it does not set the boundary condition for the temperature automatically. To apply the computed flux to the temperature equation, set a [`wall_model_flux`](@ref case-file_scalar-boundary-conditions) boundary condition for the `scalar` on the same zone where the wall model is applied: `"type": "wall_model_flux"`. The same keyword works for both values of `type_of_temp_bc`: when `type_of_temp_bc: "dirichlet"`, `bottom_bc_flux_or_temp` is the surface temperature used to compute the flux; when `type_of_temp_bc: "neumann"`, `bottom_bc_flux_or_temp` is the kinematic heat flux (e.g. K m/s). `wall_model_flux` automatically multiplies it by `rho * c_p` before applying it.
 
   <details>
   <summary><b><u>Example code snippet</u></b></summary>
