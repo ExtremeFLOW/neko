@@ -1,5 +1,6 @@
 var NAVTREEINDEX81 =
 {
+"da/d1a/interfacecuda__math_1_1cuda__add2s2__many.html":[2,0,89,44],
 "da/d1a/interfacecuda__math_1_1cuda__add2s2__many.html#afec9177cd65b892506fa1ad0319e80fa":[1,0,102,44,0],
 "da/d1a/interfacecuda__math_1_1cuda__add2s2__many.html#afec9177cd65b892506fa1ad0319e80fa":[2,0,89,44,0],
 "da/d1b/interfaceentropy__viscosity__device_1_1hip__entropy__visc__compute__viscosity.html":[1,0,158,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX81 =
 "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#ae39f8c6156b0f71d60307179abf2f5bc":[2,0,168,0,15],
 "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#ae7176706c8e0d55b82e4f91352120c2b":[1,0,194,0,50],
 "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#ae7176706c8e0d55b82e4f91352120c2b":[2,0,168,0,50],
-"da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#ae8092c9a66cfd4c599d341c51f9047b5":[1,0,194,0,48],
-"da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#ae8092c9a66cfd4c599d341c51f9047b5":[2,0,168,0,48]
+"da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#ae8092c9a66cfd4c599d341c51f9047b5":[1,0,194,0,48]
 };

@@ -112,6 +112,8 @@ Data Types</h2></td></tr>
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a3da1ffb43798c56f7008ba560bfef5e5" id="r_a3da1ffb43798c56f7008ba560bfef5e5"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3da1ffb43798c56f7008ba560bfef5e5">fld_file_data_import_fields</a> (this, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a4ed28fffee8eba9a650c36015871b6d5">p</a>, t, s_target_list, s_index_list, interpolate, tolerance, padding, global_interp_subdict)</td></tr>
 <tr class="memdesc:a3da1ffb43798c56f7008ba560bfef5e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imports fields from an <a class="el" href="../../d9/dfd/namespacefld__file__data.html" title="Simple module to handle fld file series. Provides an interface to the different fields sotred in a fl...">fld_file_data</a> object, potentially with interpolation.  <br /></td></tr>
+<tr class="memitem:ac2a631fadc28f0703616654d098b98da" id="r_ac2a631fadc28f0703616654d098b98da"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2a631fadc28f0703616654d098b98da">fld_file_data_check_field</a> (vec, name)</td></tr>
+<tr class="memdesc:ac2a631fadc28f0703616654d098b98da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raise an error if a field requested for import was not read from file.  <br /></td></tr>
 <tr class="memitem:a62c2b4bd440923afdb18462553a0ffdf" id="r_a62c2b4bd440923afdb18462553a0ffdf"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62c2b4bd440923afdb18462553a0ffdf">fld_file_data_init</a> (this, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a4c9c3c00b1d32304b506cfb0b293818a">nelv</a>, offset_el)</td></tr>
 <tr class="memdesc:a62c2b4bd440923afdb18462553a0ffdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes a <a class="el" href="../../d9/dfd/namespacefld__file__data.html" title="Simple module to handle fld file series. Provides an interface to the different fields sotred in a fl...">fld_file_data</a> object.  <br /></td></tr>
 <tr class="memitem:a08ce8c20c6a8802d6166c88cca08695c" id="r_a08ce8c20c6a8802d6166c88cca08695c"><td class="memItemLeft" align="right" valign="top">integer function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08ce8c20c6a8802d6166c88cca08695c">fld_file_data_size</a> (this)</td></tr>
@@ -159,7 +161,7 @@ Functions/Subroutines</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00443">443</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00483">483</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -168,6 +170,54 @@ Here is the call graph for this function:</div>
 <area shape="rect" title="Add the values in another fld file to this." alt="" coords="5,5,130,50"/>
 <area shape="rect" href="../../dd/d47/namespacemath.html#a7bd6ecfc03be3f80d20e06e85af6b791" title="Vector addition ." alt="" coords="178,14,273,42"/>
 <area shape="poly" title=" " alt="" coords="130,25,165,27,160,28,130,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ac2a631fadc28f0703616654d098b98da" name="ac2a631fadc28f0703616654d098b98da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2a631fadc28f0703616654d098b98da">&#9670;&#160;</a></span>fld_file_data_check_field()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine fld_file_data::fld_file_data_check_field </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d5b/structvector_1_1vector__t.html">vector_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>vec</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">character(len=*), intent(in)</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">vec</td><td>The data of the requested field. </td></tr>
+    <tr><td class="paramname">name</td><td>The name of the requested field, used in the error message. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00328">328</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/dfd/namespacefld__file__data_ac2a631fadc28f0703616654d098b98da_icgraph.png" border="0" usemap="#ad9/dfd/namespacefld__file__data_ac2a631fadc28f0703616654d098b98da_icgraph" loading="lazy" alt=""/></div>
+<map name="ad9/dfd/namespacefld__file__data_ac2a631fadc28f0703616654d098b98da_icgraph" id="ad9/dfd/namespacefld__file__data_ac2a631fadc28f0703616654d098b98da_icgraph">
+<area shape="rect" title="Raise an error if a field requested for import was not read from file." alt="" coords="230,5,394,50"/>
+<area shape="rect" href="../../d9/dfd/namespacefld__file__data.html#a3da1ffb43798c56f7008ba560bfef5e5" title="Imports fields from an fld_file_data object, potentially with interpolation." alt="" coords="5,5,182,50"/>
+<area shape="poly" title=" " alt="" coords="212,28,182,30,182,25,217,27"/>
 </map>
 </div>
 
@@ -196,7 +246,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00461">461</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00501">501</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
 
 </div>
 </div>
@@ -264,7 +314,7 @@ Here is the call graph for this function:</div>
 </dl>
 <p>To ensure that each point is within an element Remedies issue with points on the boundary Technically gives each point a slightly different value but still within the specified tolerance</p>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00502">502</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00542">542</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
 
 </div>
 </div>
@@ -300,7 +350,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00389">389</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00429">429</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
 
 </div>
 </div>
@@ -389,10 +439,22 @@ Here is the call graph for this function:</div>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>If interpolation is disabled, space-to-space interpolation is still performed within each element to allow for seamless change of polynomial order for the same given mesh. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>If interpolation is disabled, space-to-space interpolation is still performed within each element to allow for seamless change of polynomial order for the same given mesh. </dd>
+<dd>
+An error is raised if a requested field was not read into this object, which is checked on the ranks that hold elements. </dd></dl>
 <dl class="section attention"><dt>Attention</dt><dd>No data movement between CPU and GPU is done in this subroutine. The required data must be copied manually beforehand (see <a class="el" href="../../dd/d61/import__field__utils_8f90.html">import_field_utils.f90</a>). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00106">106</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00108">108</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d9/dfd/namespacefld__file__data_a3da1ffb43798c56f7008ba560bfef5e5_cgraph.png" border="0" usemap="#ad9/dfd/namespacefld__file__data_a3da1ffb43798c56f7008ba560bfef5e5_cgraph" loading="lazy" alt=""/></div>
+<map name="ad9/dfd/namespacefld__file__data_a3da1ffb43798c56f7008ba560bfef5e5_cgraph" id="ad9/dfd/namespacefld__file__data_a3da1ffb43798c56f7008ba560bfef5e5_cgraph">
+<area shape="rect" title="Imports fields from an fld_file_data object, potentially with interpolation." alt="" coords="5,5,182,50"/>
+<area shape="rect" href="../../d9/dfd/namespacefld__file__data.html#ac2a631fadc28f0703616654d098b98da" title="Raise an error if a field requested for import was not read from file." alt="" coords="230,5,394,50"/>
+<area shape="poly" title=" " alt="" coords="182,25,216,27,211,28,182,30"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -435,7 +497,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00302">302</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00342">342</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
 
 </div>
 </div>
@@ -471,7 +533,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00357">357</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00397">397</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
 
 </div>
 </div>
@@ -507,7 +569,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00327">327</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00367">367</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
 
 </div>
 </div>
@@ -538,7 +600,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00425">425</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00465">465</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -575,7 +637,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00313">313</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00353">353</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>
 
 </div>
 </div>

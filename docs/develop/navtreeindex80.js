@@ -1,5 +1,6 @@
 var NAVTREEINDEX80 =
 {
+"da/d05/interfacejson__utils_1_1json__get__or__lookup.html#adc894773ddde6cc025e33fc91e5823b9":[1,0,257,2,0],
 "da/d05/interfacejson__utils_1_1json__get__or__lookup.html#adc894773ddde6cc025e33fc91e5823b9":[2,0,229,2,0],
 "da/d08/scalar__pnpn__bc__fctry_8f90.html":[3,0,3,24,4],
 "da/d08/scalar__pnpn__bc__fctry_8f90_source.html":[3,0,3,24,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX80 =
 "da/d18/structnon__normal_1_1non__normal__t.html#af208311b2bbc1e28eb75797aa455fe12":[2,0,269,0,30],
 "da/d18/structnon__normal_1_1non__normal__t.html#af8e0f91e54e4e6de1db0eeda0f63791b":[1,0,309,0,29],
 "da/d18/structnon__normal_1_1non__normal__t.html#af8e0f91e54e4e6de1db0eeda0f63791b":[2,0,269,0,29],
-"da/d1a/interfacecuda__math_1_1cuda__add2s2__many.html":[1,0,102,44],
-"da/d1a/interfacecuda__math_1_1cuda__add2s2__many.html":[2,0,89,44]
+"da/d1a/interfacecuda__math_1_1cuda__add2s2__many.html":[1,0,102,44]
 };

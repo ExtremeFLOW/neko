@@ -401,7 +401,9 @@ Public Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>If interpolation is disabled, space-to-space interpolation is still performed within each element to allow for seamless change of polynomial order for the same given mesh. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>If interpolation is disabled, space-to-space interpolation is still performed within each element to allow for seamless change of polynomial order for the same given mesh. </dd>
+<dd>
+An error is raised if a requested field was not read into this object, which is checked on the ranks that hold elements. </dd></dl>
 <dl class="section attention"><dt>Attention</dt><dd>No data movement between CPU and GPU is done in this subroutine. The required data must be copied manually beforehand (see <a class="el" href="../../dd/d61/import__field__utils_8f90.html">import_field_utils.f90</a>). </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html#l00068">68</a> of file <a class="el" href="../../d3/d8f/fld__file__data_8f90_source.html">fld_file_data.f90</a>.</p>

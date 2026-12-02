@@ -1,5 +1,6 @@
 var NAVTREEINDEX100 =
 {
+"dc/d01/structpipecg__device_1_1pipecg__device__t.html#accc750a00ef70bd8a9233def0695504c":[2,0,288,0,19],
 "dc/d01/structpipecg__device_1_1pipecg__device__t.html#ad5bf53c8e6165d52951f445f7b6c68a7":[1,0,334,0,34],
 "dc/d01/structpipecg__device_1_1pipecg__device__t.html#ad5bf53c8e6165d52951f445f7b6c68a7":[2,0,288,0,34],
 "dc/d01/structpipecg__device_1_1pipecg__device__t.html#adc3a9be302a211272909917c2f154482":[1,0,334,0,31],
@@ -248,6 +249,5 @@ var NAVTREEINDEX100 =
 "dc/d1a/namespacetree__amg.html#a5fcdd02d2aac315efea15153cf6ebd0a":[1,0,455,16],
 "dc/d1a/namespacetree__amg.html#a63f11c65d0d4ce90793fc794de11ab60":[1,0,455,15],
 "dc/d1a/namespacetree__amg.html#aa87bc06b58316c1d1ff4fc93cdc01749":[1,0,455,4],
-"dc/d1a/namespacetree__amg.html#ad89ff7cb0a5789fa030a730c4f4260c0":[1,0,455,10],
-"dc/d1a/namespacetree__amg.html#addffa0d50cb9a0143050683d25c9677f":[1,0,455,8]
+"dc/d1a/namespacetree__amg.html#ad89ff7cb0a5789fa030a730c4f4260c0":[1,0,455,10]
 };

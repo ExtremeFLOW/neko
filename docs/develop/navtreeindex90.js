@@ -1,5 +1,6 @@
 var NAVTREEINDEX90 =
 {
+"da/dfa/structhtable_1_1htable__cptr__t.html#aa288914645e9603c7f9baf9cd7b5f0d8":[1,0,248,9,14],
 "da/dfa/structhtable_1_1htable__cptr__t.html#aa288914645e9603c7f9baf9cd7b5f0d8":[2,0,220,9,14],
 "da/dfa/structhtable_1_1htable__cptr__t.html#ace232413ce9e6671f7a5f8d4fb0c8e3d":[1,0,248,9,9],
 "da/dfa/structhtable_1_1htable__cptr__t.html#ace232413ce9e6671f7a5f8d4fb0c8e3d":[2,0,220,9,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX90 =
 "db/d1a/structregistry_1_1registry__t.html#a5e3b10872501fdaae2a6e2ce4e8ec75a":[2,0,312,0,20],
 "db/d1a/structregistry_1_1registry__t.html#a64872ac49a6971fde804ade68b4eb868":[1,0,360,0,36],
 "db/d1a/structregistry_1_1registry__t.html#a64872ac49a6971fde804ade68b4eb868":[2,0,312,0,36],
-"db/d1a/structregistry_1_1registry__t.html#a6ec2c37a45ae5b714aedd71ca34e2414":[1,0,360,0,37],
-"db/d1a/structregistry_1_1registry__t.html#a6ec2c37a45ae5b714aedd71ca34e2414":[2,0,312,0,37]
+"db/d1a/structregistry_1_1registry__t.html#a6ec2c37a45ae5b714aedd71ca34e2414":[1,0,360,0,37]
 };

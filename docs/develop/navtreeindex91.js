@@ -1,5 +1,6 @@
 var NAVTREEINDEX91 =
 {
+"db/d1a/structregistry_1_1registry__t.html#a6ec2c37a45ae5b714aedd71ca34e2414":[2,0,312,0,37],
 "db/d1a/structregistry_1_1registry__t.html#a6f26ef51ad061510ccad156340d132a7":[1,0,360,0,2],
 "db/d1a/structregistry_1_1registry__t.html#a6f26ef51ad061510ccad156340d132a7":[2,0,312,0,2],
 "db/d1a/structregistry_1_1registry__t.html#a7375a85c6da0a52c352dc5167c3b7839":[1,0,360,0,10],
@@ -248,6 +249,5 @@ var NAVTREEINDEX91 =
 "db/d36/cuda_2elem__block__tune_8h.html#a467611b54cf89f5a2337da92f62837d0":[3,0,3,18,0,1,0,23,9],
 "db/d36/cuda_2elem__block__tune_8h.html#a4b5e764b94acd23308a10278cc5b1a9b":[3,0,3,18,0,1,0,23,4],
 "db/d36/cuda_2elem__block__tune_8h.html#a646ee7c3605c0d9875e06fb0b8894d67":[3,0,3,18,0,1,0,23,3],
-"db/d36/cuda_2elem__block__tune_8h.html#a7ee909410fb18e18f8922d058e3815a0":[3,0,3,18,0,1,0,23,1],
-"db/d36/cuda_2elem__block__tune_8h.html#a90ad1bd2cd38c6c82c13b8dbfbad4e63":[3,0,3,18,0,1,0,23,11]
+"db/d36/cuda_2elem__block__tune_8h.html#a7ee909410fb18e18f8922d058e3815a0":[3,0,3,18,0,1,0,23,1]
 };

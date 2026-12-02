@@ -1,5 +1,6 @@
 var NAVTREEINDEX96 =
 {
+"db/da1/cuda_2ax__helm__compr__kernel_8h_source.html":[3,0,3,18,0,1,0,2],
 "db/da1/structfld__file__data_1_1fld__file__data__t.html":[1,0,187,0],
 "db/da1/structfld__file__data_1_1fld__file__data__t.html":[2,0,162,0],
 "db/da1/structfld__file__data_1_1fld__file__data__t.html#a12fa023ab5356c7b2d3c231ae7a7b09c":[1,0,187,0,31],
@@ -248,6 +249,5 @@ var NAVTREEINDEX96 =
 "db/dc2/filter__fctry_8f90_source.html":[3,0,3,10,3],
 "db/dc2/namespaceavm__simcomp.html":[1,0,16],
 "db/dc2/namespaceavm__simcomp.html#a13d17cbbd582713d0e91cdc0f6718259":[1,0,16,3],
-"db/dc2/namespaceavm__simcomp.html#a24c515f1009ffea028bc85967b3672e1":[1,0,16,2],
-"db/dc2/namespaceavm__simcomp.html#a25bc482b15cb527bbfce35acee3e0bae":[1,0,16,1]
+"db/dc2/namespaceavm__simcomp.html#a24c515f1009ffea028bc85967b3672e1":[1,0,16,2]
 };

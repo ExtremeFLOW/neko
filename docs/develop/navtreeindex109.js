@@ -1,5 +1,6 @@
 var NAVTREEINDEX109 =
 {
+"dd/d47/namespacemath.html#abefc115c94206a01926e8f91d989be53":[1,0,284,66],
 "dd/d47/namespacemath.html#ac2fcdee74563190bd832055d9efe4d51":[1,0,284,38],
 "dd/d47/namespacemath.html#ac60947d0fd4038e5497414e95da9f3a0":[1,0,284,101],
 "dd/d47/namespacemath.html#ac6b1aa1e5e708afa691fde3c54956283":[1,0,284,94],
@@ -248,6 +249,5 @@ var NAVTREEINDEX109 =
 "dd/d69/structcurve_1_1curve__t.html#a06f37e0a7312dfe9d55f669a0ad51cfe":[1,0,104,0,1],
 "dd/d69/structcurve_1_1curve__t.html#a06f37e0a7312dfe9d55f669a0ad51cfe":[2,0,91,0,1],
 "dd/d69/structcurve_1_1curve__t.html#a1ea5f2ebd5b8fa6f5c763631da67c015":[1,0,104,0,2],
-"dd/d69/structcurve_1_1curve__t.html#a1ea5f2ebd5b8fa6f5c763631da67c015":[2,0,91,0,2],
-"dd/d69/structcurve_1_1curve__t.html#a2f057c1f79152ead09e239105a9bb265":[1,0,104,0,4]
+"dd/d69/structcurve_1_1curve__t.html#a1ea5f2ebd5b8fa6f5c763631da67c015":[2,0,91,0,2]
 };

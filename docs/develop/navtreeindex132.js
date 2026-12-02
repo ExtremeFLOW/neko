@@ -1,5 +1,6 @@
 var NAVTREEINDEX132 =
 {
+"df/db9/structregistry__entry_1_1registry__entry__t.html#af1a7326e6a908758f1f22aac3b6415af":[2,0,313,0,8],
 "df/dba/namespacebicgstab__device.html":[1,0,45],
 "df/dba/namespacebicgstab__device.html#a0106327d04cb35e03d2515f202779349":[1,0,45,14],
 "df/dba/namespacebicgstab__device.html#a1dcba14d3b4d275f076a82ebfb1e9fae":[1,0,45,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX132 =
 "df/dd5/namespacegs__caf.html#a297d3ab4b8352e685e546047281e0a4a":[1,0,222,17],
 "df/dd5/namespacegs__caf.html#a2a9300ec99b0609b36c9f2202701f98e":[1,0,222,7],
 "df/dd5/namespacegs__caf.html#a4cad799b1464ae644ac07dc2e67e5ae7":[1,0,222,8],
-"df/dd5/namespacegs__caf.html#a684b036563dccc7480a67f8785196a73":[1,0,222,5],
-"df/dd5/namespacegs__caf.html#a6b0ec94c53d3d629007da5240a6ec5ba":[1,0,222,4]
+"df/dd5/namespacegs__caf.html#a684b036563dccc7480a67f8785196a73":[1,0,222,5]
 };
