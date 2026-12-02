@@ -176,7 +176,6 @@ jobs:
             fail+=("\t- Valgrind check: $valgrind_status (informational only)")
           fi
 
-
           if [ "$nvidia_status" != "success" ]; then
             fail+=("\t- NVIDIA check: $nvidia_status")
             success=false
