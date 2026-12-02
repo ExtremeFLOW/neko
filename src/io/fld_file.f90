@@ -51,7 +51,7 @@ module fld_file
        filename_path, neko_error, nonlinear_index
   use comm
   use datadist, only : linear_dist_t
-  use math, only : vlmin, vlmax, sabscmp
+  use math, only : sabscmp
   use neko_mpi_types, only : MPI_CHARACTER_SIZE, MPI_DOUBLE_PRECISION_SIZE, &
        MPI_REAL_SIZE, MPI_INTEGER_SIZE
   use device, only : device_sync, HOST_TO_DEVICE
@@ -1069,19 +1069,19 @@ contains
     type(MPI_Status) :: status
     real(kind=sp) :: buffer(2*gdim*nelv)
 
-    j = 1
+    !$omp parallel do private(j)
     do el = 1, nelv
-       buffer(j+0) = real(vlmin(x(1, el), lxyz), sp)
-       buffer(j+1) = real(vlmax(x(1, el), lxyz), sp)
-       buffer(j+2) = real(vlmin(y(1, el), lxyz), sp)
-       buffer(j+3) = real(vlmax(y(1, el), lxyz), sp)
-       j = j + 4
+       j = 2*gdim*(el - 1) + 1
+       buffer(j+0) = real(minval(x(:, el)), sp)
+       buffer(j+1) = real(maxval(x(:, el)), sp)
+       buffer(j+2) = real(minval(y(:, el)), sp)
+       buffer(j+3) = real(maxval(y(:, el)), sp)
        if (gdim .eq. 3) then
-          buffer(j+0) = real(vlmin(z(1, el), lxyz), sp)
-          buffer(j+1) = real(vlmax(z(1, el), lxyz), sp)
-          j = j + 2
+          buffer(j+4) = real(minval(z(:, el)), sp)
+          buffer(j+5) = real(maxval(z(:, el)), sp)
        end if
     end do
+    !$omp end parallel do
 
     ! write out data
     nout = 2*gdim*nelv
@@ -1103,22 +1103,22 @@ contains
     type(MPI_Status) :: status
     real(kind=sp) :: buffer(2*gdim*nelv)
 
-    j = 1
+    !$omp parallel do private(j, i_m, nidx, e_m)
     do el = 1, nelv
+       j = 2*gdim*(el - 1) + 1
        i_m = 1 + lxyz * (el - 1) ! Offset in the mask array
        nidx = nonlinear_index(mask(i_m), lx, ly, lz)
        e_m = nidx(4) ! Actual element in the field array
-       buffer(j+0) = real(vlmin(x(1, e_m), lxyz), sp)
-       buffer(j+1) = real(vlmax(x(1, e_m), lxyz), sp)
-       buffer(j+2) = real(vlmin(y(1, e_m), lxyz), sp)
-       buffer(j+3) = real(vlmax(y(1, e_m), lxyz), sp)
-       j = j + 4
+       buffer(j+0) = real(minval(x(:, e_m)), sp)
+       buffer(j+1) = real(maxval(x(:, e_m)), sp)
+       buffer(j+2) = real(minval(y(:, e_m)), sp)
+       buffer(j+3) = real(maxval(y(:, e_m)), sp)
        if (gdim .eq. 3) then
-          buffer(j+0) = real(vlmin(z(1, e_m), lxyz), sp)
-          buffer(j+1) = real(vlmax(z(1, e_m), lxyz), sp)
-          j = j + 2
+          buffer(j+4) = real(minval(z(:, e_m)), sp)
+          buffer(j+5) = real(maxval(z(:, e_m)), sp)
        end if
     end do
+    !$omp end parallel do
 
     ! write out data
     nout = 2*gdim*nelv
@@ -1139,12 +1139,13 @@ contains
     type(MPI_Status) :: status
     real(kind=sp) :: buffer(2*nelv)
 
-    j = 1
+    !$omp parallel do private(j)
     do el = 1, nelv
-       buffer(j+0) = real(vlmin(x(1, el), lxyz), sp)
-       buffer(j+1) = real(vlmax(x(1, el), lxyz), sp)
-       j = j + 2
+       j = 2*(el - 1) + 1
+       buffer(j+0) = real(minval(x(:, el)), sp)
+       buffer(j+1) = real(maxval(x(:, el)), sp)
     end do
+    !$omp end parallel do
 
     ! write out data
     nout = 2*nelv
@@ -1166,15 +1167,16 @@ contains
     type(MPI_Status) :: status
     real(kind=sp) :: buffer(2*nelv)
 
-    j = 1
+    !$omp parallel do private(j, i_m, nidx, e_m)
     do el = 1, nelv
+       j = 2*(el - 1) + 1
        i_m = 1 + lxyz * (el - 1) ! Offset in the mask array
        nidx = nonlinear_index(mask(i_m), lx, ly, lz)
        e_m = nidx(4) ! Actual element in the field array
-       buffer(j+0) = real(vlmin(x(1, e_m), lxyz), sp)
-       buffer(j+1) = real(vlmax(x(1, e_m), lxyz), sp)
-       j = j + 2
+       buffer(j+0) = real(minval(x(:, e_m)), sp)
+       buffer(j+1) = real(maxval(x(:, e_m)), sp)
     end do
+    !$omp end parallel do
 
     ! write out data
     nout = 2*nelv
@@ -1193,17 +1195,27 @@ contains
     integer :: i, ierr
     type(MPI_Status) :: status
 
-    if ( this%dp_precision) then
+    if ((this%dp_precision .and. rp .eq. dp) .or. &
+         (.not. this%dp_precision .and. rp .eq. sp)) then
+       ! The output precision is the working precision, write the field as is
+       call MPI_File_write_at_all(fh, byte_offset, p, n, &
+            MPI_REAL_PRECISION, status, ierr)
+    else if (this%dp_precision) then
+       !$omp parallel do
        do i = 1, n
           tmp_dp(i) = real(p(i), dp)
        end do
+       !$omp end parallel do
 
        call MPI_File_write_at_all(fh, byte_offset, tmp_dp, n, &
             MPI_DOUBLE_PRECISION, status, ierr)
     else
+       !$omp parallel do
        do i = 1, n
           tmp_sp(i) = real(p(i), sp)
        end do
+       !$omp end parallel do
+
        call MPI_File_write_at_all(fh, byte_offset, tmp_sp, n, &
             MPI_REAL, status, ierr)
     end if
@@ -1221,16 +1233,21 @@ contains
     type(MPI_Status) :: status
 
     if ( this%dp_precision) then
+       !$omp parallel do
        do i = 1, n
           tmp_dp(i) = real(p(mask(i)), dp)
        end do
+       !$omp end parallel do
 
        call MPI_File_write_at_all(fh, byte_offset, tmp_dp, n, &
             MPI_DOUBLE_PRECISION, status, ierr)
     else
+       !$omp parallel do
        do i = 1, n
           tmp_sp(i) = real(p(mask(i)), sp)
        end do
+       !$omp end parallel do
+
        call MPI_File_write_at_all(fh, byte_offset, tmp_sp, n, &
             MPI_REAL, status, ierr)
     end if
@@ -1248,43 +1265,41 @@ contains
     type(MPI_Status) :: status
 
     if (this%dp_precision) then
-       i = 1
+       !$omp parallel do private(i, j)
        do el = 1, nelv
+          i = gdim*lxyz*(el - 1) ! Offset of the element in the buffer
           do j = 1, lxyz
-             tmp_dp(i) = real(x(j, el), dp)
-             i = i +1
+             tmp_dp(i + j) = real(x(j, el), dp)
           end do
           do j = 1, lxyz
-             tmp_dp(i) = real(y(j, el), dp)
-             i = i +1
+             tmp_dp(i + lxyz + j) = real(y(j, el), dp)
           end do
           if (gdim .eq. 3) then
              do j = 1, lxyz
-                tmp_dp(i) = real(z(j, el), dp)
-                i = i +1
+                tmp_dp(i + 2*lxyz + j) = real(z(j, el), dp)
              end do
           end if
        end do
+       !$omp end parallel do
        call MPI_File_write_at_all(fh, byte_offset, tmp_dp, gdim*n, &
             MPI_DOUBLE_PRECISION, status, ierr)
     else
-       i = 1
+       !$omp parallel do private(i, j)
        do el = 1, nelv
+          i = gdim*lxyz*(el - 1) ! Offset of the element in the buffer
           do j = 1, lxyz
-             tmp_sp(i) = real(x(j, el), sp)
-             i = i +1
+             tmp_sp(i + j) = real(x(j, el), sp)
           end do
           do j = 1, lxyz
-             tmp_sp(i) = real(y(j, el), sp)
-             i = i +1
+             tmp_sp(i + lxyz + j) = real(y(j, el), sp)
           end do
           if (gdim .eq. 3) then
              do j = 1, lxyz
-                tmp_sp(i) = real(z(j, el), sp)
-                i = i +1
+                tmp_sp(i + 2*lxyz + j) = real(z(j, el), sp)
              end do
           end if
        end do
+       !$omp end parallel do
        call MPI_File_write_at_all(fh, byte_offset, tmp_sp, gdim*n, &
             MPI_REAL, status, ierr)
     end if
@@ -1304,49 +1319,47 @@ contains
     type(MPI_Status) :: status
 
     if (this%dp_precision) then
-       i = 1
+       !$omp parallel do private(i, j, i_m, nidx, e_m)
        do el = 1, nelv
+          i = gdim*lxyz*(el - 1) ! Offset of the element in the buffer
           i_m = 1 + lxyz * (el - 1) ! Offset in the mask array
           nidx = nonlinear_index(mask(i_m), lx, ly, lz)
           e_m = nidx(4) ! Actual element in the field array
           do j = 1, lxyz
-             tmp_dp(i) = real(x(j, e_m), dp)
-             i = i +1
+             tmp_dp(i + j) = real(x(j, e_m), dp)
           end do
           do j = 1, lxyz
-             tmp_dp(i) = real(y(j, e_m), dp)
-             i = i +1
+             tmp_dp(i + lxyz + j) = real(y(j, e_m), dp)
           end do
           if (gdim .eq. 3) then
              do j = 1, lxyz
-                tmp_dp(i) = real(z(j, e_m), dp)
-                i = i +1
+                tmp_dp(i + 2*lxyz + j) = real(z(j, e_m), dp)
              end do
           end if
        end do
+       !$omp end parallel do
        call MPI_File_write_at_all(fh, byte_offset, tmp_dp, gdim*n, &
             MPI_DOUBLE_PRECISION, status, ierr)
     else
-       i = 1
+       !$omp parallel do private(i, j, i_m, nidx, e_m)
        do el = 1, nelv
+          i = gdim*lxyz*(el - 1) ! Offset of the element in the buffer
           i_m = 1 + lxyz * (el - 1) ! Offset in the mask array
           nidx = nonlinear_index(mask(i_m), lx, ly, lz)
           e_m = nidx(4) ! Actual element in the field array
           do j = 1, lxyz
-             tmp_sp(i) = real(x(j, e_m), sp)
-             i = i +1
+             tmp_sp(i + j) = real(x(j, e_m), sp)
           end do
           do j = 1, lxyz
-             tmp_sp(i) = real(y(j, e_m), sp)
-             i = i +1
+             tmp_sp(i + lxyz + j) = real(y(j, e_m), sp)
           end do
           if (gdim .eq. 3) then
              do j = 1, lxyz
-                tmp_sp(i) = real(z(j, e_m), sp)
-                i = i +1
+                tmp_sp(i + 2*lxyz + j) = real(z(j, e_m), sp)
              end do
           end if
        end do
+       !$omp end parallel do
        call MPI_File_write_at_all(fh, byte_offset, tmp_sp, gdim*n, &
             MPI_REAL, status, ierr)
     end if
