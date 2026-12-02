@@ -56,7 +56,7 @@ adt/htable.lo"
 # 'file module type[,type...]'.  Extend the type lists here if the leak
 # persists, no other part of the script needs to know about them.
 fj_helpers="\
-src/adt/htable.f90 htable h_tuple_t,htable_t,htable_i4_t,htable_i8_t,htable_r8_t,htable_pt_t,htable_i4t2_t,htable_i4t4_t,htable_cptr_t
+src/adt/htable.f90 htable htable_t,htable_i4_t,htable_i8_t,htable_r4_t,htable_r8_t,htable_pt_t,htable_i4t2_t,htable_i4t4_t,htable_cptr_t
 src/mesh/mesh.f90 mesh mesh_element_t,mesh_t
 src/multigrid/tree_amg.f90 tree_amg tamg_node_t,tamg_lvl_t,tamg_hierarchy_t
 src/multigrid/tree_amg_multigrid.f90 tree_amg_multigrid tamg_wrk_t,tamg_solver_t
