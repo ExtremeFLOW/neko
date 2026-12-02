@@ -293,7 +293,17 @@ contains
           read(file_unit, *, iostat = ierr)
           if (ierr .ne. 0) exit
        end do
-       if (ierr .eq. 0) endfile(file_unit)
+       if (ierr .eq. 0) then
+          ! Cut only if records follow: ENDFILE at the end of the file is
+          ! an end-of-file error with gfortran (nothing to discard then).
+          read(file_unit, *, iostat = ierr)
+          if (ierr .eq. 0) then
+             backspace(file_unit)
+             endfile(file_unit, iostat = ierr)
+             if (ierr .ne. 0) call neko_error("Error while truncating " // &
+                  trim(path))
+          end if
+       end if
        close(file_unit)
     else
        call h5_out%init(path)
