@@ -121,8 +121,7 @@
                         ]
                     },
                     {
-                        "type": "neumann",
-                        "flux": 0.05,
+                        "type": "wall_model_flux",
                         "zone_indices": [
                             5
                         ]

@@ -79,6 +79,20 @@ The following types of conditions are available for the scalar:
     "zone_indices": [1, 2]
   }
   ```
+* `wall_model_flux`. Sets the flux of the scalar to the one computed by a
+  thermal wall model of the fluid, i.e. the
+  [MOST](@ref most-wall-model) or [Richardson](@ref richardson-wall-model)
+  model, whose `scalar_field` keyword names this scalar. The wall model
+  computes the kinematic flux \f$ \overline{w'\theta'} \f$, which is
+  multiplied by \f$ \rho c_p \f$ before it is applied. Use the same
+  `zone_indices` as the wall model, the flux is zero on nodes that the wall
+  model does not cover. Takes no other keywords.
+  ```json
+  {
+    "type": "wall_model_flux",
+    "zone_indices": [5]
+  }
+  ```
 * `user_dirichlet`. User-updated Dirichlet boundary condition, see the
   [user-file documentation](@ref user-file_field-dirichlet-update).
   ```json
