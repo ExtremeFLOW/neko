@@ -509,7 +509,7 @@
           "then": {
             "properties": {
               "mesh_preview": {
-                "required": ["end_time", "output_freq", "dt"]
+                "required": ["start_time", "end_time", "output_freq", "dt"]
               }
             }
           }

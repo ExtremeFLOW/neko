@@ -1402,10 +1402,6 @@ Neko supports the simulation of moving walls through the Arbitrary Lagrangian-Eu
 
 @note Currently, the ALE framework supports CPU backend, as well as HIP and CUDA backends for GPU acceleration.
 
-@note With ALE enabled, `numerics.time_order` and the `zone_indices` of the
-fluid boundary conditions must be literal values: the ALE framework reads them
-again without resolving constants.
-
 The `"ale"` block in case file is part of the `"fluid"` object, and has the following high-level structure:
 
 ~~~~~~~~~~{.json}
@@ -1523,7 +1519,7 @@ The `"mesh_preview"` block accepts the following keywords:
 
 @attention The `"mesh_preview"` feature is strictly a pre-processing step. Once the preview completes, whether successfully or due to a failure, the Neko run will terminate and output a corresponding success or failure message. To proceed with the actual fluid simulation, the user **must** set `"mesh_preview.enabled: false"` in order for the actual simulation to run. Additionally, if the solver detects an inverted mesh element during the preview phase, it will save the exact time step at which the Jacobian becomes negative to assist with debugging.
 
-@note The `"mesh_preview"` feature uses the same time integration order as defined in `"case.numerics.time_order"`. However, the `end_time`, constant `dt`, and `output_freq` parameters must be explicitly defined within the `"mesh_preview"` block itself. The `start_time` is optional and defaults to `0.0`.
+@note The `"mesh_preview"` feature uses the same time integration order as defined in `"case.numerics.time_order"`. However, the `start_time`, `end_time`, constant `dt`, and `output_freq` parameters must be explicitly defined within the `"mesh_preview"` block itself.
 
 @attention When the ALE module is `enabled`, Neko will **always** save the mesh in the `.fld` files at every output step.
 

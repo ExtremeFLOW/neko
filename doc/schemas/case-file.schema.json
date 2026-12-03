@@ -319,7 +319,7 @@
           }
         },
         {
-          "$comment": "src/krylov/pc_hsmg.f90 (hsmg init) aborts with 'Polynomial order < 2 not supported for hsmg precon' when the polynomial order is 1. hsmg can be selected through precon_factory for fluid velocity_solver, fluid pressure_solver, the ALE mesh motion solver and the scalar solver, all built on the numerics space. Only a literal order is checked here.",
+          "$comment": "src/krylov/pc_hsmg.f90 (hsmg init) aborts with 'Polynomial order < 2 not supported for hsmg precon' when the polynomial order is 1. hsmg can be selected through precon_factory for fluid velocity_solver, fluid pressure_solver and the scalar solver, all built on the numerics space. Only a literal order is checked here.",
           "if": {
             "properties": {
               "numerics": {
@@ -334,12 +334,7 @@
               "fluid": {
                 "properties": {
                   "velocity_solver": {"$ref": "#/$defs/notHsmgSolver"},
-                  "pressure_solver": {"$ref": "#/$defs/notHsmgSolver"},
-                  "ale": {
-                    "properties": {
-                      "solver": {"$ref": "#/$defs/notHsmgSolver"}
-                    }
-                  }
+                  "pressure_solver": {"$ref": "#/$defs/notHsmgSolver"}
                 }
               },
               "scalar": {
