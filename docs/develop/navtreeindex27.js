@@ -1,5 +1,15 @@
 var NAVTREEINDEX27 =
 {
+"d3/d0d/namespacevector__math.html#ae61cdbb3bb145783d9387cee0ecf1c59":[1,0,473,35],
+"d3/d0d/namespacevector__math.html#ae678112c08575e245c53df2f50e5f117":[1,0,473,16],
+"d3/d0d/namespacevector__math.html#ae6a9b6ccf8813a576d35925f2c451e27":[1,0,473,32],
+"d3/d0d/namespacevector__math.html#afeb7cf854d4183cb73be0bdbaee00444":[1,0,473,28],
+"d3/d0d/redist_8f90.html":[3,0,3,4,11],
+"d3/d0d/redist_8f90_source.html":[3,0,3,4,11],
+"d3/d0e/namespacedevice__wale__nut.html":[1,0,141],
+"d3/d0e/namespacedevice__wale__nut.html#a2f302cc7cc3d11899224782aa884cf25":[1,0,141,1],
+"d3/d13/interfacehip__math_1_1hip__add3.html":[1,0,244,37],
+"d3/d13/interfacehip__math_1_1hip__add3.html":[2,0,216,37],
 "d3/d13/interfacehip__math_1_1hip__add3.html#a65c52e633a31a585124b4ca8ac161fce":[1,0,244,37,0],
 "d3/d13/interfacehip__math_1_1hip__add3.html#a65c52e633a31a585124b4ca8ac161fce":[2,0,216,37,0],
 "d3/d13/opencl_2bc__utils_8h.html":[3,0,3,3,0,0,3,0],
@@ -239,15 +249,5 @@ var NAVTREEINDEX27 =
 "d3/d3b/namespaceopencl__intf.html#a5b24574b4ca8c9754859e219522d083f":[1,0,314,31],
 "d3/d3b/namespaceopencl__intf.html#a8dfe58a8f3dca109c811c32f17b5c01f":[1,0,314,34],
 "d3/d3b/namespaceopencl__intf.html#a94f16088c87b29f3a2953023cb66646d":[1,0,314,35],
-"d3/d3b/namespaceopencl__intf.html#ac184b2938fef440fe2110d503b5f0100":[1,0,314,29],
-"d3/d3b/namespaceopencl__intf.html#ac537a8591a63b580711d2091c57d9c18":[1,0,314,39],
-"d3/d3b/namespaceopencl__intf.html#aeb934214a8fabc3c41b3dea483a12bbd":[1,0,314,33],
-"d3/d3b/namespaceopencl__intf.html#aebf0bb07941c784c42edb4d43f2a3508":[1,0,314,38],
-"d3/d3b/namespaceopencl__intf.html#aee12cf4342dc45314952c10ac3fd261b":[1,0,314,32],
-"d3/d3d/interfacehip__math_1_1hip__radd.html":[1,0,244,14],
-"d3/d3d/interfacehip__math_1_1hip__radd.html":[2,0,216,14],
-"d3/d3d/interfacehip__math_1_1hip__radd.html#a0d18332e79e66d769cbc55342c6a4cbb":[1,0,244,14,0],
-"d3/d3d/interfacehip__math_1_1hip__radd.html#a0d18332e79e66d769cbc55342c6a4cbb":[2,0,216,14,0],
-"d3/d40/important_types.html":[0,2,6],
-"d3/d40/important_types.html#important_types_array-containers":[0,2,6,2]
+"d3/d3b/namespaceopencl__intf.html#ac184b2938fef440fe2110d503b5f0100":[1,0,314,29]
 };

@@ -1,7 +1,12 @@
 <map id="htable::htable_i8_init" name="htable::htable_i8_init">
-<area shape="rect" id="Node000001" title="Initialize an integer*8 based hash table." alt="" coords="5,5,164,33"/>
-<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#abe2d67a08e6453a0d2c4a12dd2215448" title="Initialize a hash table of type data." alt="" coords="212,5,351,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,17,199,19,193,19,164,22"/>
-<area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#a672b108e3f932f7c838cf39214a320d4" title="Destroy a hash table." alt="" coords="399,5,543,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,17,386,19,381,19,351,22"/>
+<area shape="rect" id="Node000001" title="Initialize an integer*8 based hash table." alt="" coords="5,32,164,60"/>
+<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#abe2d67a08e6453a0d2c4a12dd2215448" title="Initialize a hash table of type data." alt="" coords="212,32,351,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,43,199,45,193,46,164,48"/>
+<area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#a88a1a51d313600fca8d09af1b3b04ac3" title="Allocate storage for cap entries of the type of mold." alt="" coords="399,5,545,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,33,381,32,386,31,352,39"/>
+<area shape="rect" id="Node000005" href="$dc/df5/namespacehtable.html#a672b108e3f932f7c838cf39214a320d4" title="Destroy a hash table." alt="" coords="400,57,544,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="352,52,388,60,382,60,352,58"/>
+<area shape="rect" id="Node000004" href="$dc/df5/namespacehtable.html#abbf77de6e4bc0a61caa9c0ebfc4a7e2e" title="Deallocate entry storage." alt="" coords="593,32,745,60"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="546,26,580,34,575,33,546,32"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="544,59,575,58,581,57,545,65"/>
 </map>

@@ -1,7 +1,7 @@
 var searchData=
 [
   ['h_5fcptr_5ft_0',['h_cptr_t',['../dc/d02/structhtable_1_1h__cptr__t.html',1,'htable']]],
-  ['h_5ftuple_5ft_1',['h_tuple_t',['../d8/d5b/structhtable_1_1h__tuple__t.html',1,'htable']]],
+  ['h_5fstore_5ft_1',['h_store_t',['../df/ddf/structhtable_1_1h__store__t.html',1,'htable']]],
   ['hdf5_5fcheckpoint_5flayout_5ft_2',['hdf5_checkpoint_layout_t',['../d4/d26/structhdf5__file_1_1hdf5__checkpoint__layout__t.html',1,'hdf5_file']]],
   ['hdf5_5fdataset_5ft_3',['hdf5_dataset_t',['../d9/d7d/structhdf5__file_1_1hdf5__dataset__t.html',1,'hdf5_file']]],
   ['hdf5_5ffile_5ft_4',['hdf5_file_t',['../df/d0b/structhdf5__file_1_1hdf5__file__t.html',1,'hdf5_file']]],
@@ -225,9 +225,11 @@ var searchData=
   ['htable_5fiter_5fi4t4_5ft_222',['htable_iter_i4t4_t',['../de/d9b/structhtable_1_1htable__iter__i4t4__t.html',1,'htable']]],
   ['htable_5fiter_5fi8_5ft_223',['htable_iter_i8_t',['../d1/da0/structhtable_1_1htable__iter__i8__t.html',1,'htable']]],
   ['htable_5fiter_5fpt_5ft_224',['htable_iter_pt_t',['../d0/dfb/structhtable_1_1htable__iter__pt__t.html',1,'htable']]],
-  ['htable_5fiter_5fr8_5ft_225',['htable_iter_r8_t',['../da/d47/structhtable_1_1htable__iter__r8__t.html',1,'htable']]],
-  ['htable_5fiter_5ft_226',['htable_iter_t',['../d1/dec/structhtable_1_1htable__iter__t.html',1,'htable']]],
-  ['htable_5fpt_5ft_227',['htable_pt_t',['../d8/d19/structhtable_1_1htable__pt__t.html',1,'htable']]],
-  ['htable_5fr8_5ft_228',['htable_r8_t',['../da/dee/structhtable_1_1htable__r8__t.html',1,'htable']]],
-  ['htable_5ft_229',['htable_t',['../d0/d2e/structhtable_1_1htable__t.html',1,'htable']]]
+  ['htable_5fiter_5fr4_5ft_225',['htable_iter_r4_t',['../d3/de9/structhtable_1_1htable__iter__r4__t.html',1,'htable']]],
+  ['htable_5fiter_5fr8_5ft_226',['htable_iter_r8_t',['../da/d47/structhtable_1_1htable__iter__r8__t.html',1,'htable']]],
+  ['htable_5fiter_5ft_227',['htable_iter_t',['../d1/dec/structhtable_1_1htable__iter__t.html',1,'htable']]],
+  ['htable_5fpt_5ft_228',['htable_pt_t',['../d8/d19/structhtable_1_1htable__pt__t.html',1,'htable']]],
+  ['htable_5fr4_5ft_229',['htable_r4_t',['../d8/dd4/structhtable_1_1htable__r4__t.html',1,'htable']]],
+  ['htable_5fr8_5ft_230',['htable_r8_t',['../da/dee/structhtable_1_1htable__r8__t.html',1,'htable']]],
+  ['htable_5ft_231',['htable_t',['../d0/d2e/structhtable_1_1htable__t.html',1,'htable']]]
 ];

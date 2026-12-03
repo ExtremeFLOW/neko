@@ -1,17 +1,19 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$d1/dec/structhtable_1_1htable__iter__t.html" title="Base type for a hash table iterator." alt="" coords="5,203,158,231"/>
+<area shape="rect" id="Node000000" href="$d1/dec/structhtable_1_1htable__iter__t.html" title="Base type for a hash table iterator." alt="" coords="5,234,158,262"/>
 <area shape="rect" id="Node000001" href="$dd/d3e/structhtable_1_1htable__iter__cptr__t.html" title="Iterator for a C pointer based hash table." alt="" coords="222,5,362,50"/>
-<area shape="poly" id="edge101_Node000000_Node000001" title=" " alt="" coords="96,188,140,125,170,91,204,60,227,49,223,52,207,64,174,94,144,128,101,191"/>
+<area shape="poly" id="edge101_Node000000_Node000001" title=" " alt="" coords="92,219,135,141,166,98,204,60,225,48,222,52,207,64,170,102,139,144,97,221"/>
 <area shape="rect" id="Node000002" href="$dc/d23/structhtable_1_1htable__iter__i4__t.html" title="Iterator for an integer based hash table." alt="" coords="206,74,378,102"/>
-<area shape="poly" id="edge102_Node000000_Node000002" title=" " alt="" coords="104,191,148,150,204,111,233,100,229,104,207,115,152,154,108,194"/>
+<area shape="poly" id="edge102_Node000000_Node000002" title=" " alt="" coords="98,220,142,164,171,136,204,111,230,100,226,104,207,115,175,140,146,168,103,222"/>
 <area shape="rect" id="Node000003" href="$d8/dfb/structhtable_1_1htable__iter__i4t2__t.html" title="Iterator for an integer based 2&#45;tuple hash table." alt="" coords="222,125,362,170"/>
-<area shape="poly" id="edge103_Node000000_Node000003" title=" " alt="" coords="139,196,224,169,220,173,141,200"/>
+<area shape="poly" id="edge103_Node000000_Node000003" title=" " alt="" coords="119,224,205,180,234,169,230,172,207,185,123,228"/>
 <area shape="rect" id="Node000004" href="$de/d9b/structhtable_1_1htable__iter__i4t4__t.html" title="Iterator for an integer based 4&#45;tuple hash table." alt="" coords="222,195,362,239"/>
-<area shape="poly" id="edge104_Node000000_Node000004" title=" " alt="" coords="172,214,224,216,219,218,174,220"/>
+<area shape="poly" id="edge104_Node000000_Node000004" title=" " alt="" coords="171,232,223,226,219,229,174,237"/>
 <area shape="rect" id="Node000005" href="$d1/da0/structhtable_1_1htable__iter__i8__t.html" title="Iterator for an integer*8 based hash table." alt="" coords="206,263,378,291"/>
-<area shape="poly" id="edge105_Node000000_Node000005" title=" " alt="" coords="147,233,243,261,238,264,147,238"/>
+<area shape="poly" id="edge105_Node000000_Node000005" title=" " alt="" coords="172,258,208,264,203,266,174,263"/>
 <area shape="rect" id="Node000006" href="$d0/dfb/structhtable_1_1htable__iter__pt__t.html" title="Iterator for a point based hash table." alt="" coords="206,315,378,343"/>
-<area shape="poly" id="edge106_Node000000_Node000006" title=" " alt="" coords="111,238,156,270,207,300,239,314,233,315,204,305,153,274,111,243"/>
-<area shape="rect" id="Node000007" href="$da/d47/structhtable_1_1htable__iter__r8__t.html" title="Iterator for a double precision based hash table." alt="" coords="206,367,378,395"/>
-<area shape="poly" id="edge107_Node000000_Node000007" title=" " alt="" coords="101,242,146,298,175,327,207,352,233,367,228,366,204,357,171,331,142,302,99,247"/>
+<area shape="poly" id="edge106_Node000000_Node000006" title=" " alt="" coords="126,266,207,300,244,314,239,315,205,305,126,271"/>
+<area shape="rect" id="Node000007" href="$d3/de9/structhtable_1_1htable__iter__r4__t.html" title="Iterator for a single precision based hash table." alt="" coords="206,367,378,395"/>
+<area shape="poly" id="edge107_Node000000_Node000007" title=" " alt="" coords="106,270,151,312,207,352,236,366,231,367,204,357,148,316,105,275"/>
+<area shape="rect" id="Node000008" href="$da/d47/structhtable_1_1htable__iter__r8__t.html" title="Iterator for a double precision based hash table." alt="" coords="206,419,378,447"/>
+<area shape="poly" id="edge108_Node000000_Node000008" title=" " alt="" coords="98,273,142,340,172,374,207,404,232,419,226,418,204,409,169,378,138,343,96,278"/>
 </map>

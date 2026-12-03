@@ -1,5 +1,15 @@
 var NAVTREEINDEX4 =
 {
+"d0/d6e/smagorinsky__nut_8hip_source.html":[3,0,3,16,0,1,1,6],
+"d0/d6f/namespacedrag__torque.html":[1,0,148],
+"d0/d6f/namespacedrag__torque.html#a06338b4cbb5d4959b061910b60e2bf42":[1,0,148,4],
+"d0/d6f/namespacedrag__torque.html#a0c3183c7695dac7a0f04a13c5ca244f6":[1,0,148,5],
+"d0/d6f/namespacedrag__torque.html#a4b33e188d75f2f7f1e723291c1c069fd":[1,0,148,2],
+"d0/d6f/namespacedrag__torque.html#a5067723230fde31368ad47fb10c8da77":[1,0,148,0],
+"d0/d6f/namespacedrag__torque.html#a70a6c2b95914784b94819fb918ff8b15":[1,0,148,1],
+"d0/d6f/namespacedrag__torque.html#aa0aaba6013da47ebecf4ef3c36e0708c":[1,0,148,3],
+"d0/d70/hip_2gmres__kernel_8h.html":[3,0,3,15,0,1,1,8],
+"d0/d70/hip_2gmres__kernel_8h.html#ab6ac54bfe073ea1a3df520c72ae93f3b":[3,0,3,15,0,1,1,8,0],
 "d0/d70/hip_2gmres__kernel_8h_source.html":[3,0,3,15,0,1,1,8],
 "d0/d70/interfacejson__utils_1_1json__get__or__default.html":[1,0,257,1],
 "d0/d70/interfacejson__utils_1_1json__get__or__default.html":[2,0,229,1],
@@ -239,15 +249,5 @@ var NAVTREEINDEX4 =
 "d0/d88/structdong__outflow_1_1dong__outflow__t.html#a6396df54aa2870b0923e723292d8eb24":[1,0,147,0,42],
 "d0/d88/structdong__outflow_1_1dong__outflow__t.html#a6396df54aa2870b0923e723292d8eb24":[2,0,131,0,42],
 "d0/d88/structdong__outflow_1_1dong__outflow__t.html#a68c65ffcae8364e96c10ab4815a2658c":[1,0,147,0,41],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a68c65ffcae8364e96c10ab4815a2658c":[2,0,131,0,41],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a68e8fac309b3f37d8698975e64d3c0cd":[1,0,147,0,45],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a68e8fac309b3f37d8698975e64d3c0cd":[2,0,131,0,45],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a6da31a80cad3723297df2a609377ee58":[1,0,147,0,8],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a6da31a80cad3723297df2a609377ee58":[2,0,131,0,8],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a757808a92e9090694c5fcfc9a528df13":[1,0,147,0,44],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a757808a92e9090694c5fcfc9a528df13":[2,0,131,0,44],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a77af13b6f885bd953fff03b1afe50d0a":[1,0,147,0,51],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a77af13b6f885bd953fff03b1afe50d0a":[2,0,131,0,51],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a78a0e4bbf8808775dd18c3a5e041d92e":[1,0,147,0,40],
-"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a78a0e4bbf8808775dd18c3a5e041d92e":[2,0,131,0,40]
+"d0/d88/structdong__outflow_1_1dong__outflow__t.html#a68c65ffcae8364e96c10ab4815a2658c":[2,0,131,0,41]
 };

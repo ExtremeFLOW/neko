@@ -10,9 +10,14 @@ var structhtable_1_1htable__i4__t =
     [ "num_entries", "db/d4d/structhtable_1_1htable__i4__t.html#a87dd03a38ab84c50e3e7ef7dfc7d3e32", null ],
     [ "remove", "db/d4d/structhtable_1_1htable__i4__t.html#aefafabe3ec15d5fb0c4650775ced0830", null ],
     [ "set", "db/d4d/structhtable_1_1htable__i4__t.html#aa63029aa9a38375a8c1e8df795ed7eb4", null ],
+    [ "cap", "db/d4d/structhtable_1_1htable__i4__t.html#a4eacd4ecfd32f887a20ff6cedba94330", null ],
+    [ "data", "db/d4d/structhtable_1_1htable__i4__t.html#aa2b5f72757fc19190a8239364953ac6f", null ],
     [ "entries", "db/d4d/structhtable_1_1htable__i4__t.html#a97a189e6f7963d9dfbebd956576a2345", null ],
-    [ "head", "db/d4d/structhtable_1_1htable__i4__t.html#a7db5a9e163297f49dbfe77fe0fca5211", null ],
+    [ "key", "db/d4d/structhtable_1_1htable__i4__t.html#a5327cb8de32ec1b786de301bd399ff9e", null ],
+    [ "live", "db/d4d/structhtable_1_1htable__i4__t.html#afffe820a28402ec2d59c71c2dda27af2", null ],
+    [ "max_probe", "db/d4d/structhtable_1_1htable__i4__t.html#aa64ed59954542801a2b7c0cc0bad0a42", null ],
+    [ "n", "db/d4d/structhtable_1_1htable__i4__t.html#aedc9e5034e9c82ac9226cb46f9f89c69", null ],
+    [ "ntomb", "db/d4d/structhtable_1_1htable__i4__t.html#aac74dfc2f61541faedbdbb95e0aefe05", null ],
     [ "size", "db/d4d/structhtable_1_1htable__i4__t.html#a94370069f1191d8a0873af756ff471b7", null ],
-    [ "t", "db/d4d/structhtable_1_1htable__i4__t.html#aa2081677dec0796e05d2f79a3f6c9194", null ],
-    [ "tail", "db/d4d/structhtable_1_1htable__i4__t.html#aa288914645e9603c7f9baf9cd7b5f0d8", null ]
+    [ "slot", "db/d4d/structhtable_1_1htable__i4__t.html#ac16bbfda21f574278bb5e6751b34d558", null ]
 ];

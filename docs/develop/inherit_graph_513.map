@@ -1,17 +1,19 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$d0/d2e/structhtable_1_1htable__t.html" title="Base type for a hash table." alt="" coords="5,161,129,189"/>
+<area shape="rect" id="Node000000" href="$d0/d2e/structhtable_1_1htable__t.html" title="Base type for a hash table." alt="" coords="5,188,129,216"/>
 <area shape="rect" id="Node000001" href="$da/dfa/structhtable_1_1htable__cptr__t.html" title="C pointer based hash table." alt="" coords="177,5,332,33"/>
-<area shape="poly" id="edge108_Node000000_Node000001" title=" " alt="" coords="82,147,121,95,146,67,175,44,202,32,198,35,178,48,150,71,125,98,87,150"/>
+<area shape="poly" id="edge109_Node000000_Node000001" title=" " alt="" coords="79,173,116,108,143,74,175,44,200,32,196,35,178,48,147,77,120,111,83,175"/>
 <area shape="rect" id="Node000002" href="$db/d4d/structhtable_1_1htable__i4__t.html" title="Integer based hash table." alt="" coords="183,57,326,85"/>
-<area shape="poly" id="edge109_Node000000_Node000002" title=" " alt="" coords="95,149,133,122,175,95,207,84,203,87,178,100,136,126,99,153"/>
+<area shape="poly" id="edge110_Node000000_Node000002" title=" " alt="" coords="87,175,126,134,175,96,204,84,200,87,178,100,129,138,91,178"/>
 <area shape="rect" id="Node000003" href="$da/d93/structhtable_1_1htable__i4t2__t.html" title="Integer 2&#45;tuple based hash table." alt="" coords="177,109,332,137"/>
-<area shape="poly" id="edge110_Node000000_Node000003" title=" " alt="" coords="133,154,204,136,200,139,135,159"/>
+<area shape="poly" id="edge111_Node000000_Node000003" title=" " alt="" coords="108,179,176,147,211,136,207,139,178,152,111,183"/>
 <area shape="rect" id="Node000004" href="$d8/d53/structhtable_1_1htable__i4t4__t.html" title="Integer 4&#45;tuple based hash table." alt="" coords="177,161,332,189"/>
-<area shape="poly" id="edge111_Node000000_Node000004" title=" " alt="" coords="144,173,179,174,174,176,145,178"/>
+<area shape="poly" id="edge112_Node000000_Node000004" title=" " alt="" coords="143,189,179,185,174,188,145,193"/>
 <area shape="rect" id="Node000005" href="$df/da3/structhtable_1_1htable__i8__t.html" title="Integer*8 based hash table." alt="" coords="183,213,326,241"/>
-<area shape="poly" id="edge112_Node000000_Node000005" title=" " alt="" coords="134,191,204,212,199,214,134,196"/>
+<area shape="poly" id="edge113_Node000000_Node000005" title=" " alt="" coords="143,210,186,216,181,219,145,215"/>
 <area shape="rect" id="Node000006" href="$d8/d19/structhtable_1_1htable__pt__t.html" title="Point based hash table." alt="" coords="183,265,326,293"/>
-<area shape="poly" id="edge113_Node000000_Node000006" title=" " alt="" coords="97,197,136,224,178,250,208,264,202,265,175,255,133,229,97,202"/>
-<area shape="rect" id="Node000007" href="$da/dee/structhtable_1_1htable__r8__t.html" title="Double precision based hash table." alt="" coords="183,317,326,345"/>
-<area shape="poly" id="edge114_Node000000_Node000007" title=" " alt="" coords="85,200,125,252,150,279,178,302,203,317,197,317,175,307,146,283,121,256,84,205"/>
+<area shape="poly" id="edge114_Node000000_Node000006" title=" " alt="" coords="111,220,178,250,212,264,207,265,176,255,111,225"/>
+<area shape="rect" id="Node000007" href="$d8/dd4/structhtable_1_1htable__r4__t.html" title="Single precision based hash table." alt="" coords="183,317,326,345"/>
+<area shape="poly" id="edge115_Node000000_Node000007" title=" " alt="" coords="90,225,130,265,178,302,205,316,199,317,175,307,126,269,89,230"/>
+<area shape="rect" id="Node000008" href="$da/dee/structhtable_1_1htable__r8__t.html" title="Double precision based hash table." alt="" coords="183,369,326,397"/>
+<area shape="poly" id="edge116_Node000000_Node000008" title=" " alt="" coords="82,227,121,292,147,325,178,354,201,369,196,369,175,359,143,329,116,295,80,232"/>
 </map>

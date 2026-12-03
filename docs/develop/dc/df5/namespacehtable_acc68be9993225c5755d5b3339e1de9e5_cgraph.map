@@ -1,7 +1,15 @@
 <map id="htable::htable_i8_remove" name="htable::htable_i8_remove">
-<area shape="rect" id="Node000001" title="Remove an integer*8 with key key from the hash table." alt="" coords="5,5,193,33"/>
-<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#a7fb79f0bfa89ea18c0e963dfd1898db4" title="Remove a key from the hash table." alt="" coords="241,5,409,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,17,228,19,223,19,193,22"/>
+<area shape="rect" id="Node000001" title="Remove an integer*8 with key key from the hash table." alt="" coords="5,32,193,60"/>
+<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#a7fb79f0bfa89ea18c0e963dfd1898db4" title="Remove a key from the hash table." alt="" coords="241,32,409,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,43,228,45,223,46,193,48"/>
 <area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#aaf0eaa6f045b8177f467c12a9fd33f23" title="Compare key at idx to key." alt="" coords="457,5,621,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="409,17,444,19,439,19,409,22"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="409,33,444,31,439,32,410,38"/>
+<area shape="rect" id="Node000004" href="$dc/df5/namespacehtable.html#a653baeda098f126bbec632471f92136d" title="Rebuild the slot table with (at least) size slots, squeezing out removed entries. Entries keep their ..." alt="" coords="458,57,621,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="409,53,445,60,440,60,409,58"/>
+<area shape="rect" id="Node000005" href="$dc/df5/namespacehtable.html#aa2dde92060da6641b575f7c0d9723a2a" title="Copy entry from to position to." alt="" coords="669,14,819,59"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="621,55,652,52,657,51,621,60"/>
+<area shape="rect" id="Node000007" href="$dc/df5/namespacehtable.html#adbe19fcb54cae09bd5f234f05fff8023" title="Hash of the key of entry idx." alt="" coords="669,84,819,128"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="621,82,657,91,651,91,621,88"/>
+<area shape="rect" id="Node000006" href="$dc/df5/namespacehtable.html#a292489e9d74ed7d7cf328018a445c4ae" title="Copy the entry at from to position to." alt="" coords="867,23,1023,50"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="819,34,854,36,849,37,819,39"/>
 </map>

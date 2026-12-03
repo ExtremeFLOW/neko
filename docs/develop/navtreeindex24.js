@@ -1,5 +1,15 @@
 var NAVTREEINDEX24 =
 {
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a39ea50fd376d27b2ff89b89ad62b255a":[1,0,219,0,34],
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a39ea50fd376d27b2ff89b89ad62b255a":[2,0,193,0,34],
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a49e8142638a9c1885ea93ae484860e98":[1,0,219,0,45],
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a49e8142638a9c1885ea93ae484860e98":[2,0,193,0,45],
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a4dcdbe4ceb032a9799ea5a6152f52576":[1,0,219,0,24],
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a4dcdbe4ceb032a9799ea5a6152f52576":[2,0,193,0,24],
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a4f23441e93e92ddc5ad002a23cd6864c":[1,0,219,0,63],
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a4f23441e93e92ddc5ad002a23cd6864c":[2,0,193,0,63],
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a518abd140e62a8a187becbab1557a09d":[1,0,219,0,19],
+"d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a518abd140e62a8a187becbab1557a09d":[2,0,193,0,19],
 "d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a5248a9c721c2029574e8b9275d12262a":[1,0,219,0,41],
 "d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a5248a9c721c2029574e8b9275d12262a":[2,0,193,0,41],
 "d2/db5/structgradient__jump__penalty_1_1gradient__jump__penalty__t.html#a56cf2417674c9f06b95f6ce50290ad72":[1,0,219,0,56],
@@ -239,15 +249,5 @@ var NAVTREEINDEX24 =
 "d2/dd1/structspatial__average_1_1spatial__average__t.html#a6885b522092cb5a27728f28748391969":[1,0,420,0,15],
 "d2/dd1/structspatial__average_1_1spatial__average__t.html#a6885b522092cb5a27728f28748391969":[2,0,362,0,15],
 "d2/dd1/structspatial__average_1_1spatial__average__t.html#a7b8ddd8f92c676bc2ca3575c8d7fb44e":[1,0,420,0,7],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a7b8ddd8f92c676bc2ca3575c8d7fb44e":[2,0,362,0,7],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a7e6e7cb3972a39b955c2661769850d20":[1,0,420,0,13],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a7e6e7cb3972a39b955c2661769850d20":[2,0,362,0,13],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a825c2a7c5324368d09e640de6ceb56c2":[1,0,420,0,11],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a825c2a7c5324368d09e640de6ceb56c2":[2,0,362,0,11],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a93ae6a34d943971c49859e7dc2a08dc6":[1,0,420,0,21],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a93ae6a34d943971c49859e7dc2a08dc6":[2,0,362,0,21],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a93f0c44c82b7f9d4db4a485f5e3cdcd8":[1,0,420,0,14],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a93f0c44c82b7f9d4db4a485f5e3cdcd8":[2,0,362,0,14],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a94c0ad573141501bb354fd8c3f93a830":[1,0,420,0,23],
-"d2/dd1/structspatial__average_1_1spatial__average__t.html#a94c0ad573141501bb354fd8c3f93a830":[2,0,362,0,23]
+"d2/dd1/structspatial__average_1_1spatial__average__t.html#a7b8ddd8f92c676bc2ca3575c8d7fb44e":[2,0,362,0,7]
 };

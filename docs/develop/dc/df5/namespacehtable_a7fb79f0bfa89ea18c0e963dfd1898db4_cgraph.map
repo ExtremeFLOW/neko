@@ -1,5 +1,13 @@
 <map id="htable::htable_remove" name="htable::htable_remove">
-<area shape="rect" id="Node000001" title="Remove a key from the hash table." alt="" coords="5,5,174,33"/>
+<area shape="rect" id="Node000001" title="Remove a key from the hash table." alt="" coords="5,32,174,60"/>
 <area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#aaf0eaa6f045b8177f467c12a9fd33f23" title="Compare key at idx to key." alt="" coords="222,5,386,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,17,209,19,203,19,174,22"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,33,209,30,204,32,175,38"/>
+<area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#a653baeda098f126bbec632471f92136d" title="Rebuild the slot table with (at least) size slots, squeezing out removed entries. Entries keep their ..." alt="" coords="222,57,386,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,53,210,59,204,60,174,58"/>
+<area shape="rect" id="Node000004" href="$dc/df5/namespacehtable.html#aa2dde92060da6641b575f7c0d9723a2a" title="Copy entry from to position to." alt="" coords="434,14,583,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="385,55,421,51,416,52,386,60"/>
+<area shape="rect" id="Node000006" href="$dc/df5/namespacehtable.html#adbe19fcb54cae09bd5f234f05fff8023" title="Hash of the key of entry idx." alt="" coords="434,84,583,128"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="386,82,421,91,416,91,386,88"/>
+<area shape="rect" id="Node000005" href="$dc/df5/namespacehtable.html#a292489e9d74ed7d7cf328018a445c4ae" title="Copy the entry at from to position to." alt="" coords="631,23,788,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="584,34,619,36,613,37,584,39"/>
 </map>

@@ -1,5 +1,10 @@
 <map id="htable::htable_init" name="htable::htable_init">
-<area shape="rect" id="Node000001" title="Initialize a hash table of type data." alt="" coords="5,5,145,33"/>
-<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#a672b108e3f932f7c838cf39214a320d4" title="Destroy a hash table." alt="" coords="193,5,337,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,17,180,19,175,19,145,22"/>
+<area shape="rect" id="Node000001" title="Initialize a hash table of type data." alt="" coords="5,32,145,60"/>
+<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#a88a1a51d313600fca8d09af1b3b04ac3" title="Allocate storage for cap entries of the type of mold." alt="" coords="193,5,339,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,33,180,31,175,32,146,39"/>
+<area shape="rect" id="Node000004" href="$dc/df5/namespacehtable.html#a672b108e3f932f7c838cf39214a320d4" title="Destroy a hash table." alt="" coords="194,57,338,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="145,52,181,59,176,60,145,58"/>
+<area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#abbf77de6e4bc0a61caa9c0ebfc4a7e2e" title="Deallocate entry storage." alt="" coords="387,32,538,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="339,26,374,33,369,34,339,32"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="338,59,369,58,374,57,339,65"/>
 </map>

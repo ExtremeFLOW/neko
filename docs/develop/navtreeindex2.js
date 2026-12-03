@@ -1,5 +1,15 @@
 var NAVTREEINDEX2 =
 {
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#a4a953020967e53bae8c22aef5f08d8bb":[1,0,15,0,2],
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#a4a953020967e53bae8c22aef5f08d8bb":[2,0,14,0,2],
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#a531d87f60e44dd196a680970d2837aca":[1,0,15,0,5],
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#a531d87f60e44dd196a680970d2837aca":[2,0,14,0,5],
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#acbf2f80befbf81c50777ad45a69e168c":[1,0,15,0,10],
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#acbf2f80befbf81c50777ad45a69e168c":[2,0,14,0,10],
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#ada8a724eecc08cdc83b31d88715ee1f1":[1,0,15,0,8],
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#ada8a724eecc08cdc83b31d88715ee1f1":[2,0,14,0,8],
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#ae200e4ff6085f0cc457b34e226e6ec94":[1,0,15,0,1],
+"d0/d38/structartificial__viscosity__model_1_1avm__t.html#ae200e4ff6085f0cc457b34e226e6ec94":[2,0,14,0,1],
 "d0/d38/structartificial__viscosity__model_1_1avm__t.html#aeee662339c98b8170aa763172ce6f30a":[1,0,15,0,7],
 "d0/d38/structartificial__viscosity__model_1_1avm__t.html#aeee662339c98b8170aa763172ce6f30a":[2,0,14,0,7],
 "d0/d38/structartificial__viscosity__model_1_1avm__t.html#af0f808d2350eb53d1c68ee5d0246e8bb":[1,0,15,0,3],
@@ -239,15 +249,5 @@ var NAVTREEINDEX2 =
 "d0/d47/dev_patterns.html#autotoc_md54":[0,2,1,1],
 "d0/d47/dev_patterns.html#autotoc_md55":[0,2,1,2],
 "d0/d47/dev_patterns.html#autotoc_md56":[0,2,1,3],
-"d0/d47/dev_patterns.html#autotoc_md57":[0,2,1,4],
-"d0/d47/dev_patterns.html#autotoc_md58":[0,2,1,5],
-"d0/d47/dev_patterns.html#autotoc_md59":[0,2,1,5,0],
-"d0/d47/dev_patterns.html#autotoc_md60":[0,2,1,5,1],
-"d0/d47/wale_8f90.html":[3,0,3,16,10],
-"d0/d47/wale_8f90_source.html":[3,0,3,16,10],
-"d0/d4a/device__mpi__reduce_8h.html":[3,0,3,18,0,1,15],
-"d0/d4a/device__mpi__reduce_8h.html#a112942bbd395c17b55f00925bd04f480":[3,0,3,18,0,1,15,0],
-"d0/d4a/device__mpi__reduce_8h.html#a8c6f2d1787790fff10198a3d469957a3":[3,0,3,18,0,1,15,1],
-"d0/d4a/device__mpi__reduce_8h_source.html":[3,0,3,18,0,1,15],
-"d0/d4b/structconv1__tma__smem.html":[2,0,444]
+"d0/d47/dev_patterns.html#autotoc_md57":[0,2,1,4]
 };

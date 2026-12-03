@@ -6,6 +6,6 @@ var structhtable_1_1htable__iter__pt__t =
     [ "key", "d0/dfb/structhtable_1_1htable__iter__pt__t.html#ae2233c9a6d1d9a1a32c78f2cb6d6b286", null ],
     [ "next", "d0/dfb/structhtable_1_1htable__iter__pt__t.html#a12ff124e1341abc54b0f24c85b4c09d9", null ],
     [ "reset", "d0/dfb/structhtable_1_1htable__iter__pt__t.html#adc3c68bf54c5042d35ea83a5e4fb7181", null ],
-    [ "current", "d0/dfb/structhtable_1_1htable__iter__pt__t.html#a82a9fa94238aa57960e99be320edbfaa", null ],
+    [ "n", "d0/dfb/structhtable_1_1htable__iter__pt__t.html#a79c9a8998c302feeb82b2626ed95786f", null ],
     [ "t", "d0/dfb/structhtable_1_1htable__iter__pt__t.html#a3da5020ff054aac393bf9f4e1bb152c3", null ]
 ];

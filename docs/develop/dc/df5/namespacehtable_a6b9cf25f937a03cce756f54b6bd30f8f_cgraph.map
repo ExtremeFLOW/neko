@@ -1,0 +1,7 @@
+<map id="htable::htable_iter_data" name="htable::htable_iter_data">
+<area shape="rect" id="Node000001" title="Return the data at the current iterator position." alt="" coords="5,5,182,33"/>
+<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#a7650c1e3815c77e36893bfaebc238ab0" title="Return data at idx in value." alt="" coords="230,5,405,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,17,217,19,212,19,182,22"/>
+<area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#a98a0ae6262854cd517bb8f9904b62683" title="Retrieve the value at position idx in val." alt="" coords="453,5,599,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="405,17,440,19,435,19,406,22"/>
+</map>

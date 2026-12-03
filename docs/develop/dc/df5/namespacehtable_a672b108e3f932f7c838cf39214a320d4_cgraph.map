@@ -1,0 +1,5 @@
+<map id="htable::htable_free" name="htable::htable_free">
+<area shape="rect" id="Node000001" title="Destroy a hash table." alt="" coords="5,5,150,33"/>
+<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#abbf77de6e4bc0a61caa9c0ebfc4a7e2e" title="Deallocate entry storage." alt="" coords="198,5,349,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,17,184,19,179,19,150,22"/>
+</map>

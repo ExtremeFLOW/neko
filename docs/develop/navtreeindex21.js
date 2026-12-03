@@ -1,5 +1,15 @@
 var NAVTREEINDEX21 =
 {
+"d2/d32/structquad_1_1quad__t.html#a490abe821abe744dcad583021db1e0c8":[2,0,307,0,5],
+"d2/d32/structquad_1_1quad__t.html#a4fc16b4721d059c1532e41fbac3273a0":[1,0,354,0,23],
+"d2/d32/structquad_1_1quad__t.html#a4fc16b4721d059c1532e41fbac3273a0":[2,0,307,0,23],
+"d2/d32/structquad_1_1quad__t.html#a549e8c2dfccf182f47781cd1be701a15":[1,0,354,0,19],
+"d2/d32/structquad_1_1quad__t.html#a549e8c2dfccf182f47781cd1be701a15":[2,0,307,0,19],
+"d2/d32/structquad_1_1quad__t.html#a5a7ca69111e6432f135e7cbd790013c5":[1,0,354,0,3],
+"d2/d32/structquad_1_1quad__t.html#a5a7ca69111e6432f135e7cbd790013c5":[2,0,307,0,3],
+"d2/d32/structquad_1_1quad__t.html#a62147305effe460964fd63fcf73c99c7":[1,0,354,0,6],
+"d2/d32/structquad_1_1quad__t.html#a62147305effe460964fd63fcf73c99c7":[2,0,307,0,6],
+"d2/d32/structquad_1_1quad__t.html#a682d6d349119422a4050205efddcb2c5":[1,0,354,0,18],
 "d2/d32/structquad_1_1quad__t.html#a682d6d349119422a4050205efddcb2c5":[2,0,307,0,18],
 "d2/d32/structquad_1_1quad__t.html#a6e0dde847be2c7b6e14b0b8a9cb9b5f7":[1,0,354,0,8],
 "d2/d32/structquad_1_1quad__t.html#a6e0dde847be2c7b6e14b0b8a9cb9b5f7":[2,0,307,0,8],
@@ -239,15 +249,5 @@ var NAVTREEINDEX21 =
 "d2/d4f/fdm_8cu.html#ad4e70dfe7a27f9912db93f6093cc2b9e":[3,0,3,18,0,1,0,24,0],
 "d2/d4f/fdm_8cu_source.html":[3,0,3,18,0,1,0,24],
 "d2/d50/comm__nccl_8h.html":[3,0,3,4,4],
-"d2/d50/comm__nccl_8h_source.html":[3,0,3,4,4],
-"d2/d50/gs__crystal__plan_8f90.html":[3,0,3,13,6],
-"d2/d50/gs__crystal__plan_8f90_source.html":[3,0,3,13,6],
-"d2/d51/bicgstab__aux_8cu.html":[3,0,3,15,0,1,0,0],
-"d2/d51/bicgstab__aux_8cu.html#a19164f63787bd7b2e3112db7fdca0ec5":[3,0,3,15,0,1,0,0,5],
-"d2/d51/bicgstab__aux_8cu.html#a32c81bb9a77f185af15d67a7f8e9656f":[3,0,3,15,0,1,0,0,3],
-"d2/d51/bicgstab__aux_8cu.html#a408327a54d220b7b277eeef5e23846a0":[3,0,3,15,0,1,0,0,0],
-"d2/d51/bicgstab__aux_8cu.html#a44ff0f891d01db55692826d7ba9abe46":[3,0,3,15,0,1,0,0,4],
-"d2/d51/bicgstab__aux_8cu.html#a732c162bd2b7a7708beb01e1c5dc8613":[3,0,3,15,0,1,0,0,2],
-"d2/d51/bicgstab__aux_8cu.html#a94ea61e45499ce9ea948a2382d1291e8":[3,0,3,15,0,1,0,0,1],
-"d2/d51/bicgstab__aux_8cu_source.html":[3,0,3,15,0,1,0,0]
+"d2/d50/comm__nccl_8h_source.html":[3,0,3,4,4]
 };

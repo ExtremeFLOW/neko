@@ -479,7 +479,7 @@ var hierarchy =
     [ "gather_scatter::gs_t", "dd/db8/structgather__scatter_1_1gs__t.html", null ],
     [ "gs_utofu_ctx_t", "d3/d60/structgs__utofu__ctx__t.html", null ],
     [ "htable::h_cptr_t", "dc/d02/structhtable_1_1h__cptr__t.html", null ],
-    [ "htable::h_tuple_t", "d8/d5b/structhtable_1_1h__tuple__t.html", null ],
+    [ "htable::h_store_t", "df/ddf/structhtable_1_1h__store__t.html", null ],
     [ "hdf5_file::hdf5_checkpoint_layout_t", "d4/d26/structhdf5__file_1_1hdf5__checkpoint__layout__t.html", null ],
     [ "hdf5_file::hdf5_dataset_t", "d9/d7d/structhdf5__file_1_1hdf5__dataset__t.html", null ],
     [ "hdf5_file::hdf5_layout_t", "da/dcf/structhdf5__file_1_1hdf5__layout__t.html", null ],
@@ -704,6 +704,7 @@ var hierarchy =
       [ "htable::htable_iter_i4t4_t", "de/d9b/structhtable_1_1htable__iter__i4t4__t.html", null ],
       [ "htable::htable_iter_i8_t", "d1/da0/structhtable_1_1htable__iter__i8__t.html", null ],
       [ "htable::htable_iter_pt_t", "d0/dfb/structhtable_1_1htable__iter__pt__t.html", null ],
+      [ "htable::htable_iter_r4_t", "d3/de9/structhtable_1_1htable__iter__r4__t.html", null ],
       [ "htable::htable_iter_r8_t", "da/d47/structhtable_1_1htable__iter__r8__t.html", null ]
     ] ],
     [ "htable::htable_t", "d0/d2e/structhtable_1_1htable__t.html", [
@@ -713,6 +714,7 @@ var hierarchy =
       [ "htable::htable_i4t4_t", "d8/d53/structhtable_1_1htable__i4t4__t.html", null ],
       [ "htable::htable_i8_t", "df/da3/structhtable_1_1htable__i8__t.html", null ],
       [ "htable::htable_pt_t", "d8/d19/structhtable_1_1htable__pt__t.html", null ],
+      [ "htable::htable_r4_t", "d8/dd4/structhtable_1_1htable__r4__t.html", null ],
       [ "htable::htable_r8_t", "da/dee/structhtable_1_1htable__r8__t.html", null ]
     ] ],
     [ "cartesian_pe_finder::i8_mpi_t", "d6/da5/structcartesian__pe__finder_1_1i8__mpi__t.html", null ],

@@ -1,16 +1,35 @@
 <map id="htable::htable_cptr_set" name="htable::htable_cptr_set">
-<area shape="rect" id="Node000001" title="Insert a C pointer into the hash table." alt="" coords="5,84,176,112"/>
-<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#aa9bb3681c8a6d3db680e95463b4d6be4" title="Insert tuple (key, value) into the hash table." alt="" coords="224,84,362,112"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,95,211,97,205,99,176,100"/>
-<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="258,83,252,75,257,65,271,59,293,57,317,60,331,69,326,69,315,65,293,63,272,65,260,69,258,75,263,84"/>
-<area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#aaf0eaa6f045b8177f467c12a9fd33f23" title="Compare key at idx to key." alt="" coords="415,5,579,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="323,81,409,43,434,37,429,39,411,48,325,86"/>
-<area shape="rect" id="Node000004" href="$dc/df5/namespacehtable.html#abe2d67a08e6453a0d2c4a12dd2215448" title="Initialize a hash table of type data." alt="" coords="428,57,567,85"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="362,86,415,82,409,83,363,91"/>
-<area shape="rect" id="Node000006" href="$dc/df5/namespacehtable.html#a818a4a679637a8b366933ae32a49963e" title="Set data at idx to value." alt="" coords="410,109,584,137"/>
-<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="362,104,397,110,392,111,363,109"/>
-<area shape="rect" id="Node000007" href="$dc/df5/namespacehtable.html#ab0684643d890d01c57cd316618863e37" title="Set key at idx to key." alt="" coords="413,161,581,189"/>
-<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="325,110,411,146,435,156,429,156,409,151,324,115"/>
-<area shape="rect" id="Node000005" href="$dc/df5/namespacehtable.html#a672b108e3f932f7c838cf39214a320d4" title="Destroy a hash table." alt="" coords="632,57,777,85"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="567,69,619,71,614,71,567,74"/>
+<area shape="rect" id="Node000001" title="Insert a C pointer into the hash table." alt="" coords="5,144,176,172"/>
+<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#a9841a5f4ff410328a584dba43332c8f7" title="Insert tuple (key, value) into the hash table." alt="" coords="224,144,362,172"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,155,210,157,206,159,177,160"/>
+<area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#aaf0eaa6f045b8177f467c12a9fd33f23" title="Compare key at idx to key." alt="" coords="415,9,579,37"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="304,141,347,96,376,70,409,48,425,42,421,44,411,52,380,74,350,99,308,145"/>
+<area shape="rect" id="Node000004" href="$dc/df5/namespacehtable.html#a6d88b08833775f0e0bb7a437a2fa4ad8" title="Double the capacity of the entry arrays." alt="" coords="422,61,572,89"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="320,141,409,99,433,93,428,95,411,104,322,146"/>
+<area shape="rect" id="Node000006" href="$dc/df5/namespacehtable.html#abe2d67a08e6453a0d2c4a12dd2215448" title="Initialize a hash table of type data." alt="" coords="428,113,567,141"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="362,145,415,139,409,141,363,150"/>
+<area shape="rect" id="Node000010" href="$dc/df5/namespacehtable.html#a653baeda098f126bbec632471f92136d" title="Rebuild the slot table with (at least) size slots, squeezing out removed entries. Entries keep their ..." alt="" coords="416,169,579,197"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="362,164,403,171,398,172,363,169"/>
+<area shape="rect" id="Node000014" href="$dc/df5/namespacehtable.html#a818a4a679637a8b366933ae32a49963e" title="Set data at idx to value." alt="" coords="410,228,584,256"/>
+<area shape="poly" id="edge14_Node000002_Node000014" title=" " alt="" coords="326,170,411,206,446,222,441,222,409,211,326,175"/>
+<area shape="rect" id="Node000016" href="$dc/df5/namespacehtable.html#ab0684643d890d01c57cd316618863e37" title="Set key at idx to key." alt="" coords="413,292,581,320"/>
+<area shape="poly" id="edge16_Node000002_Node000016" title=" " alt="" coords="307,170,352,216,411,265,445,286,440,285,409,269,348,219,306,175"/>
+<area shape="rect" id="Node000005" href="$dc/df5/namespacehtable.html#aa98b22e25ea61d60a5e0c8b0c4f191d8" title="Grow entry storage to hold cap entries, keeping the first n." alt="" coords="632,5,790,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="552,58,643,37,638,38,554,63"/>
+<area shape="rect" id="Node000007" href="$dc/df5/namespacehtable.html#a88a1a51d313600fca8d09af1b3b04ac3" title="Allocate storage for cap entries of the type of mold." alt="" coords="638,57,784,85"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="552,110,643,89,638,90,554,115"/>
+<area shape="rect" id="Node000009" href="$dc/df5/namespacehtable.html#a672b108e3f932f7c838cf39214a320d4" title="Destroy a hash table." alt="" coords="639,109,783,137"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="567,123,626,124,621,125,567,129"/>
+<area shape="rect" id="Node000008" href="$dc/df5/namespacehtable.html#abbf77de6e4bc0a61caa9c0ebfc4a7e2e" title="Deallocate entry storage." alt="" coords="840,84,992,112"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="785,78,827,86,822,86,785,83"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="783,112,828,109,822,110,784,117"/>
+<area shape="rect" id="Node000011" href="$dc/df5/namespacehtable.html#aa2dde92060da6641b575f7c0d9723a2a" title="Copy entry from to position to." alt="" coords="636,161,786,206"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="579,181,623,183,618,184,579,186"/>
+<area shape="rect" id="Node000013" href="$dc/df5/namespacehtable.html#adbe19fcb54cae09bd5f234f05fff8023" title="Hash of the key of entry idx." alt="" coords="636,230,786,275"/>
+<area shape="poly" id="edge13_Node000010_Node000013" title=" " alt="" coords="543,195,628,225,623,225,542,200"/>
+<area shape="rect" id="Node000012" href="$dc/df5/namespacehtable.html#a292489e9d74ed7d7cf328018a445c4ae" title="Copy the entry at from to position to." alt="" coords="838,169,994,197"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="786,181,825,183,819,183,786,186"/>
+<area shape="rect" id="Node000015" href="$dc/df5/namespacehtable.html#a089bf4b8de3cb360406993ea73c82aad" title="Store val at position idx." alt="" coords="638,299,784,326"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="541,254,633,285,654,294,648,293,631,290,540,259"/>
+<area shape="poly" id="edge17_Node000016_Node000015" title=" " alt="" coords="582,306,625,310,620,310,582,311"/>
 </map>

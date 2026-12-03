@@ -1,0 +1,5 @@
+<map id="htable::htable_grow" name="htable::htable_grow">
+<area shape="rect" id="Node000001" title="Double the capacity of the entry arrays." alt="" coords="5,5,156,33"/>
+<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#aa98b22e25ea61d60a5e0c8b0c4f191d8" title="Grow entry storage to hold cap entries, keeping the first n." alt="" coords="204,5,361,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,17,191,19,185,19,156,22"/>
+</map>

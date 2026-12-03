@@ -1,0 +1,39 @@
+<map id="htable::h_store_init" name="htable::h_store_init">
+<area shape="rect" id="Node000001" title="Allocate storage for cap entries of the type of mold." alt="" coords="630,213,777,241"/>
+<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#abe2d67a08e6453a0d2c4a12dd2215448" title="Initialize a hash table of type data." alt="" coords="443,213,582,241"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="612,228,583,230,582,225,617,226"/>
+<area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#a3c056d3e12a216e1bc9949760d7abd3f" title="Initialize a C pointer based hash table." alt="" coords="224,5,395,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="498,199,482,165,459,124,430,83,393,48,374,36,373,31,397,44,434,80,464,121,487,163,503,199"/>
+<area shape="rect" id="Node000004" href="$dc/df5/namespacehtable.html#ad2428feafbdbcfdb2be0d35c2beca581" title="Initialize an integer based hash table." alt="" coords="230,57,388,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="491,200,451,150,424,123,394,100,371,88,370,83,396,96,427,119,455,147,497,200"/>
+<area shape="rect" id="Node000005" href="$dc/df5/namespacehtable.html#abe3744b592e8b3bbcc4c0352a872d523" title="Initialize an integer 2&#45;tuple hash table." alt="" coords="224,109,395,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="479,204,440,178,394,152,365,140,364,135,396,147,443,174,484,203"/>
+<area shape="rect" id="Node000006" href="$dc/df5/namespacehtable.html#a031de6b1432ada882ce3f53602fbfcf4" title="Initialize an integer 4&#45;tuple hash table." alt="" coords="224,161,395,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="438,210,367,192,366,187,443,208"/>
+<area shape="rect" id="Node000007" href="$dc/df5/namespacehtable.html#a5740b91782f165a73680c340ef2b7d6b" title="Initialize an integer*8 based hash table." alt="" coords="230,213,388,241"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="425,228,390,230,388,225,430,226"/>
+<area shape="rect" id="Node000008" href="$dc/df5/namespacehtable.html#a078bfd9271875d669c0ec10eb3b65035" title="Initialize a point based hash table." alt="" coords="230,265,389,293"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="438,247,368,267,365,262,443,244"/>
+<area shape="rect" id="Node000009" href="$dc/df5/namespacehtable.html#a0286b0e698a57f60bc410ce4e097335b" title="Initialize a single precision based hash table." alt="" coords="230,317,389,345"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="479,252,443,281,396,307,366,319,363,314,394,302,440,276,483,249"/>
+<area shape="rect" id="Node000010" href="$dc/df5/namespacehtable.html#a21bf2d9f4d7fd3b9637ace58fc48c366" title="Initialize a double precision based hash table." alt="" coords="230,369,389,397"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="496,252,455,308,427,335,396,359,371,371,369,367,394,354,424,331,451,304,492,256"/>
+<area shape="rect" id="Node000011" href="$dc/df5/namespacehtable.html#a9841a5f4ff410328a584dba43332c8f7" title="Insert tuple (key, value) into the hash table." alt="" coords="240,421,378,449"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="502,253,487,292,464,333,434,375,397,411,375,423,372,418,393,406,430,371,459,330,482,289,499,257"/>
+<area shape="rect" id="Node000012" href="$dc/df5/namespacehtable.html#abe71056bf80b100a6a6d052bb5c8f8c8" title="Insert a C pointer into the hash table." alt="" coords="5,239,176,266"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="226,413,222,410,208,394,201,377,197,344,193,312,186,297,174,281,158,269,157,264,177,277,191,294,198,311,202,344,206,376,213,391,226,407,231,413"/>
+<area shape="rect" id="Node000013" href="$dc/df5/namespacehtable.html#a10e555c59151c56817767da50a573c62" title="Insert an integer into the hash table." alt="" coords="12,291,169,318"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="228,414,222,410,205,391,197,371,190,352,174,333,155,321,154,316,177,329,194,349,202,369,209,388,225,407,234,413"/>
+<area shape="rect" id="Node000014" href="$dc/df5/namespacehtable.html#aa066b870eda30d8052db095b65f29b25" title="Insert an integer 2&#45;tuple into the hash table." alt="" coords="5,343,176,370"/>
+<area shape="poly" id="edge13_Node000011_Node000014" title=" " alt="" coords="240,416,223,411,175,386,143,373,141,368,177,381,225,406,245,415"/>
+<area shape="rect" id="Node000015" href="$dc/df5/namespacehtable.html#a50115a0b339fea477351f0c0794b1abe" title="Insert an integer 4&#45;tuple into the hash table." alt="" coords="5,395,176,422"/>
+<area shape="poly" id="edge14_Node000011_Node000015" title=" " alt="" coords="222,426,177,421,175,416,227,424"/>
+<area shape="rect" id="Node000016" href="$dc/df5/namespacehtable.html#a8ed2df3a07770b70e577c21a328d13eb" title="Insert an integer*8 into the hash table." alt="" coords="12,447,169,474"/>
+<area shape="poly" id="edge15_Node000011_Node000016" title=" " alt="" coords="222,446,171,454,169,449,227,444"/>
+<area shape="rect" id="Node000017" href="$dc/df5/namespacehtable.html#ad41509eab71b42efe9931e4567ceee1d" title="Insert a point key (with data) into the hash table." alt="" coords="11,499,170,526"/>
+<area shape="poly" id="edge16_Node000011_Node000017" title=" " alt="" coords="256,457,177,488,140,500,138,496,175,483,260,453"/>
+<area shape="rect" id="Node000018" href="$dc/df5/namespacehtable.html#a3b67fcfcc90260539d4fb9cc5ea66325" title="Insert a single precision key (with data) into the hash table." alt="" coords="11,551,170,578"/>
+<area shape="poly" id="edge17_Node000011_Node000018" title=" " alt="" coords="284,458,236,502,177,540,148,553,145,548,174,535,233,497,280,461"/>
+<area shape="rect" id="Node000019" href="$dc/df5/namespacehtable.html#a9a332631550559c829064a979c790b49" title="Insert a double precision key (with data) into the hash table." alt="" coords="11,603,170,630"/>
+<area shape="poly" id="edge18_Node000011_Node000019" title=" " alt="" coords="294,461,247,528,214,562,177,592,152,605,151,600,174,588,211,558,243,524,290,464"/>
+</map>

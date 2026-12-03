@@ -118,12 +118,9 @@ Collaboration diagram for htable::htable_iter_i4t2_t:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d3/db7/structhtable_1_1htable__iter__i4t2__t__coll__graph.png" border="0" usemap="#ahtable_1_1htable__iter__i4t2__t_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="ahtable_1_1htable__iter__i4t2__t_coll__map" id="ahtable_1_1htable__iter__i4t2__t_coll__map">
-<area shape="rect" title="Iterator for an integer based 2&#45;tuple hash table." alt="" coords="11,203,152,247"/>
-<area shape="rect" href="../../d1/dec/structhtable_1_1htable__iter__t.html" title="Base type for a hash table iterator." alt="" coords="5,126,158,153"/>
-<area shape="poly" title=" " alt="" coords="83,167,84,203,79,201,80,171"/>
-<area shape="rect" href="../../d8/d5b/structhtable_1_1h__tuple__t.html" title="Hash table entry, tuple (key, data)." alt="" coords="16,15,147,43"/>
-<area shape="poly" title=" " alt="" coords="83,56,84,126,79,125,80,60"/>
-<area shape="poly" title=" " alt="" coords="162,18,173,29,165,39,149,42,146,38,163,34,168,29,162,24"/>
+<area shape="rect" title="Iterator for an integer based 2&#45;tuple hash table." alt="" coords="11,81,152,126"/>
+<area shape="rect" href="../../d1/dec/structhtable_1_1htable__iter__t.html" title="Base type for a hash table iterator." alt="" coords="5,5,158,33"/>
+<area shape="poly" title=" " alt="" coords="83,47,84,81,79,80,80,51"/>
 </map>
 <center><span class="legend">[<a target="top" href="../../graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -145,11 +142,11 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a3da5020ff054aac393bf9f4e1bb152c3" id="r_a3da5020ff054aac393bf9f4e1bb152c3"><td class="memItemLeft" align="right" valign="top">class(<a class="el" href="../../d0/d2e/structhtable_1_1htable__t.html">htable_t</a>), pointer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/dec/structhtable_1_1htable__iter__t.html#a3da5020ff054aac393bf9f4e1bb152c3">t</a></td></tr>
-<tr class="memitem:a82a9fa94238aa57960e99be320edbfaa" id="r_a82a9fa94238aa57960e99be320edbfaa"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d8/d5b/structhtable_1_1h__tuple__t.html">h_tuple_t</a>), pointer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/dec/structhtable_1_1htable__iter__t.html#a82a9fa94238aa57960e99be320edbfaa">current</a> =&gt; null()</td></tr>
+<tr class="memitem:a79c9a8998c302feeb82b2626ed95786f" id="r_a79c9a8998c302feeb82b2626ed95786f"><td class="memItemLeft" align="right" valign="top">integer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/dec/structhtable_1_1htable__iter__t.html#a79c9a8998c302feeb82b2626ed95786f">n</a> = 0</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00222">222</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00271">271</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a8561527d452c47bcf44d1be54a5c808c" name="a8561527d452c47bcf44d1be54a5c808c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8561527d452c47bcf44d1be54a5c808c">&#9670;&#160;</a></span>htable_iter_i4t2_free()</h2>
@@ -174,7 +171,7 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00227">227</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00276">276</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -201,7 +198,7 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="memname">procedure, pass(this), public htable::htable_iter_t::data </td>
           <td>(</td>
-          <td class="paramtype">class(<a class="el" href="../../d1/dec/structhtable_1_1htable__iter__t.html">htable_iter_t</a>), intent(inout), target</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+          <td class="paramtype">class(<a class="el" href="../../d1/dec/structhtable_1_1htable__iter__t.html">htable_iter_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -216,7 +213,6 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <dl class="section attention"><dt>Attention</dt><dd>this will make a deep copy of the data... </dd></dl>
-<dl class="todo"><dt><b><a class="el" href="../../dd/da0/todo.html#_todo000001">Todo</a></b></dt><dd>Remove once we figure out how to do this with value() for arbitrary data types </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">data</td><td>Data to retrieve </td></tr>
@@ -224,7 +220,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00182">182</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00222">222</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
 
 </div>
 </div>
@@ -243,7 +239,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00224">224</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00273">273</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
 
 </div>
 </div>
@@ -262,7 +258,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00226">226</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00275">275</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
 
 </div>
 </div>
@@ -278,7 +274,7 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="memname">procedure, pass(this), public htable::htable_iter_t::next </td>
           <td>(</td>
-          <td class="paramtype">class(<a class="el" href="../../d1/dec/structhtable_1_1htable__iter__t.html">htable_iter_t</a>), intent(inout), target</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td class="paramtype">class(<a class="el" href="../../d1/dec/structhtable_1_1htable__iter__t.html">htable_iter_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -289,7 +285,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00180">180</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00220">220</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
 
 </div>
 </div>
@@ -316,13 +312,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00181">181</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00221">221</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="a82a9fa94238aa57960e99be320edbfaa" name="a82a9fa94238aa57960e99be320edbfaa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82a9fa94238aa57960e99be320edbfaa">&#9670;&#160;</a></span>current</h2>
+<a id="a79c9a8998c302feeb82b2626ed95786f" name="a79c9a8998c302feeb82b2626ed95786f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79c9a8998c302feeb82b2626ed95786f">&#9670;&#160;</a></span>n</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -331,7 +327,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">type(<a class="el" href="../../d8/d5b/structhtable_1_1h__tuple__t.html">h_tuple_t</a>), pointer htable::htable_iter_t::current =&gt; null()</td>
+          <td class="memname">integer htable::htable_iter_t::n = 0</td>
         </tr>
       </table>
   </td>
@@ -341,7 +337,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00178">178</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00218">218</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
 
 </div>
 </div>
@@ -365,7 +361,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00177">177</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/ddc/htable_8f90_source.html#l00217">217</a> of file <a class="el" href="../../d8/ddc/htable_8f90_source.html">htable.f90</a>.</p>
 
 </div>
 </div>

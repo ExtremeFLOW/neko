@@ -1,17 +1,28 @@
 <map id="uset::uset_i4_t" name="uset::uset_i4_t">
-<area shape="rect" id="Node000001" title="Integer based unordered set." alt="" coords="140,348,256,376"/>
-<area shape="rect" id="Node000002" href="$d8/d9e/structuset_1_1uset__t.html" title="Base type for an unordered set." alt="" coords="5,247,103,275"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,281,181,346,176,349,84,286"/>
-<area shape="rect" id="Node000003" href="$db/d4d/structhtable_1_1htable__i4__t.html" title="Integer based hash table." alt="" coords="127,247,269,275"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,289,200,349,196,346,196,292"/>
-<area shape="rect" id="Node000004" href="$d0/d2e/structhtable_1_1htable__t.html" title="Base type for a hash table." alt="" coords="151,170,274,198"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="209,211,203,248,198,246,206,216"/>
-<area shape="rect" id="Node000005" href="$d8/d5b/structhtable_1_1h__tuple__t.html" title="Hash table entry, tuple (key, data)." alt="" coords="228,15,358,43"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="281,55,222,171,217,168,277,59"/>
-<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="348,11,373,15,381,21,384,29,380,39,368,45,334,46,333,41,366,40,376,35,379,29,377,24,371,20,349,16"/>
-<area shape="rect" id="Node000007" href="$d1/dec/structhtable_1_1htable__iter__t.html" title="Base type for a hash table iterator." alt="" coords="300,170,453,198"/>
-<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="308,54,372,170,367,170,306,59"/>
-<area shape="rect" id="Node000006" href="$dc/d23/structhtable_1_1htable__iter__i4__t.html" title="Iterator for an integer based hash table." alt="" coords="294,247,465,275"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="345,283,223,350,221,345,339,283"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="379,211,381,248,377,246,376,216"/>
+<area shape="rect" id="Node000001" title="Integer based unordered set." alt="" coords="224,484,340,511"/>
+<area shape="rect" id="Node000002" href="$d8/d9e/structuset_1_1uset__t.html" title="Base type for an unordered set." alt="" coords="90,383,187,411"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,417,265,482,260,484,169,422"/>
+<area shape="rect" id="Node000003" href="$db/d4d/structhtable_1_1htable__i4__t.html" title="Integer based hash table." alt="" coords="211,383,353,411"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="284,425,284,484,280,482,280,428"/>
+<area shape="rect" id="Node000004" href="$d0/d2e/structhtable_1_1htable__t.html" title="Base type for a hash table." alt="" coords="220,306,344,334"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="284,347,285,384,280,381,281,351"/>
+<area shape="rect" id="Node000005" href="$df/ddf/structhtable_1_1h__store__t.html" title="Typed, contiguous storage for the keys or the data of a hash table." alt="" coords="217,183,347,211"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="284,224,285,306,280,304,281,229"/>
+<area shape="rect" id="Node000006" href="$db/d6f/structpoint_1_1point__t.html" title="A point in &#160;with coordinates ." alt="" coords="10,82,117,110"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="101,115,187,157,248,181,243,184,185,161,102,120"/>
+<area shape="rect" id="Node000007" href="$da/d8b/structentity_1_1entity__t.html" title="Base type for an entity." alt="" coords="5,5,122,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="64,46,66,82,61,82,63,51"/>
+<area shape="rect" id="Node000008" href="$d5/d16/structtuple_1_1tuple__i4__t.html" title="Integer based 2&#45;tuple." alt="" coords="142,82,268,110"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="220,121,247,157,270,182,265,183,243,161,220,126"/>
+<area shape="rect" id="Node000009" href="$d1/d3b/structtuple_1_1tuple__t.html" title="Base type for an n&#45;tuple." alt="" coords="228,5,336,33"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="256,46,220,84,216,80,260,42"/>
+<area shape="rect" id="Node000010" href="$dd/de4/structtuple_1_1tuple4__i4__t.html" title="Integer based 4&#45;tuple." alt="" coords="292,82,427,110"/>
+<area shape="poly" id="edge10_Node000010_Node000009" title=" " alt="" coords="306,41,349,82,344,82,306,46"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="342,120,295,184,290,181,338,124"/>
+<area shape="rect" id="Node000011" href="$dc/d02/structhtable_1_1h__cptr__t.html" title=" " alt="" coords="450,82,573,110"/>
+<area shape="poly" id="edge11_Node000005_Node000011" title=" " alt="" coords="471,119,385,161,323,185,320,180,382,157,475,116"/>
+<area shape="rect" id="Node000012" href="$dc/d23/structhtable_1_1htable__iter__i4__t.html" title="Iterator for an integer based hash table." alt="" coords="378,383,549,411"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="429,418,307,486,305,481,423,419"/>
+<area shape="rect" id="Node000013" href="$d1/dec/structhtable_1_1htable__iter__t.html" title="Base type for a hash table iterator." alt="" coords="387,306,540,334"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="465,347,466,384,461,381,462,351"/>
 </map>

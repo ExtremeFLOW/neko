@@ -1,52 +1,57 @@
 <map id="htable::htable_eq_key" name="htable::htable_eq_key">
-<area shape="rect" id="Node000001" title="Compare key at idx to key." alt="" coords="458,567,622,594"/>
-<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#a79fcf205911f6949e773f526a578f7f7" title="Retrieve data associated with key into the hash table." alt="" coords="256,188,396,216"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="521,553,334,219,336,214,526,552"/>
-<area shape="rect" id="Node000010" href="$dc/df5/namespacehtable.html#a7fb79f0bfa89ea18c0e963dfd1898db4" title="Remove a key from the hash table." alt="" coords="242,567,410,594"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="440,582,412,583,410,578,445,579"/>
-<area shape="rect" id="Node000018" href="$dc/df5/namespacehtable.html#aa9bb3681c8a6d3db680e95463b4d6be4" title="Insert tuple (key, value) into the hash table." alt="" coords="257,912,395,940"/>
-<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="525,607,338,913,334,910,519,609"/>
+<area shape="rect" id="Node000001" title="Compare key at idx to key." alt="" coords="458,649,622,677"/>
+<area shape="rect" id="Node000002" href="$dc/df5/namespacehtable.html#a79fcf205911f6949e773f526a578f7f7" title="Retrieve data associated with key into the hash table." alt="" coords="256,213,396,241"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="523,636,333,244,335,239,528,635"/>
+<area shape="rect" id="Node000011" href="$dc/df5/namespacehtable.html#a7fb79f0bfa89ea18c0e963dfd1898db4" title="Remove a key from the hash table." alt="" coords="242,649,410,677"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="440,664,412,666,409,661,445,662"/>
+<area shape="rect" id="Node000020" href="$dc/df5/namespacehtable.html#a9841a5f4ff410328a584dba43332c8f7" title="Insert tuple (key, value) into the hash table." alt="" coords="257,1043,395,1070"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="527,690,337,1044,333,1041,521,691"/>
 <area shape="rect" id="Node000003" href="$dc/df5/namespacehtable.html#a8e7e0afa9f496a156d182aa76aff733c" title="Retrive a C pointer with key key from the hash table." alt="" coords="14,5,185,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="306,175,261,112,229,77,192,48,170,36,168,31,195,44,232,73,265,108,312,174"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="309,200,291,165,265,124,232,83,192,48,172,36,169,31,195,44,235,79,269,121,295,163,315,199"/>
 <area shape="rect" id="Node000004" href="$dc/df5/namespacehtable.html#a899aaf124096441534421e48830ffdba" title="Retrive an integer with key key from the hash table." alt="" coords="20,57,179,85"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="297,178,251,139,192,100,165,88,162,83,195,95,254,134,302,176"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="302,202,256,150,226,123,192,100,168,88,165,83,195,96,229,119,260,147,307,200"/>
 <area shape="rect" id="Node000005" href="$dc/df5/namespacehtable.html#ac6f80df4fe33475f21ffd91063aa6650" title="Retrive an integer 2&#45;tuple with key key from the hash table." alt="" coords="14,109,185,137"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="275,183,193,152,156,140,153,135,195,147,279,180"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="289,205,245,179,193,152,161,140,158,135,195,147,247,174,294,203"/>
 <area shape="rect" id="Node000006" href="$dc/df5/namespacehtable.html#a9f4a2f7af4351820354b6b0c818e0a04" title="Retrive an integer 4&#45;tuple with key key from the hash table." alt="" coords="14,161,185,189"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="239,193,187,188,184,183,243,190"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="245,211,165,192,162,187,249,208"/>
 <area shape="rect" id="Node000007" href="$dc/df5/namespacehtable.html#a7baa6e0dbf7825215c223c5d2353b274" title="Retrive an integer*8 with key key from the hash table." alt="" coords="20,213,179,241"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="239,213,181,220,178,216,242,209"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="239,229,181,229,178,225,243,225"/>
 <area shape="rect" id="Node000008" href="$dc/df5/namespacehtable.html#a7da281369367d899017e715f05e06752" title="Retrive a point with key key from the hash table." alt="" coords="20,265,179,293"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="274,224,195,255,156,267,152,263,193,250,277,220"/>
-<area shape="rect" id="Node000009" href="$dc/df5/namespacehtable.html#a76679717a87ee8a5e3253056d55921c3" title="Retrive a double precision float with key key from the hash table." alt="" coords="20,317,179,345"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="298,229,254,269,195,307,166,319,162,315,192,302,251,264,301,224"/>
-<area shape="rect" id="Node000011" href="$dc/df5/namespacehtable.html#a5c5f58e990d4e82da9ba15e85021d116" title="Remove a C pointer with key key from the hash table." alt="" coords="28,369,171,414"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="306,554,259,492,228,458,192,428,173,416,171,411,195,424,231,454,264,489,311,553"/>
-<area shape="rect" id="Node000012" href="$dc/df5/namespacehtable.html#ac1d688e90617fae2555108bd9d420616" title="Remove an integer with key key from the hash table." alt="" coords="6,437,193,465"/>
-<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="297,556,251,517,192,479,168,468,166,463,195,474,254,513,302,555"/>
-<area shape="rect" id="Node000013" href="$dc/df5/namespacehtable.html#aaf5baceb5bb4df1cc90e298f1873030f" title="Remove an integer 2&#45;tuple with key key from the hash table." alt="" coords="28,489,171,534"/>
-<area shape="poly" id="edge12_Node000010_Node000013" title=" " alt="" coords="262,563,173,536,171,531,266,560"/>
-<area shape="rect" id="Node000014" href="$dc/df5/namespacehtable.html#a79a2bb81961418c0bc13256f75dac82f" title="Remove an integer 4&#45;tuple with key key from the hash table." alt="" coords="28,558,171,603"/>
-<area shape="poly" id="edge13_Node000010_Node000014" title=" " alt="" coords="224,582,173,583,170,578,228,579"/>
-<area shape="rect" id="Node000015" href="$dc/df5/namespacehtable.html#acc68be9993225c5755d5b3339e1de9e5" title="Remove an integer*8 with key key from the hash table." alt="" coords="6,627,193,654"/>
-<area shape="poly" id="edge14_Node000010_Node000015" title=" " alt="" coords="255,601,156,628,153,624,258,597"/>
-<area shape="rect" id="Node000016" href="$dc/df5/namespacehtable.html#a58e7a40136c7a1d3490e47ba0226ed94" title="Remove a point with key key from the hash table." alt="" coords="5,679,194,706"/>
-<area shape="poly" id="edge15_Node000010_Node000016" title=" " alt="" coords="293,606,250,638,195,668,163,680,159,676,193,663,247,633,296,602"/>
-<area shape="rect" id="Node000017" href="$dc/df5/namespacehtable.html#a9368da5028b57f58be9c9cdaf379c08f" title="Remove a double precision key key from the hash table." alt="" coords="5,731,194,758"/>
-<area shape="poly" id="edge16_Node000010_Node000017" title=" " alt="" coords="304,610,261,665,230,695,195,720,169,732,166,728,192,716,226,691,257,662,307,605"/>
-<area shape="poly" id="edge25_Node000018_Node000018" title=" " alt="" coords="361,897,350,893,326,891,304,893,291,897,288,903,294,912,289,911,283,903,288,893,302,887,326,885,351,888,366,896"/>
-<area shape="rect" id="Node000019" href="$dc/df5/namespacehtable.html#abe71056bf80b100a6a6d052bb5c8f8c8" title="Insert a C pointer into the hash table." alt="" coords="14,783,185,810"/>
-<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="297,901,251,863,192,826,164,813,163,808,195,821,254,859,302,901"/>
-<area shape="rect" id="Node000020" href="$dc/df5/namespacehtable.html#a10e555c59151c56817767da50a573c62" title="Insert an integer into the hash table." alt="" coords="21,835,178,862"/>
-<area shape="poly" id="edge19_Node000018_Node000020" title=" " alt="" coords="273,907,193,878,155,865,153,860,195,873,278,905"/>
-<area shape="rect" id="Node000021" href="$dc/df5/namespacehtable.html#aa066b870eda30d8052db095b65f29b25" title="Insert an integer 2&#45;tuple into the hash table." alt="" coords="14,887,185,914"/>
-<area shape="poly" id="edge20_Node000018_Node000021" title=" " alt="" coords="239,918,186,913,185,907,244,915"/>
-<area shape="rect" id="Node000022" href="$dc/df5/namespacehtable.html#a50115a0b339fea477351f0c0794b1abe" title="Insert an integer 4&#45;tuple into the hash table." alt="" coords="14,939,185,966"/>
-<area shape="poly" id="edge21_Node000018_Node000022" title=" " alt="" coords="239,937,186,945,184,940,243,934"/>
-<area shape="rect" id="Node000023" href="$dc/df5/namespacehtable.html#a8ed2df3a07770b70e577c21a328d13eb" title="Insert an integer*8 into the hash table." alt="" coords="21,991,178,1018"/>
-<area shape="poly" id="edge22_Node000018_Node000023" title=" " alt="" coords="275,948,195,980,156,992,153,988,193,975,279,945"/>
-<area shape="rect" id="Node000024" href="$dc/df5/namespacehtable.html#ad41509eab71b42efe9931e4567ceee1d" title="Insert a point key (with data) into the hash table." alt="" coords="20,1043,179,1070"/>
-<area shape="poly" id="edge23_Node000018_Node000024" title=" " alt="" coords="302,949,254,993,195,1032,165,1045,162,1040,192,1027,251,989,297,952"/>
-<area shape="rect" id="Node000025" href="$dc/df5/namespacehtable.html#a9a332631550559c829064a979c790b49" title="Insert a double precision key (with data) into the hash table." alt="" coords="20,1095,179,1122"/>
-<area shape="poly" id="edge24_Node000018_Node000025" title=" " alt="" coords="311,951,265,1019,232,1054,195,1084,170,1097,168,1092,192,1080,229,1050,261,1016,307,954"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="246,247,165,267,161,263,249,243"/>
+<area shape="rect" id="Node000009" href="$dc/df5/namespacehtable.html#a23d1ff42fd3f8f7cf58c7782801ff775" title="Retrive a single precision float with key key from the hash table." alt="" coords="20,317,179,345"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="290,252,247,280,195,307,162,319,158,315,193,302,245,276,293,248"/>
+<area shape="rect" id="Node000010" href="$dc/df5/namespacehtable.html#a76679717a87ee8a5e3253056d55921c3" title="Retrive a double precision float with key key from the hash table." alt="" coords="20,369,179,397"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="304,256,260,308,229,335,195,359,169,370,164,367,192,354,226,331,256,304,306,251"/>
+<area shape="rect" id="Node000012" href="$dc/df5/namespacehtable.html#a5c5f58e990d4e82da9ba15e85021d116" title="Remove a C pointer with key key from the hash table." alt="" coords="28,421,171,466"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="309,636,264,559,231,517,192,480,173,467,171,462,195,476,235,513,268,556,314,635"/>
+<area shape="rect" id="Node000013" href="$dc/df5/namespacehtable.html#ac1d688e90617fae2555108bd9d420616" title="Remove an integer with key key from the hash table." alt="" coords="6,489,193,517"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="303,637,257,584,226,555,192,531,171,520,169,515,195,526,230,551,261,580,308,636"/>
+<area shape="rect" id="Node000014" href="$dc/df5/namespacehtable.html#aaf5baceb5bb4df1cc90e298f1873030f" title="Remove an integer 2&#45;tuple with key key from the hash table." alt="" coords="28,541,171,586"/>
+<area shape="poly" id="edge13_Node000011_Node000014" title=" " alt="" coords="282,643,193,600,166,589,164,584,195,595,287,641"/>
+<area shape="rect" id="Node000015" href="$dc/df5/namespacehtable.html#a79a2bb81961418c0bc13256f75dac82f" title="Remove an integer 4&#45;tuple with key key from the hash table." alt="" coords="28,610,171,655"/>
+<area shape="poly" id="edge14_Node000011_Node000015" title=" " alt="" coords="224,651,173,645,170,640,228,648"/>
+<area shape="rect" id="Node000016" href="$dc/df5/namespacehtable.html#acc68be9993225c5755d5b3339e1de9e5" title="Remove an integer*8 with key key from the hash table." alt="" coords="6,679,193,706"/>
+<area shape="poly" id="edge15_Node000011_Node000016" title=" " alt="" coords="224,678,195,682,192,678,228,674"/>
+<area shape="rect" id="Node000017" href="$dc/df5/namespacehtable.html#a58e7a40136c7a1d3490e47ba0226ed94" title="Remove a point with key key from the hash table." alt="" coords="5,731,194,758"/>
+<area shape="poly" id="edge16_Node000011_Node000017" title=" " alt="" coords="278,686,195,720,157,732,153,728,193,715,281,682"/>
+<area shape="rect" id="Node000018" href="$dc/df5/namespacehtable.html#ac367c8c3107f89fe267e1ec8c8be798f" title="Remove a single precision key key from the hash table." alt="" coords="5,783,194,810"/>
+<area shape="poly" id="edge17_Node000011_Node000018" title=" " alt="" coords="299,690,255,732,195,772,166,784,162,780,192,767,251,728,302,686"/>
+<area shape="rect" id="Node000019" href="$dc/df5/namespacehtable.html#a9368da5028b57f58be9c9cdaf379c08f" title="Remove a double precision key key from the hash table." alt="" coords="5,835,194,862"/>
+<area shape="poly" id="edge18_Node000011_Node000019" title=" " alt="" coords="308,693,265,758,233,794,195,824,171,836,167,832,192,820,229,790,261,755,310,688"/>
+<area shape="rect" id="Node000021" href="$dc/df5/namespacehtable.html#abe71056bf80b100a6a6d052bb5c8f8c8" title="Insert a C pointer into the hash table." alt="" coords="14,887,185,914"/>
+<area shape="poly" id="edge20_Node000020_Node000021" title=" " alt="" coords="302,1031,256,980,226,953,192,929,167,917,166,912,195,925,229,948,260,976,308,1030"/>
+<area shape="rect" id="Node000022" href="$dc/df5/namespacehtable.html#a10e555c59151c56817767da50a573c62" title="Insert an integer into the hash table." alt="" coords="21,939,178,966"/>
+<area shape="poly" id="edge21_Node000020_Node000022" title=" " alt="" coords="289,1034,245,1008,193,982,160,969,159,964,195,977,247,1003,294,1033"/>
+<area shape="rect" id="Node000023" href="$dc/df5/namespacehtable.html#aa066b870eda30d8052db095b65f29b25" title="Insert an integer 2&#45;tuple into the hash table." alt="" coords="14,991,185,1018"/>
+<area shape="poly" id="edge22_Node000020_Node000023" title=" " alt="" coords="245,1040,164,1022,163,1016,250,1037"/>
+<area shape="rect" id="Node000024" href="$dc/df5/namespacehtable.html#a50115a0b339fea477351f0c0794b1abe" title="Insert an integer 4&#45;tuple into the hash table." alt="" coords="14,1043,185,1070"/>
+<area shape="poly" id="edge23_Node000020_Node000024" title=" " alt="" coords="239,1058,186,1059,184,1054,243,1055"/>
+<area shape="rect" id="Node000025" href="$dc/df5/namespacehtable.html#a8ed2df3a07770b70e577c21a328d13eb" title="Insert an integer*8 into the hash table." alt="" coords="21,1095,178,1122"/>
+<area shape="poly" id="edge24_Node000020_Node000025" title=" " alt="" coords="245,1076,164,1096,162,1092,249,1073"/>
+<area shape="rect" id="Node000026" href="$dc/df5/namespacehtable.html#ad41509eab71b42efe9931e4567ceee1d" title="Insert a point key (with data) into the hash table." alt="" coords="20,1147,179,1174"/>
+<area shape="poly" id="edge25_Node000020_Node000026" title=" " alt="" coords="289,1081,247,1110,195,1136,161,1148,158,1144,193,1131,245,1105,294,1078"/>
+<area shape="rect" id="Node000027" href="$dc/df5/namespacehtable.html#a3b67fcfcc90260539d4fb9cc5ea66325" title="Insert a single precision key (with data) into the hash table." alt="" coords="20,1199,179,1226"/>
+<area shape="poly" id="edge26_Node000020_Node000027" title=" " alt="" coords="307,1081,260,1137,229,1165,195,1188,168,1201,165,1196,192,1184,226,1160,256,1133,303,1084"/>
+<area shape="rect" id="Node000028" href="$dc/df5/namespacehtable.html#a9a332631550559c829064a979c790b49" title="Insert a double precision key (with data) into the hash table." alt="" coords="20,1251,179,1278"/>
+<area shape="poly" id="edge27_Node000020_Node000028" title=" " alt="" coords="314,1082,295,1121,269,1163,235,1204,195,1240,172,1253,170,1248,192,1236,232,1201,265,1159,291,1118,310,1086"/>
 </map>

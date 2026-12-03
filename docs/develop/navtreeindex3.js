@@ -1,5 +1,15 @@
 var NAVTREEINDEX3 =
 {
+"d0/d47/dev_patterns.html#autotoc_md58":[0,2,1,5],
+"d0/d47/dev_patterns.html#autotoc_md59":[0,2,1,5,0],
+"d0/d47/dev_patterns.html#autotoc_md60":[0,2,1,5,1],
+"d0/d47/wale_8f90.html":[3,0,3,16,10],
+"d0/d47/wale_8f90_source.html":[3,0,3,16,10],
+"d0/d4a/device__mpi__reduce_8h.html":[3,0,3,18,0,1,15],
+"d0/d4a/device__mpi__reduce_8h.html#a112942bbd395c17b55f00925bd04f480":[3,0,3,18,0,1,15,0],
+"d0/d4a/device__mpi__reduce_8h.html#a8c6f2d1787790fff10198a3d469957a3":[3,0,3,18,0,1,15,1],
+"d0/d4a/device__mpi__reduce_8h_source.html":[3,0,3,18,0,1,15],
+"d0/d4b/structconv1__tma__smem.html":[2,0,444],
 "d0/d4b/structconv1__tma__smem.html#a095878b285d5868a85148cccbeaccf43":[2,0,444,1],
 "d0/d4b/structconv1__tma__smem.html#a185708713ffe7790a2c9b1ff7f4f3ca9":[2,0,444,4],
 "d0/d4b/structconv1__tma__smem.html#a291a8b5c70bf4c356762701203d84a81":[2,0,444,6],
@@ -239,15 +249,5 @@ var NAVTREEINDEX3 =
 "d0/d6c/runtime__statistics_8f90.html":[3,0,3,5,21],
 "d0/d6c/runtime__statistics_8f90_source.html":[3,0,3,5,21],
 "d0/d6e/smagorinsky__nut_8hip.html":[3,0,3,16,0,1,1,6],
-"d0/d6e/smagorinsky__nut_8hip.html#a3f49a59cb103d01b3d8d0cc0ebb6993b":[3,0,3,16,0,1,1,6,0],
-"d0/d6e/smagorinsky__nut_8hip_source.html":[3,0,3,16,0,1,1,6],
-"d0/d6f/namespacedrag__torque.html":[1,0,148],
-"d0/d6f/namespacedrag__torque.html#a06338b4cbb5d4959b061910b60e2bf42":[1,0,148,4],
-"d0/d6f/namespacedrag__torque.html#a0c3183c7695dac7a0f04a13c5ca244f6":[1,0,148,5],
-"d0/d6f/namespacedrag__torque.html#a4b33e188d75f2f7f1e723291c1c069fd":[1,0,148,2],
-"d0/d6f/namespacedrag__torque.html#a5067723230fde31368ad47fb10c8da77":[1,0,148,0],
-"d0/d6f/namespacedrag__torque.html#a70a6c2b95914784b94819fb918ff8b15":[1,0,148,1],
-"d0/d6f/namespacedrag__torque.html#aa0aaba6013da47ebecf4ef3c36e0708c":[1,0,148,3],
-"d0/d70/hip_2gmres__kernel_8h.html":[3,0,3,15,0,1,1,8],
-"d0/d70/hip_2gmres__kernel_8h.html#ab6ac54bfe073ea1a3df520c72ae93f3b":[3,0,3,15,0,1,1,8,0]
+"d0/d6e/smagorinsky__nut_8hip.html#a3f49a59cb103d01b3d8d0cc0ebb6993b":[3,0,3,16,0,1,1,6,0]
 };
