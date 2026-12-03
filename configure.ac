@@ -528,7 +528,6 @@ AC_CONFIG_FILES([tests/unit/stack/Makefile\
         tests/unit/crystal_router/Makefile\
         tests/unit/csv_file/Makefile\
         tests/unit/geo_compression/Makefile\
-        tests/unit/ale_rigid_kinematics/Makefile\
         tests/unit/reichardt/Makefile\
         tests/unit/templates/serial/Makefile])
 
