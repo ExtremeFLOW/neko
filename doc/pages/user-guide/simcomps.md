@@ -20,12 +20,11 @@ of objects called `simulation_components`, which resides directly under the
 
 All simcomps support a `name` keyword in their JSON object. When ommitted, a
 default `name` is used, which as a rule coincides with its `type`. There are
-exceptions: the default name of `lagrangian_particles` is `lpt`, that of
-`data_streamer` is `data_streamer_simcomp`, and the default names of the scalar
-statistics simcomps include the field name, see the
-[statistics guide](@ref statistics-guide). However, each simcomp's name must be
-unique, so if two or more simcomps of the same type are present in case, a
-unique `name` for each must be provided manually.
+exceptions: the default name of `data_streamer` is `data_streamer_simcomp`,
+and the default names of the scalar statistics simcomps include the field name,
+see the [statistics guide](@ref statistics-guide). However, each simcomp's name
+must be unique, so if two or more simcomps of the same type are present in
+case, a unique `name` for each must be provided manually.
 
 Besides `type` and `name`, all simcomps accept the following keywords, in
 addition to the `compute_` and `output_` ones described
@@ -647,10 +646,7 @@ Mandatory fields for this simcomp are:
 - Either `coordinates` or `points_file`:
   - `coordinates`: a flat list of particle coordinates,
     `[x1, y1, z1, x2, y2, z2, ...]`.
-  - `points_file`: a CSV file containing the initial particle data, one
-    particle per row: the columns `x, y, z` if `inertia` is `false`, and
-    `x, y, z, u, v, w, d, rho` (position, velocity, diameter and density) if it
-    is `true`.
+  - `points_file`: a CSV file containing the initial particle coordinates.
 
 When `inertia` is `true`, the JSON particle input also requires:
 - `velocities`: a flat list of initial particle velocities,
@@ -665,17 +661,11 @@ Optional fields for this simcomp are:
   Defaults to `0.15`.
 - `nonlinear_exponent`: nonlinear drag exponent for inertial particles.
   Defaults to `0.687`.
-- Elastic wall rebounds are enabled by listing the wall zones in
-  `wall_zone_indices` under the `fluid` object, i.e.
-  `case.fluid.wall_zone_indices`, not in the simcomp object, where the keyword
-  is not accepted. This requires `inertia` to be `true`.
-- `log`: whether to print the particle tracking status to the log. Defaults to
-  `true`.
-- `start_time`: the particles are not advanced before this simulation time.
-  Defaults to the start of the simulation.
+- `wall_zone_indices`: boundary zone indices that should act as elastic rebound
+  walls. This requires `inertia` to be `true`.
 - `interpolation`: sub-dictionary passed to the global interpolation setup.
 - `output_filename`: base name for the trajectory output. Defaults to the
-  simcomp name, which is `lpt` unless `name` is given.
+  simcomp name.
 - `output_format`: trajectory output format. Supported values are `csv`, `h5`,
   and `hdf5`. Defaults to `csv`.
 - `snapshots_per_file`: controls how many written trajectory snapshots are

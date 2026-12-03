@@ -844,14 +844,6 @@ def test_brinkman_file_index_accepts_constant_reference(tmp_path):
                                      edits))
 
 
-def test_wall_zone_indices_accept_constant_reference(tmp_path):
-    path = ("case", "fluid", "wall_zone_indices")
-    _assert_accepted(_validate_edits(tmp_path, "cylinder/cylinder.case",
-                                     [(path, [7])]))
-    _assert_accepted(_validate_edits(tmp_path, "cylinder/cylinder.case",
-                                     [(path, "walls")]))
-
-
 def test_shear_stress_accepted_with_full_stress(tmp_path):
     edits = [(("case", "fluid", "full_stress_formulation"), True),
              (("case", "fluid", "boundary_conditions", 4),
