@@ -56,6 +56,7 @@ SUBDIRS = tuple\
 	  geo_compression\
 	  restart_consistency\
 	  crystal_router\
+	  signed_distance\
 	  reichardt\
 	  templates/serial
 
@@ -117,6 +118,7 @@ TESTS = device/device_test\
 	geo_compression/geo_compression_test\
 	restart_consistency/restart_consistency_test\
 	crystal_router/crystal_router_test\
+	signed_distance/signed_distance_test\
 	reichardt/reichardt_test\
 	templates/serial/serial_test
 
@@ -229,6 +231,8 @@ EXTRA_DIST = \
 	geo_compression/geo_compression_test\
 	restart_consistency/test_restart_consistency.pf\
 	restart_consistency/restart_consistency_test\
+	signed_distance/test_signed_distance.pf\
+	signed_distance/signed_distance_test\
 	htable/test_htable_r4.pf\
 	templates/parallel/test_parallel.pf\
 	templates/parallel/parallel_test\
