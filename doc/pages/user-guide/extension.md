@@ -135,12 +135,25 @@ The JSON Schemas in `doc/schemas`, which `contrib/validate_case_schema.py` and
 `checkneko` check a case file against, accept a type that Neko does not define
 itself for simulation components, source terms, point zones, LES models,
 artificial viscosity models, wall models and preconditioners, and for scalar
-boundary conditions and scalar schemes. Such an entry must name its type with a
-string that is not one of the built-in ones, and may carry any other keys, as
-your type defines them. The keys that all simulation components share, such as
-`compute_control`, are still checked. A simulation component with a registered
-type must not set `is_user`, which is reserved for the simulation components of
-the user file. Those must give a `type` too.
+boundary conditions, scalar schemes and fluid schemes. Such an entry must name
+its type with a string that is not one of the built-in ones, and may carry any
+other keys, as your type defines them. The keys that all simulation components
+share, such as `compute_control`, are still checked. A simulation component with
+a registered type must not set `is_user`, which is reserved for the simulation
+components of the user file. Those must give a `type` too.
+
+A fluid scheme is the exception to the naming: it is selected by `fluid.scheme`
+and not by a `type` key, and the schema takes any non-empty string there. For a
+scheme other than `pnpn` and `compressible`, the schema still requires
+`scheme` and `output_control` (and `output_value` for the output controls that
+need one), and it checks every key of the `fluid` object that it knows, such as
+`Re`, `rho`, `mu`, `initial_condition` and `source_terms`, for its type. Other
+keys are accepted unchecked. What it does not check for such a scheme is what
+`pnpn` and `compressible` bring with them: `velocity_solver` and
+`pressure_solver` are not required, the `boundary_conditions` are only required
+to be objects, `full_stress_formulation` is not forced on by a `shear_stress` or
+`wall_model` boundary condition, and the `numerics` object is not required to
+set `time_order` and `dealias`.
 
 @note A built-in type is checked in full, but a misspelt name of one cannot be
 told from the name of a registered type, so it is accepted by the schemas and
