@@ -76,6 +76,11 @@
 
 ## Develop
 
+- Fixed `patches/fujitsu_memleak.sh`, which stopped applying once new sources
+  were added in front of `neko.f90` in `neko_fortran_SOURCES`. The entry for
+  the workaround module is now inserted by pattern, like the rest of the
+  workaround, and `patches/fujitsu_memleak.patch` only carries the module
+  itself.
 - Reworked the storage of `htable_t`: a sparse table of entry indices over
   contiguous, insertion-ordered arrays of keys and data, instead of one tuple
   per slot with separately allocated key and data. The interface is unchanged.
