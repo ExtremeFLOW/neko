@@ -181,60 +181,54 @@ The aim is to replicate Saini §4.5 with our CDI $\phi$ and his $\psi$ machinery
      - `rider_kothe_s45.f90`'s header says $2.5(N+1)$ pseudo-steps; it runs $25(N+1)$.
      Document them or align them.
 
-## Where we stand against Saini, then a predicted $(\varepsilon/H,\gamma/u_{\max})$ map at $N=5$
+## Where we stand against Saini, then a predicted $(\varepsilon/H,\gamma/u_{\max})$ map at $N=5$, 6, 7
 
-This is the next session. The map axis is $\varepsilon/H$; in the repo's $\xi=\varepsilon N/H$, that is $\xi=5\,\varepsilon/H$.
+This is the next session. The map axis is $\varepsilon/H$; in the repo's $\xi=\varepsilon N/H$, that is $\xi=N\,\varepsilon/H$.
 
-### A. A verdict against Saini (Rider–Kothe, his configuration)
+### A. A verdict against Saini: done but for two gaps
 
-- **Define "matches" first.** In `PREREGISTERED.txt`, write a ratio band for $E_r$, $E_s$ and $|E_v|$ at
-  $H=1/32$, 1/64 and 1/128, and the observed order with its repeat noise.
-- **Measure from raw dumps only.**
-  - His side: `cv*_d04` and his code over his grid.
-  - Our side: `output_*`.
-  - Both go through `norms.py`, with his outside-area denominator handled.
-  - Use our best $\gamma$, φ's tolerance at $10^{-12}$, and report boundedness,
-    $\max_t\max(\phi-1,-\phi)$, beside the three metrics.
-- **Verdict.** Give level, rate and boundedness separately, and say where the gap is (so far, the
-  irreversible remainder, item 2). Part B must not hide a "no" here.
+The verdict is in `examples/rider_kothe/README.md` §3.9: we match or beat him everywhere except $E_s$ at
+$H=1/128$. Still open:
+- $\gamma=0.25$ and 1 at $H=1/32$ (`g3_g025_h32.case`, `gd32n5_g10.case` exist, not run);
+- $\phi$'s solver tolerance at $10^{-12}$ in those cells.
 
-### B. The $(\varepsilon/H,\gamma/u_{\max})$ map, $\Gamma=\gamma u_{\max}$, $N=5$
+### B. The $(\varepsilon/H,\gamma/u_{\max})$ map, $\Gamma=\gamma u_{\max}$, $N=5$, 6, 7
 
 The alternative $\Gamma=\gamma(\varepsilon/H)u_{\max}$ (item 2) is not used here. A second $H$ decides
-between the two.
-1. **Predict first.**
-   - Assemble the 1D discrete operator at $N=5$. Find its maximum-principle (M-matrix) region in
-     $(\varepsilon/H,\gamma/u_{\max})$.
-   - Compare it with Mirjalili, Ivey & Mani's bound (JCP 401, 2020),
-     $\varepsilon/\Delta x\ge(\gamma/u_{\max}+1)/(2\gamma/u_{\max})$.
-   - Find the exact steady 1D profile with `solve_bvp`, checked by an independent 1D solver.
-   - Preregister the predicted boundedness contour, the predicted $E_s$ ridge and the decision rule.
-2. **The cases.**
+between the two. Records are in `examples/zalesak_disk/logs/sweep_n{5,6,7}_2026-11-06/PREREGISTERED.txt`
+(prediction, then the scored pilot verdict); the comparison across $N$ is at the end of the $N=7$ one.
+1. **Predict first: done** at each $N$ (`surrogate1d.py --N n`, `surrogate_map.txt` in each folder).
+   - The M-matrix test reproduces Mirjalili et al.'s bound at $N=1$. Its region is empty at $N=5$, because the GLL
+     stiffness has positive off-diagonal entries.
+   - The prediction is therefore a 1D surrogate of Neko's $\phi$ step. At $N=5$ it gives bounded cells at
+     $\varepsilon/H\ge0.33$ at every $\gamma$, and lower $\varepsilon/H$ only at larger $\gamma$. The edge moves
+     down with $N$: about one grid row from $N=5$ to 6, less from 6 to 7.
+2. **The cases: built.**
    - Zalesak, as its primary (redistancing off).
-   - A diagonally advecting drop, ported from `../neko-multiphase/examples/advecting_drop_multiphase/`
-     into the ψ-normal file. The new case and its `.case` set need the user's OK before they ship.
-   - Both have an exact return shape.
-   - Fix and record $H$, $\Delta t$, `svv_psi` $c_0$ (Zalesak's 1.0 against 0.1: decide first), φ's
-     tolerance at $10^{-12}$, and the end time.
+   - The diagonal drop, `examples/advecting_drop/advecting_drop.f90` (untracked). It and its `.case` set need
+     the user's OK before they ship.
+   - Fixed: $H=1/50$ (`box.nmsh`), `svv_psi` $c_0=0.1$ at $N/2$, φ's tolerance $10^{-12}$, one return
+     ($T=2$, $T=\sqrt2$). $\Delta t$ keeps $N=5$'s advective CFL, with $\gamma u_{\max}\Delta t/h_{\rm GLL,min}\le0.05$
+     at $\gamma=2$ (`manifest.csv`).
    - These flows carry no strain, so this map is the isometric baseline, not a test of $\gamma$ against
      strain.
-3. **The grid.**
-   - Log-spaced, about 7×7.
-   - Set its range from the raw outputs of the earlier sweeps in `../neko-multiphase*`.
-   - Repeat the cells next to the predicted boundary ($\Delta t\times0.99875$).
-4. **The pipeline.**
-   - A generator writes the cases and a manifest (git hash, binary hash, parameters) to the gitignored
-     `logs/`, plus a Slurm job array for NAISS.
-   - Run a local pilot of about 3×3 first, to check the pipeline end to end and the cost per cell.
-     Then submit.
+3. **The 3×3 pilots: done** at $N=5$, 6, 7 on the local GPU ($\varepsilon/H\in\{0.1,0.2449,0.6\}$,
+   $\gamma/u_{\max}\in\{0.125,0.5,2\}$). The pipeline holds end to end. Cost per cell, Zalesak / drop: 930 / 330 s,
+   1930 / 750 s, 4350 / 1490 s (`pilot/timing.txt`).
+4. **The full grid: packaged for Arrhenius, not yet run.** `examples/zalesak_disk/logs/sweep_full_2026-11-07/`
+   (`ARRHENIUS_SWEEP.md`): 7×7 per case and $N$, $\varepsilon/H$ 0.1 … 0.6, $\gamma/u_{\max}$ 1/32 … 2, plus 7 repeat
+   cells per case on the predicted edge at $\Delta t\times0.99875$ (112 cells per $N$).
 5. **The output.**
-   - Two kthviz heatmaps per case: $E_s$ at the return time, and boundedness on a log scale with the
-     $10^{-3}$ line.
-   - $\varepsilon/H$ on $y$ and $\gamma/u_{\max}$ on $x$, both log, with the predicted contour overlaid and the
-     cells within the noise hatched.
-   - A table of $E_r$, $|E_v|$, mass drift, and an ε-free contour error. At fixed $H$ a larger $\varepsilon/H$
-     widens the exact profile, so part of $E_s$ is modelling error.
-   - Contour plots of a few cells.
+   - Three kthviz heatmaps per case and $N$: worst overshoot, $E_s$ and $d_{\rm mean}/H$, values in the cells,
+     no overlays (`heatmap.py`).
+   - The shape measure is $d_{\rm mean}$, the $\phi=0.5$ contour's mean distance from the exact boundary.
+     $E_s$'s sharp Heaviside counts the GLL nodes lying on the exact boundary: 5 for Zalesak at odd $N$, 26 at
+     $N=6$ (the slot top is an element-centre row), so $E_s$ is not comparable across $N$ of different parity.
+   - Measure each end frame against the exact shape at that frame's own time: Neko can end one step past $T$
+     (`measure_sweep.py`).
+   - A table of $E_r$, $|E_v|$, mass drift, and $d_{\rm mean}$; contour plots of a few cells.
+   - When the full grid is back, its results go into `examples/zalesak_disk/README.md` and its figures into
+     `evidence/`.
 6. **External checks.**
    - Does the measured edge fall on the prediction?
    - Does mass hold to round-off? Is the result free of $z$-variation?
