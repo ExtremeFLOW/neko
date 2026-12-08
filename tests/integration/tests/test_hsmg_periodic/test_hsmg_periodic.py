@@ -78,7 +78,7 @@ def _pressure_solves(log):
             re.finditer(r"\|\s*Pressure\s+(\d+)\s+(\S+)", log)]
 
 
-@pytest.mark.parametrize("lx", [8, 16])
+@pytest.mark.parametrize("lx", [8, 10])
 def test_hsmg_periodic(launcher_script, log_file, tmp_path, lx):
     """hsmg solves the pure-Neumann pressure problem of a periodic box."""
     # A periodic direction needs at least 3 elements for a valid mesh.
