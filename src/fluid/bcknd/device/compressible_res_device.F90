@@ -522,6 +522,7 @@ contains
     ! so they use the fused vector apply (one kernel launch, geometric
     ! factors and h1 are loaded once for all three components).
     call device_copy(coef%h1_d, artificial_visc%x_d, n)
+    coef%h1_uniform = .false.
     call Ax%compute(visc_rho%x, rho_field%x, coef, p%msh, p%Xh)
     call Ax%compute_vector(visc_m_x%x, visc_m_y%x, visc_m_z%x, &
          m_x%x, m_y%x, m_z%x, coef, p%msh, p%Xh)
@@ -557,6 +558,8 @@ contains
          visc_m_y%x_d, visc_m_z%x_d, visc_E%x_d, coef%mult_d, coef%Binv_d, &
          coef%h1_d, n)
 #endif
+    ! The kernels above reset h1 to 1 at every point
+    call coef%set_h1(1.0_rp, fill = .false.)
 
     call gs%op(rhs_rho_field, GS_OP_ADD, glb_cmd_event)
     call rotate_cyc(rhs_m_x%x_d, rhs_m_y%x_d, rhs_m_z%x_d, 1, coef)
@@ -622,6 +625,8 @@ contains
          dissipation%x_d, coef%h1_d, dudx%x_d, dudy%x_d, dudz%x_d, &
          dvdx%x_d, dvdy%x_d, dvdz%x_d, dwdx%x_d, dwdy%x_d, dwdz%x_d, &
          mu%x_d, n)
+    ! ns_flux_prepare leaves mu in h1
+    coef%h1_uniform = .false.
 
     call Ax_stress%compute_vector(f_x%x, f_y%x, f_z%x, u%x, v%x, w%x, &
          coef, p%msh, p%Xh)
@@ -633,6 +638,8 @@ contains
 
     call compressible_ops_device_ns_flux_temperature(div_flux%x_d, coef%h1_d, &
          p%x_d, rho_field%x_d, kappa%x_d, compressible_res_device_gamma, n)
+    ! ns_flux_temperature leaves kappa in h1
+    coef%h1_uniform = .false.
     call Ax%compute(dudx%x, div_flux%x, coef, p%msh, p%Xh)
     call device_add2(visc_E%x_d, dudx%x_d, n)
 

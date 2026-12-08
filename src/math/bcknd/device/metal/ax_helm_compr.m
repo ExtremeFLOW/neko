@@ -61,9 +61,11 @@
 extern id<MTLDevice> neko_metal_device(void);
 extern id<MTLLibrary> neko_metal_library(void);
 
-/** Cached pipeline states for each LX (indices 2..16) */
-static id<MTLComputePipelineState> pso_compr_kstep[17] = { nil };
-static id<MTLComputePipelineState> pso_compr_vector_kstep[17] = { nil };
+/** Cached pipeline states for each LX (indices 2..16), one row for the
+ *  kernels that read h1 from its array and one for those that take it as
+ *  the scalar it is when uniform */
+static id<MTLComputePipelineState> pso_compr_kstep[2][17] = { { nil } };
+static id<MTLComputePipelineState> pso_compr_vector_kstep[2][17] = { { nil } };
 /**
  * Return the shared Metal shader library (embedded in the binary).
  */
@@ -96,21 +98,24 @@ get_pipeline(const char *name) {
 static void dispatch_ax_helm(int lx, int nelv,
                              void *w_buf, void *u_buf,
                              void *dx_buf, void *dy_buf, void *dz_buf,
-                             void *h1_buf,
+                             void *h1_buf, const real *h1s, int h1u,
                              void *g11_buf, void *g22_buf, void *g33_buf,
                              void *g12_buf, void *g13_buf, void *g23_buf,
                              void *ind_buf) {
 
-  if (pso_compr_kstep[lx] == nil) {
+  const int h1m = h1u ? 1 : 0;
+  const char *h1sfx = h1u ? "_h1s" : "";
+
+  if (pso_compr_kstep[h1m][lx] == nil) {
     char name[64];
     if (lx == 4 || lx == 8 || lx == 16) {
       snprintf(name, sizeof(name),
-               "ax_helm_compr_kernel_kstep_padded_lx%d", lx);
+               "ax_helm_compr_kernel_kstep_padded%s_lx%d", h1sfx, lx);
     } else {
       snprintf(name, sizeof(name),
-               "ax_helm_compr_kernel_kstep_lx%d", lx);
+               "ax_helm_compr_kernel_kstep%s_lx%d", h1sfx, lx);
     }
-    pso_compr_kstep[lx] = get_pipeline(name);
+    pso_compr_kstep[h1m][lx] = get_pipeline(name);
   }
 
   id<MTLCommandQueue> queue =
@@ -118,14 +123,19 @@ static void dispatch_ax_helm(int lx, int nelv,
   id<MTLCommandBuffer> cmdBuf = [queue commandBuffer];
   id<MTLComputeCommandEncoder> enc = [cmdBuf computeCommandEncoder];
 
-  [enc setComputePipelineState:pso_compr_kstep[lx]];
+  [enc setComputePipelineState:pso_compr_kstep[h1m][lx]];
 
   [enc setBuffer:(__bridge id<MTLBuffer>)w_buf   offset:0 atIndex:0];
   [enc setBuffer:(__bridge id<MTLBuffer>)u_buf   offset:0 atIndex:1];
   [enc setBuffer:(__bridge id<MTLBuffer>)dx_buf  offset:0 atIndex:2];
   [enc setBuffer:(__bridge id<MTLBuffer>)dy_buf  offset:0 atIndex:3];
   [enc setBuffer:(__bridge id<MTLBuffer>)dz_buf  offset:0 atIndex:4];
-  [enc setBuffer:(__bridge id<MTLBuffer>)h1_buf  offset:0 atIndex:5];
+  if (h1u) {
+    const float h1v = (float) (*h1s);
+    [enc setBytes:&h1v length:sizeof(float) atIndex:5];
+  } else {
+    [enc setBuffer:(__bridge id<MTLBuffer>)h1_buf  offset:0 atIndex:5];
+  }
   [enc setBuffer:(__bridge id<MTLBuffer>)g11_buf offset:0 atIndex:6];
   [enc setBuffer:(__bridge id<MTLBuffer>)g22_buf offset:0 atIndex:7];
   [enc setBuffer:(__bridge id<MTLBuffer>)g33_buf offset:0 atIndex:8];
@@ -150,22 +160,25 @@ static void dispatch_ax_helm_vector(int lx, int nelv,
                                     void *au_buf, void *av_buf, void *aw_buf,
                                     void *u_buf, void *v_buf, void *w_buf,
                                     void *dx_buf, void *dy_buf, void *dz_buf,
-                                    void *h1_buf,
+                                    void *h1_buf, const real *h1s, int h1u,
                                     void *g11_buf, void *g22_buf,
                                     void *g33_buf, void *g12_buf,
                                     void *g13_buf, void *g23_buf,
                                     void *ind_buf) {
 
-  if (pso_compr_vector_kstep[lx] == nil) {
+  const int h1m = h1u ? 1 : 0;
+  const char *h1sfx = h1u ? "_h1s" : "";
+
+  if (pso_compr_vector_kstep[h1m][lx] == nil) {
     char name[64];
     if (lx == 4 || lx == 8 || lx == 16) {
       snprintf(name, sizeof(name),
-               "ax_helm_compr_kernel_vector_kstep_padded_lx%d", lx);
+               "ax_helm_compr_kernel_vector_kstep_padded%s_lx%d", h1sfx, lx);
     } else {
       snprintf(name, sizeof(name),
-               "ax_helm_compr_kernel_vector_kstep_lx%d", lx);
+               "ax_helm_compr_kernel_vector_kstep%s_lx%d", h1sfx, lx);
     }
-    pso_compr_vector_kstep[lx] = get_pipeline(name);
+    pso_compr_vector_kstep[h1m][lx] = get_pipeline(name);
   }
 
   id<MTLCommandQueue> queue =
@@ -173,7 +186,7 @@ static void dispatch_ax_helm_vector(int lx, int nelv,
   id<MTLCommandBuffer> cmdBuf = [queue commandBuffer];
   id<MTLComputeCommandEncoder> enc = [cmdBuf computeCommandEncoder];
 
-  [enc setComputePipelineState:pso_compr_vector_kstep[lx]];
+  [enc setComputePipelineState:pso_compr_vector_kstep[h1m][lx]];
 
   [enc setBuffer:(__bridge id<MTLBuffer>)au_buf  offset:0 atIndex:0];
   [enc setBuffer:(__bridge id<MTLBuffer>)av_buf  offset:0 atIndex:1];
@@ -184,7 +197,12 @@ static void dispatch_ax_helm_vector(int lx, int nelv,
   [enc setBuffer:(__bridge id<MTLBuffer>)dx_buf  offset:0 atIndex:6];
   [enc setBuffer:(__bridge id<MTLBuffer>)dy_buf  offset:0 atIndex:7];
   [enc setBuffer:(__bridge id<MTLBuffer>)dz_buf  offset:0 atIndex:8];
-  [enc setBuffer:(__bridge id<MTLBuffer>)h1_buf  offset:0 atIndex:9];
+  if (h1u) {
+    const float h1v = (float) (*h1s);
+    [enc setBytes:&h1v length:sizeof(float) atIndex:9];
+  } else {
+    [enc setBuffer:(__bridge id<MTLBuffer>)h1_buf  offset:0 atIndex:9];
+  }
   [enc setBuffer:(__bridge id<MTLBuffer>)g11_buf offset:0 atIndex:10];
   [enc setBuffer:(__bridge id<MTLBuffer>)g22_buf offset:0 atIndex:11];
   [enc setBuffer:(__bridge id<MTLBuffer>)g33_buf offset:0 atIndex:12];
@@ -204,9 +222,12 @@ static void dispatch_ax_helm_vector(int lx, int nelv,
 
   /**
    * Fortran wrapper for device Metal compressed Ax helm
+   *
+   * h1u is non-zero if h1 holds the single value h1s at every point
    */
   void metal_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
                            void *dxt, void *dyt, void *dzt, void *h1,
+                           real *h1s, int *h1u,
                            void *g11, void *g22, void *g33, void *g12,
                            void *g13, void *g23, void *ind,
                            int *nelv, int *lx) {
@@ -220,18 +241,21 @@ static void dispatch_ax_helm_vector(int lx, int nelv,
      * dxt, dyt, dzt unused — the kstep kernels use dx/dy/dz transposed
      * access patterns directly
      */
-    dispatch_ax_helm(*lx, *nelv, w, u, dx, dy, dz, h1,
+    dispatch_ax_helm(*lx, *nelv, w, u, dx, dy, dz, h1, h1s, *h1u,
                      g11, g22, g33, g12, g13, g23, ind);
   }
 
   /**
    * Fortran wrapper for device Metal compressed Ax helm vector version
+   *
+   * h1u is non-zero if h1 holds the single value h1s at every point
    */
   void metal_ax_helm_compr_vector(void *au, void *av, void *aw,
                                   void *u, void *v, void *w,
                                   void *dx, void *dy, void *dz,
                                   void *dxt, void *dyt, void *dzt,
-                                  void *h1, void *g11, void *g22,
+                                  void *h1, real *h1s, int *h1u,
+                                  void *g11, void *g22,
                                   void *g33, void *g12, void *g13,
                                   void *g23, void *ind, int *nelv, int *lx) {
 
@@ -241,6 +265,6 @@ static void dispatch_ax_helm_vector(int lx, int nelv,
     }
 
     dispatch_ax_helm_vector(*lx, *nelv, au, av, aw, u, v, w,
-                            dx, dy, dz, h1,
+                            dx, dy, dz, h1, h1s, *h1u,
                             g11, g22, g33, g12, g13, g23, ind);
   }

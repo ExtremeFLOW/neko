@@ -41,11 +41,11 @@ module coefs
   use space, only : space_t
   use math, only : rone, invcol1, addcol3, subcol3, copy, &
        chsign, rzero, invers2, glsum, glmax, NEKO_EPS, NEKO_EPS_SP, &
-       eig_sym2, eig_sym3
+       eig_sym2, eig_sym3, cfill
   use logger, only : neko_log, LOG_SIZE
   use mesh, only : mesh_t
   use device_math, only : device_rone, device_invcol1, &
-       device_glsum, device_copy
+       device_glsum, device_copy, device_cfill
   use device_coef, only : device_coef_generate_geo, &
        device_coef_generate_dxydrst, device_coef_generate_mass, &
        device_coef_generate_area_and_normal
@@ -217,6 +217,16 @@ module coefs
      real(kind=rp), allocatable :: h1(:,:,:,:) !< Stiffness scaling
      real(kind=rp), allocatable :: h2(:,:,:,:) !< Mass scaling
      logical :: ifh2 !< True if h2 .ne. 0
+     !> True if h1 holds the single value h1_val at every point.
+     !! @details Describes the array the active backend reads, h1 on the
+     !! host and h1_d on a device. The array is always filled, so a reader
+     !! is free to ignore this; an operator that trusts it may take h1_val
+     !! as a scalar instead of streaming the array. Whoever writes h1 has to
+     !! keep it in step, as with ifh2: set_h1() for a uniform value, and
+     !! h1_uniform = .false. next to any other write.
+     logical :: h1_uniform = .false.
+     !> The value of h1 at every point, valid only if h1_uniform is true.
+     real(kind=rp) :: h1_val = 1.0_rp
 
      real(kind=rp), allocatable :: jac(:,:,:,:) !< Jacobian
      real(kind=rp), allocatable :: jacinv(:,:,:,:) !< Inverted Jacobian
@@ -318,6 +328,7 @@ module coefs
           coef_enable_geo_compression
      procedure, pass(this) :: enable_B_history => coef_enable_lagged_mass
      procedure, pass(this) :: update_B_history => coef_update_lagged_mass
+     procedure, pass(this) :: set_h1 => coef_set_h1
      generic :: init => init_empty, init_all
   end type coef_t
 
@@ -547,6 +558,7 @@ contains
     end if
 
     this%ifh2 = .false.
+    call this%set_h1(1.0_rp, fill = .false.)
 
     !
     ! Set up multiplicity
@@ -790,6 +802,8 @@ contains
        if (NEKO_BCKND_DEVICE .eq. 1) call device_unmap(this%h1, this%h1_d)
        deallocate(this%h1)
     end if
+    this%h1_uniform = .false.
+    this%h1_val = 1.0_rp
 
     if (allocated(this%h2)) then
        if (NEKO_BCKND_DEVICE .eq. 1) call device_unmap(this%h2, this%h2_d)
@@ -2265,5 +2279,38 @@ contains
     end if
 
   end subroutine coef_update_lagged_mass
+
+  !> Set the stiffness scaling h1 to a single value at every point.
+  !! @details Fills the array the active backend reads, h1 on the host and
+  !! h1_d on a device, and records the value in h1_val with h1_uniform set,
+  !! so that an operator can take h1 as a scalar. This is the only place
+  !! that sets h1_uniform.
+  !! @param val The value of h1.
+  !! @param fill If false the array is left alone, for a caller that has
+  !! already written `val` to every point of it, e.g. in a loop or a device
+  !! kernel fused with other work. Defaults to true.
+  subroutine coef_set_h1(this, val, fill)
+    class(coef_t), intent(inout) :: this
+    real(kind=rp), intent(in) :: val
+    logical, intent(in), optional :: fill
+    logical :: fill_
+    integer :: n
+
+    fill_ = .true.
+    if (present(fill)) fill_ = fill
+
+    if (fill_) then
+       n = this%Xh%lx * this%Xh%ly * this%Xh%lz * this%msh%nelv
+       if (NEKO_BCKND_DEVICE .eq. 1) then
+          call device_cfill(this%h1_d, val, n)
+       else
+          call cfill(this%h1, val, n)
+       end if
+    end if
+
+    this%h1_val = val
+    this%h1_uniform = .true.
+
+  end subroutine coef_set_h1
 
 end module coefs

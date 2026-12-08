@@ -334,7 +334,7 @@ contains
          c_Xh%B_d, c_Xh%h1_d, mu_val, rho_val, n)
 #endif
     c_Xh%ifh2 = .false.
-    call device_cfill(c_Xh%h1_d, 1.0_rp / rho_val, n)
+    call c_Xh%set_h1(1.0_rp / rho_val)
 
     call rotate_cyc(ta1%x_d, ta2%x_d, ta3%x_d, 1, c_Xh)
     call gs_Xh%op(ta1%x, ta2%x, ta3%x, n, GS_OP_ADD, event)
@@ -427,7 +427,7 @@ contains
     mu_val = mu%x(1,1,1,1)
     rho_val = rho%x(1,1,1,1)
 
-    call device_cfill(c_Xh%h1_d, mu_val, n)
+    call c_Xh%set_h1(mu_val)
     call device_cfill(c_Xh%h2_d, rho_val * (bd / dt), n)
     c_Xh%ifh2 = .true.
 

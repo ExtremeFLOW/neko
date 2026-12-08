@@ -61,7 +61,7 @@
  * Device kernel for axhelm
  */
 
-template< typename T, const int LX, const int CHUNKS >
+template< typename T, const int LX, const int CHUNKS, const bool H1U >
 __global__ void ax_helm_kernel_1d(T * __restrict__ w,
                                   const T * __restrict__ u,
                                   const T * __restrict__ dx,
@@ -71,6 +71,7 @@ __global__ void ax_helm_kernel_1d(T * __restrict__ w,
                                   const T * __restrict__ dyt,
                                   const T * __restrict__ dzt,
                                   const T * __restrict__ h1,
+                                  const T h1s,
                                   const T * __restrict__ g11,
                                   const T * __restrict__ g22,
                                   const T * __restrict__ g33,
@@ -130,7 +131,7 @@ __global__ void ax_helm_kernel_1d(T * __restrict__ w,
       const T G01 = g12[ijk+e*LX*LX*LX];
       const T G02 = g13[ijk+e*LX*LX*LX];
       const T G12 = g23[ijk+e*LX*LX*LX];
-      const T H1 = h1[ijk+e*LX*LX*LX];
+      const T H1 = H1U ? h1s : h1[ijk+e*LX*LX*LX];
       T rtmp = 0.0;
       T stmp = 0.0;
       T ttmp = 0.0;
@@ -168,7 +169,7 @@ __global__ void ax_helm_kernel_1d(T * __restrict__ w,
   }
 }
 
-template< typename T, const int LX, const int EB >
+template< typename T, const int LX, const int EB, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(LX*LX*EB)
 ax_helm_kernel_kstep(T * __restrict__ w,
                      const T * __restrict__ u,
@@ -176,6 +177,7 @@ ax_helm_kernel_kstep(T * __restrict__ w,
                      const T * __restrict__ dy,
                      const T * __restrict__ dz,
                      const T * __restrict__ h1,
+                     const T h1s,
                      const T * __restrict__ g11,
                      const T * __restrict__ g22,
                      const T * __restrict__ g33,
@@ -245,7 +247,7 @@ ax_helm_kernel_kstep(T * __restrict__ w,
     const T G01 = g12[ijk+ele];
     const T G02 = g13[ijk+ele];
     const T G12 = g23[ijk+ele];
-    const T H1  = h1[ijk+ele];
+    const T H1  = H1U ? h1s : h1[ijk+ele];
     T ttmp = 0.0;
     shu[sh + ij] = ru[k];
 #pragma unroll
@@ -298,7 +300,7 @@ ax_helm_kernel_kstep(T * __restrict__ w,
  * remove bank conflicts when LX is a power of 2
  */
 
-template< typename T, const int LX, const int EB >
+template< typename T, const int LX, const int EB, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(LX*LX*EB)
 ax_helm_kernel_kstep_padded(T * __restrict__ w,
                             const T * __restrict__ u,
@@ -306,6 +308,7 @@ ax_helm_kernel_kstep_padded(T * __restrict__ w,
                             const T * __restrict__ dy,
                             const T * __restrict__ dz,
                             const T * __restrict__ h1,
+                            const T h1s,
                             const T * __restrict__ g11,
                             const T * __restrict__ g22,
                             const T * __restrict__ g33,
@@ -374,7 +377,7 @@ ax_helm_kernel_kstep_padded(T * __restrict__ w,
     const T G01 = g12[ijk+ele];
     const T G02 = g13[ijk+ele];
     const T G12 = g23[ijk+ele];
-    const T H1  = h1[ijk+ele];
+    const T H1  = H1U ? h1s : h1[ijk+ele];
     T ttmp = 0.0;
     shu[sh_p + ij_p] = ru[k];
 #pragma unroll
@@ -445,6 +448,8 @@ void ax_helm_dmma_elem(double * __restrict__ w,
                        const double * __restrict__ dy,
                        const double * __restrict__ dz,
                        const double * __restrict__ h1,
+                       const double h1s,
+                       const bool h1u,
                        const double * __restrict__ g11,
                        const double * __restrict__ g22,
                        const double * __restrict__ g33,
@@ -548,7 +553,7 @@ void ax_helm_dmma_elem(double * __restrict__ w,
     const double G01 = g12[gp];
     const double G02 = g13[gp];
     const double G12 = g23[gp];
-    const double H1  = h1[gp];
+    const double H1  = h1u ? h1s : h1[gp];
 
     const double rtmp = shr[c];
     const double stmp = shs[c];
@@ -609,6 +614,8 @@ struct ax_helm_dmma_dispatch {
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
+                             const T,
+                             const bool,
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
@@ -630,6 +637,8 @@ struct ax_helm_dmma_dispatch {
                                const double * __restrict__ dy,                 \
                                const double * __restrict__ dz,                 \
                                const double * __restrict__ h1,                 \
+                               const double h1s,                               \
+                               const bool h1u,                                 \
                                const double * __restrict__ g11,                \
                                const double * __restrict__ g22,                \
                                const double * __restrict__ g33,                \
@@ -637,7 +646,7 @@ struct ax_helm_dmma_dispatch {
                                const double * __restrict__ g13,                \
                                const double * __restrict__ g23,                \
                                const int nelv) {                               \
-      ax_helm_dmma_elem< LXV, NW >(w, u, dx, dy, dz, h1,                       \
+      ax_helm_dmma_elem< LXV, NW >(w, u, dx, dy, dz, h1, h1s, h1u,             \
                                    g11, g22, g33, g12, g13, g23, nelv);        \
     }                                                                          \
   }
@@ -652,7 +661,7 @@ NEKO_AX_HELM_DMMA_DISPATCH(8);
 
 #endif // __CUDA_ARCH__ in [800, 1000)
 
-template< typename T, const int LX, const int NW >
+template< typename T, const int LX, const int NW, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(32 * NW)
 ax_helm_kernel_dmma(T * __restrict__ w,
                     const T * __restrict__ u,
@@ -660,6 +669,7 @@ ax_helm_kernel_dmma(T * __restrict__ w,
                     const T * __restrict__ dy,
                     const T * __restrict__ dz,
                     const T * __restrict__ h1,
+                    const T h1s,
                     const T * __restrict__ g11,
                     const T * __restrict__ g22,
                     const T * __restrict__ g33,
@@ -668,7 +678,7 @@ ax_helm_kernel_dmma(T * __restrict__ w,
                     const T * __restrict__ g23,
                     const int nelv) {
 
-  ax_helm_dmma_dispatch< T, LX, NW >::run(w, u, dx, dy, dz, h1,
+  ax_helm_dmma_dispatch< T, LX, NW >::run(w, u, dx, dy, dz, h1, h1s, H1U,
                                           g11, g22, g33, g12, g13, g23, nelv);
 }
 
@@ -703,6 +713,8 @@ void ax_helm_dmma_tma_elem(double * __restrict__ w,
                            const double * __restrict__ dy,
                            const double * __restrict__ dz,
                            const double * __restrict__ h1,
+                           const double h1s,
+                           const bool h1u,
                            const double * __restrict__ g11,
                            const double * __restrict__ g22,
                            const double * __restrict__ g33,
@@ -777,8 +789,11 @@ void ax_helm_dmma_tma_elem(double * __restrict__ w,
     tma_expect(&bar_u, CUBE_BYTES);
     tma_load(shu, u + ebase, CUBE_BYTES, &bar_u);
 
-    tma_expect(&bar_g, DMMA_NG * CUBE_BYTES);
-    tma_load(shg[0], h1  + ebase, CUBE_BYTES, &bar_g);
+    /* A uniform h1 comes as a scalar, and its cube, shg[0], is left unused */
+    tma_expect(&bar_g, (DMMA_NG - (h1u ? 1 : 0)) * CUBE_BYTES);
+    if (!h1u) {
+      tma_load(shg[0], h1  + ebase, CUBE_BYTES, &bar_g);
+    }
     tma_load(shg[1], g11 + ebase, CUBE_BYTES, &bar_g);
     tma_load(shg[2], g22 + ebase, CUBE_BYTES, &bar_g);
     tma_load(shg[3], g33 + ebase, CUBE_BYTES, &bar_g);
@@ -799,7 +814,7 @@ void ax_helm_dmma_tma_elem(double * __restrict__ w,
   tma_wait(&bar_g, 0);
 
   for (int p = tid; p < DMMA_CUBE; p += nthrds) {
-    const double H1  = shg[0][p];
+    const double H1  = h1u ? h1s : shg[0][p];
     const double G00 = shg[1][p];
     const double G11 = shg[2][p];
     const double G22 = shg[3][p];
@@ -867,6 +882,8 @@ struct ax_helm_dmma_tma_dispatch {
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
+                             const T,
+                             const bool,
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
@@ -888,13 +905,15 @@ struct ax_helm_dmma_tma_dispatch {
                                const double * __restrict__ dy,                 \
                                const double * __restrict__ dz,                 \
                                const double * __restrict__ h1,                 \
+                               const double h1s,                               \
+                               const bool h1u,                                 \
                                const double * __restrict__ g11,                \
                                const double * __restrict__ g22,                \
                                const double * __restrict__ g33,                \
                                const double * __restrict__ g12,                \
                                const double * __restrict__ g13,                \
                                const double * __restrict__ g23) {              \
-      ax_helm_dmma_tma_elem< LXV, NW >(w, u, dx, dy, dz, h1,                   \
+      ax_helm_dmma_tma_elem< LXV, NW >(w, u, dx, dy, dz, h1, h1s, h1u,         \
                                        g11, g22, g33, g12, g13, g23);          \
     }                                                                          \
   }
@@ -903,7 +922,7 @@ NEKO_AX_HELM_DMMA_TMA_DISPATCH(8);
 
 #endif // __CUDA_ARCH__ == sm_90 with a CUDA 12 toolkit
 
-template< typename T, const int LX, const int NW >
+template< typename T, const int LX, const int NW, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(32 * NW)
 ax_helm_kernel_dmma_tma(T * __restrict__ w,
                         const T * __restrict__ u,
@@ -911,6 +930,7 @@ ax_helm_kernel_dmma_tma(T * __restrict__ w,
                         const T * __restrict__ dy,
                         const T * __restrict__ dz,
                         const T * __restrict__ h1,
+                        const T h1s,
                         const T * __restrict__ g11,
                         const T * __restrict__ g22,
                         const T * __restrict__ g33,
@@ -918,7 +938,7 @@ ax_helm_kernel_dmma_tma(T * __restrict__ w,
                         const T * __restrict__ g13,
                         const T * __restrict__ g23) {
 
-  ax_helm_dmma_tma_dispatch< T, LX, NW >::run(w, u, dx, dy, dz, h1,
+  ax_helm_dmma_tma_dispatch< T, LX, NW >::run(w, u, dx, dy, dz, h1, h1s, H1U,
                                               g11, g22, g33, g12, g13, g23);
 }
 
@@ -927,7 +947,7 @@ ax_helm_kernel_dmma_tma(T * __restrict__ w,
  * Vector versions
  */
 
-template< typename T, const int LX, const int EB >
+template< typename T, const int LX, const int EB, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(LX*LX*EB)
 ax_helm_kernel_vector_kstep(T * __restrict__ au,
                             T * __restrict__ av,
@@ -939,6 +959,7 @@ ax_helm_kernel_vector_kstep(T * __restrict__ au,
                             const T * __restrict__ dy,
                             const T * __restrict__ dz,
                             const T * __restrict__ h1,
+                            const T h1s,
                             const T * __restrict__ g11,
                             const T * __restrict__ g22,
                             const T * __restrict__ g33,
@@ -1033,7 +1054,7 @@ ax_helm_kernel_vector_kstep(T * __restrict__ au,
     const T G01 = g12[ijk+ele];
     const T G02 = g13[ijk+ele];
     const T G12 = g23[ijk+ele];
-    const T H1  = h1[ijk+ele];
+    const T H1  = H1U ? h1s : h1[ijk+ele];
     T uttmp = 0.0;
     T vttmp = 0.0;
     T wttmp = 0.0;
@@ -1140,7 +1161,7 @@ ax_helm_kernel_vector_kstep(T * __restrict__ au,
   }
 }
 
-template< typename T, const int LX, const int EB >
+template< typename T, const int LX, const int EB, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(LX*LX*EB)
 ax_helm_kernel_vector_kstep_padded(T * __restrict__ au,
                                    T * __restrict__ av,
@@ -1152,6 +1173,7 @@ ax_helm_kernel_vector_kstep_padded(T * __restrict__ au,
                                    const T * __restrict__ dy,
                                    const T * __restrict__ dz,
                                    const T * __restrict__ h1,
+                                   const T h1s,
                                    const T * __restrict__ g11,
                                    const T * __restrict__ g22,
                                    const T * __restrict__ g33,
@@ -1248,7 +1270,7 @@ ax_helm_kernel_vector_kstep_padded(T * __restrict__ au,
     const T G01 = g12[ijk+ele];
     const T G02 = g13[ijk+ele];
     const T G12 = g23[ijk+ele];
-    const T H1  = h1[ijk+ele];
+    const T H1  = H1U ? h1s : h1[ijk+ele];
     T uttmp = 0.0;
     T vttmp = 0.0;
     T wttmp = 0.0;
@@ -1396,6 +1418,8 @@ void ax_helm_dmma_vector_elem(double * __restrict__ au,
                               const double * __restrict__ dy,
                               const double * __restrict__ dz,
                               const double * __restrict__ h1,
+                              const double h1s,
+                              const bool h1u,
                               const double * __restrict__ g11,
                               const double * __restrict__ g22,
                               const double * __restrict__ g33,
@@ -1478,7 +1502,7 @@ void ax_helm_dmma_vector_elem(double * __restrict__ au,
       rG01[q] = g12[p + ele];
       rG02[q] = g13[p + ele];
       rG12[q] = g23[p + ele];
-      rH1[q]  = h1[p + ele];
+      rH1[q]  = h1u ? h1s : h1[p + ele];
     } else {
       rc[q]   = 0;
       rG00[q] = 0.0;
@@ -1580,6 +1604,8 @@ struct ax_helm_dmma_vector_dispatch {
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
+                             const T,
+                             const bool,
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
@@ -1605,13 +1631,16 @@ struct ax_helm_dmma_vector_dispatch {
                                const double * __restrict__ dy,                 \
                                const double * __restrict__ dz,                 \
                                const double * __restrict__ h1,                 \
+                               const double h1s,                               \
+                               const bool h1u,                                 \
                                const double * __restrict__ g11,                \
                                const double * __restrict__ g22,                \
                                const double * __restrict__ g33,                \
                                const double * __restrict__ g12,                \
                                const double * __restrict__ g13,                \
                                const double * __restrict__ g23) {              \
-      ax_helm_dmma_vector_elem< LXV, NW >(au, av, aw, u, v, w, dx, dy, dz, h1, \
+      ax_helm_dmma_vector_elem< LXV, NW >(au, av, aw, u, v, w, dx, dy, dz,     \
+                                          h1, h1s, h1u,                        \
                                           g11, g22, g33, g12, g13, g23);       \
     }                                                                          \
   }
@@ -1624,7 +1653,7 @@ NEKO_AX_HELM_DMMA_VECTOR_DISPATCH(8);
 
 #endif // __CUDA_ARCH__ in [800, 1000)
 
-template< typename T, const int LX, const int NW >
+template< typename T, const int LX, const int NW, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(32 * NW)
 ax_helm_kernel_dmma_vector(T * __restrict__ au,
                            T * __restrict__ av,
@@ -1636,6 +1665,7 @@ ax_helm_kernel_dmma_vector(T * __restrict__ au,
                            const T * __restrict__ dy,
                            const T * __restrict__ dz,
                            const T * __restrict__ h1,
+                           const T h1s,
                            const T * __restrict__ g11,
                            const T * __restrict__ g22,
                            const T * __restrict__ g33,
@@ -1644,7 +1674,7 @@ ax_helm_kernel_dmma_vector(T * __restrict__ au,
                            const T * __restrict__ g23) {
 
   ax_helm_dmma_vector_dispatch< T, LX, NW >::run(au, av, aw, u, v, w,
-                                                 dx, dy, dz, h1,
+                                                 dx, dy, dz, h1, h1s, H1U,
                                                  g11, g22, g33,
                                                  g12, g13, g23);
 }
@@ -1694,6 +1724,8 @@ void ax_helm_dmma_tma_vector_elem(double * __restrict__ au,
                                   const double * __restrict__ dy,
                                   const double * __restrict__ dz,
                                   const double * __restrict__ h1,
+                                  const double h1s,
+                                  const bool h1u,
                                   const double * __restrict__ g11,
                                   const double * __restrict__ g22,
                                   const double * __restrict__ g33,
@@ -1763,8 +1795,11 @@ void ax_helm_dmma_tma_vector_elem(double * __restrict__ au,
   /* Read once, outside the component loop, and waited on inside it at the
      first step that needs them */
   if (tid == 0) {
-    tma_expect(&bar_g, DMMA_NG * CUBE_BYTES);
-    tma_load(shg[0], h1  + ele, CUBE_BYTES, &bar_g);
+    /* A uniform h1 comes as a scalar, and its cube, shg[0], is left unused */
+    tma_expect(&bar_g, (DMMA_NG - (h1u ? 1 : 0)) * CUBE_BYTES);
+    if (!h1u) {
+      tma_load(shg[0], h1  + ele, CUBE_BYTES, &bar_g);
+    }
     tma_load(shg[1], g11 + ele, CUBE_BYTES, &bar_g);
     tma_load(shg[2], g22 + ele, CUBE_BYTES, &bar_g);
     tma_load(shg[3], g33 + ele, CUBE_BYTES, &bar_g);
@@ -1802,7 +1837,7 @@ void ax_helm_dmma_tma_vector_elem(double * __restrict__ au,
     }
 
     for (int p = tid; p < DMMA_CUBE; p += nthrds) {
-      const double H1  = shg[0][p];
+      const double H1  = h1u ? h1s : shg[0][p];
       const double G00 = shg[1][p];
       const double G11 = shg[2][p];
       const double G22 = shg[3][p];
@@ -1870,6 +1905,8 @@ struct ax_helm_dmma_tma_vector_dispatch {
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
+                             const T,
+                             const bool,
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
@@ -1895,6 +1932,8 @@ struct ax_helm_dmma_tma_vector_dispatch {
                                const double * __restrict__ dy,                 \
                                const double * __restrict__ dz,                 \
                                const double * __restrict__ h1,                 \
+                               const double h1s,                               \
+                               const bool h1u,                                 \
                                const double * __restrict__ g11,                \
                                const double * __restrict__ g22,                \
                                const double * __restrict__ g33,                \
@@ -1902,7 +1941,7 @@ struct ax_helm_dmma_tma_vector_dispatch {
                                const double * __restrict__ g13,                \
                                const double * __restrict__ g23) {              \
       ax_helm_dmma_tma_vector_elem< LXV, NW >(au, av, aw, u, v, w,             \
-                                              dx, dy, dz, h1,                  \
+                                              dx, dy, dz, h1, h1s, h1u,        \
                                               g11, g22, g33,                   \
                                               g12, g13, g23);                  \
     }                                                                          \
@@ -1912,7 +1951,7 @@ NEKO_AX_HELM_DMMA_TMA_VECTOR_DISPATCH(8);
 
 #endif // __CUDA_ARCH__ == sm_90 with a CUDA 12 toolkit
 
-template< typename T, const int LX, const int NW >
+template< typename T, const int LX, const int NW, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(32 * NW)
 ax_helm_kernel_dmma_tma_vector(T * __restrict__ au,
                                T * __restrict__ av,
@@ -1924,6 +1963,7 @@ ax_helm_kernel_dmma_tma_vector(T * __restrict__ au,
                                const T * __restrict__ dy,
                                const T * __restrict__ dz,
                                const T * __restrict__ h1,
+                               const T h1s,
                                const T * __restrict__ g11,
                                const T * __restrict__ g22,
                                const T * __restrict__ g33,
@@ -1932,7 +1972,7 @@ ax_helm_kernel_dmma_tma_vector(T * __restrict__ au,
                                const T * __restrict__ g23) {
 
   ax_helm_dmma_tma_vector_dispatch< T, LX, NW >::run(au, av, aw, u, v, w,
-                                                     dx, dy, dz, h1,
+                                                     dx, dy, dz, h1, h1s, H1U,
                                                      g11, g22, g33,
                                                      g12, g13, g23);
 }
@@ -1986,6 +2026,8 @@ void ax_helm_dmma_tma_batch_elem(double * __restrict__ au,
                                  const double * __restrict__ dy,
                                  const double * __restrict__ dz,
                                  const double * __restrict__ h1,
+                                 const double h1s,
+                                 const bool h1u,
                                  const double * __restrict__ g11,
                                  const double * __restrict__ g22,
                                  const double * __restrict__ g33,
@@ -2033,10 +2075,13 @@ void ax_helm_dmma_tma_batch_elem(double * __restrict__ au,
     tma_expect(&sm.bar_a, CUBE_BYTES);
     tma_load(sm.c[0], u + ele, CUBE_BYTES, &sm.bar_a);
 
-    tma_expect(&sm.bar_b, REST_BYTES);
+    /* A uniform h1 comes as a scalar, and its cube, sm.g[0], is left unused */
+    tma_expect(&sm.bar_b, REST_BYTES - (h1u ? CUBE_BYTES : 0));
     tma_load(sm.c[1], v + ele, CUBE_BYTES, &sm.bar_b);
     tma_load(sm.c[2], w + ele, CUBE_BYTES, &sm.bar_b);
-    tma_load(sm.g[0], h1  + ele, CUBE_BYTES, &sm.bar_b);
+    if (!h1u) {
+      tma_load(sm.g[0], h1  + ele, CUBE_BYTES, &sm.bar_b);
+    }
     tma_load(sm.g[1], g11 + ele, CUBE_BYTES, &sm.bar_b);
     tma_load(sm.g[2], g22 + ele, CUBE_BYTES, &sm.bar_b);
     tma_load(sm.g[3], g33 + ele, CUBE_BYTES, &sm.bar_b);
@@ -2065,7 +2110,7 @@ void ax_helm_dmma_tma_batch_elem(double * __restrict__ au,
     }
 
     for (int p = tid; p < DMMA_CUBE; p += nthrds) {
-      const double H1  = sm.g[0][p];
+      const double H1  = h1u ? h1s : sm.g[0][p];
       const double G00 = sm.g[1][p];
       const double G11 = sm.g[2][p];
       const double G22 = sm.g[3][p];
@@ -2143,6 +2188,8 @@ struct ax_helm_dmma_tma_batch_dispatch {
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
+                             const T,
+                             const bool,
                              const T * __restrict__,
                              const T * __restrict__,
                              const T * __restrict__,
@@ -2168,6 +2215,8 @@ struct ax_helm_dmma_tma_batch_dispatch {
                                const double * __restrict__ dy,                 \
                                const double * __restrict__ dz,                 \
                                const double * __restrict__ h1,                 \
+                               const double h1s,                               \
+                               const bool h1u,                                 \
                                const double * __restrict__ g11,                \
                                const double * __restrict__ g22,                \
                                const double * __restrict__ g33,                \
@@ -2175,7 +2224,7 @@ struct ax_helm_dmma_tma_batch_dispatch {
                                const double * __restrict__ g13,                \
                                const double * __restrict__ g23) {              \
       ax_helm_dmma_tma_batch_elem< LXV, NW >(au, av, aw, u, v, w,              \
-                                             dx, dy, dz, h1,                   \
+                                             dx, dy, dz, h1, h1s, h1u,         \
                                              g11, g22, g33,                    \
                                              g12, g13, g23);                   \
     }                                                                          \
@@ -2185,7 +2234,7 @@ NEKO_AX_HELM_DMMA_TMA_BATCH_DISPATCH(8);
 
 #endif // __CUDA_ARCH__ == sm_90 with a CUDA 12 toolkit
 
-template< typename T, const int LX, const int NW >
+template< typename T, const int LX, const int NW, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(32 * NW)
 ax_helm_kernel_dmma_tma_batch(T * __restrict__ au,
                               T * __restrict__ av,
@@ -2197,6 +2246,7 @@ ax_helm_kernel_dmma_tma_batch(T * __restrict__ au,
                               const T * __restrict__ dy,
                               const T * __restrict__ dz,
                               const T * __restrict__ h1,
+                              const T h1s,
                               const T * __restrict__ g11,
                               const T * __restrict__ g22,
                               const T * __restrict__ g33,
@@ -2205,7 +2255,7 @@ ax_helm_kernel_dmma_tma_batch(T * __restrict__ au,
                               const T * __restrict__ g23) {
 
   ax_helm_dmma_tma_batch_dispatch< T, LX, NW >::run(au, av, aw, u, v, w,
-                                                    dx, dy, dz, h1,
+                                                    dx, dy, dz, h1, h1s, H1U,
                                                     g11, g22, g33,
                                                     g12, g13, g23);
 }
@@ -2224,14 +2274,14 @@ ax_helm_kernel_dmma_tma_batch(T * __restrict__ au,
  * via cuda_have_tma_batch(); the error is cleared rather than left to surface
  * against an unrelated CUDA_CHECK later.
  */
-template< typename T, const int LX, const int NW >
+template< typename T, const int LX, const int NW, const bool H1U >
 static inline bool ax_helm_dmma_tma_batch_optin()
 {
   static int state = -1;
 
   if (state < 0) {
     const void * const fn =
-      (const void *) ax_helm_kernel_dmma_tma_batch< T, LX, NW >;
+      (const void *) ax_helm_kernel_dmma_tma_batch< T, LX, NW, H1U >;
     cudaError_t err =
       cudaFuncSetAttribute(fn, cudaFuncAttributeMaxDynamicSharedMemorySize,
                            NEKO_DMMA_TMA_BATCH_SMEM);

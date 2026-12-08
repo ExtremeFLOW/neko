@@ -57,11 +57,21 @@
  */
 static int *autotune_ax_helm_compr = NULL;
 
+/* h1 is argument IDX of KERNEL: its array, or its value where it is uniform,
+   which is what the _h1s kernels take */
+#define SET_H1(KERNEL, IDX)                                                     \
+    if (*h1u) {                                                                 \
+      CL_CHECK(clSetKernelArg(KERNEL, IDX, sizeof(real), (void *) h1s));        \
+    } else {                                                                    \
+      CL_CHECK(clSetKernelArg(KERNEL, IDX, sizeof(cl_mem), (void *) &h1));      \
+    }
+
 /**
  * Fortran wrapper for device OpenCL Ax on compressed geometric factors
  */
 void opencl_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
                           void *dxt, void *dyt, void *dzt, void *h1,
+                          real *h1s, int *h1u,
                           void *g11, void *g22, void *g33, void *g12,
                           void *g13, void *g23, void *ind,
                           int *nelv, int *lx) {
@@ -82,16 +92,20 @@ void opencl_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
   global_kstep[0] = (*nelv) * (*lx);
   global_kstep[1] = (*lx);
 
+  /* One tuner state per h1 mode: the array's, then the scalar's */
   if (autotune_ax_helm_compr == NULL) {
-    autotune_ax_helm_compr = malloc(13 * sizeof(int));
-    memset(autotune_ax_helm_compr, 0, 13 * sizeof(int));
+    autotune_ax_helm_compr = malloc(2 * 13 * sizeof(int));
+    memset(autotune_ax_helm_compr, 0, 2 * 13 * sizeof(int));
   }
+  int * const autotune = autotune_ax_helm_compr + ((*h1u) ? 13 : 0);
 
 #define STR(X) #X
 #define CASE_1D(LX, QUEUE, EVENT)                                               \
     {                                                                           \
-      cl_kernel kernel = clCreateKernel(ax_helm_compr_program,                  \
-                                        STR(ax_helm_compr_lx##LX), &err);       \
+      cl_kernel kernel =                                                        \
+        clCreateKernel(ax_helm_compr_program,                                   \
+                       (*h1u) ? STR(ax_helm_compr_h1s_lx##LX) :                 \
+                       STR(ax_helm_compr_lx##LX), &err);                        \
       CL_CHECK(err);                                                            \
                                                                                 \
       CL_CHECK(clSetKernelArg(kernel, 0, sizeof(cl_mem), (void *) &w));         \
@@ -102,7 +116,7 @@ void opencl_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
       CL_CHECK(clSetKernelArg(kernel, 5, sizeof(cl_mem), (void *) &dxt));       \
       CL_CHECK(clSetKernelArg(kernel, 6, sizeof(cl_mem), (void *) &dyt));       \
       CL_CHECK(clSetKernelArg(kernel, 7, sizeof(cl_mem), (void *) &dzt));       \
-      CL_CHECK(clSetKernelArg(kernel, 8, sizeof(cl_mem), (void *) &h1));        \
+      SET_H1(kernel, 8);                                                        \
       CL_CHECK(clSetKernelArg(kernel, 9, sizeof(cl_mem), (void *) &g11));       \
       CL_CHECK(clSetKernelArg(kernel, 10, sizeof(cl_mem), (void *) &g22));      \
       CL_CHECK(clSetKernelArg(kernel, 11, sizeof(cl_mem), (void *) &g33));      \
@@ -120,8 +134,10 @@ void opencl_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
 
 #define CASE_KSTEP(LX, QUEUE, EVENT)                                            \
     {                                                                           \
-      cl_kernel kernel = clCreateKernel(ax_helm_compr_program,                  \
-                                        STR(ax_helm_compr_kstep_lx##LX), &err); \
+      cl_kernel kernel =                                                        \
+        clCreateKernel(ax_helm_compr_program,                                   \
+                       (*h1u) ? STR(ax_helm_compr_kstep_h1s_lx##LX) :           \
+                       STR(ax_helm_compr_kstep_lx##LX), &err);                  \
       CL_CHECK(err);                                                            \
                                                                                 \
       CL_CHECK(clSetKernelArg(kernel, 0, sizeof(cl_mem), (void *) &w));         \
@@ -129,7 +145,7 @@ void opencl_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
       CL_CHECK(clSetKernelArg(kernel, 2, sizeof(cl_mem), (void *) &dx));        \
       CL_CHECK(clSetKernelArg(kernel, 3, sizeof(cl_mem), (void *) &dy));        \
       CL_CHECK(clSetKernelArg(kernel, 4, sizeof(cl_mem), (void *) &dz));        \
-      CL_CHECK(clSetKernelArg(kernel, 5, sizeof(cl_mem), (void *) &h1));        \
+      SET_H1(kernel, 5);                                                        \
       CL_CHECK(clSetKernelArg(kernel, 6, sizeof(cl_mem), (void *) &g11));       \
       CL_CHECK(clSetKernelArg(kernel, 7, sizeof(cl_mem), (void *) &g22));       \
       CL_CHECK(clSetKernelArg(kernel, 8, sizeof(cl_mem), (void *) &g33));       \
@@ -147,7 +163,7 @@ void opencl_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
 
 #define CASE(LX)                                                                \
   case LX:                                                                      \
-      if(autotune_ax_helm_compr[LX] == 0 ) {                                    \
+      if(autotune[LX] == 0 ) {                                                  \
         char *env_value = NULL;                                                 \
         char neko_log_buf[80];                                                  \
         env_value = getenv("NEKO_AUTOTUNE");                                    \
@@ -159,12 +175,12 @@ void opencl_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
             CASE_1D(LX, glb_cmd_queue, NULL);                                   \
             sprintf(neko_log_buf,"Set by env : 1 (1D)");                        \
             log_message(neko_log_buf);                                          \
-            autotune_ax_helm_compr[LX] = 1;                                     \
+            autotune[LX] = 1;                                                   \
           } else if( !strcmp(env_value,"KSTEP") ) {                             \
             CASE_KSTEP(LX, glb_cmd_queue, NULL);                                \
             sprintf(neko_log_buf,"Set by env : 2 (KSTEP)");                     \
             log_message(neko_log_buf);                                          \
-            autotune_ax_helm_compr[LX] = 2;                                     \
+            autotune[LX] = 2;                                                   \
           } else {                                                              \
             sprintf(neko_log_buf, "Invalid value set for NEKO_AUTOTUNE");       \
             log_error(neko_log_buf);                                            \
@@ -209,15 +225,15 @@ void opencl_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
           int krnl_strtgy = (elapsed1 < elapsed2 ? 1 : 2);                      \
           sprintf(neko_log_buf, "Chose      : %d (%s)", krnl_strtgy,            \
                   (krnl_strtgy > 1 ? "KSTEP" : "1D"));                          \
-          autotune_ax_helm_compr[LX] = krnl_strtgy;                             \
+          autotune[LX] = krnl_strtgy;                                           \
           log_message(neko_log_buf);                                            \
           clEnqueueBarrier(glb_cmd_queue);                                      \
           clEnqueueWaitForEvents(glb_cmd_queue, 1, &sync_event) ;               \
         }                                                                       \
         log_end_section();                                                      \
-      } else if (autotune_ax_helm_compr[LX] == 1 ) {                            \
+      } else if (autotune[LX] == 1 ) {                                          \
         CASE_1D(LX, glb_cmd_queue, NULL);                                       \
-      } else if (autotune_ax_helm_compr[LX] == 2 ) {                            \
+      } else if (autotune[LX] == 2 ) {                                          \
         CASE_KSTEP(LX, glb_cmd_queue, NULL);                                    \
       }                                                                         \
       break
@@ -270,6 +286,7 @@ void opencl_ax_helm_compr_vector(void *au, void *av, void *aw,
                                  void *u, void *v, void *w,
                                  void *dx, void *dy, void *dz,
                                  void *dxt, void *dyt, void *dzt, void *h1,
+                                 real *h1s, int *h1u,
                                  void *g11, void *g22, void *g33, void *g12,
                                  void *g13, void *g23, void *ind,
                                  int *nelv, int *lx) {
@@ -294,6 +311,7 @@ void opencl_ax_helm_compr_vector(void *au, void *av, void *aw,
     {                                                                           \
       cl_kernel kernel =                                                        \
         clCreateKernel(ax_helm_compr_program,                                   \
+                       (*h1u) ? STR(ax_helm_compr_vector_kstep_h1s_lx##LX) :    \
                        STR(ax_helm_compr_vector_kstep_lx##LX), &err);           \
       CL_CHECK(err);                                                            \
                                                                                 \
@@ -306,7 +324,7 @@ void opencl_ax_helm_compr_vector(void *au, void *av, void *aw,
       CL_CHECK(clSetKernelArg(kernel, 6, sizeof(cl_mem), (void *) &dx));        \
       CL_CHECK(clSetKernelArg(kernel, 7, sizeof(cl_mem), (void *) &dy));        \
       CL_CHECK(clSetKernelArg(kernel, 8, sizeof(cl_mem), (void *) &dz));        \
-      CL_CHECK(clSetKernelArg(kernel, 9, sizeof(cl_mem), (void *) &h1));        \
+      SET_H1(kernel, 9);                                                        \
       CL_CHECK(clSetKernelArg(kernel, 10, sizeof(cl_mem), (void *) &g11));      \
       CL_CHECK(clSetKernelArg(kernel, 11, sizeof(cl_mem), (void *) &g22));      \
       CL_CHECK(clSetKernelArg(kernel, 12, sizeof(cl_mem), (void *) &g33));      \
