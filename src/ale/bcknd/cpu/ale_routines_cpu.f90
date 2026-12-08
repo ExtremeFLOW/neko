@@ -360,7 +360,7 @@ contains
 
     call rzero(ab_coeffs, 4)
     if (trim(scheme_type) .eq. 'ab') then
-       ! dtlag(1) = dt of this step, dtlag(2:3) = previous steps
+       ! dtlag(1) => dt of this step, dtlag(2:3) => previous steps
        dt_history(1) = real(time%dtlag(1), kind=rp)
        dt_history(2) = real(time%dtlag(2), kind=rp)
        dt_history(3) = real(time%dtlag(3), kind=rp)
