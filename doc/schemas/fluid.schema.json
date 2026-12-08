@@ -593,7 +593,10 @@
         "output_subdivide": {
           "type": "boolean"
         },
-        "wall_zone_indices": {
+        "flat_wall_indices": {
+          "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+        },
+        "curved_wall_indices": {
           "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
         },
         "ale": {

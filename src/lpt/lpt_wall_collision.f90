@@ -35,10 +35,12 @@ submodule (lpt) lpt_wall_collision
   use neko_config, only : NEKO_BCKND_DEVICE
   use lpt_wall_collision_cpu, only : lpt_handle_elastic_wall_collisions_cpu
   use lpt_wall_collision_device, only : lpt_wall_collide_device
+  use lpt_flat_wall_collision_cpu, only : lpt_flat_wall_collide_cpu
+  use lpt_flat_wall_collision_device, only : lpt_flat_wall_collide_device
   use lpt_wall_geometry, only : LPT_WALL_RESTITUTION
   use device, only : HOST_TO_DEVICE, DEVICE_TO_HOST, device_map, &
        device_memcpy, device_deassociate, device_free, device_sync
-  use, intrinsic :: iso_c_binding, only : c_ptr, C_NULL_PTR, c_associated
+  use, intrinsic :: iso_c_binding, only : c_associated
   use utils, only : neko_warning
   implicit none
 
@@ -48,11 +50,13 @@ contains
   !! @param wall_facet_mask Output mask indexed by facet and element.
   !! @param msh Mesh containing labeled wall zones.
   !! @param wall_zone_indices Indices of labeled zones treated as walls.
+  !! @param key Case-file key of the zone list, for error messages.
   module subroutine lpt_init_wall_facet_mask(wall_facet_mask, msh, &
-       wall_zone_indices)
+       wall_zone_indices, key)
     logical, allocatable, intent(inout) :: wall_facet_mask(:, :)
     type(mesh_t), intent(in) :: msh
     integer, intent(in) :: wall_zone_indices(:)
+    character(len=*), intent(in) :: key
     integer :: i
     integer :: j
     integer :: facet
@@ -66,7 +70,7 @@ contains
     do i = 1, size(wall_zone_indices)
        zone_id = wall_zone_indices(i)
        if (zone_id .lt. 1 .or. zone_id .gt. size(msh%labeled_zones)) then
-          call neko_error("lpt wall_zone_indices contains an invalid zone id")
+          call neko_error("lpt " // key // " contains an invalid zone id")
        end if
 
        do j = 1, msh%labeled_zones(zone_id)%size
@@ -77,9 +81,42 @@ contains
     end do
   end subroutine lpt_init_wall_facet_mask
 
+  !> Copy the flat wall facet mask to the device (as integers), once at
+  !! setup.
+  module subroutine lpt_flat_wall_mask_to_device(this)
+    class(lpt_t), intent(inout) :: this
+
+    call lpt_flat_wall_mask_free(this)
+    allocate(this%flat_wall_facet_mask_i(size(this%flat_wall_facet_mask, 1), &
+         size(this%flat_wall_facet_mask, 2)))
+    this%flat_wall_facet_mask_i = merge(1, 0, this%flat_wall_facet_mask)
+    call device_map(this%flat_wall_facet_mask_i, &
+         this%flat_wall_facet_mask_d, size(this%flat_wall_facet_mask_i))
+    call device_memcpy(this%flat_wall_facet_mask_i, &
+         this%flat_wall_facet_mask_d, size(this%flat_wall_facet_mask_i), &
+         HOST_TO_DEVICE, .true.)
+  end subroutine lpt_flat_wall_mask_to_device
+
+  !> Release the device copy of the flat wall facet mask.
+  module subroutine lpt_flat_wall_mask_free(this)
+    class(lpt_t), intent(inout) :: this
+
+    if (c_associated(this%flat_wall_facet_mask_d)) then
+       call device_deassociate(this%flat_wall_facet_mask_i)
+       call device_free(this%flat_wall_facet_mask_d)
+    end if
+    this%flat_wall_facet_mask_d = C_NULL_PTR
+    if (allocated(this%flat_wall_facet_mask_i)) then
+       deallocate(this%flat_wall_facet_mask_i)
+    end if
+  end subroutine lpt_flat_wall_mask_free
+
   !> Restore particles that crossed a configured wall zone and reflect the
   !! remaining trajectory together with the current particle velocity and
-  !! velocity history for a purely elastic collision.
+  !! velocity history for a purely elastic collision. Curved wall zones
+  !! (curved_wall_indices) use the trajectory search on the high-order wall
+  !! geometry; flat wall zones (flat_wall_indices) are then handled as planes
+  !! through their facet centres.
   !! @param x_old Particle x coordinates before the time integration step.
   !! @param y_old Particle y coordinates before the time integration step.
   !! @param z_old Particle z coordinates before the time integration step.
@@ -134,37 +171,60 @@ contains
       end if
 
       if (NEKO_BCKND_DEVICE .eq. 1) then
-         ! Reference coordinates of the start positions in their owner
-         ! elements, found when the particles were last located; they serve
-         ! as initial guesses, as on the CPU. Only a host copy exists.
-         call rst_old%init(3, n)
-         rst_old%x = global_interp%rst_local(:, 1:n)
-         call rst_old%copy_from(HOST_TO_DEVICE, .false.)
+         if (this%curved_wall_enabled) then
+            ! Reference coordinates of the start positions in their owner
+            ! elements, found when the particles were last located; they
+            ! serve as initial guesses, as on the CPU. Only a host copy
+            ! exists.
+            call rst_old%init(3, n)
+            rst_old%x = global_interp%rst_local(:, 1:n)
+            call rst_old%copy_from(HOST_TO_DEVICE, .false.)
 
-         ! High-order geometry, copied to the device at setup.
-         call lpt_wall_collide_device(this%wall_geom, el_list_d, &
-              rst_old%x_d, x_old, y_old, z_old, x, y, z, d, u, v, w, u_lag, &
-              v_lag, w_lag, u_laglag, v_laglag, w_laglag, acc_xlag, &
-              acc_ylag, acc_zlag, acc_xlaglag, acc_ylaglag, acc_zlaglag, &
-              u_old, v_old, w_old, acc_x, acc_y, acc_z, &
-              LPT_WALL_RESTITUTION, lag_len, n)
-         call device_sync()
-         call lpt_report_wall_diagnostics(this%wall_geom)
+            ! High-order geometry, copied to the device at setup.
+            call lpt_wall_collide_device(this%wall_geom, el_list_d, &
+                 rst_old%x_d, x_old, y_old, z_old, x, y, z, d, u, v, w, &
+                 u_lag, v_lag, w_lag, u_laglag, v_laglag, w_laglag, &
+                 acc_xlag, acc_ylag, acc_zlag, acc_xlaglag, acc_ylaglag, &
+                 acc_zlaglag, u_old, v_old, w_old, acc_x, acc_y, acc_z, &
+                 LPT_WALL_RESTITUTION, lag_len, n)
+            call device_sync()
+            call lpt_report_wall_diagnostics(this%wall_geom)
+         end if
+
+         ! Flat walls, on the state left by the curved walls (same stream).
+         if (this%flat_wall_enabled) then
+            call lpt_flat_wall_collide_device(this%msh, this%dm_Xh, &
+                 this%coef, this%flat_wall_facet_mask_d, el_list_d, x_old, &
+                 y_old, z_old, x, y, z, d, u, v, w, u_lag, v_lag, w_lag, &
+                 u_laglag, v_laglag, w_laglag, acc_xlag, acc_ylag, &
+                 acc_zlag, acc_xlaglag, acc_ylaglag, acc_zlaglag, u_old, &
+                 v_old, w_old, acc_x, acc_y, acc_z, lag_len, n)
+         end if
 
          call lpt_wall_collision_sync_from_device(x, y, z, u, v, w, u_lag, &
               v_lag, w_lag, u_laglag, v_laglag, w_laglag, acc_xlag, &
               acc_ylag, acc_zlag, acc_xlaglag, acc_ylaglag, acc_zlaglag, &
               u_old, v_old, w_old, acc_x, acc_y, acc_z)
 
-         call rst_old%free()
+         if (this%curved_wall_enabled) call rst_old%free()
       else
-         call lpt_handle_elastic_wall_collisions_cpu(this%wall_geom, &
-              el_list, global_interp%rst_local, x_old, y_old, z_old, x, y, &
-              z, d, u, v, w, u_lag, v_lag, w_lag, u_laglag, v_laglag, &
-              w_laglag, acc_xlag, acc_ylag, acc_zlag, acc_xlaglag, &
-              acc_ylaglag, acc_zlaglag, u_old, v_old, w_old, acc_x, acc_y, &
-              acc_z, lag_len, n)
-         call lpt_report_wall_diagnostics(this%wall_geom)
+         if (this%curved_wall_enabled) then
+            call lpt_handle_elastic_wall_collisions_cpu(this%wall_geom, &
+                 el_list, global_interp%rst_local, x_old, y_old, z_old, x, &
+                 y, z, d, u, v, w, u_lag, v_lag, w_lag, u_laglag, v_laglag, &
+                 w_laglag, acc_xlag, acc_ylag, acc_zlag, acc_xlaglag, &
+                 acc_ylaglag, acc_zlaglag, u_old, v_old, w_old, acc_x, &
+                 acc_y, acc_z, lag_len, n)
+            call lpt_report_wall_diagnostics(this%wall_geom)
+         end if
+         if (this%flat_wall_enabled) then
+            call lpt_flat_wall_collide_cpu(this%msh, this%dm_Xh, this%coef, &
+                 this%flat_wall_facet_mask, el_list, x_old, y_old, z_old, x, &
+                 y, z, d, u, v, w, u_lag, v_lag, w_lag, u_laglag, v_laglag, &
+                 w_laglag, acc_xlag, acc_ylag, acc_zlag, acc_xlaglag, &
+                 acc_ylaglag, acc_zlaglag, u_old, v_old, w_old, acc_x, &
+                 acc_y, acc_z, lag_len, n)
+         end if
       end if
 
       if (c_associated(el_list_d)) then
