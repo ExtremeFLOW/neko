@@ -243,13 +243,9 @@ contains
             this%flat_wall_indices)
        this%flat_wall_enabled = size(this%flat_wall_indices) .gt. 0
     end if
-    this%elastic_wall_enabled = this%curved_wall_enabled .or. &
-         this%flat_wall_enabled
+    this%elastic_wall_enabled = (this%curved_wall_enabled .or. &
+         this%flat_wall_enabled) .and. this%inertia
     if (this%elastic_wall_enabled) then
-       if (.not. this%inertia) then
-          call neko_error("lpt wall collisions (flat_wall_indices, " // &
-               "curved_wall_indices) require inertia = true")
-       end if
        if (migration_strategy_id .eq. LPT_MIGRATE_NONE) then
           call neko_error("lpt migration_strategy = none is not " // &
                "compatible with elastic wall collisions")
