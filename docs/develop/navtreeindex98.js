@@ -207,6 +207,8 @@ var NAVTREEINDEX98 =
 "db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#a1474979cd32724e4d1d8b1d0da13962d":[2,0,204,1,10],
 "db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#a256497204484cf99fdcfbcaa04f1cd0c":[1,0,230,1,4],
 "db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#a256497204484cf99fdcfbcaa04f1cd0c":[2,0,204,1,4],
+"db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#a2e1ceeeb5e71ea508f91ae9063d1e052":[1,0,230,1,6],
+"db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#a2e1ceeeb5e71ea508f91ae9063d1e052":[2,0,204,1,6],
 "db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#a357a4d61b3a21dab368689cd046b7f3b":[1,0,230,1,22],
 "db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#a357a4d61b3a21dab368689cd046b7f3b":[2,0,204,1,22],
 "db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#a3aa9a01e00b4124bc44d67d434c2790a":[1,0,230,1,28],
@@ -247,7 +249,5 @@ var NAVTREEINDEX98 =
 "db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#acd8cc76a3c51d0c2f2c65d15a562c941":[2,0,204,1,16],
 "db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#acf4509783be3167911fb59699cf621b3":[1,0,230,1,15],
 "db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#acf4509783be3167911fb59699cf621b3":[2,0,204,1,15],
-"db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#ad0291f575af07bd1109ba8d48c053c8d":[1,0,230,1,0],
-"db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#ad0291f575af07bd1109ba8d48c053c8d":[2,0,204,1,0],
-"db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#ad0c0f5696f81644ef2104e604bfd20f2":[1,0,230,1,19]
+"db/ddf/structgs__device__nccl_1_1gs__device__nccl__t.html#ad0291f575af07bd1109ba8d48c053c8d":[1,0,230,1,0]
 };

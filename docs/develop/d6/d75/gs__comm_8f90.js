@@ -12,7 +12,7 @@ var gs__comm_8f90 =
     [ "gs_comm::gs_nbrecv_vec", "d6/d7c/namespacegs__comm.html#a231d252586882cad9c4581d2d0b9d4d6", null ],
     [ "gs_comm::gs_nbsend_vec", "d6/d7c/namespacegs__comm.html#a17b10fb25e3e407ab72e1b13968a1deb", null ],
     [ "gs_comm::gs_nbwait_vec", "d6/d7c/namespacegs__comm.html#a8471cd85c960e8e4c087823fd0aee730", null ],
-    [ "gs_comm::init_dofs", "d6/d7c/namespacegs__comm.html#a21f8761e92a47ba0e2644ae2b48aa27d", null ],
+    [ "gs_comm::init_dofs", "d6/d7c/namespacegs__comm.html#a15551f54079985ed0deec741539243b0", null ],
     [ "gs_comm::init_order", "d6/d7c/namespacegs__comm.html#a7b6ee6b6c0a37c740f810315fabd6ed7", null ],
     [ "gs_comm::init_schedule", "d6/d7c/namespacegs__comm.html#a16e6b039dbd76c2229d87db52e79a9f4", null ],
     [ "gs_comm::take_schedule", "d6/d7c/namespacegs__comm.html#a478840cf6c1711f77dbbe3ea5e8946a9", null ],

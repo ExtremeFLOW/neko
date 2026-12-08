@@ -34,7 +34,7 @@ MathJax.Hub.Config({
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.11</span>
+   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.12</span>
    </div>
    <div id="projectbrief">A portable framework for high-order spectral element flow simulations</div>
   </td>
@@ -197,12 +197,12 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="../../d2/d45/structstack_1_1stack__i4__t.html">stack_i4_t</a>), dimension(0:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>send_dof</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="../../d2/d45/structstack_1_1stack__i4__t.html">stack_i4_t</a>), dimension(:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>send_dof</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="../../d2/d45/structstack_1_1stack__i4__t.html">stack_i4_t</a>), dimension(0:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>recv_dof</em></span>&#160;)</td>
+          <td class="paramtype">type(<a class="el" href="../../d2/d45/structstack_1_1stack__i4__t.html">stack_i4_t</a>), dimension(:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>recv_dof</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -210,8 +210,8 @@ Public Attributes</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">send_pe</td><td>ranks this process sends to </td></tr>
     <tr><td class="paramname">recv_pe</td><td>ranks this process receives from </td></tr>
-    <tr><td class="paramname">send_dof</td><td>per-rank lists of shared dofs to send </td></tr>
-    <tr><td class="paramname">recv_dof</td><td>per-rank lists of shared dofs to reduce into </td></tr>
+    <tr><td class="paramname">send_dof</td><td>lists of shared dofs to send, in the order of send_pe </td></tr>
+    <tr><td class="paramname">recv_dof</td><td>lists of shared dofs to reduce into, in the order of recv_pe </td></tr>
   </table>
   </dd>
 </dl>

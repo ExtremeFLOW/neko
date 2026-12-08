@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.11</span>
+   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.12</span>
    </div>
    <div id="projectbrief">A portable framework for high-order spectral element flow simulations</div>
   </td>
@@ -511,7 +511,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    <span class="comment">! Local receive layout</span></div>
 <div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    recv_total = 0</div>
 <div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    <span class="keywordflow">do</span> i = 1, nrecv</div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>       this%recv_len(i) = this%recv_dof(this%recv_pe(i))%size()</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>       this%recv_len(i) = this%recv_dof(i)%size()</div>
 <div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>       this%recv_offset(i) = recv_total</div>
 <div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>       recv_total = recv_total + this%recv_len(i)</div>
 <div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>       this%recv_img(i) = this%recv_pe(i) + 1</div>
@@ -520,7 +520,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    <span class="comment">! Local send layout (concatenated per-peer slabs in one buffer)</span></div>
 <div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    send_total = 0</div>
 <div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="keywordflow">do</span> i = 1, nsend</div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>       this%send_len(i) = this%send_dof(this%send_pe(i))%size()</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>       this%send_len(i) = this%send_dof(i)%size()</div>
 <div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>       this%send_offset(i) = send_total</div>
 <div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>       send_total = send_total + this%send_len(i)</div>
 <div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>       this%send_img(i) = this%send_pe(i) + 1</div>
@@ -732,7 +732,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>          dimg = this%send_img(i)</div>
 <div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>          doff = this%dest_offset(i)</div>
 <div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>          half_off = gs_caf_peer_parity(dst) * gs_caf_buf_size</div>
-<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>          sp =&gt; this%send_dof(dst)%array()</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>          sp =&gt; this%send_dof(i)%array()</div>
 <div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>          <span class="comment">!OCL NORECURRENCE, NOVREC, NOALIAS</span></div>
 <div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>          <span class="comment">!DIR$ CONCURRENT</span></div>
 <div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>          <span class="comment">!DIR$ IVDEP</span></div>
@@ -784,7 +784,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>          dimg = this%send_img(i)</div>
 <div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>          doff = this%dest_offset(i)</div>
 <div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>          half_off = gs_caf_peer_parity(dst) * gs_caf_buf_size</div>
-<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>          sp =&gt; this%send_dof(dst)%array()</div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>          sp =&gt; this%send_dof(i)%array()</div>
 <div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>          <span class="comment">!OCL NORECURRENCE, NOVREC, NOALIAS</span></div>
 <div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>          <span class="comment">!DIR$ CONCURRENT</span></div>
 <div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>          <span class="comment">!DIR$ IVDEP</span></div>
@@ -818,7 +818,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>          dst = this%send_pe(i)</div>
 <div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>          off = this%send_offset(i)</div>
 <div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>          ndst = this%send_len(i)</div>
-<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>          sp =&gt; this%send_dof(dst)%array()</div>
+<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>          sp =&gt; this%send_dof(i)%array()</div>
 <div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>          <span class="comment">!OCL NORECURRENCE, NOVREC, NOALIAS</span></div>
 <div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>          <span class="comment">!DIR$ CONCURRENT</span></div>
 <div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>          <span class="comment">!DIR$ IVDEP</span></div>
@@ -936,7 +936,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span>       off = this%recv_offset(i)</div>
 <div class="line"><a id="l00819" name="l00819"></a><span class="lineno">  819</span>       nsrc = this%recv_len(i)</div>
 <div class="line"><a id="l00820" name="l00820"></a><span class="lineno">  820</span>       half_off = gs_caf_peer_parity(src) * gs_caf_buf_size</div>
-<div class="line"><a id="l00821" name="l00821"></a><span class="lineno">  821</span>       <a class="code hl_variable" href="../../df/d48/namespacenum__types.html#ad2266b9a6c07f634dde74277f82a1260">sp</a> =&gt; this%recv_dof(src)%array()</div>
+<div class="line"><a id="l00821" name="l00821"></a><span class="lineno">  821</span>       <a class="code hl_variable" href="../../df/d48/namespacenum__types.html#ad2266b9a6c07f634dde74277f82a1260">sp</a> =&gt; this%recv_dof(i)%array()</div>
 <div class="line"><a id="l00822" name="l00822"></a><span class="lineno">  822</span>       <span class="keywordflow">select case</span> (op)</div>
 <div class="line"><a id="l00823" name="l00823"></a><span class="lineno">  823</span>       <span class="keywordflow">case</span> (<a class="code hl_variable" href="../../dd/d18/namespacegs__ops.html#a9e2bcfac9de4f1625cfa4281c4eacba8">gs_op_add</a>)</div>
 <div class="line"><a id="l00824" name="l00824"></a><span class="lineno">  824</span>          <span class="comment">!OCL NORECURRENCE, NOVREC, NOALIAS</span></div>
@@ -1055,7 +1055,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>          dimg = this%send_img(i)</div>
 <div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>          doff = this%dest_offset(i)</div>
 <div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>          half_off = gs_caf_peer_parity(dst) * gs_caf_buf_size</div>
-<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>          sp =&gt; this%send_dof(dst)%array()</div>
+<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>          sp =&gt; this%send_dof(i)%array()</div>
 <div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>          <span class="comment">!$omp do</span></div>
 <div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>          <span class="keywordflow">do</span> j = 1, ndst</div>
 <div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>             <span class="keywordflow">do</span> c = 1, nc</div>
@@ -1095,7 +1095,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>          dimg = this%send_img(i)</div>
 <div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>          doff = this%dest_offset(i)</div>
 <div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>          half_off = gs_caf_peer_parity(dst) * gs_caf_buf_size</div>
-<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>          sp =&gt; this%send_dof(dst)%array()</div>
+<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>          sp =&gt; this%send_dof(i)%array()</div>
 <div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>          <span class="comment">!$omp do</span></div>
 <div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>          <span class="keywordflow">do</span> j = 1, ndst</div>
 <div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>             <span class="keywordflow">do</span> c = 1, nc</div>
@@ -1123,7 +1123,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>          dst = this%send_pe(i)</div>
 <div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>          off = this%send_offset(i)</div>
 <div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>          ndst = this%send_len(i)</div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>          sp =&gt; this%send_dof(dst)%array()</div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>          sp =&gt; this%send_dof(i)%array()</div>
 <div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>          <span class="comment">!$omp do</span></div>
 <div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>          <span class="keywordflow">do</span> j = 1, ndst</div>
 <div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>             <span class="keywordflow">do</span> c = 1, nc</div>
@@ -1222,7 +1222,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>       off = this%recv_offset(i)</div>
 <div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>       nsrc = this%recv_len(i)</div>
 <div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>       half_off = gs_caf_peer_parity(src) * gs_caf_buf_size</div>
-<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>       <a class="code hl_variable" href="../../df/d48/namespacenum__types.html#ad2266b9a6c07f634dde74277f82a1260">sp</a> =&gt; this%recv_dof(src)%array()</div>
+<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span>       <a class="code hl_variable" href="../../df/d48/namespacenum__types.html#ad2266b9a6c07f634dde74277f82a1260">sp</a> =&gt; this%recv_dof(i)%array()</div>
 <div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span>       <span class="keywordflow">select case</span> (op)</div>
 <div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>       <span class="keywordflow">case</span> (<a class="code hl_variable" href="../../dd/d18/namespacegs__ops.html#a9e2bcfac9de4f1625cfa4281c4eacba8">gs_op_add</a>)</div>
 <div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>          <span class="comment">!$omp do</span></div>
@@ -1315,7 +1315,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="ttc" id="anamespacegs__caf_html_ad149af0725c988e8dc5be1131d8a7fdb"><div class="ttname"><a href="../../df/dd5/namespacegs__caf.html#ad149af0725c988e8dc5be1131d8a7fdb">gs_caf::gs_nbwait_vec_caf</a></div><div class="ttdeci">subroutine gs_nbwait_vec_caf(this, u, n, nc, op, strm)</div><div class="ttdoc">Fused nc-component wait/reduce for the coarray backend.</div><div class="ttdef"><b>Definition</b> <a href="#l01054">gs_caf.F90:1055</a></div></div>
 <div class="ttc" id="anamespacegs__caf_html_ae641da9ef3ae08889b099dc2ba402ba7"><div class="ttname"><a href="../../df/dd5/namespacegs__caf.html#ae641da9ef3ae08889b099dc2ba402ba7">gs_caf::gs_caf_signal_auto</a></div><div class="ttdeci">logical function, public gs_caf_signal_auto()</div><div class="ttdoc">Whether the signaling mode should be selected by benchmarking, i.e. NEKO_GS_CAF_SIGNALING=auto....</div><div class="ttdef"><b>Definition</b> <a href="#l00234">gs_caf.F90:235</a></div></div>
 <div class="ttc" id="anamespacegs__comm_html"><div class="ttname"><a href="../../d6/d7c/namespacegs__comm.html">gs_comm</a></div><div class="ttdoc">Defines a gather-scatter communication method.</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00034">gs_comm.f90:34</a></div></div>
-<div class="ttc" id="anamespacegs__comm_html_a2b88a0ee2c4f2fe066f86ffc2a757960"><div class="ttname"><a href="../../d6/d7c/namespacegs__comm.html#a2b88a0ee2c4f2fe066f86ffc2a757960">gs_comm::gs_vec_nc</a></div><div class="ttdeci">integer, parameter, public gs_vec_nc</div><div class="ttdoc">Maximum number of components handled by the fused vector (multi-component) halo exchange used by gs_o...</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00050">gs_comm.f90:50</a></div></div>
+<div class="ttc" id="anamespacegs__comm_html_a2b88a0ee2c4f2fe066f86ffc2a757960"><div class="ttname"><a href="../../d6/d7c/namespacegs__comm.html#a2b88a0ee2c4f2fe066f86ffc2a757960">gs_comm::gs_vec_nc</a></div><div class="ttdeci">integer, parameter, public gs_vec_nc</div><div class="ttdoc">Maximum number of components handled by the fused vector (multi-component) halo exchange used by gs_o...</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00049">gs_comm.f90:49</a></div></div>
 <div class="ttc" id="anamespacegs__ops_html"><div class="ttname"><a href="../../dd/d18/namespacegs__ops.html">gs_ops</a></div><div class="ttdoc">Defines Gather-scatter operations.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d67/gs__ops_8f90_source.html#l00034">gs_ops.f90:34</a></div></div>
 <div class="ttc" id="anamespacegs__ops_html_a9e2bcfac9de4f1625cfa4281c4eacba8"><div class="ttname"><a href="../../dd/d18/namespacegs__ops.html#a9e2bcfac9de4f1625cfa4281c4eacba8">gs_ops::gs_op_add</a></div><div class="ttdeci">integer, parameter, public gs_op_add</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d67/gs__ops_8f90_source.html#l00036">gs_ops.f90:36</a></div></div>
 <div class="ttc" id="anamespacegs__ops_html_a9e55d923b0b4abe377055b6099f0b460"><div class="ttname"><a href="../../dd/d18/namespacegs__ops.html#a9e55d923b0b4abe377055b6099f0b460">gs_ops::gs_op_max</a></div><div class="ttdeci">integer, parameter, public gs_op_max</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d67/gs__ops_8f90_source.html#l00036">gs_ops.f90:36</a></div></div>
@@ -1327,7 +1327,7 @@ $(function(){initNavTree('db/df1/gs__caf_8F90_source.html','../../',''); });
 <div class="ttc" id="anamespacestack_html"><div class="ttname"><a href="../../d9/d30/namespacestack.html">stack</a></div><div class="ttdoc">Implements a dynamic stack ADT.</div><div class="ttdef"><b>Definition</b> <a href="../../de/de6/stack_8f90_source.html#l00049">stack.f90:49</a></div></div>
 <div class="ttc" id="anamespaceutils_html"><div class="ttname"><a href="../../d6/d84/namespaceutils.html">utils</a></div><div class="ttdoc">Utilities.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d80/utils_8f90_source.html#l00035">utils.f90:35</a></div></div>
 <div class="ttc" id="astructgs__caf_1_1gs__caf__t_html"><div class="ttname"><a href="../../d1/d7a/structgs__caf_1_1gs__caf__t.html">gs_caf::gs_caf_t</a></div><div class="ttdoc">Gather-scatter communication using Coarray Fortran (F2008). Each image puts directly into the (module...</div><div class="ttdef"><b>Definition</b> <a href="#l00171">gs_caf.F90:171</a></div></div>
-<div class="ttc" id="astructgs__comm_1_1gs__comm__t_html"><div class="ttname"><a href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html">gs_comm::gs_comm_t</a></div><div class="ttdoc">Gather-scatter communication method.</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00053">gs_comm.f90:53</a></div></div>
+<div class="ttc" id="astructgs__comm_1_1gs__comm__t_html"><div class="ttname"><a href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html">gs_comm::gs_comm_t</a></div><div class="ttdoc">Gather-scatter communication method.</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00052">gs_comm.f90:52</a></div></div>
 <div class="ttc" id="astructstack_1_1stack__i4__t_html"><div class="ttname"><a href="../../d2/d45/structstack_1_1stack__i4__t.html">stack::stack_i4_t</a></div><div class="ttdoc">Integer based stack.</div><div class="ttdef"><b>Definition</b> <a href="../../de/de6/stack_8f90_source.html#l00077">stack.f90:77</a></div></div>
 <div class="ttc" id="atensor_8cu_html_affe776513b24d84b39af8ab0930fef7f"><div class="ttname"><a href="../../d9/d0b/tensor_8cu.html#affe776513b24d84b39af8ab0930fef7f">max</a></div><div class="ttdeci">#define max(a, b)</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d0b/tensor_8cu_source.html#l00040">tensor.cu:40</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

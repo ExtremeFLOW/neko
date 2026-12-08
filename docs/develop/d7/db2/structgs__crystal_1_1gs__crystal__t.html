@@ -34,7 +34,7 @@ MathJax.Hub.Config({
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.11</span>
+   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.12</span>
    </div>
    <div id="projectbrief">A portable framework for high-order spectral element flow simulations</div>
   </td>
@@ -157,7 +157,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:acf4509783be3167911fb59699cf621b3" id="r_acf4509783be3167911fb59699cf621b3"><td class="memItemLeft" align="right" valign="top">procedure(gs_nbsend), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#acf4509783be3167911fb59699cf621b3">nbsend</a> gs_nbsend</td></tr>
 <tr class="memitem:afe5d3da570816cb38d9eb2b2a15e6c25" id="r_afe5d3da570816cb38d9eb2b2a15e6c25"><td class="memItemLeft" align="right" valign="top">procedure(gs_nbrecv), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#afe5d3da570816cb38d9eb2b2a15e6c25">nbrecv</a> gs_nbrecv</td></tr>
 <tr class="memitem:ad0c0f5696f81644ef2104e604bfd20f2" id="r_ad0c0f5696f81644ef2104e604bfd20f2"><td class="memItemLeft" align="right" valign="top">procedure(gs_nbwait), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#ad0c0f5696f81644ef2104e604bfd20f2">nbwait</a> gs_nbwait</td></tr>
-<tr class="memitem:ad9e79d04ff4047090f23a87847df0516" id="r_ad9e79d04ff4047090f23a87847df0516"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#ad9e79d04ff4047090f23a87847df0516">init_dofs</a> (this)</td></tr>
+<tr class="memitem:a2e1ceeeb5e71ea508f91ae9063d1e052" id="r_a2e1ceeeb5e71ea508f91ae9063d1e052"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a2e1ceeeb5e71ea508f91ae9063d1e052">init_dofs</a> (this, n_send, n_recv)</td></tr>
+<tr class="memdesc:a2e1ceeeb5e71ea508f91ae9063d1e052"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate the stacks of dof indices to send/recv, one for each rank this process exchanges data with.  <br /></td></tr>
 <tr class="memitem:ac837cf4c6f619a7bd6eb120850d8a5a8" id="r_ac837cf4c6f619a7bd6eb120850d8a5a8"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#ac837cf4c6f619a7bd6eb120850d8a5a8">free_dofs</a> (this)</td></tr>
 <tr class="memitem:a8cbd176ce03aa9f17e780266c755e489" id="r_a8cbd176ce03aa9f17e780266c755e489"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a8cbd176ce03aa9f17e780266c755e489">init_order</a> (this, <a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a922bae84686dc75a7487fedf8544704a">send_pe</a>, <a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a3aa9a01e00b4124bc44d67d434c2790a">recv_pe</a>)</td></tr>
 <tr class="memdesc:a8cbd176ce03aa9f17e780266c755e489"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtains which ranks to send and receive data from.  <br /></td></tr>
@@ -194,9 +195,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:afa035afde00f47347afb7c349a094b28" id="r_afa035afde00f47347afb7c349a094b28"><td class="memItemLeft" align="right" valign="top">integer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa035afde00f47347afb7c349a094b28">tag</a> = 0</td></tr>
 <tr class="memdesc:afa035afde00f47347afb7c349a094b28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tag of the operation in flight, taken from nbrecv since the later stages are driven from nbwait, which is not given one.  <br /></td></tr>
 <tr class="memitem:a8004e1ed7b91668a726c51f51712c246" id="r_a8004e1ed7b91668a726c51f51712c246"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d2/d45/structstack_1_1stack__i4__t.html">stack_i4_t</a>), dimension(:), allocatable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a8004e1ed7b91668a726c51f51712c246">send_dof</a></td></tr>
-<tr class="memdesc:a8004e1ed7b91668a726c51f51712c246"><td class="mdescLeft">&#160;</td><td class="mdescRight">A list of stacks of dof indices local to this process to send to rank_i.  <br /></td></tr>
+<tr class="memdesc:a8004e1ed7b91668a726c51f51712c246"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a8004e1ed7b91668a726c51f51712c246" title="send_dof(i) is a stack of dof indices local to this process to send to rank send_pe(i)....">send_dof(i)</a> is a stack of dof indices local to this process to send to rank <a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a922bae84686dc75a7487fedf8544704a" title="Array of ranks that this process should send to.">send_pe(i)</a>. size(send_dof) == size(send_pe)  <br /></td></tr>
 <tr class="memitem:a454cf259ff31b824bd4508df2f8bcd5a" id="r_a454cf259ff31b824bd4508df2f8bcd5a"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d2/d45/structstack_1_1stack__i4__t.html">stack_i4_t</a>), dimension(:), allocatable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a454cf259ff31b824bd4508df2f8bcd5a">recv_dof</a></td></tr>
-<tr class="memdesc:a454cf259ff31b824bd4508df2f8bcd5a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a454cf259ff31b824bd4508df2f8bcd5a" title="recv_dof(rank_i) is a stack of dof indices local to this process to receive from rank_i....">recv_dof(rank_i)</a> is a stack of dof indices local to this process to receive from rank_i. size(recv_dof) == pe_size  <br /></td></tr>
+<tr class="memdesc:a454cf259ff31b824bd4508df2f8bcd5a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a454cf259ff31b824bd4508df2f8bcd5a" title="recv_dof(i) is a stack of dof indices local to this process to receive from rank recv_pe(i)....">recv_dof(i)</a> is a stack of dof indices local to this process to receive from rank <a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a3aa9a01e00b4124bc44d67d434c2790a" title="array of ranks that this process will receive messages from">recv_pe(i)</a>. size(recv_dof) == size(recv_pe)  <br /></td></tr>
 <tr class="memitem:a922bae84686dc75a7487fedf8544704a" id="r_a922bae84686dc75a7487fedf8544704a"><td class="memItemLeft" align="right" valign="top">integer, dimension(:), allocatable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a922bae84686dc75a7487fedf8544704a">send_pe</a></td></tr>
 <tr class="memdesc:a922bae84686dc75a7487fedf8544704a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array of ranks that this process should send to.  <br /></td></tr>
 <tr class="memitem:a3aa9a01e00b4124bc44d67d434c2790a" id="r_a3aa9a01e00b4124bc44d67d434c2790a"><td class="memItemLeft" align="right" valign="top">integer, dimension(:), allocatable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html#a3aa9a01e00b4124bc44d67d434c2790a">recv_pe</a></td></tr>
@@ -359,8 +360,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ad9e79d04ff4047090f23a87847df0516" name="ad9e79d04ff4047090f23a87847df0516"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad9e79d04ff4047090f23a87847df0516">&#9670;&#160;</a></span>init_dofs()</h2>
+<a id="a2e1ceeeb5e71ea508f91ae9063d1e052" name="a2e1ceeeb5e71ea508f91ae9063d1e052"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e1ceeeb5e71ea508f91ae9063d1e052">&#9670;&#160;</a></span>init_dofs()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -371,8 +372,17 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">procedure, pass(this) gs_comm::gs_comm_t::init_dofs </td>
           <td>(</td>
-          <td class="paramtype">class(<a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html">gs_comm_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span></td><td>)</td>
+          <td class="paramtype">class(<a class="el" href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html">gs_comm_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>n_send</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>n_recv</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -381,6 +391,13 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>The stacks are in the order of <em class="arg">send_pe</em> and <em class="arg">recv_pe</em>, and are initialised by whoever fills them (see gs_schedule) </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n_send</td><td>number of ranks this process sends to </td></tr>
+    <tr><td class="paramname">n_recv</td><td>number of ranks this process receives from </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p class="definition">Definition at line <a class="el" href="../../d6/d75/gs__comm_8f90_source.html#l00086">86</a> of file <a class="el" href="../../d6/d75/gs__comm_8f90_source.html">gs_comm.f90</a>.</p>
 

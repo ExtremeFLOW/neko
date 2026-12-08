@@ -6,7 +6,7 @@ var structgs__mpi_1_1gs__mpi__t =
     [ "free_order", "d6/d6b/structgs__mpi_1_1gs__mpi__t.html#a66dd276aed0a68a9a6e7325b6350f4f7", null ],
     [ "init", "d6/d6b/structgs__mpi_1_1gs__mpi__t.html#a256497204484cf99fdcfbcaa04f1cd0c", null ],
     [ "init", "d6/d6b/structgs__mpi_1_1gs__mpi__t.html#a0c5db7d8a68477317c5453e7217d7219", null ],
-    [ "init_dofs", "d6/d6b/structgs__mpi_1_1gs__mpi__t.html#ad9e79d04ff4047090f23a87847df0516", null ],
+    [ "init_dofs", "d6/d6b/structgs__mpi_1_1gs__mpi__t.html#a2e1ceeeb5e71ea508f91ae9063d1e052", null ],
     [ "init_order", "d6/d6b/structgs__mpi_1_1gs__mpi__t.html#a8cbd176ce03aa9f17e780266c755e489", null ],
     [ "init_schedule", "d6/d6b/structgs__mpi_1_1gs__mpi__t.html#a46d63611d1f60b38d11653ed6a0592fb", null ],
     [ "init_vec", "d6/d6b/structgs__mpi_1_1gs__mpi__t.html#a7d7cd7e9bc5f0f076adbb5a6d9f14bdd", null ],

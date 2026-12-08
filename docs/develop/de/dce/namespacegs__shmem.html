@@ -34,7 +34,7 @@ MathJax.Hub.Config({
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.11</span>
+   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.12</span>
    </div>
    <div id="projectbrief">A portable framework for high-order spectral element flow simulations</div>
   </td>
@@ -188,14 +188,14 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="../../d2/d45/structstack_1_1stack__i4__t.html">stack_i4_t</a>), dimension(0:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dof_stack</em></span>&#160;)</td>
+          <td class="paramtype">type(<a class="el" href="../../d2/d45/structstack_1_1stack__i4__t.html">stack_i4_t</a>), dimension(:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dof_stack</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pe_order</td><td>ranks in send_pe / recv_pe order (1-based) </td></tr>
-    <tr><td class="paramname">dof_stack</td><td>indexed by rank, lower bound = 0 (per init_dofs) </td></tr>
+    <tr><td class="paramname">dof_stack</td><td>dofs of each rank, in the order of <em class="arg">pe_order</em> </td></tr>
   </table>
   </dd>
 </dl>

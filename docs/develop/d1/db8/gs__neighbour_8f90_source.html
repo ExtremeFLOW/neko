@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.11</span>
+   <div id="projectname">Neko<span id="projectnumber">&#160;1.99.12</span>
    </div>
    <div id="projectbrief">A portable framework for high-order spectral element flow simulations</div>
   </td>
@@ -217,7 +217,7 @@ $(function(){initNavTree('d1/db8/gs__neighbour_8f90_source.html','../../',''); }
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    send_total = 0</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">do</span> i = 1, nsend</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>       this%sendcounts(i) = this%send_dof(this%send_pe(i))%size()</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>       this%sendcounts(i) = this%send_dof(i)%size()</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>       this%sdispls(i) = send_total</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>       send_total = send_total + this%sendcounts(i)</div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="keywordflow">    end do</span></div>
@@ -225,7 +225,7 @@ $(function(){initNavTree('d1/db8/gs__neighbour_8f90_source.html','../../',''); }
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    recv_total = 0</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">do</span> i = 1, nrecv</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>       this%recvcounts(i) = this%recv_dof(this%recv_pe(i))%size()</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>       this%recvcounts(i) = this%recv_dof(i)%size()</div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>       this%rdispls(i) = recv_total</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>       recv_total = recv_total + this%recvcounts(i)</div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="keywordflow">    end do</span></div>
@@ -329,7 +329,7 @@ $(function(){initNavTree('d1/db8/gs__neighbour_8f90_source.html','../../',''); }
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>       dst = this%send_pe(i)</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>       off = this%sdispls(i)</div>
 <div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>       ndst = this%sendcounts(i)</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>       <span class="keywordflow">select type</span> (dofs =&gt; this%send_dof(dst)%data)</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>       <span class="keywordflow">select type</span> (dofs =&gt; this%send_dof(i)%data)</div>
 <div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span><span class="keywordflow">       type is</span> (integer)</div>
 <div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>          <span class="comment">!$omp simd</span></div>
 <div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>          <span class="keywordflow">do</span> j = 1, ndst</div>
@@ -387,7 +387,7 @@ $(function(){initNavTree('d1/db8/gs__neighbour_8f90_source.html','../../',''); }
 <div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>       src = this%recv_pe(i)</div>
 <div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>       off = this%rdispls(i)</div>
 <div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>       nsrc = this%recvcounts(i)</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>       <span class="keywordflow">select type</span> (dofs =&gt; this%recv_dof(src)%data)</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>       <span class="keywordflow">select type</span> (dofs =&gt; this%recv_dof(i)%data)</div>
 <div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span><span class="keywordflow">       type is</span> (integer)</div>
 <div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>          <span class="keywordflow">select case</span> (op)</div>
 <div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>          <span class="keywordflow">case</span> (<a class="code hl_variable" href="../../dd/d18/namespacegs__ops.html#a9e2bcfac9de4f1625cfa4281c4eacba8">gs_op_add</a>)</div>
@@ -462,7 +462,7 @@ $(function(){initNavTree('d1/db8/gs__neighbour_8f90_source.html','../../',''); }
 <div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>       dst = this%send_pe(i)</div>
 <div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>       off = this%sdispls(i)</div>
 <div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>       ndst = this%sendcounts(i)</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>       <span class="keywordflow">select type</span> (dofs =&gt; this%send_dof(dst)%data)</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>       <span class="keywordflow">select type</span> (dofs =&gt; this%send_dof(i)%data)</div>
 <div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span><span class="keywordflow">       type is</span> (integer)</div>
 <div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>          <span class="keywordflow">do</span> c = 1, nc</div>
 <div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>             <span class="comment">!$omp simd</span></div>
@@ -527,7 +527,7 @@ $(function(){initNavTree('d1/db8/gs__neighbour_8f90_source.html','../../',''); }
 <div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>       src = this%recv_pe(i)</div>
 <div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>       off = this%rdispls(i)</div>
 <div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>       nsrc = this%recvcounts(i)</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>       <span class="keywordflow">select type</span> (dofs =&gt; this%recv_dof(src)%data)</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>       <span class="keywordflow">select type</span> (dofs =&gt; this%recv_dof(i)%data)</div>
 <div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span><span class="keywordflow">       type is</span> (integer)</div>
 <div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>          <span class="keywordflow">select case</span> (op)</div>
 <div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>          <span class="keywordflow">case</span> (<a class="code hl_variable" href="../../dd/d18/namespacegs__ops.html#a9e2bcfac9de4f1625cfa4281c4eacba8">gs_op_add</a>)</div>
@@ -581,7 +581,7 @@ $(function(){initNavTree('d1/db8/gs__neighbour_8f90_source.html','../../',''); }
 <div class="ttc" id="anamespacecomm_html_a3119ac9b00aa5192f43296a1edb405bc"><div class="ttname"><a href="../../d3/d8f/namespacecomm.html#a3119ac9b00aa5192f43296a1edb405bc">comm::mpi_real_precision</a></div><div class="ttdeci">type(mpi_datatype), public mpi_real_precision</div><div class="ttdoc">MPI type for working precision of REAL types.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/db1/comm_8F90_source.html#l00054">comm.F90:54</a></div></div>
 <div class="ttc" id="anamespacecomm_html_a7c785ed9ced1166fa0d1591e62ad5d3d"><div class="ttname"><a href="../../d3/d8f/namespacecomm.html#a7c785ed9ced1166fa0d1591e62ad5d3d">comm::neko_comm</a></div><div class="ttdeci">type(mpi_comm), public neko_comm</div><div class="ttdoc">MPI communicator.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/db1/comm_8F90_source.html#l00046">comm.F90:46</a></div></div>
 <div class="ttc" id="anamespacegs__comm_html"><div class="ttname"><a href="../../d6/d7c/namespacegs__comm.html">gs_comm</a></div><div class="ttdoc">Defines a gather-scatter communication method.</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00034">gs_comm.f90:34</a></div></div>
-<div class="ttc" id="anamespacegs__comm_html_a2b88a0ee2c4f2fe066f86ffc2a757960"><div class="ttname"><a href="../../d6/d7c/namespacegs__comm.html#a2b88a0ee2c4f2fe066f86ffc2a757960">gs_comm::gs_vec_nc</a></div><div class="ttdeci">integer, parameter, public gs_vec_nc</div><div class="ttdoc">Maximum number of components handled by the fused vector (multi-component) halo exchange used by gs_o...</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00050">gs_comm.f90:50</a></div></div>
+<div class="ttc" id="anamespacegs__comm_html_a2b88a0ee2c4f2fe066f86ffc2a757960"><div class="ttname"><a href="../../d6/d7c/namespacegs__comm.html#a2b88a0ee2c4f2fe066f86ffc2a757960">gs_comm::gs_vec_nc</a></div><div class="ttdeci">integer, parameter, public gs_vec_nc</div><div class="ttdoc">Maximum number of components handled by the fused vector (multi-component) halo exchange used by gs_o...</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00049">gs_comm.f90:49</a></div></div>
 <div class="ttc" id="anamespacegs__neighbour_html"><div class="ttname"><a href="../../d6/dc1/namespacegs__neighbour.html">gs_neighbour</a></div><div class="ttdoc">Defines gather-scatter communication using MPI neighbourhood collectives.</div><div class="ttdef"><b>Definition</b> <a href="#l00034">gs_neighbour.f90:34</a></div></div>
 <div class="ttc" id="anamespacegs__neighbour_html_a1c351395446f33e715b8e20e14460a6b"><div class="ttname"><a href="../../d6/dc1/namespacegs__neighbour.html#a1c351395446f33e715b8e20e14460a6b">gs_neighbour::gs_nbwait_neighbour</a></div><div class="ttdeci">subroutine gs_nbwait_neighbour(this, u, n, op, strm)</div><div class="ttdoc">Wait for the neighbourhood collective and reduce the received slabs.</div><div class="ttdef"><b>Definition</b> <a href="#l00258">gs_neighbour.f90:259</a></div></div>
 <div class="ttc" id="anamespacegs__neighbour_html_a34898fb334a7b75f54b09b0b388ef61f"><div class="ttname"><a href="../../d6/dc1/namespacegs__neighbour.html#a34898fb334a7b75f54b09b0b388ef61f">gs_neighbour::gs_nbsend_vec_neighbour</a></div><div class="ttdeci">subroutine gs_nbsend_vec_neighbour(this, u, n, nc, tag, deps, strm)</div><div class="ttdoc">Pack the nc components and launch a single neighbourhood collective.</div><div class="ttdef"><b>Definition</b> <a href="#l00341">gs_neighbour.f90:342</a></div></div>
@@ -601,7 +601,7 @@ $(function(){initNavTree('d1/db8/gs__neighbour_8f90_source.html','../../',''); }
 <div class="ttc" id="anamespacenum__types_html_ae2be59b6de7b874ce5c12fd87f9e8b5e"><div class="ttname"><a href="../../df/d48/namespacenum__types.html#ae2be59b6de7b874ce5c12fd87f9e8b5e">num_types::rp</a></div><div class="ttdeci">integer, parameter, public rp</div><div class="ttdoc">Global precision used in computations.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d99/num__types_8f90_source.html#l00014">num_types.f90:14</a></div></div>
 <div class="ttc" id="anamespacestack_html"><div class="ttname"><a href="../../d9/d30/namespacestack.html">stack</a></div><div class="ttdoc">Implements a dynamic stack ADT.</div><div class="ttdef"><b>Definition</b> <a href="../../de/de6/stack_8f90_source.html#l00049">stack.f90:49</a></div></div>
 <div class="ttc" id="anamespaceutils_html"><div class="ttname"><a href="../../d6/d84/namespaceutils.html">utils</a></div><div class="ttdoc">Utilities.</div><div class="ttdef"><b>Definition</b> <a href="../../df/d80/utils_8f90_source.html#l00035">utils.f90:35</a></div></div>
-<div class="ttc" id="astructgs__comm_1_1gs__comm__t_html"><div class="ttname"><a href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html">gs_comm::gs_comm_t</a></div><div class="ttdoc">Gather-scatter communication method.</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00053">gs_comm.f90:53</a></div></div>
+<div class="ttc" id="astructgs__comm_1_1gs__comm__t_html"><div class="ttname"><a href="../../d5/d1c/structgs__comm_1_1gs__comm__t.html">gs_comm::gs_comm_t</a></div><div class="ttdoc">Gather-scatter communication method.</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d75/gs__comm_8f90_source.html#l00052">gs_comm.f90:52</a></div></div>
 <div class="ttc" id="astructgs__neighbour_1_1gs__neighbour__t_html"><div class="ttname"><a href="../../d8/d5d/structgs__neighbour_1_1gs__neighbour__t.html">gs_neighbour::gs_neighbour_t</a></div><div class="ttdoc">Gather-scatter communication using an MPI neighbourhood collective. The whole halo exchange is carrie...</div><div class="ttdef"><b>Definition</b> <a href="#l00056">gs_neighbour.f90:56</a></div></div>
 <div class="ttc" id="astructstack_1_1stack__i4__t_html"><div class="ttname"><a href="../../d2/d45/structstack_1_1stack__i4__t.html">stack::stack_i4_t</a></div><div class="ttdoc">Integer based stack.</div><div class="ttdef"><b>Definition</b> <a href="../../de/de6/stack_8f90_source.html#l00077">stack.f90:77</a></div></div>
 <div class="ttc" id="atensor_8cu_html_affe776513b24d84b39af8ab0930fef7f"><div class="ttname"><a href="../../d9/d0b/tensor_8cu.html#affe776513b24d84b39af8ab0930fef7f">max</a></div><div class="ttdeci">#define max(a, b)</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d0b/tensor_8cu_source.html#l00040">tensor.cu:40</a></div></div>
