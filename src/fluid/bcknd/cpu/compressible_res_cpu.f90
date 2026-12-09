@@ -363,6 +363,7 @@ contains
     call copy(coef%h1, artificial_visc%x, n)
 
     coef%ifh2 = .false.
+    coef%h1_uniform = .false.
 
     ! Calculate artificial diffusion with variable viscosity. The momentum
     ! components share the operator, so they use the fused vector apply
@@ -404,6 +405,7 @@ contains
        coef%h1(i,1,1,1) = 1.0_rp
     end do
     !$omp end parallel do simd
+    call coef%set_h1(1.0_rp, fill = .false.)
 
     call gs%op(rhs_rho_field, GS_OP_ADD)
     call rotate_cyc(rhs_m_x%x, rhs_m_y%x, rhs_m_z%x, 1, coef)
@@ -1093,6 +1095,7 @@ contains
             + tau_zz%x(i,1,1,1) * dwdz%x(i,1,1,1)
     end do
     !$omp end parallel do simd
+    coef%h1_uniform = .false.
 
     call Ax_stress%compute_vector(f_x%x, f_y%x, f_z%x, u%x, v%x, w%x, coef, &
          p%msh, p%Xh)
@@ -1127,6 +1130,7 @@ contains
        coef%h1(i,1,1,1) = kappa%x(i,1,1,1)
     end do
     !$omp end parallel do simd
+    coef%h1_uniform = .false.
 
     call Ax%compute(dudx%x, div_flux%x, coef, p%msh, p%Xh)
 

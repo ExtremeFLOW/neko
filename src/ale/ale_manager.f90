@@ -1127,6 +1127,7 @@ contains
     ! Restore h1/h2 to what they were before
     coef%h1(:,:,:,:) = h1_restore(:,:,:,:)
     coef%h2(:,:,:,:) = h2_restore(:,:,:,:)
+    coef%h1_uniform = .false.
     if (NEKO_BCKND_DEVICE .eq. 1) then
        call device_memcpy(coef%h1, coef%h1_d, n, HOST_TO_DEVICE, .false.)
        call device_memcpy(coef%h2, coef%h2_d, n, HOST_TO_DEVICE, .true.)
@@ -1417,6 +1418,7 @@ contains
     end select
 
     coef%ifh2 = .false.
+    coef%h1_uniform = .false.
 
     if (NEKO_BCKND_DEVICE .eq. 1) then
        call device_memcpy(coef%h1, coef%h1_d, n, HOST_TO_DEVICE, .false.)

@@ -383,6 +383,10 @@ contains
        call device_copy(this%grids(1)%coef%h1_d, this%grids(3)%coef%h1_d, &
             this%grids(1)%dof%size())
     end if
+    ! The leading entries of a uniform h1 are that same uniform value, and
+    ! those of a varying one are not
+    this%grids(1)%coef%h1_uniform = this%grids(3)%coef%h1_uniform
+    this%grids(1)%coef%h1_val = this%grids(3)%coef%h1_val
   end subroutine hsmg_set_h
 
 

@@ -34,6 +34,17 @@
  POSSIBILITY OF SUCH DAMAGE.
 */
 
+/*
+ * Every kernel below is stamped twice: with h1 as an array, read at each
+ * point, under its plain name, and with h1 as the scalar it is at every point
+ * when it is uniform, under an _h1s name. H1T is the type of the h1 argument
+ * and H1AT how a point's value is had from it.
+ */
+#define AX_HELM_H1_ARRAY __global const real * __restrict__
+#define AX_HELM_H1_ARRAY_AT(a, i) (a[i])
+#define AX_HELM_H1_SCALAR const real
+#define AX_HELM_H1_SCALAR_AT(a, i) (a)
+
 /**
  * Device kernels for Ax helm on compressed geometric factors
  *
@@ -45,23 +56,23 @@
  * the standard program.
  */
 
-#define DEFINE_AX_HELM_COMPR_KERNEL(LX, CHUNKS)                                \
-__kernel void ax_helm_compr_lx##LX(__global real * __restrict__ w,             \
-                                   __global const real * __restrict__ u,       \
-                                   __global const real * __restrict__ dx,      \
-                                   __global const real * __restrict__ dy,      \
-                                   __global const real * __restrict__ dz,      \
-                                   __global const real * __restrict__ dxt,     \
-                                   __global const real * __restrict__ dyt,     \
-                                   __global const real * __restrict__ dzt,     \
-                                   __global const real * __restrict__ h1,      \
-                                   __global const real * __restrict__ g11,     \
-                                   __global const real * __restrict__ g22,     \
-                                   __global const real * __restrict__ g33,     \
-                                   __global const real * __restrict__ g12,     \
-                                   __global const real * __restrict__ g13,     \
-                                   __global const real * __restrict__ g23,     \
-                                   __global const int * __restrict__ ind) {    \
+#define DEFINE_AX_HELM_COMPR_KERNEL_H1(LX, CHUNKS, NAME, H1T, H1AT)            \
+__kernel void NAME(__global real * __restrict__ w,                             \
+                   __global const real * __restrict__ u,                       \
+                   __global const real * __restrict__ dx,                      \
+                   __global const real * __restrict__ dy,                      \
+                   __global const real * __restrict__ dz,                      \
+                   __global const real * __restrict__ dxt,                     \
+                   __global const real * __restrict__ dyt,                     \
+                   __global const real * __restrict__ dzt,                     \
+                   H1T h1,                                                     \
+                   __global const real * __restrict__ g11,                     \
+                   __global const real * __restrict__ g22,                     \
+                   __global const real * __restrict__ g33,                     \
+                   __global const real * __restrict__ g12,                     \
+                   __global const real * __restrict__ g13,                     \
+                   __global const real * __restrict__ g23,                     \
+                   __global const int * __restrict__ ind) {                    \
                                                                                \
   __local real shdx[LX*LX];                                                    \
   __local real shdy[LX*LX];                                                    \
@@ -117,15 +128,15 @@ __kernel void ax_helm_compr_lx##LX(__global real * __restrict__ w,             \
         stmp = stmp + shdy[j+l*LX] * shu[i+l*LX+k*LX*LX];                      \
         ttmp = ttmp + shdz[k+l*LX] * shu[i+j*LX+l*LX*LX];                      \
       }                                                                        \
-      shur[ijk] = h1[ijk+e*LX*LX*LX]                                           \
+      shur[ijk] = H1AT(h1, ijk+e*LX*LX*LX)                                     \
                 * (g11[ijk+c*LX*LX*LX] * rtmp                                  \
                    + g12[ijk+c*LX*LX*LX] * stmp                                \
                    + g13[ijk+c*LX*LX*LX] * ttmp);                              \
-      shus[ijk] = h1[ijk+e*LX*LX*LX]                                           \
+      shus[ijk] = H1AT(h1, ijk+e*LX*LX*LX)                                     \
                 * (g12[ijk+c*LX*LX*LX] * rtmp                                  \
                    + g22[ijk+c*LX*LX*LX] * stmp                                \
                    + g23[ijk+c*LX*LX*LX] * ttmp);                              \
-      shut[ijk] = h1[ijk+e*LX*LX*LX]                                           \
+      shut[ijk] = H1AT(h1, ijk+e*LX*LX*LX)                                     \
                 * (g13[ijk+c*LX*LX*LX] * rtmp                                  \
                    + g23[ijk+c*LX*LX*LX] * stmp                                \
                    + g33[ijk+c*LX*LX*LX] * ttmp);                              \
@@ -153,6 +164,14 @@ __kernel void ax_helm_compr_lx##LX(__global real * __restrict__ w,             \
   }                                                                            \
 }
 
+#define DEFINE_AX_HELM_COMPR_KERNEL(LX, CHUNKS)                                \
+  DEFINE_AX_HELM_COMPR_KERNEL_H1(                                              \
+    LX, CHUNKS, ax_helm_compr_lx##LX,                                          \
+    AX_HELM_H1_ARRAY, AX_HELM_H1_ARRAY_AT)                                     \
+  DEFINE_AX_HELM_COMPR_KERNEL_H1(                                              \
+    LX, CHUNKS, ax_helm_compr_h1s_lx##LX,                                      \
+    AX_HELM_H1_SCALAR, AX_HELM_H1_SCALAR_AT)
+
 DEFINE_AX_HELM_COMPR_KERNEL(2, 256)
 DEFINE_AX_HELM_COMPR_KERNEL(3, 256)
 DEFINE_AX_HELM_COMPR_KERNEL(4, 256)
@@ -166,21 +185,21 @@ DEFINE_AX_HELM_COMPR_KERNEL(11, 256)
 DEFINE_AX_HELM_COMPR_KERNEL(12, 256)
 
 
-#define DEFINE_AX_HELM_COMPR_KERNEL_KSTEP(LX)                                  \
+#define DEFINE_AX_HELM_COMPR_KERNEL_KSTEP_H1(LX, NAME, H1T, H1AT)              \
 __kernel                                                                       \
-void ax_helm_compr_kstep_lx##LX(__global real * __restrict__ w,                \
-                                __global const real * __restrict__ u,          \
-                                __global const real * __restrict__ dx,         \
-                                __global const real * __restrict__ dy,         \
-                                __global const real * __restrict__ dz,         \
-                                __global const real * __restrict__ h1,         \
-                                __global const real * __restrict__ g11,        \
-                                __global const real * __restrict__ g22,        \
-                                __global const real * __restrict__ g33,        \
-                                __global const real * __restrict__ g12,        \
-                                __global const real * __restrict__ g13,        \
-                                __global const real * __restrict__ g23,        \
-                                __global const int * __restrict__ ind) {       \
+void NAME(__global real * __restrict__ w,                                      \
+          __global const real * __restrict__ u,                                \
+          __global const real * __restrict__ dx,                               \
+          __global const real * __restrict__ dy,                               \
+          __global const real * __restrict__ dz,                               \
+          H1T h1,                                                              \
+          __global const real * __restrict__ g11,                              \
+          __global const real * __restrict__ g22,                              \
+          __global const real * __restrict__ g33,                              \
+          __global const real * __restrict__ g12,                              \
+          __global const real * __restrict__ g13,                              \
+          __global const real * __restrict__ g23,                              \
+          __global const int * __restrict__ ind) {                             \
                                                                                \
   __local real shdx[LX * LX];                                                  \
   __local real shdy[LX * LX];                                                  \
@@ -221,7 +240,7 @@ void ax_helm_compr_kstep_lx##LX(__global real * __restrict__ w,                \
     const real G01 = g12[ijk+cele];                                            \
     const real G02 = g13[ijk+cele];                                            \
     const real G12 = g23[ijk+cele];                                            \
-    const real H1  = h1[ijk+ele];                                              \
+    const real H1  = H1AT(h1, ijk+ele);                                        \
     real ttmp = 0.0;                                                           \
     shu[ij] = ru[k];                                                           \
     for (int l = 0; l < LX; l++){                                              \
@@ -266,6 +285,14 @@ void ax_helm_compr_kstep_lx##LX(__global real * __restrict__ w,                \
   }                                                                            \
 }
 
+#define DEFINE_AX_HELM_COMPR_KERNEL_KSTEP(LX)                                  \
+  DEFINE_AX_HELM_COMPR_KERNEL_KSTEP_H1(                                        \
+    LX, ax_helm_compr_kstep_lx##LX,                                            \
+    AX_HELM_H1_ARRAY, AX_HELM_H1_ARRAY_AT)                                     \
+  DEFINE_AX_HELM_COMPR_KERNEL_KSTEP_H1(                                        \
+    LX, ax_helm_compr_kstep_h1s_lx##LX,                                        \
+    AX_HELM_H1_SCALAR, AX_HELM_H1_SCALAR_AT)
+
 DEFINE_AX_HELM_COMPR_KERNEL_KSTEP(2)
 DEFINE_AX_HELM_COMPR_KERNEL_KSTEP(3)
 DEFINE_AX_HELM_COMPR_KERNEL_KSTEP(4)
@@ -288,25 +315,25 @@ DEFINE_AX_HELM_COMPR_KERNEL_KSTEP(16)
  */
 
 
-#define DEFINE_AX_HELM_COMPR_KERNEL_VECTOR_KSTEP(LX)                           \
+#define DEFINE_AX_HELM_COMPR_KERNEL_VECTOR_KSTEP_H1(LX, NAME, H1T, H1AT)       \
 __kernel void                                                                  \
-ax_helm_compr_vector_kstep_lx##LX(__global real * __restrict__ au,             \
-                                  __global real * __restrict__ av,             \
-                                  __global real * __restrict__ aw,             \
-                                  __global const real * __restrict__ u,        \
-                                  __global const real * __restrict__ v,        \
-                                  __global const real * __restrict__ w,        \
-                                  __global const real * __restrict__ dx,       \
-                                  __global const real * __restrict__ dy,       \
-                                  __global const real * __restrict__ dz,       \
-                                  __global const real * __restrict__ h1,       \
-                                  __global const real * __restrict__ g11,      \
-                                  __global const real * __restrict__ g22,      \
-                                  __global const real * __restrict__ g33,      \
-                                  __global const real * __restrict__ g12,      \
-                                  __global const real * __restrict__ g13,      \
-                                  __global const real * __restrict__ g23,      \
-                                  __global const int * __restrict__ ind) {     \
+NAME(__global real * __restrict__ au,                                          \
+     __global real * __restrict__ av,                                          \
+     __global real * __restrict__ aw,                                          \
+     __global const real * __restrict__ u,                                     \
+     __global const real * __restrict__ v,                                     \
+     __global const real * __restrict__ w,                                     \
+     __global const real * __restrict__ dx,                                    \
+     __global const real * __restrict__ dy,                                    \
+     __global const real * __restrict__ dz,                                    \
+     H1T h1,                                                                   \
+     __global const real * __restrict__ g11,                                   \
+     __global const real * __restrict__ g22,                                   \
+     __global const real * __restrict__ g33,                                   \
+     __global const real * __restrict__ g12,                                   \
+     __global const real * __restrict__ g13,                                   \
+     __global const real * __restrict__ g23,                                   \
+     __global const int * __restrict__ ind) {                                  \
                                                                                \
   __local real shdx[LX * LX];                                                  \
   __local real shdy[LX * LX];                                                  \
@@ -369,7 +396,7 @@ ax_helm_compr_vector_kstep_lx##LX(__global real * __restrict__ au,             \
     const real G01 = g12[ijk+cele];                                            \
     const real G02 = g13[ijk+cele];                                            \
     const real G12 = g23[ijk+cele];                                            \
-    const real H1  = h1[ijk+ele];                                              \
+    const real H1  = H1AT(h1, ijk+ele);                                        \
     real uttmp = 0.0;                                                          \
     real vttmp = 0.0;                                                          \
     real wttmp = 0.0;                                                          \
@@ -472,6 +499,14 @@ ax_helm_compr_vector_kstep_lx##LX(__global real * __restrict__ au,             \
    aw[ij + k*LX*LX + ele] = rww[k];                                            \
   }                                                                            \
 }
+
+#define DEFINE_AX_HELM_COMPR_KERNEL_VECTOR_KSTEP(LX)                           \
+  DEFINE_AX_HELM_COMPR_KERNEL_VECTOR_KSTEP_H1(                                 \
+    LX, ax_helm_compr_vector_kstep_lx##LX,                                     \
+    AX_HELM_H1_ARRAY, AX_HELM_H1_ARRAY_AT)                                     \
+  DEFINE_AX_HELM_COMPR_KERNEL_VECTOR_KSTEP_H1(                                 \
+    LX, ax_helm_compr_vector_kstep_h1s_lx##LX,                                 \
+    AX_HELM_H1_SCALAR, AX_HELM_H1_SCALAR_AT)
 
 DEFINE_AX_HELM_COMPR_KERNEL_VECTOR_KSTEP(2)
 DEFINE_AX_HELM_COMPR_KERNEL_VECTOR_KSTEP(3)

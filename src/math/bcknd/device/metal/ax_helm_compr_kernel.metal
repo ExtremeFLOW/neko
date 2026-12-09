@@ -57,7 +57,7 @@ using namespace metal;
  * Template helpers – kstep (non-padded)
  */
 
-template<int LX>
+template<int LX, bool H1U>
 inline void ax_helm_compr_kstep_impl(
     device float *w,
     const device float *u,
@@ -71,6 +71,7 @@ inline void ax_helm_compr_kstep_impl(
     const device float *dy,
     const device float *dz,
     const device float *h1,
+    const float h1s,
     const device float *g11,
     const device float *g22,
     const device float *g33,
@@ -111,7 +112,7 @@ inline void ax_helm_compr_kstep_impl(
     const float G01 = g12[ijk + elc];
     const float G02 = g13[ijk + elc];
     const float G12 = g23[ijk + elc];
-    const float H1  = h1[ijk + ele];
+    const float H1  = H1U ? h1s : h1[ijk + ele];
 
     float ttmp = 0.0f;
     shu[ij] = ru[k];
@@ -151,7 +152,7 @@ inline void ax_helm_compr_kstep_impl(
  * Template helpers – kstep padded
  */
 
-template<int LX>
+template<int LX, bool H1U>
 inline void ax_helm_compr_kstep_padded_impl(
     device float *w,
     const device float *u,
@@ -165,6 +166,7 @@ inline void ax_helm_compr_kstep_padded_impl(
     const device float *dy,
     const device float *dz,
     const device float *h1,
+    const float h1s,
     const device float *g11,
     const device float *g22,
     const device float *g33,
@@ -206,7 +208,7 @@ inline void ax_helm_compr_kstep_padded_impl(
     const float G01 = g12[ijk + elc];
     const float G02 = g13[ijk + elc];
     const float G12 = g23[ijk + elc];
-    const float H1  = h1[ijk + ele];
+    const float H1  = H1U ? h1s : h1[ijk + ele];
 
     float ttmp = 0.0f;
     shu[ij_p] = ru[k];
@@ -246,7 +248,7 @@ inline void ax_helm_compr_kstep_padded_impl(
  * Template helpers – vector kstep (non-padded)
  */
 
-template<int LX>
+template<int LX, bool H1U>
 inline void ax_helm_compr_vector_kstep_impl(
     device float *au,
     device float *av,
@@ -270,6 +272,7 @@ inline void ax_helm_compr_vector_kstep_impl(
     const device float *dy,
     const device float *dz,
     const device float *h1,
+    const float h1s,
     const device float *g11,
     const device float *g22,
     const device float *g33,
@@ -314,7 +317,7 @@ inline void ax_helm_compr_vector_kstep_impl(
     const float G01 = g12[ijk + elc];
     const float G02 = g13[ijk + elc];
     const float G12 = g23[ijk + elc];
-    const float H1  = h1[ijk + ele];
+    const float H1  = H1U ? h1s : h1[ijk + ele];
 
     float uttmp = 0.0f, vttmp = 0.0f, wttmp = 0.0f;
     shu[ij] = ru[k];
@@ -383,7 +386,7 @@ inline void ax_helm_compr_vector_kstep_impl(
  * Template helpers – vector kstep padded
  */
 
-template<int LX>
+template<int LX, bool H1U>
 inline void ax_helm_compr_vector_kstep_padded_impl(
     device float *au,
     device float *av,
@@ -407,6 +410,7 @@ inline void ax_helm_compr_vector_kstep_padded_impl(
     const device float *dy,
     const device float *dz,
     const device float *h1,
+    const float h1s,
     const device float *g11,
     const device float *g22,
     const device float *g33,
@@ -452,7 +456,7 @@ inline void ax_helm_compr_vector_kstep_padded_impl(
     const float G01 = g12[ijk + elc];
     const float G02 = g13[ijk + elc];
     const float G12 = g23[ijk + elc];
-    const float H1  = h1[ijk + ele];
+    const float H1  = H1U ? h1s : h1[ijk + ele];
 
     float uttmp = 0.0f, vttmp = 0.0f, wttmp = 0.0f;
     shu[ij_p] = ru[k];
@@ -517,6 +521,19 @@ inline void ax_helm_compr_vector_kstep_padded_impl(
   }
 }
 
+/*
+ * Every entry point is stamped twice: taking h1 as an array, under its
+ * plain name, and taking it as the scalar it is at every point when it is
+ * uniform, under an _h1s name. H1T is the type of the h1 argument and
+ * H1ARGS turns it into the two arguments of the implementation, the array
+ * and the scalar: the scalar is unused in the first case, and in the
+ * second the array is, so any array stands in for it.
+ */
+#define AX_HELM_H1_ARRAY const device float *
+#define AX_HELM_H1_ARRAY_ARGS(h1, any) h1, 0.0f
+#define AX_HELM_H1_SCALAR constant float &
+#define AX_HELM_H1_SCALAR_ARGS(h1, any) any, h1
+
 /* ================================================================== */
 /*  Kernel entry-point macros                                          */
 /*  MSL `kernel` functions cannot be templates, so we stamp out thin   */
@@ -526,15 +543,15 @@ inline void ax_helm_compr_vector_kstep_padded_impl(
 
 /* ---- Scalar kstep (non-padded) ----------------------------------- */
 
-#define INSTANTIATE_AX_HELM_COMPR_KSTEP(LX)                                  \
+#define INSTANTIATE_AX_HELM_COMPR_KSTEP_H1(LX, NAME, H1U, H1T, H1ARGS)       \
 kernel void                                                                   \
-ax_helm_compr_kernel_kstep_lx##LX(                                            \
+NAME(                                                                         \
     device float *w[[ buffer(0) ]],                                           \
     const device float *u[[ buffer(1) ]],                                     \
     const device float *dx[[ buffer(2) ]],                                    \
     const device float *dy[[ buffer(3) ]],                                    \
     const device float *dz[[ buffer(4) ]],                                    \
-    const device float *h1[[ buffer(5) ]],                                    \
+    H1T h1[[ buffer(5) ]],                                                    \
     const device float *g11[[ buffer(6) ]],                                   \
     const device float *g22[[ buffer(7) ]],                                   \
     const device float *g33[[ buffer(8) ]],                                   \
@@ -552,23 +569,32 @@ ax_helm_compr_kernel_kstep_lx##LX(                                            \
   threadgroup float shu [LX * LX];                                           \
   threadgroup float shur[LX * LX];                                           \
   threadgroup float shus[LX * LX];                                           \
-  ax_helm_compr_kstep_impl<LX>(                                              \
+  ax_helm_compr_kstep_impl<LX, H1U>(                                         \
       w, u, shdx, shdy, shdz, shu, shur, shus,                              \
-      dx, dy, dz, h1, g11, g22, g33, g12, g13, g23, ind,                    \
+      dx, dy, dz, H1ARGS(h1, g11), g11, g22, g33, g12, g13, g23, ind,        \
       gid, tid.x, tid.y);                                                    \
 }
 
+#define INSTANTIATE_AX_HELM_COMPR_KSTEP(LX)                                  \
+  INSTANTIATE_AX_HELM_COMPR_KSTEP_H1(                                        \
+      LX, ax_helm_compr_kernel_kstep_lx##LX, false,                          \
+      AX_HELM_H1_ARRAY, AX_HELM_H1_ARRAY_ARGS)                               \
+  INSTANTIATE_AX_HELM_COMPR_KSTEP_H1(                                        \
+      LX, ax_helm_compr_kernel_kstep_h1s_lx##LX, true,                       \
+      AX_HELM_H1_SCALAR, AX_HELM_H1_SCALAR_ARGS)
+
 /* ---- Scalar kstep padded ----------------------------------------- */
 
-#define INSTANTIATE_AX_HELM_COMPR_KSTEP_PADDED(LX)                           \
+#define INSTANTIATE_AX_HELM_COMPR_KSTEP_PADDED_H1(                           \
+    LX, NAME, H1U, H1T, H1ARGS)                                              \
 kernel void                                                                   \
-ax_helm_compr_kernel_kstep_padded_lx##LX(                                     \
+NAME(                                                                         \
     device float *w[[ buffer(0) ]],                                           \
     const device float *u[[ buffer(1) ]],                                     \
     const device float *dx[[ buffer(2) ]],                                    \
     const device float *dy[[ buffer(3) ]],                                    \
     const device float *dz[[ buffer(4) ]],                                    \
-    const device float *h1[[ buffer(5) ]],                                    \
+    H1T h1[[ buffer(5) ]],                                                    \
     const device float *g11[[ buffer(6) ]],                                   \
     const device float *g22[[ buffer(7) ]],                                   \
     const device float *g33[[ buffer(8) ]],                                   \
@@ -586,17 +612,26 @@ ax_helm_compr_kernel_kstep_padded_lx##LX(                                     \
   threadgroup float shu [LX * (LX + 1)];                                     \
   threadgroup float shur[LX * LX];                                           \
   threadgroup float shus[LX * (LX + 1)];                                     \
-  ax_helm_compr_kstep_padded_impl<LX>(                                       \
+  ax_helm_compr_kstep_padded_impl<LX, H1U>(                                  \
       w, u, shdx, shdy, shdz, shu, shur, shus,                              \
-      dx, dy, dz, h1, g11, g22, g33, g12, g13, g23, ind,                    \
+      dx, dy, dz, H1ARGS(h1, g11), g11, g22, g33, g12, g13, g23, ind,        \
       gid, tid.x, tid.y);                                                    \
 }
 
+#define INSTANTIATE_AX_HELM_COMPR_KSTEP_PADDED(LX)                           \
+  INSTANTIATE_AX_HELM_COMPR_KSTEP_PADDED_H1(                                 \
+      LX, ax_helm_compr_kernel_kstep_padded_lx##LX, false,                   \
+      AX_HELM_H1_ARRAY, AX_HELM_H1_ARRAY_ARGS)                               \
+  INSTANTIATE_AX_HELM_COMPR_KSTEP_PADDED_H1(                                 \
+      LX, ax_helm_compr_kernel_kstep_padded_h1s_lx##LX, true,                \
+      AX_HELM_H1_SCALAR, AX_HELM_H1_SCALAR_ARGS)
+
 /* ---- Vector kstep (non-padded) ----------------------------------- */
 
-#define INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP(LX)                           \
+#define INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP_H1(                           \
+    LX, NAME, H1U, H1T, H1ARGS)                                              \
 kernel void                                                                   \
-ax_helm_compr_kernel_vector_kstep_lx##LX(                                     \
+NAME(                                                                         \
     device float *au[[ buffer(0) ]],                                          \
     device float *av[[ buffer(1) ]],                                          \
     device float *aw[[ buffer(2) ]],                                          \
@@ -606,7 +641,7 @@ ax_helm_compr_kernel_vector_kstep_lx##LX(                                     \
     const device float *dx[[ buffer(6) ]],                                    \
     const device float *dy[[ buffer(7) ]],                                    \
     const device float *dz[[ buffer(8) ]],                                    \
-    const device float *h1[[ buffer(9) ]],                                    \
+    H1T h1[[ buffer(9) ]],                                                    \
     const device float *g11[[ buffer(10) ]],                                  \
     const device float *g22[[ buffer(11) ]],                                  \
     const device float *g33[[ buffer(12) ]],                                  \
@@ -630,19 +665,28 @@ ax_helm_compr_kernel_vector_kstep_lx##LX(                                     \
   threadgroup float shw [LX * LX];                                           \
   threadgroup float shwr[LX * LX];                                           \
   threadgroup float shws[LX * LX];                                           \
-  ax_helm_compr_vector_kstep_impl<LX>(                                       \
+  ax_helm_compr_vector_kstep_impl<LX, H1U>(                                  \
       au, av, aw, u, v, w,                                                   \
       shdx, shdy, shdz,                                                      \
       shu, shur, shus, shv, shvr, shvs, shw, shwr, shws,                    \
-      dx, dy, dz, h1, g11, g22, g33, g12, g13, g23, ind,                    \
+      dx, dy, dz, H1ARGS(h1, g11), g11, g22, g33, g12, g13, g23, ind,        \
       gid, tid.x, tid.y);                                                    \
 }
 
+#define INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP(LX)                           \
+  INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP_H1(                                 \
+      LX, ax_helm_compr_kernel_vector_kstep_lx##LX, false,                   \
+      AX_HELM_H1_ARRAY, AX_HELM_H1_ARRAY_ARGS)                               \
+  INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP_H1(                                 \
+      LX, ax_helm_compr_kernel_vector_kstep_h1s_lx##LX, true,                \
+      AX_HELM_H1_SCALAR, AX_HELM_H1_SCALAR_ARGS)
+
 /* ---- Vector kstep padded ----------------------------------------- */
 
-#define INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP_PADDED(LX)                    \
+#define INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP_PADDED_H1(                    \
+    LX, NAME, H1U, H1T, H1ARGS)                                              \
 kernel void                                                                   \
-ax_helm_compr_kernel_vector_kstep_padded_lx##LX(                              \
+NAME(                                                                         \
     device float *au[[ buffer(0) ]],                                          \
     device float *av[[ buffer(1) ]],                                          \
     device float *aw[[ buffer(2) ]],                                          \
@@ -652,7 +696,7 @@ ax_helm_compr_kernel_vector_kstep_padded_lx##LX(                              \
     const device float *dx[[ buffer(6) ]],                                    \
     const device float *dy[[ buffer(7) ]],                                    \
     const device float *dz[[ buffer(8) ]],                                    \
-    const device float *h1[[ buffer(9) ]],                                    \
+    H1T h1[[ buffer(9) ]],                                                    \
     const device float *g11[[ buffer(10) ]],                                  \
     const device float *g22[[ buffer(11) ]],                                  \
     const device float *g33[[ buffer(12) ]],                                  \
@@ -676,13 +720,21 @@ ax_helm_compr_kernel_vector_kstep_padded_lx##LX(                              \
   threadgroup float shw [LX * (LX + 1)];                                     \
   threadgroup float shwr[LX * LX];                                           \
   threadgroup float shws[LX * (LX + 1)];                                     \
-  ax_helm_compr_vector_kstep_padded_impl<LX>(                                \
+  ax_helm_compr_vector_kstep_padded_impl<LX, H1U>(                           \
       au, av, aw, u, v, w,                                                   \
       shdx, shdy, shdz,                                                      \
       shu, shur, shus, shv, shvr, shvs, shw, shwr, shws,                    \
-      dx, dy, dz, h1, g11, g22, g33, g12, g13, g23, ind,                    \
+      dx, dy, dz, H1ARGS(h1, g11), g11, g22, g33, g12, g13, g23, ind,        \
       gid, tid.x, tid.y);                                                    \
 }
+
+#define INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP_PADDED(LX)                    \
+  INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP_PADDED_H1(                          \
+      LX, ax_helm_compr_kernel_vector_kstep_padded_lx##LX, false,            \
+      AX_HELM_H1_ARRAY, AX_HELM_H1_ARRAY_ARGS)                               \
+  INSTANTIATE_AX_HELM_COMPR_VECTOR_KSTEP_PADDED_H1(                          \
+      LX, ax_helm_compr_kernel_vector_kstep_padded_h1s_lx##LX, true,         \
+      AX_HELM_H1_SCALAR, AX_HELM_H1_SCALAR_ARGS)
 
 /* ================================================================== */
 /*  Instantiations for all supported polynomial orders                 */

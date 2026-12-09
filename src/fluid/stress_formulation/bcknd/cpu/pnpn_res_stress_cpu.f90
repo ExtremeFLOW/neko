@@ -81,6 +81,7 @@ contains
     call invers2(c_Xh%h1, rho%x, n)
     call rzero(c_Xh%h2, n)
     c_Xh%ifh2 = .false.
+    c_Xh%h1_uniform = .false.
 
     ! mu times the double curl of the velocity
     call curl(ta1, ta2, ta3, u_e, v_e, w_e, work1, work2, c_Xh)
@@ -242,6 +243,7 @@ contains
     call copy(c_Xh%h1, mu%x, n)
     call cmult2(c_Xh%h2, rho%x, bd / dt, n)
     c_Xh%ifh2 = .true.
+    c_Xh%h1_uniform = .false.
 
     ! Viscous stresses
     call Ax%compute_vector(u_res%x, v_res%x, w_res%x, u%x, v%x, w%x, c_Xh,&

@@ -260,6 +260,12 @@ contains
        this%phmg_hrchy%lvl(i)%coef%ifh2 = coef%ifh2
        call copy(this%phmg_hrchy%lvl(i)%coef%h1, coef%h1, &
             this%phmg_hrchy%lvl(i)%dm_Xh%size())
+       ! The copy is host side only: on a device the level keeps the h1_d
+       ! it was initialised with, and the uniformity recorded for it
+       if (NEKO_BCKND_DEVICE .ne. 1) then
+          this%phmg_hrchy%lvl(i)%coef%h1_uniform = coef%h1_uniform
+          this%phmg_hrchy%lvl(i)%coef%h1_val = coef%h1_val
+       end if
 
        call this%phmg_hrchy%lvl(i)%bc%init_base(this%phmg_hrchy%lvl(i)%coef)
        if (bclst%size() .gt. 0 ) then
