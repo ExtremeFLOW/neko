@@ -79,7 +79,7 @@ contains
          polynomial_order)
     call json_get(params, 'case.fluid.gamma', gamma_ref)
     call json_get(params, &
-         'case.numerics.euler_idp.internal_energy_floor', energy_floor)
+         'case.fluid.euler_idp.internal_energy_floor', energy_floor)
   end subroutine startup
 
   !> Move interior vertices to exercise reconstruction on non-affine elements.

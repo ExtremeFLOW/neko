@@ -254,7 +254,11 @@ contains
     ! Compressible parameters
     call json_get_or_default(params, 'gamma', this%gamma, 1.4_rp)
 
-    call this%euler_idp%init(numerics_params)
+    if (numerics_params%valid_path('euler_idp')) then
+       call neko_error('The euler_idp settings have moved from ' // &
+            'case.numerics to case.fluid')
+    end if
+    call this%euler_idp%init(params)
     call validate_idp_setup(this, params, numerics_params, user)
 
     ! Calculate global points for logging

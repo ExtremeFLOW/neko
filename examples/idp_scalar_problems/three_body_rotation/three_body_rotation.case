@@ -13,7 +13,10 @@
         },
         "numerics": {
             "time_order": 1,
-            "polynomial_order": 5,
+            "polynomial_order": 5
+        },
+        "fluid": {
+            "scheme": "compressible",
             "euler_idp": {
                 "enabled": true,
                 "relax_density_bounds": true,
@@ -22,10 +25,7 @@
                 "limit_entropy": false,
                 "internal_energy_floor": 1e-10,
                 "diagnostics_level": "full"
-            }
-        },
-        "fluid": {
-            "scheme": "compressible",
+            },
             "viscous_regularization": {
                 "type": "artificial_viscosity",
                 "reg_coeff_name": "entropy_viscosity"

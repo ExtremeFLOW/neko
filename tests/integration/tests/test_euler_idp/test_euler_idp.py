@@ -177,6 +177,17 @@ def _case(
             "numerics": {
                 "time_order": time_order,
                 "polynomial_order": polynomial_order,
+            },
+            "simulation_components": [{
+                "type": "artificial_viscosity_model",
+                "model": "entropy_viscosity",
+            }],
+            "fluid": {
+                "viscous_regularization": {
+                    "type": "artificial_viscosity",
+                    "reg_coeff_name": "entropy_viscosity",
+                },
+                "scheme": "compressible",
                 "euler_idp": {
                     "enabled": True,
                     "low_order_only": False,
@@ -191,17 +202,6 @@ def _case(
                     "diagnostics_level": diagnostics_level,
                     "diagnostics_interval": 1,
                 },
-            },
-            "simulation_components": [{
-                "type": "artificial_viscosity_model",
-                "model": "entropy_viscosity",
-            }],
-            "fluid": {
-                "viscous_regularization": {
-                    "type": "artificial_viscosity",
-                    "reg_coeff_name": "entropy_viscosity",
-                },
-                "scheme": "compressible",
                 "gamma": gamma,
                 "initial_condition": {"type": "user"},
                 "output_control": "never",
@@ -209,7 +209,7 @@ def _case(
         },
     }
     if conftest.RP == "sp":
-        idp = case_data["case"]["numerics"]["euler_idp"]
+        idp = case_data["case"]["fluid"]["euler_idp"]
         idp["correction_tolerance"] = float(8 * np.finfo(np.float32).eps)
     if boundary_conditions is not None:
         case_data["case"]["fluid"]["boundary_conditions"] = (

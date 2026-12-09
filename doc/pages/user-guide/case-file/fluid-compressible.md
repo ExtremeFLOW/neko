@@ -82,12 +82,11 @@ nodes. Each Forward Euler stage first computes a low-order update with graph
 viscosity. This update keeps density and internal energy positive. A limiter
 then adds as much of the high-order correction as the local bounds allow. The
 scheme runs on the CPU, CUDA, HIP, OpenCL and Metal backends. It is enabled in
-the `euler_idp` object of `case.numerics`:
+the `euler_idp` object of the fluid configuration:
 
 ~~~~~~~~~~~~~~~{.json}
-"numerics": {
-  "time_order": 3,
-  "polynomial_order": 3,
+"fluid": {
+  "scheme": "compressible",
   "euler_idp": {
     "enabled": true
   }
@@ -115,7 +114,7 @@ the case file's `constants` array instead of giving a number.
 The IDP scheme has the following requirements. The solver checks them at start
 up and stops with an error if one is not met:
 
-- `time_order` is 1 (Forward Euler) or 3 (SSPRK3).
+- `case.numerics.time_order` is 1 (Forward Euler) or 3 (SSPRK3).
 - `mu` and `kappa` are zero, and no user material properties are set.
 - `gamma` satisfies \f$ 1 < \gamma \leq 5/3 \f$.
 - Every exterior facet is periodic or belongs to a labeled boundary zone.

@@ -12,15 +12,15 @@
     },
     "numerics": {
       "time_order": 3,
-      "polynomial_order": 3,
+      "polynomial_order": 3
+    },
+    "fluid": {
+      "scheme": "compressible",
       "euler_idp": {
         "enabled": true,
         "relax_density_bounds": false,
         "limit_entropy": false
-      }
-    },
-    "fluid": {
-      "scheme": "compressible",
+      },
       "viscous_regularization": {
         "type": "artificial_viscosity",
         "reg_coeff_name": "entropy_viscosity"

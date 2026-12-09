@@ -1012,7 +1012,7 @@ following keywords:
     - `entropy_pair_type` defaults to `euler`. On the CPU, `user` selects the
       entropy density, flux and wave speed supplied by `user%entropy_pair`.
 
-  With `case.numerics.euler_idp.enabled`, run this component every step and
+  With `case.fluid.euler_idp.enabled`, run this component every step and
   select its field in `case.fluid.viscous_regularization.reg_coeff_name`.
   The Mach 800 jet example shows both settings.
 
