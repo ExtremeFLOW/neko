@@ -53,7 +53,7 @@ __kernel void rotate_cyc_kernel(__global real *vx,
   const int str = get_global_size(0);
 
   for (int i = idx; i < ncyc; i += str) {
-    const int j = cyc_msk[i + 1] - 1;
+    const int j = cyc_msk[i];
     const real vxj = vx[j];
     const real vyj = vy[j];
     const real R11i = R11[i];

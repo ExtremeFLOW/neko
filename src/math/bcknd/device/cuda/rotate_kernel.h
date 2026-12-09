@@ -51,7 +51,7 @@ __global__ void rotate_cyc_kernel(
   const int str = blockDim.x * gridDim.x;
 
   for (int i = idx; i < ncyc; i += str) {
-    const int j  = cyc_msk[i+1]-1;
+    const int j  = cyc_msk[i];
     const T vxj  = vx[j];
     const T vyj  = vy[j];
     const T R11i = R11[i];

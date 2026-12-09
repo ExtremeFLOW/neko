@@ -59,7 +59,7 @@ kernel void rotate_cyc_kernel(device float *vx[[ buffer(0) ]],
   const int i = (int)tid;
   if (i >= ncyc) return;
 
-  const int j = cyc_msk[i + 1] - 1;
+  const int j = cyc_msk[i];
   const float vxj = vx[j];
   const float vyj = vy[j];
   const float R11i = R11[i];
