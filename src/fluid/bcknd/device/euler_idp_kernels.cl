@@ -122,15 +122,6 @@ IDP_KERNEL void idp_zero_kernel(IDP_GLOBAL real *out, IDP_VALUE(int, n) IDP_GRID
   if (i < n)
     out[i] = 0;
 }
-IDP_KERNEL void idp_fraction_kernel(IDP_GLOBAL real *fraction, IDP_GLOBAL const real *coeff,
-                                    IDP_GLOBAL const real *h, IDP_GLOBAL const real *wave,
-                                    IDP_VALUE(real, c), IDP_VALUE(int, n) IDP_GRID) {
-  int i = IDP_GROUP * IDP_WIDTH + IDP_LANE;
-  if (i < n) {
-    real low = c * h[i] * wave[i];
-    fraction[i] = low > 0 ? rmin(1.0f, rmax(0.0f, coeff[i] / low)) : 0;
-  }
-}
 #endif
 IDP_INLINE void load_state(IDP_GLOBAL const real *rho, IDP_GLOBAL const real *mx,
                            IDP_GLOBAL const real *my, IDP_GLOBAL const real *mz,

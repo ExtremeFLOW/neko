@@ -45,9 +45,3 @@ static void idp_launch(const char *name, int groups, int width, const idp_arg *a
 
 enum { validation_summary = 1, observation_summary = 2, limiter_status_summary = 3 };
 #include "euler_idp_launch.h"
-
-void gpu_entropy_visc_fraction(void *fraction, void *coeff, void *h, void *wave,
-                               real *c, int *n) {
-  IDP_LAUNCH(idp_fraction_kernel, idp_blocks(*n), 256, RBUF(fraction), RBUF(coeff),
-             RBUF(h), RBUF(wave), RVAL(*c), IVAL(*n));
-}

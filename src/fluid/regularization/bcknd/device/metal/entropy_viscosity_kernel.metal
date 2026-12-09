@@ -129,6 +129,23 @@ kernel void entropy_visc_clamp_to_low_order_kernel(device float *reg_coeff[[ buf
 }
 
 /**
+ * Device kernel for converting entropy viscosity into a bounded blending
+ * fraction
+ */
+kernel void entropy_visc_fraction_kernel(device float *fraction[[ buffer(0) ]],
+                                         device const float *reg_coeff[[ buffer(1) ]],
+                                         device const float *h[[ buffer(2) ]],
+                                         device const float *max_wave_speed[[ buffer(3) ]],
+                                         constant float &c_avisc_low[[ buffer(4) ]],
+                                         constant int &n[[ buffer(5) ]],
+                                         uint idx [[ thread_position_in_grid ]]) {
+  if (idx >= (uint)n) return;
+  const float low_order_visc = c_avisc_low * h[idx] * max_wave_speed[idx];
+  fraction[idx] = low_order_visc > 0.0f ?
+    fmin(1.0f, fmax(0.0f, reg_coeff[idx] / low_order_visc)) : 0.0f;
+}
+
+/**
  * Device kernel for dividing by the multiplicity (smoothing)
  */
 kernel void entropy_visc_smooth_divide_kernel(device float *reg_coeff[[ buffer(0) ]],

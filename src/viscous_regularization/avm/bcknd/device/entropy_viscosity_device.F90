@@ -38,20 +38,6 @@ module entropy_viscosity_device
   implicit none
   private
 
-#if HAVE_OPENCL || HAVE_METAL
-  interface
-     subroutine gpu_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
-          max_wave_speed_d, c_avisc_low, n) &
-          bind(c, name = 'gpu_entropy_visc_fraction')
-       use, intrinsic :: iso_c_binding
-       import c_rp
-       type(c_ptr), value :: fraction_d, reg_coeff_d, h_d, max_wave_speed_d
-       real(c_rp) :: c_avisc_low
-       integer(c_int) :: n
-     end subroutine gpu_entropy_visc_fraction
-  end interface
-#endif
-
 #ifdef HAVE_HIP
   interface
      subroutine hip_entropy_visc_compute_residual(entropy_residual_d, &
@@ -239,6 +225,18 @@ module entropy_viscosity_device
   end interface
 
   interface
+     subroutine opencl_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+          max_wave_speed_d, c_avisc_low, n) &
+          bind(c, name = 'opencl_entropy_visc_fraction')
+       use, intrinsic :: iso_c_binding
+       import c_rp
+       type(c_ptr), value :: fraction_d, reg_coeff_d, h_d, max_wave_speed_d
+       real(c_rp), value :: c_avisc_low
+       integer(c_int), value :: n
+     end subroutine opencl_entropy_visc_fraction
+  end interface
+
+  interface
      subroutine opencl_entropy_visc_smooth_divide(reg_coeff_d, &
           temp_field_d, mult_field_d, n) &
           bind(c, name = 'opencl_entropy_visc_smooth_divide')
@@ -293,6 +291,18 @@ module entropy_viscosity_device
        real(c_rp), value :: c_avisc_low
        integer(c_int), value :: n
      end subroutine metal_entropy_visc_clamp_to_low_order
+  end interface
+
+  interface
+     subroutine metal_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+          max_wave_speed_d, c_avisc_low, n) &
+          bind(c, name = 'metal_entropy_visc_fraction')
+       use, intrinsic :: iso_c_binding
+       import c_rp
+       type(c_ptr), value :: fraction_d, reg_coeff_d, h_d, max_wave_speed_d
+       real(c_rp), value :: c_avisc_low
+       integer(c_int), value :: n
+     end subroutine metal_entropy_visc_fraction
   end interface
 
   interface
@@ -447,8 +457,11 @@ contains
 #elif HAVE_CUDA
     call cuda_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
          max_wave_speed_d, c_avisc_low, n)
-#elif HAVE_OPENCL || HAVE_METAL
-    call gpu_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+#elif HAVE_OPENCL
+    call opencl_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+         max_wave_speed_d, c_avisc_low, n)
+#elif HAVE_METAL
+    call metal_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
          max_wave_speed_d, c_avisc_low, n)
 #else
     call neko_error('No device backend configured')

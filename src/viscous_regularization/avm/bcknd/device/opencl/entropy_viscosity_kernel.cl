@@ -134,6 +134,29 @@ __kernel void entropy_visc_clamp_to_low_order_kernel(__global real * __restrict_
 }
 
 /**
+ * Kernel for converting entropy viscosity into a bounded blending fraction
+ */
+__kernel void entropy_visc_fraction_kernel(__global real * __restrict__ fraction,
+                                           __global const real * __restrict__ reg_coeff,
+                                           __global const real * __restrict__ h,
+                                           __global const real * __restrict__ max_wave_speed,
+                                           const real c_avisc_low,
+                                           const int n) {
+  const int idx = get_global_id(0);
+  const int str = get_global_size(0);
+
+  for (int i = idx; i < n; i += str) {
+    const real low_order_visc = c_avisc_low * h[i] * max_wave_speed[i];
+    if (low_order_visc > (real) 0) {
+      fraction[i] = fmin((real) 1, fmax((real) 0, reg_coeff[i] / low_order_visc));
+    }
+    else {
+      fraction[i] = (real) 0;
+    }
+  }
+}
+
+/**
  * Kernel for dividing by multiplicity (smoothing)
  */
 __kernel void entropy_visc_smooth_divide_kernel(__global real * __restrict__ reg_coeff,
