@@ -82,9 +82,6 @@
 - Entries of `case.scalars` with `"enabled": false` are now skipped, instead
   of being solved. Remove the entry, or set `enabled` to true, if the scalar
   is needed.
-- `checkneko` and the case-file schemas now reject a key that the code never
-  reads but used to ignore, so cases that ran may now fail validation: `value`
-  on plain `outflow` conditions. Remove it.
 - A `combine` point zone whose `subsets` name several other zones now uses
   each named zone. Previously every named subset resolved to the first one, so
   the results of such cases change.
