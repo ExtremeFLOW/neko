@@ -206,7 +206,7 @@ contains
 
     total = 0
     do i = 1, size(pe_order)
-       this%ndofs(i) = dof_stack(pe_order(i))%size()
+       this%ndofs(i) = dof_stack(i)%size()
        this%offset(i) = total
        total = total + this%ndofs(i)
     end do
@@ -226,7 +226,7 @@ contains
     marked = 0
     do i = 1, size(pe_order)
        ! %array() breaks on cray
-       select type (arr => dof_stack(pe_order(i))%data)
+       select type (arr => dof_stack(i)%data)
        type is (integer)
           do j = 1, this%ndofs(i)
              k = this%offset(i) + j
