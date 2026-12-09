@@ -144,15 +144,3 @@ kernel void entropy_visc_fraction_kernel(device float *fraction[[ buffer(0) ]],
   fraction[idx] = low_order_visc > 0.0f ?
     fmin(1.0f, fmax(0.0f, reg_coeff[idx] / low_order_visc)) : 0.0f;
 }
-
-/**
- * Device kernel for dividing by the multiplicity (smoothing)
- */
-kernel void entropy_visc_smooth_divide_kernel(device float *reg_coeff[[ buffer(0) ]],
-                                              device const float *temp_field[[ buffer(1) ]],
-                                              device const float *mult_field[[ buffer(2) ]],
-                                              constant int &n[[ buffer(3) ]],
-                                              uint idx [[ thread_position_in_grid ]]) {
-  if (idx >= (uint)n) return;
-  reg_coeff[idx] = temp_field[idx] / mult_field[idx];
-}

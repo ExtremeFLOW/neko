@@ -127,20 +127,4 @@ void cuda_entropy_visc_fraction(void *fraction,
   CUDA_CHECK(cudaGetLastError());
 }
 
-void cuda_entropy_visc_smooth_divide(void *reg_coeff,
-                                     void *temp_field,
-                                     void *mult_field,
-                                     int *n) {
-  const dim3 nthrds(1024, 1, 1);
-  const dim3 nblcks(((*n) + 1024 - 1) / 1024, 1, 1);
-  const cudaStream_t stream = (cudaStream_t) glb_cmd_queue;
-
-  entropy_visc_smooth_divide_kernel<real>
-    <<<nblcks, nthrds, 0, stream>>>((real *) reg_coeff,
-                                    (real *) temp_field,
-                                    (real *) mult_field,
-                                    *n);
-  CUDA_CHECK(cudaGetLastError());
-}
-
 }

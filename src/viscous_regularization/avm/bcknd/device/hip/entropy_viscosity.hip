@@ -129,21 +129,4 @@ void hip_entropy_visc_fraction(void *fraction,
   HIP_CHECK(hipGetLastError());
 }
 
-void hip_entropy_visc_smooth_divide(void *reg_coeff,
-                                    void *temp_field,
-                                    void *mult_field,
-                                    int *n) {
-  const dim3 nthrds(1024, 1, 1);
-  const dim3 nblcks(((*n) + 1024 - 1) / 1024, 1, 1);
-  const hipStream_t stream = (hipStream_t) glb_cmd_queue;
-
-  hipLaunchKernelGGL(HIP_KERNEL_NAME(entropy_visc_smooth_divide_kernel<real>),
-                     nblcks, nthrds, 0, stream,
-                     (real *) reg_coeff,
-                     (real *) temp_field,
-                     (real *) mult_field,
-                     *n);
-  HIP_CHECK(hipGetLastError());
-}
-
 }
