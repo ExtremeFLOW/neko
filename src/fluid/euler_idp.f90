@@ -32,7 +32,7 @@
 module euler_idp
   use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
   use json_module, only : json_file
-  use json_utils, only : json_get_or_default
+  use json_utils, only : json_get_or_default, json_get_or_lookup_or_default
   use num_types, only : rp, dp
   use field, only : field_t
   use dofmap, only : dofmap_t
@@ -70,7 +70,7 @@ module euler_idp
      real(kind=rp) :: entropy_bound_relaxation_factor = 1.0_rp
      real(kind=rp) :: internal_energy_floor = 1.0e-12_rp
      real(kind=rp) :: correction_tolerance = 1.0e-10_rp
-     integer :: diagnostics_level = EULER_IDP_DIAGNOSTICS_FULL
+     integer :: diagnostics_level = EULER_IDP_DIAGNOSTICS_SAFETY
      integer :: diagnostics_interval = 1
    contains
      procedure, pass(this) :: init => euler_idp_config_init
@@ -137,7 +137,7 @@ contains
     this%entropy_bound_relaxation_factor = 1.0_rp
     this%internal_energy_floor = 1.0e-12_rp
     this%correction_tolerance = 1.0e-10_rp
-    this%diagnostics_level = EULER_IDP_DIAGNOSTICS_FULL
+    this%diagnostics_level = EULER_IDP_DIAGNOSTICS_SAFETY
     this%diagnostics_interval = 1
 
     if (.not. params%valid_path('euler_idp')) return
@@ -153,19 +153,20 @@ contains
          this%limit_internal_energy, .true.)
     call json_get_or_default(params, root // 'limit_entropy', &
          this%limit_entropy, .true.)
-    call json_get_or_default(params, &
+    call json_get_or_lookup_or_default(params, &
          root // 'density_bound_relaxation_factor', &
          this%density_bound_relaxation_factor, 1.0_rp)
-    call json_get_or_default(params, &
+    call json_get_or_lookup_or_default(params, &
          root // 'entropy_bound_relaxation_factor', &
          this%entropy_bound_relaxation_factor, 1.0_rp)
-    call json_get_or_default(params, root // 'internal_energy_floor', &
+    call json_get_or_lookup_or_default(params, &
+         root // 'internal_energy_floor', &
          this%internal_energy_floor, 1.0e-12_rp)
-    call json_get_or_default(params, root // 'correction_tolerance', &
+    call json_get_or_lookup_or_default(params, root // 'correction_tolerance', &
          this%correction_tolerance, 1.0e-10_rp)
     call json_get_or_default(params, root // 'diagnostics_level', &
-         diagnostics_level, 'full')
-    call json_get_or_default(params, root // 'diagnostics_interval', &
+         diagnostics_level, 'safety')
+    call json_get_or_lookup_or_default(params, root // 'diagnostics_interval', &
          this%diagnostics_interval, 1)
 
     select case (trim(diagnostics_level))

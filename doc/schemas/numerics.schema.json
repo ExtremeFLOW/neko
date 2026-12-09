@@ -86,8 +86,7 @@
               ]
             },
             "diagnostics_interval": {
-              "type": "integer",
-              "minimum": 1
+              "$ref": "urn:neko:schema:common#/$defs/positiveIntegerOrRef"
             },
             "relax_entropy_bounds": {
               "type": "boolean"

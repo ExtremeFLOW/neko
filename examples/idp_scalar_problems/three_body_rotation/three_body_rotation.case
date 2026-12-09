@@ -20,7 +20,8 @@
                 "density_bound_relaxation_factor": 5.0,
                 "limit_internal_energy": false,
                 "limit_entropy": false,
-                "internal_energy_floor": 1e-10
+                "internal_energy_floor": 1e-10,
+                "diagnostics_level": "full"
             }
         },
         "fluid": {
