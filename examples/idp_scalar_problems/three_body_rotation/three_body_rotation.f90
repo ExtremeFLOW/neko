@@ -15,6 +15,8 @@ module user
   real(kind=rp), parameter :: pressure_ref = 1.0_rp
   real(kind=rp), parameter :: density_background = 1.0_rp
   real(kind=rp), parameter :: body_radius = 0.3_rp
+  !> Half width of the periodic box [-1, 1]^2.
+  real(kind=rp), parameter :: box_half_width = 1.0_rp
   real(kind=rp) :: initial_mass = 0.0_rp
   real(kind=rp) :: minimum_limiter = 1.0_rp
   real(kind=rp) :: maximum_limited_fraction = 0.0_rp
@@ -95,6 +97,13 @@ contains
           y = rho%dof%y%x(i, 1, 1, 1)
           u_value = -2.0_rp * pi * y
           v_value = 2.0_rp * pi * x
+          ! The rotation is not periodic: the two copies of a node on the
+          ! periodic boundary would get different momenta. Stop the flow
+          ! there, where the scalar is negligible anyway.
+          if (box_half_width - max(abs(x), abs(y)) .lt. 1.0e-10_rp) then
+             u_value = 0.0_rp
+             v_value = 0.0_rp
+          end if
           scalar_value = rho%x(i, 1, 1, 1) - density_background
 
           m_x%x(i, 1, 1, 1) = scalar_value * u_value
