@@ -12,6 +12,7 @@ module test_euler_gll_graph_parallel
   use gather_scatter, only : gs_t
   use coefs, only : coef_t
   use euler_gll_graph, only : euler_gll_graph_t
+  use scratch_registry, only : neko_scratch_registry
   use pfunit_comm_utils, only : comm_init_test, comm_free_test
   implicit none
 
@@ -32,10 +33,12 @@ contains
     call comm_init_test(this%getMpiCommunicator())
     if (NEKO_BCKND_DEVICE .eq. 1) call device_init()
     call neko_mpi_types_init()
+    call neko_scratch_registry%init()
   end subroutine setUp
 
   subroutine tearDown(this)
     class(test_euler_gll_graph), intent(inout) :: this
+    call neko_scratch_registry%free()
     call neko_mpi_types_free()
     if (NEKO_BCKND_DEVICE .eq. 1) call device_finalize()
     call comm_free_test()

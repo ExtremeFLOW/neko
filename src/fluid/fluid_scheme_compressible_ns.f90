@@ -225,16 +225,15 @@ contains
 
     call compressible_rhs_factory(this%compressible_rhs, this%gamma)
 
-    associate(Xh_lx => this%Xh%lx, Xh_ly => this%Xh%ly, Xh_lz => this%Xh%lz, &
-         dm_Xh => this%dm_Xh, nelv => this%msh%nelv)
-
-      call this%drho%init(dm_Xh, 'drho')
-      call this%dm_x%init(dm_Xh, 'dm_x')
-      call this%dm_y%init(dm_Xh, 'dm_y')
-      call this%dm_z%init(dm_Xh, 'dm_z')
-      call this%dE%init(dm_Xh, 'dE')
-
-    end associate
+    ! The Runge-Kutta stage increments are only used by the standard update.
+    ! The IDP path keeps its own stage storage in the IDP backend.
+    if (.not. this%euler_idp%enabled) then
+       call this%drho%init(this%dm_Xh, 'drho')
+       call this%dm_x%init(this%dm_Xh, 'dm_x')
+       call this%dm_y%init(this%dm_Xh, 'dm_y')
+       call this%dm_z%init(this%dm_Xh, 'dm_z')
+       call this%dE%init(this%dm_Xh, 'dE')
+    end if
 
     call json_get_or_default(numerics_params, 'time_order', rk_order, 4)
 

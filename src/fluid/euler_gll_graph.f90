@@ -35,6 +35,7 @@ module euler_gll_graph
   use mpi_f08, only : MPI_Allreduce, MPI_LAND, MPI_LOGICAL, MPI_MAX
   use num_types, only : rp
   use field, only : field_t
+  use scratch_registry, only : neko_scratch_registry
   use coefs, only : coef_t
   use gather_scatter, only : gs_t
   use gs_ops, only : GS_OP_ADD
@@ -71,9 +72,6 @@ module euler_gll_graph
      real(kind=rp), allocatable :: weight_x(:)
      real(kind=rp), allocatable :: weight_y(:)
      real(kind=rp), allocatable :: weight_z(:)
-     !> Element-local work arrays used by correction reconstruction.
-     real(kind=rp), allocatable :: reconstruction_work_1(:,:,:,:)
-     real(kind=rp), allocatable :: reconstruction_work_2(:,:,:,:)
      type(field_t) :: mass
      type(field_t) :: directional_degree(3)
    contains
@@ -110,6 +108,7 @@ contains
     real(kind=rp) :: second_difference_scale
     logical :: local_affine
     real(kind=rp), allocatable :: coefficient_correction(:)
+    real(kind=rp), allocatable :: metric_work(:,:,:,:)
     type(field_t) :: backward_spacing(3), forward_spacing(3)
     character(len=LOG_SIZE) :: message
     character(len=48) :: name
@@ -159,14 +158,6 @@ contains
     this%weight_x = coef%Xh%wx
     this%weight_y = coef%Xh%wy
     this%weight_z = coef%Xh%wz
-    if (.not. this%affine) then
-       allocate(this%reconstruction_work_1(this%lx, this%ly, this%lz, &
-            this%nelv))
-       this%reconstruction_work_1 = 0.0_rp
-       allocate(this%reconstruction_work_2(this%lx, this%ly, this%lz, &
-            this%nelv))
-       this%reconstruction_work_2 = 0.0_rp
-    end if
 
     edge = 0
     do e = 1, this%nelv
@@ -269,22 +260,23 @@ contains
     end if
 
     allocate(coefficient_correction(this%n_edges))
+    allocate(metric_work(this%lx, this%ly, this%lz, this%nelv))
     do direction = 1, 3
-       this%reconstruction_work_1 = &
+       metric_work = &
             this%diagonal_coefficient(direction,:,:,:,:)
        do edge = 1, this%n_edges
           associate(a => this%left(:, edge), b => this%right(:, edge))
-            this%reconstruction_work_1(a(1),a(2),a(3),a(4)) = &
-                 this%reconstruction_work_1(a(1),a(2),a(3),a(4)) + &
+            metric_work(a(1),a(2),a(3),a(4)) = &
+                 metric_work(a(1),a(2),a(3),a(4)) + &
                  this%coefficient(direction, edge)
-            this%reconstruction_work_1(b(1),b(2),b(3),b(4)) = &
-                 this%reconstruction_work_1(b(1),b(2),b(3),b(4)) - &
+            metric_work(b(1),b(2),b(3),b(4)) = &
+                 metric_work(b(1),b(2),b(3),b(4)) - &
                  this%coefficient(direction, edge)
           end associate
        end do
-       this%reconstruction_work_1 = -this%reconstruction_work_1
+       metric_work = -metric_work
        call euler_gll_graph_reconstruct(this, coefficient_correction, &
-            this%reconstruction_work_1, local_error, local_scale)
+            metric_work, local_error, local_scale)
        this%coefficient(direction,:) = &
             this%coefficient(direction,:) + coefficient_correction
     end do
@@ -293,24 +285,25 @@ contains
     local_error = 0.0_rp
     local_scale = 0.0_rp
     do direction = 1, 3
-       this%reconstruction_work_1 = &
+       metric_work = &
             this%diagonal_coefficient(direction,:,:,:,:)
        do edge = 1, this%n_edges
           associate(a => this%left(:, edge), b => this%right(:, edge))
-            this%reconstruction_work_1(a(1),a(2),a(3),a(4)) = &
-                 this%reconstruction_work_1(a(1),a(2),a(3),a(4)) + &
+            metric_work(a(1),a(2),a(3),a(4)) = &
+                 metric_work(a(1),a(2),a(3),a(4)) + &
                  this%coefficient(direction, edge)
-            this%reconstruction_work_1(b(1),b(2),b(3),b(4)) = &
-                 this%reconstruction_work_1(b(1),b(2),b(3),b(4)) - &
+            metric_work(b(1),b(2),b(3),b(4)) = &
+                 metric_work(b(1),b(2),b(3),b(4)) - &
                  this%coefficient(direction, edge)
           end associate
        end do
        local_error = max(local_error, &
-            maxval(abs(this%reconstruction_work_1)))
+            maxval(abs(metric_work)))
        local_scale = max(local_scale, &
             maxval(abs(this%diagonal_coefficient(direction,:,:,:,:))), &
             maxval(abs(this%coefficient(direction,:))))
     end do
+    deallocate(metric_work)
     call MPI_Allreduce(local_error, global_error, 1, MPI_REAL_PRECISION, &
          MPI_MAX, NEKO_COMM, ierr)
     call MPI_Allreduce(local_scale, global_scale, 1, MPI_REAL_PRECISION, &
@@ -528,12 +521,6 @@ contains
     if (allocated(this%weight_x)) deallocate(this%weight_x)
     if (allocated(this%weight_y)) deallocate(this%weight_y)
     if (allocated(this%weight_z)) deallocate(this%weight_z)
-    if (allocated(this%reconstruction_work_1)) then
-       deallocate(this%reconstruction_work_1)
-    end if
-    if (allocated(this%reconstruction_work_2)) then
-       deallocate(this%reconstruction_work_2)
-    end if
     call this%mass%free()
     do direction = 1, 3
        call this%directional_degree(direction)%free()
@@ -787,6 +774,8 @@ contains
     type(coef_t), intent(in) :: coef
     real(kind=rp), intent(out) :: compatibility_error
     real(kind=rp) :: residual_scale
+    type(field_t), pointer :: local_divergence, high_order_divergence
+    integer :: work_indices(2)
 
     call euler_gll_graph_assert_initialized(this)
     if (size(edge_values) .ne. this%n_edges) then
@@ -797,14 +786,18 @@ contains
        call euler_gll_graph_directional_reconstruct(this, edge_values, &
             flux_x, flux_y, flux_z, coef, compatibility_error)
     else
-       call this%local_flux_divergence(this%reconstruction_work_1, flux_x, &
+       call neko_scratch_registry%request_field(local_divergence, &
+            work_indices(1), coef%dof, .false.)
+       call neko_scratch_registry%request_field(high_order_divergence, &
+            work_indices(2), coef%dof, .false.)
+       call this%local_flux_divergence(local_divergence%x, flux_x, &
             flux_y, flux_z)
-       call this%high_order_flux_divergence(this%reconstruction_work_2, &
+       call this%high_order_flux_divergence(high_order_divergence%x, &
             flux_x, flux_y, flux_z, coef)
-       this%reconstruction_work_1 = this%reconstruction_work_1 - &
-            this%reconstruction_work_2
+       local_divergence%x = local_divergence%x - high_order_divergence%x
        call euler_gll_graph_reconstruct(this, edge_values, &
-            this%reconstruction_work_1, compatibility_error, residual_scale)
+            local_divergence%x, compatibility_error, residual_scale)
+       call neko_scratch_registry%relinquish_field(work_indices)
     end if
   end subroutine euler_gll_graph_directional_correction_flux
 
