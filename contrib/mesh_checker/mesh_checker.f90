@@ -91,7 +91,11 @@ program mesh_checker
   call mesh_file%init(trim(mesh_fname))
   call mesh_file%read(msh)
 
-  call Xh%init(1, 3, 3, 3)
+  if (msh%gdim .eq. 2) then
+     call Xh%init(1, 3, 3)
+  else
+     call Xh%init(1, 3, 3, 3)
+  end if
   call dofmap%init(msh, Xh)
   call gs%init(dofmap)
   call coef%init(gs)

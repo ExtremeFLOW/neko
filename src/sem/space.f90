@@ -160,11 +160,9 @@ contains
     s%ly = ly
     s%t = t
     if (present(lz)) then
-       if (lz .ne. 1) then
-          s%lz = lz
-          if (lx .ne. ly .or. lx .ne. lz) then
-             call neko_error("Unsupported polynomial dimension")
-          end if
+       s%lz = lz
+       if (lx .ne. ly .or. (lz .ne. 1 .and. lx .ne. lz)) then
+          call neko_error("Unsupported polynomial dimension")
        end if
     else
        if (lx .ne. ly) then
@@ -268,16 +266,16 @@ contains
     if (NEKO_BCKND_DEVICE .eq. 1) then
        call device_map(s%dr_inv, s%dr_inv_d, s%lx)
        call device_map(s%ds_inv, s%ds_inv_d, s%lx)
-       call device_map(s%dt_inv, s%dt_inv_d, s%lx)
+       call device_map(s%dt_inv, s%dt_inv_d, s%lz)
        call device_map(s%wx, s%wx_d, s%lx)
        call device_map(s%wy, s%wy_d, s%lx)
-       call device_map(s%wz, s%wz_d, s%lx)
+       call device_map(s%wz, s%wz_d, s%lz)
        call device_map(s%dx, s%dx_d, s%lxy)
        call device_map(s%dy, s%dy_d, s%lxy)
-       call device_map(s%dz, s%dz_d, s%lxy)
+       call device_map(s%dz, s%dz_d, s%lz * s%lz)
        call device_map(s%dxt, s%dxt_d, s%lxy)
        call device_map(s%dyt, s%dyt_d, s%lxy)
-       call device_map(s%dzt, s%dzt_d, s%lxy)
+       call device_map(s%dzt, s%dzt_d, s%lz * s%lz)
        call device_map(s%w3, s%w3_d, s%lxyz)
        call device_map(s%v, s%v_d, s%lxy)
        call device_map(s%vt, s%vt_d, s%lxy)
@@ -289,17 +287,19 @@ contains
             sync = .false.)
        call device_memcpy(s%ds_inv, s%ds_inv_d, s%lx, HOST_TO_DEVICE, &
             sync = .false.)
-       call device_memcpy(s%dt_inv, s%dt_inv_d, s%lx, HOST_TO_DEVICE, &
+       call device_memcpy(s%dt_inv, s%dt_inv_d, s%lz, HOST_TO_DEVICE, &
             sync = .false.)
        call device_memcpy(s%wx, s%wx_d, s%lx, HOST_TO_DEVICE, sync = .false.)
        call device_memcpy(s%wy, s%wy_d, s%lx, HOST_TO_DEVICE, sync = .false.)
-       call device_memcpy(s%wz, s%wz_d, s%lx, HOST_TO_DEVICE, sync = .false.)
+       call device_memcpy(s%wz, s%wz_d, s%lz, HOST_TO_DEVICE, sync = .false.)
        call device_memcpy(s%dx, s%dx_d, s%lxy, HOST_TO_DEVICE, sync = .false.)
        call device_memcpy(s%dy, s%dy_d, s%lxy, HOST_TO_DEVICE, sync = .false.)
-       call device_memcpy(s%dz, s%dz_d, s%lxy, HOST_TO_DEVICE, sync = .false.)
+       call device_memcpy(s%dz, s%dz_d, s%lz * s%lz, HOST_TO_DEVICE, &
+            sync = .false.)
        call device_memcpy(s%dxt, s%dxt_d, s%lxy, HOST_TO_DEVICE, sync = .false.)
        call device_memcpy(s%dyt, s%dyt_d, s%lxy, HOST_TO_DEVICE, sync = .false.)
-       call device_memcpy(s%dzt, s%dzt_d, s%lxy, HOST_TO_DEVICE, sync = .false.)
+       call device_memcpy(s%dzt, s%dzt_d, s%lz * s%lz, HOST_TO_DEVICE, &
+            sync = .false.)
        call device_memcpy(s%w3, s%w3_d, s%lxyz, HOST_TO_DEVICE, sync = .false.)
        call device_memcpy(s%v, s%v_d, s%lxy, HOST_TO_DEVICE, sync = .false.)
        call device_memcpy(s%vt, s%vt_d, s%lxy, HOST_TO_DEVICE, sync = .false.)
