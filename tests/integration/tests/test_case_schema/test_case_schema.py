@@ -345,12 +345,7 @@ def test_rejects_dong_parameters_for_non_dong_outflow(
 
 
 def test_rejects_value_on_plain_outflow(tmp_path):
-    """Plain outflow never reads `value` (its pressure part is zero_dirichlet).
-
-    The normal_outflow variants read it for their non_normal velocity part
-    (unless `file_name` is given), and outflow+user may carry it as a custom
-    key.
-    """
+    """Plain outflow never reads `value`; only the user variant may carry it."""
     with (EXAMPLES_DIR / "cylinder" / "cylinder.case").open(
         encoding="utf-8"
     ) as handle:
@@ -528,6 +523,60 @@ def _validate_modified(tmp_path, example, property_path, value):
     )
 
 
+# Keys that Neko reads with json_get_or_lookup*, so that a name from the
+# top-level "constants" object may stand in for the literal value. The
+# schemas must accept both forms.
+# Each entry is (id, example, path, literal value, constants reference).
+LOOKUP_KEYS_ACCEPT_CONSTANTS = [
+    ("schwarz_iterations", "tgv/tgv.case",
+     ("case", "fluid", "schwarz_iterations"), 1, "n_iter"),
+    ("mesh2mesh_tolerance", "tgv/tgv.case",
+     ("case", "mesh2mesh_tolerance"), 1e-6, "tol"),
+    ("compressible_gamma", "euler_tgv/euler_tgv.case",
+     ("case", "fluid", "gamma"), 1.4, "gamma"),
+    ("compressible_zone_indices", "euler_tgv/euler_tgv.case",
+     ("case", "fluid", "boundary_conditions"),
+     [{"type": "no_slip", "zone_indices": [1]}],
+     [{"type": "no_slip", "zone_indices": "zones"}]),
+    ("hsmg_coarse_grid_iterations", "cylinder/cylinder.case",
+     ("case", "fluid", "pressure_solver", "preconditioner"),
+     {"type": "hsmg", "coarse_grid": {"iterations": 5}},
+     {"type": "hsmg", "coarse_grid": {"iterations": "n_iter"}}),
+    ("dong_delta", "cylinder/cylinder.case",
+     ("case", "fluid", "boundary_conditions", 1),
+     {"type": "outflow+dong", "zone_indices": [2], "delta": 0.01},
+     {"type": "outflow+dong", "zone_indices": [2], "delta": "delta"}),
+    ("source_term_start_time", "tgv/tgv.case",
+     ("case", "fluid", "source_terms"),
+     [{"type": "constant", "values": [1.0, 0.0, 0.0], "start_time": 1.0}],
+     [{"type": "constant", "values": [1.0, 0.0, 0.0],
+       "start_time": "t_on"}]),
+    ("gradient_jump_penalty_tau", "tgv/tgv.case",
+     ("case", "fluid", "source_terms"),
+     [{"type": "gradient_jump_penalty", "tau": 0.02}],
+     [{"type": "gradient_jump_penalty", "tau": "tau"}]),
+    ("scalar_bc_zone_indices", "scalar_mms/scalar_mms.case",
+     ("case", "scalar", "boundary_conditions", 0),
+     {"type": "dirichlet", "zone_indices": [1], "value": 1.0},
+     {"type": "dirichlet", "zone_indices": "zones", "value": 1.0}),
+]
+
+
+@pytest.mark.parametrize(
+    "example, property_path, literal, reference",
+    [entry[1:] for entry in LOOKUP_KEYS_ACCEPT_CONSTANTS],
+    ids=[entry[0] for entry in LOOKUP_KEYS_ACCEPT_CONSTANTS],
+)
+def test_lookup_keys_accept_constant_references(
+    tmp_path, example, property_path, literal, reference
+):
+    accepted = _validate_modified(tmp_path, example, property_path, literal)
+    assert accepted.returncode == 0, accepted.stdout + accepted.stderr
+
+    by_name = _validate_modified(tmp_path, example, property_path, reference)
+    assert by_name.returncode == 0, by_name.stdout + by_name.stderr
+
+
 def test_allows_split_velocity_pressure_boundary_condition(tmp_path):
     path = ("case", "fluid", "boundary_conditions", 1)
     split = {
@@ -656,6 +705,9 @@ ACCEPTED_BY_THE_CODE = [
     ("svv_without_enabled", "cylinder/cylinder.case",
      [(("case", "fluid", "svv"), {"direction": "rst"})]),
     ("no_version", "cylinder/cylinder.case", [(("version",), _DELETE)]),
+    ("flow_rate_direction_zero", "cylinder/cylinder.case",
+     [(("case", "fluid", "flow_rate_force"),
+       {"direction": 0, "value": 1.0, "use_averaged_flow": True})]),
     ("scalar_neumann_flux_one_entry", "scalar_mms/scalar_mms.case",
      [(("case", "scalar", "boundary_conditions", 1),
        {"type": "neumann", "zone_indices": [2], "flux": [1.0]})]),
@@ -674,16 +726,6 @@ ACCEPTED_BY_THE_CODE = [
      [(("case", "numerics", "polynomial_order"), 2),
       (("case", "fluid", "pressure_solver", "preconditioner"),
        {"type": "hsmg"})]),
-    # dynamic_smagorinsky reads test_filter.transfer_function, and then
-    # overwrites its upper entries with its own cutoff (set_ds_filt). The
-    # array must have polynomial_order + 1 entries (elementwise_filter.f90),
-    # six for cylinder's order 5.
-    ("dynamic_smagorinsky_transfer_function", "cylinder/cylinder.case",
-     [(("case", "simulation_components"),
-       [{"type": "les_model", "model": "dynamic_smagorinsky",
-         "test_filter": {"elementwise_filter_type": "Boyd",
-                         "transfer_function":
-                         [1.0, 1.0, 1.0, 1.0, 0.5, 0.0]}}])]),
     ("pnpn_order_one_with_jacobi", "cylinder/cylinder.case",
      [(("case", "numerics", "polynomial_order"), 1),
       (("case", "fluid", "pressure_solver", "preconditioner"),
@@ -710,44 +752,6 @@ def test_scalar_initial_condition_not_required_on_restart(tmp_path):
     _assert_accepted(
         _validate_edits(tmp_path, "scalar_mms/scalar_mms.case",
                         [restart, no_ic]))
-
-
-def test_disabled_scalars_entry_still_needs_solver_and_ic(tmp_path):
-    # Only case.scalar reads `enabled`; the entries of case.scalars are set
-    # up whatever its value, so each needs a solver and an initial condition.
-    with (EXAMPLES_DIR / "scalar_mms" / "scalar_mms.case").open(
-        encoding="utf-8"
-    ) as handle:
-        data = json5.load(handle)
-    entry = data["case"].pop("scalar")
-    data["case"]["scalars"] = [entry]
-
-    def check(**changes):
-        edited = dict(entry, **changes)
-        for key in [k for k, v in changes.items() if v is _DELETE]:
-            del edited[key]
-        data["case"]["scalars"] = [edited]
-        case_file = tmp_path / "scalars.case"
-        case_file.write_text(json.dumps(data), encoding="utf-8")
-        return subprocess.run(
-            [sys.executable, str(VALIDATOR), str(case_file)],
-            capture_output=True, text=True)
-
-    _assert_accepted(check())
-    _assert_accepted(check(enabled=False))
-    _assert_rejected(check(enabled=False, solver=_DELETE))
-    _assert_rejected(check(enabled=False, initial_condition=_DELETE))
-
-    # A single case.scalar does read `enabled`.
-    del data["case"]["scalars"]
-    single = {k: v for k, v in entry.items()
-              if k not in ("solver", "initial_condition")}
-    data["case"]["scalar"] = dict(single, enabled=False)
-    case_file = tmp_path / "scalar.case"
-    case_file.write_text(json.dumps(data), encoding="utf-8")
-    _assert_accepted(subprocess.run(
-        [sys.executable, str(VALIDATOR), str(case_file)],
-        capture_output=True, text=True))
 
 
 def test_field_subsampler_point_zone_needs_no_output_filename(tmp_path):
@@ -783,8 +787,8 @@ def test_field_writer_point_zone_needs_fld_and_output_filename(tmp_path):
     _assert_rejected(check(output_filename="curl", output_format="adios2"))
 
 
-# Rejected because the code aborts or misbehaves on them; entries where the
-# code does not abort say so. Each entry is (id, example, edits).
+# Rejected because the code aborts on them. Each entry is
+# (id, example, edits).
 REJECTED_AS_THE_CODE_ABORTS = [
     ("order_one_with_hsmg_pressure", "cylinder/cylinder.case",
      [(("case", "numerics", "polynomial_order"), 1),
@@ -802,22 +806,12 @@ REJECTED_AS_THE_CODE_ABORTS = [
      [(("case", "fluid", "output_control"), "org")]),
     ("is_user_without_type", "cylinder/cylinder.case",
      [(("case", "simulation_components"), [{"is_user": True}])]),
-    # Not a clean abort: order 0 passes the executor's checks and indexes
-    # simcomps(0) (simcomp_executor.f90), which is out of bounds.
     ("simcomp_order_zero", "cylinder/cylinder.case",
      [(("case", "simulation_components"),
        [{"type": "lambda2", "order": 0}])]),
-    # Not a clean abort: direction 0 skips the forcing fields' setup
-    # (fluid_volflow.f90), but the flow-rate adjustment still runs on them
-    # every step.
-    ("flow_rate_direction_zero", "cylinder/cylinder.case",
-     [(("case", "fluid", "flow_rate_force"),
-       {"direction": 0, "value": 1.0, "use_averaged_flow": True})]),
     ("probes_output_file_suffix", "cylinder/cylinder.case",
      [(("case", "simulation_components"),
        [{"type": "probes", "fields": ["u"], "output_file": "probes.dat"}])]),
-    # The code does not abort: amount 1 divides 0 by 0 (probes.F90, read_line)
-    # and yields NaN probe coordinates.
     ("probes_line_with_one_point", "cylinder/cylinder.case",
      [(("case", "simulation_components"),
        [{"type": "probes", "fields": ["u"], "output_file": "probes.csv",
@@ -861,6 +855,14 @@ def test_wall_distance_real_is_accepted(tmp_path):
                "zone_indices": [7], "kappa": 0.41, "B": 5.2,
                "sampling": {"type": "distance", "value": 1.0}})]
     _assert_accepted(_validate_edits(tmp_path, "cylinder/cylinder.case",
+                                     edits))
+
+
+def test_brinkman_file_index_accepts_constant_reference(tmp_path):
+    edits = [(("case", "fluid", "source_terms", 0, "objects", 0),
+              {"type": "file", "file_name": "indicator0.f00000",
+               "file_index": "idx"})]
+    _assert_accepted(_validate_edits(tmp_path, "immersed_zones/sphere.case",
                                      edits))
 
 

@@ -903,13 +903,10 @@ keywords:
  }
  ~~~~~~~~~~~~~~~
  The keywords directly inside `test_filter` are `elementwise_filter_type`,
- which is `Boyd` or `nonBoyd`, an optional `type`, which the schema only
- accepts as `elementwise` and Neko does not read, and an optional
- `transfer_function`. A `transfer_function` given there must have
- `polynomial_order` + 1 entries, or Neko aborts. It is read, but the model
- then overwrites its entries from about half the polynomial order upwards with
- its own cutoff, so the test filter's kernel cannot be fully set through the
- case file. If one needs to change it, he/she needs to dig into the code in
+ which is `Boyd` or `nonBoyd`, and an optional `type`, which can only be
+ `elementwise`. A transfer function cannot be specified in the case file: a
+ `transfer_function` in `test_filter` is an error. If one needs to change the
+ default test filter's kernel, he/she needs to dig into the code in
  src/les/dynamic_smagorinsky.f90.
 
  ### User statistics {#user_stats}
