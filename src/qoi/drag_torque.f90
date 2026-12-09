@@ -481,7 +481,7 @@ contains
           call neko_error('setup_normals: invalid facet id. ' // &
                'Pass bc%facet_node_msk, not bc%msk.')
        end if
-       idx = nonlinear_index(mask(i), coef%Xh%lx, coef%Xh%lx, coef%Xh%lx)
+       idx = nonlinear_index(mask(i), coef%Xh%lx, coef%Xh%ly, coef%Xh%lz)
        normal = coef%get_normal(idx(1), idx(2), idx(3), idx(4), fid)
        area = coef%get_area(idx(1), idx(2), idx(3), idx(4), fid)
        n1%x(i) = normal(1)*area
