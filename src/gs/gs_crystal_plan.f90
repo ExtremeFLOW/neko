@@ -66,7 +66,7 @@
 !! A record is the whole slab of shared dofs one rank sends to one peer, and it
 !! is routed intact. Its payload length and its originating rank are all a
 !! relay needs; the destination's local dof indices are never shipped, since
-!! the destination already knows them as `recv_dof(origin)`. Contributions are
+!! the destination has them as its `recv_dof` for the origin. Contributions are
 !! therefore reduced at the destination only, exactly as in the pairwise
 !! backends. Folding contributions to the same dof at intermediate hops would
 !! cut the @f$ O(k^2) @f$ traffic of a multiplicity @f$ k @f$ vertex to
@@ -161,13 +161,14 @@ contains
   !! before a single gs operation runs.
   !! @param send_pe ranks this process sends to
   !! @param recv_pe ranks this process receives from
-  !! @param send_dof per-rank lists of shared dofs to send
-  !! @param recv_dof per-rank lists of shared dofs to reduce into
+  !! @param send_dof lists of shared dofs to send, in the order of send_pe
+  !! @param recv_dof lists of shared dofs to reduce into, in the order of
+  !! recv_pe
   !! @note Collective over NEKO_COMM, as the bisection is.
   subroutine gs_crystal_plan_init(this, send_pe, recv_pe, send_dof, recv_dof)
     class(gs_crystal_plan_t), intent(inout) :: this
     integer, intent(in) :: send_pe(:), recv_pe(:)
-    type(stack_i4_t), intent(inout) :: send_dof(0:), recv_dof(0:)
+    type(stack_i4_t), intent(inout) :: send_dof(:), recv_dof(:)
     type(gs_crystal_stage_t), allocatable :: st(:)
     logical, allocatable :: active(:)
     integer, allocatable :: rdest(:), rorig(:), rlen(:)
@@ -190,7 +191,7 @@ contains
     do i = 1, nrec
        rdest(i) = send_pe(i)
        rorig(i) = pe_rank
-       rlen(i) = send_dof(send_pe(i))%size()
+       rlen(i) = send_dof(i)%size()
        this%ntotal = this%ntotal + rlen(i)
     end do
     this%nwrk = this%ntotal
@@ -416,9 +417,9 @@ contains
        allocate(pack_dof(max(this%ntotal, 1)))
        j = 0
        do i = 1, size(send_pe)
-          select type (sp => send_dof(send_pe(i))%data)
+          select type (sp => send_dof(i)%data)
           type is (integer)
-             do t = 1, send_dof(send_pe(i))%size()
+             do t = 1, send_dof(i)%size()
                 j = j + 1
                 pack_dof(j) = sp(t)
              end do
@@ -451,12 +452,14 @@ contains
   !! @param rdest, rorig, rlen the delivered records
   !! @param nrec number of delivered records
   !! @param recv_pe ranks this process receives from
-  !! @param recv_dof per-rank lists of shared dofs to reduce into
+  !! @param recv_dof lists of shared dofs to reduce into, in the order of
+  !! recv_pe
   subroutine cr_final_dofs(this, rdest, rorig, rlen, nrec, recv_pe, recv_dof)
     class(gs_crystal_plan_t), intent(inout) :: this
     integer, intent(in) :: rdest(:), rorig(:), rlen(:), nrec
     integer, intent(in) :: recv_pe(:)
-    type(stack_i4_t), intent(inout) :: recv_dof(0:)
+    type(stack_i4_t), intent(inout) :: recv_dof(:)
+    integer, allocatable :: rlist(:)
     integer :: i, j, t, nfin
 
     if (nrec .ne. size(recv_pe)) then
@@ -464,15 +467,27 @@ contains
             'match the gather-scatter schedule')
     end if
 
+    ! The records arrive in no particular order, find the recv_dof list
+    ! of the rank each of them comes from
+    allocate(rlist(max(nrec, 1)))
+
     nfin = 0
     do i = 1, nrec
        if (rdest(i) .ne. pe_rank) then
           call neko_error('gs_crystal_plan: record left undelivered')
        end if
-       if (rorig(i) .lt. 0 .or. rorig(i) .ge. pe_size) then
-          call neko_error('gs_crystal_plan: record origin out of range')
+       rlist(i) = 0
+       do j = 1, size(recv_pe)
+          if (recv_pe(j) .eq. rorig(i)) then
+             rlist(i) = j
+             exit
+          end if
+       end do
+       if (rlist(i) .eq. 0) then
+          call neko_error('gs_crystal_plan: record origin is not a ' // &
+               'rank of the gather-scatter schedule')
        end if
-       if (rlen(i) .ne. recv_dof(rorig(i))%size()) then
+       if (rlen(i) .ne. recv_dof(rlist(i))%size()) then
           call neko_error('gs_crystal_plan: routed record length does ' // &
                'not match the gather-scatter schedule')
        end if
@@ -489,7 +504,7 @@ contains
     do i = 1, nrec
        this%final_off(i) = j
        this%final_len(i) = rlen(i)
-       select type (rp_dof => recv_dof(rorig(i))%data)
+       select type (rp_dof => recv_dof(rlist(i))%data)
        type is (integer)
           do t = 1, rlen(i)
              j = j + 1
