@@ -63,8 +63,6 @@ module scalars
      type(scalar_scheme_wrapper_t), allocatable :: scalar_fields(:)
      !> Shared KSP solver for all scalar fields
      class(ksp_t), allocatable :: shared_ksp
-     !> Position of each scalar field in the `case.scalars` array
-     integer, allocatable :: json_index(:)
    contains
      !> Initialize the scalars container
      generic :: init => scalars_init, scalars_init_single
@@ -100,30 +98,18 @@ contains
     TYPE(field_t), TARGET, INTENT(IN) :: rho
     type(chkp_t), target, intent(inout) :: chkp
     type(json_file) :: json_subdict
-    integer :: i, j, n_enabled
+    integer :: i, j
     character(len=:), allocatable :: field_name
     character(len=:), allocatable :: field_names(:)
     character(len=256) :: error_msg, buffer
-    logical :: enabled(n_scalars)
-
-    ! Entries with `enabled` set to false are skipped. The default names
-    ! still use the position in the "scalars" array.
-    do i = 1, n_scalars
-       call json_extract_item(params, "", i, json_subdict)
-       call json_get_or_default(json_subdict, 'enabled', enabled(i), .true.)
-    end do
-    n_enabled = count(enabled)
 
     ! Allocate the array of the scalar scheme wrappers
-    allocate(this%scalar_fields(n_enabled))
-    allocate(this%json_index(n_enabled))
+    allocate(this%scalar_fields(n_scalars))
 
     ! Collect and validate field names for all scalars
     allocate(character(len=256) :: field_names(n_scalars))
-    field_names = ''
 
     do i = 1, n_scalars
-       if (.not. enabled(i)) cycle
        ! Extract element i from the "scalars" array
        call json_extract_item(params, "", i, json_subdict)
 
@@ -146,8 +132,7 @@ contains
        if (n_scalars > 1) then
           j = 1
           do while (j < i)
-             if (enabled(j) .and. &
-                  trim(field_names(i)) == trim(field_names(j))) then
+             if (trim(field_names(i)) == trim(field_names(j))) then
                 call neko_error("Duplicate scalar field name detected: "// &
                      trim(field_names(i)) // &
                      ". Please provide unique names for each scalar field.")
@@ -158,18 +143,14 @@ contains
        end if
     end do
 
-    j = 0
     do i = 1, n_scalars
-       if (.not. enabled(i)) cycle
-       j = j + 1
-       this%json_index(j) = i
        call json_extract_item(params, "", i, json_subdict)
 
        ! Use the processed field names for all scalars
        call json_subdict%add('name', trim(field_names(i)))
 
        ! Allocate the scalar fields
-       call this%scalar_fields(j)%init(msh, coef, gs, json_subdict, &
+       call this%scalar_fields(i)%init(msh, coef, gs, json_subdict, &
             numerics_params, user, chkp, ulag, vlag, wlag, time_scheme, rho)
     end do
   end subroutine scalars_init
@@ -255,7 +236,7 @@ contains
     type(json_file), intent(inout) :: params
     type(user_t), intent(in) :: user
     logical, intent(in) :: is_restart
-    integer :: k, scalar_index, var_type
+    integer :: i, running_scalar_index, scalar_index, var_type
     type(json_file) :: json_subdict
 
     call neko_log%section("Scalar initial condition ")
@@ -268,18 +249,21 @@ contains
        ! object for `case.scalar`.
        call params%info('', var_type = var_type)
 
-       do k = 1, size(this%scalar_fields)
-          ! Field files written by Neko store the first scalar in the
-          ! temperature slot (index 0) and scalar k in slot k - 1.
-          scalar_index = k - 1
+       running_scalar_index = 0
+       do i = 1, size(this%scalar_fields)
+          if (trim(this%scalar_fields(i)%scalar%name) .eq. 'temperature') then
+             scalar_index = 0
+          else
+             running_scalar_index = running_scalar_index + 1
+             scalar_index = running_scalar_index
+          end if
 
           if (var_type .eq. json_array) then
-             call json_extract_item(params, "", this%json_index(k), &
-                  json_subdict)
-             call this%scalar_fields(k)%scalar%set_initial_condition( &
+             call json_extract_item(params, "", i, json_subdict)
+             call this%scalar_fields(i)%scalar%set_initial_condition( &
                   json_subdict, user, scalar_index)
           else
-             call this%scalar_fields(k)%scalar%set_initial_condition( &
+             call this%scalar_fields(i)%scalar%set_initial_condition( &
                   params, user, scalar_index)
           end if
        end do
@@ -313,10 +297,6 @@ contains
           call this%scalar_fields(i)%free()
        end do
        deallocate(this%scalar_fields)
-    end if
-
-    if (allocated(this%json_index)) then
-       deallocate(this%json_index)
     end if
 
     if (allocated(this%shared_ksp)) then

@@ -557,7 +557,9 @@
             "nonBoyd"
           ]
         },
-        "transfer_function": false
+        "transfer_function": {
+          "$ref": "#/$defs/numberArray"
+        }
       },
       "additionalProperties": false
     },

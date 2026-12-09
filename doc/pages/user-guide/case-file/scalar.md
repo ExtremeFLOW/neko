@@ -153,14 +153,15 @@ file documentation.
    [fluid section](@ref case-file_fluid-ic) for detailed explanations. In
    addition to the keywords described there, `target_index` selects which
    field in the file is read. It is a non-negative integer, where 0 is the
-   temperature. It defaults to the position of the scalar among the enabled
-   scalars, counted from 0, which is where Neko writes it: the first scalar
-   goes in the temperature field and the following ones in scalars 1, 2, and
-   so on, whatever their names. Scalars with `enabled` set to `false` are not
-   counted. When initialising from a file written with a different set of
-   enabled scalars, set `target_index` explicitly, otherwise the fields are
-   read shifted. The keywords `interpolation.tolerance` and
-   `interpolation.padding` may also be names of real constants.
+   temperature. It defaults to 0 for a scalar named `temperature`. Every other
+   scalar defaults to its position among the scalars not named `temperature`,
+   counted from 1, which includes a single scalar with the default name `s`.
+   This default does not match the slots that Neko writes the scalars to: the
+   first scalar goes in the temperature field and the following ones in
+   scalars 1, 2, and so on, whatever their names. When initialising from a
+   file written by Neko, set `target_index` explicitly, otherwise the fields
+   may be read shifted. The keywords `interpolation.tolerance` and
+   `interpolation.padding` must be given as literal reals.
 
 ## Source terms
 
@@ -182,7 +183,7 @@ standard choice would be `"type": "cg"` and `"preconditioner": {"type":
 
 | Name                           | Description                                                           | Admissible values                           | Default value |
 | ------------------------------ | --------------------------------------------------------------------- | ------------------------------------------- | ------------- |
-| `enabled`                      | Whether to enable the scalar computation. If `false`, `initial_condition` and `solver` are not required. For an entry of `scalars`, the entry is skipped, and the other entries keep their position-based default names `s_<i>`. | `true` or `false`                           | `true`        |
+| `enabled`                      | Whether to enable the scalar computation. If `false`, `initial_condition` and `solver` are not required. Only read for `case.scalar`: the entries of `scalars` do not read it, and are set up and solved whatever its value. | `true` or `false`                           | `true`        |
 | `scheme`                       | The scalar solver scheme.                                             | `pnpn`                                      | `pnpn`        |
 | `name`                         | The name associated to the scalar solver, which is also the name of the solution in the field registry. | A string                                    | `s` for a single scalar or a `scalars` array with one entry, `s_<i>` for entry `i` of a longer `scalars` array |
 | `freeze`                       | Whether to skip the time step of the scalar equation, leaving the field unchanged. | `true` or `false`                           | `false`       |

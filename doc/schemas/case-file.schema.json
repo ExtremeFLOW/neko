@@ -174,7 +174,9 @@
         "scalars": {
           "type": "array",
           "items": {
-          "$ref": "urn:neko:schema:scalar#/$defs/scalarField"
+            "$comment": "The entries of case.scalars do not read enabled (src/case.f90, src/scalar/scalars.f90): each is set up and needs a solver whatever its value",
+            "$ref": "urn:neko:schema:scalar#/$defs/scalarField",
+            "required": ["solver"]
           }
         },
         "simulation_components": {
@@ -208,7 +210,7 @@
               "scalars": {
                 "type": "array",
                 "items": {
-                  "$ref": "urn:neko:schema:scalar#/$defs/scalarInitialConditionRequired"
+                  "required": ["initial_condition"]
                 }
               }
             }

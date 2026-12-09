@@ -110,6 +110,11 @@ This is useful if you do not explicitly need `p1` and `p2`, which will not
 be accessible in the registry. Use this method if you are using very large
 point zones and want to save memory.
 
+@attention When the `subsets` of a `combine` zone reference more than one
+existing point zone by name, every one of those references currently resolves
+to the first zone named, so the other named zones are not used. Subsets defined
+inline are not affected.
+
 In the code snippet below, the combine point zone named
 `"combined_box_and_sphere"` uses a subset of two zones:
 - `"mysphere"` is a reference to the external point zone above, and
