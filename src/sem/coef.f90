@@ -39,9 +39,8 @@ module coefs
   use num_types, only : rp, sp, dp
   use dofmap, only : dofmap_t
   use space, only : space_t
-  use math, only : rone, invcol1, addcol3, subcol3, copy, &
-       chsign, rzero, invers2, glsum, glmax, NEKO_EPS, NEKO_EPS_SP, &
-       eig_sym2, eig_sym3
+  use math, only : rone, invcol1, copy, rzero, invers2, glsum, glmax, &
+       NEKO_EPS, NEKO_EPS_SP, eig_sym2, eig_sym3
   use logger, only : neko_log, LOG_SIZE
   use mesh, only : mesh_t
   use device_math, only : device_rone, device_invcol1, &
@@ -49,7 +48,9 @@ module coefs
   use device_coef, only : device_coef_generate_geo, &
        device_coef_generate_dxydrst, device_coef_generate_mass, &
        device_coef_generate_area_and_normal
-  use mxm_wrapper, only : mxm
+  use cpu_coef, only : cpu_coef_generate_dxyzdrst, cpu_coef_generate_jac, &
+       cpu_coef_generate_drstdxyz, cpu_coef_generate_geo, &
+       cpu_coef_generate_mass, cpu_coef_generate_area_and_normal
   use device, only : device_map, device_memcpy, DEVICE_TO_HOST, &
        HOST_TO_DEVICE, device_unmap
   use utils, only : index_is_on_facet, linear_index, &
@@ -990,10 +991,8 @@ contains
 
   subroutine coef_generate_dxyzdrst(c)
     type(coef_t), intent(inout) :: c
-    integer :: e, i, lxy, lyz, ntot
+    integer :: ntot
 
-    lxy = c%Xh%lx*c%Xh%ly
-    lyz = c%Xh%ly*c%Xh%lz
     ntot = c%dof%size()
 
     associate(drdx => c%drdx, drdy => c%drdy, drdz => c%drdz, &
@@ -1002,10 +1001,6 @@ contains
          dxdr => c%dxdr, dydr => c%dydr, dzdr => c%dzdr, &
          dxds => c%dxds, dyds => c%dyds, dzds => c%dzds, &
          dxdt => c%dxdt, dydt => c%dydt, dzdt => c%dzdt, &
-         dx => c%Xh%dx, dy => c%Xh%dy, dz => c%Xh%dz, &
-         x => c%dof%x%x, y => c%dof%y%x, z => c%dof%z%x, &
-         lx => c%Xh%lx, ly => c%Xh%ly, lz => c%Xh%lz, &
-         dyt => c%Xh%dyt, dzt => c%Xh%dzt, &
          jacinv => c%jacinv, jac => c%jac)
 
       if (NEKO_BCKND_DEVICE .eq. 1) then
@@ -1062,113 +1057,17 @@ contains
          end if
 
       else
-         !$omp parallel do private(i)
-         do e = 1, c%msh%nelv
-            call mxm(dx, lx, x(1,1,1,e), lx, dxdr(1,1,1,e), lyz)
-            call mxm(dx, lx, y(1,1,1,e), lx, dydr(1,1,1,e), lyz)
-            call mxm(dx, lx, z(1,1,1,e), lx, dzdr(1,1,1,e), lyz)
-
-            do i = 1, lz
-               call mxm(x(1,1,i,e), lx, dyt, ly, dxds(1,1,i,e), ly)
-               call mxm(y(1,1,i,e), lx, dyt, ly, dyds(1,1,i,e), ly)
-               call mxm(z(1,1,i,e), lx, dyt, ly, dzds(1,1,i,e), ly)
-            end do
-
-            ! We actually take 2d into account, wow, need to do that for the rest.
-            if (c%msh%gdim .eq. 3) then
-               call mxm(x(1,1,1,e), lxy, dzt, lz, dxdt(1,1,1,e), lz)
-               call mxm(y(1,1,1,e), lxy, dzt, lz, dydt(1,1,1,e), lz)
-               call mxm(z(1,1,1,e), lxy, dzt, lz, dzdt(1,1,1,e), lz)
-            else
-               call rzero(dxdt(1,1,1,e), lxy)
-               call rzero(dydt(1,1,1,e), lxy)
-               call rone(dzdt(1,1,1,e), lxy)
-            end if
-         end do
-         !$omp end parallel do
-
-         if (c%msh%gdim .eq. 2) then
-            call rzero (jac, ntot)
-            call addcol3 (jac, dxdr, dyds, ntot)
-            call subcol3 (jac, dxds, dydr, ntot)
-            call copy (drdx, dyds, ntot)
-            call copy (drdy, dxds, ntot)
-            call chsign (drdy, ntot)
-            call copy (dsdx, dydr, ntot)
-            call chsign (dsdx, ntot)
-            call copy (dsdy, dxdr, ntot)
-            call rzero (drdz, ntot)
-            call rzero (dsdz, ntot)
-            call rone (dtdz, ntot)
-         else
-            !$omp parallel private(i)
-            !$omp do simd
-            do i = 1, ntot
-               c%jac(i, 1, 1, 1) = 0.0_rp
-            end do
-            !$omp end do simd
-            !$omp do simd
-            do i = 1, ntot
-               c%jac(i, 1, 1, 1) = c%jac(i, 1, 1, 1) + ( c%dxdr(i, 1, 1, 1) &
-                    * c%dyds(i, 1, 1, 1) * c%dzdt(i, 1, 1, 1) )
-
-               c%jac(i, 1, 1, 1) = c%jac(i, 1, 1, 1) + ( c%dxdt(i, 1, 1, 1) &
-                    * c%dydr(i, 1, 1, 1) * c%dzds(i, 1, 1, 1) )
-
-               c%jac(i, 1, 1, 1) = c%jac(i, 1, 1, 1) + ( c%dxds(i, 1, 1, 1) &
-                    * c%dydt(i, 1, 1, 1) * c%dzdr(i, 1, 1, 1) )
-            end do
-            !$omp end do simd
-            !$omp do simd
-            do i = 1, ntot
-               c%jac(i, 1, 1, 1) = c%jac(i, 1, 1, 1) - ( c%dxdr(i, 1, 1, 1) &
-                    * c%dydt(i, 1, 1, 1) * c%dzds(i, 1, 1, 1) )
-
-               c%jac(i, 1, 1, 1) = c%jac(i, 1, 1, 1) - ( c%dxds(i, 1, 1, 1) &
-                    * c%dydr(i, 1, 1, 1) * c%dzdt(i, 1, 1, 1) )
-
-               c%jac(i, 1, 1, 1) = c%jac(i, 1, 1, 1) - ( c%dxdt(i, 1, 1, 1) &
-                    * c%dyds(i, 1, 1, 1) * c%dzdr(i, 1, 1, 1) )
-            end do
-            !$omp end do simd
-            !$omp do simd
-            do i = 1, ntot
-               c%drdx(i, 1, 1, 1) = c%dyds(i, 1, 1, 1) * c%dzdt(i, 1, 1, 1) &
-                    - c%dydt(i, 1, 1, 1) * c%dzds(i, 1, 1, 1)
-
-               c%drdy(i, 1, 1, 1) = c%dxdt(i, 1, 1, 1) * c%dzds(i, 1, 1, 1) &
-                    - c%dxds(i, 1, 1, 1) * c%dzdt(i, 1, 1, 1)
-
-               c%drdz(i, 1, 1, 1) = c%dxds(i, 1, 1, 1) * c%dydt(i, 1, 1, 1) &
-                    - c%dxdt(i, 1, 1, 1) * c%dyds(i, 1, 1, 1)
-            end do
-            !$omp end do simd
-            !$omp do simd
-            do i = 1, ntot
-               c%dsdx(i, 1, 1, 1) = c%dydt(i, 1, 1, 1) * c%dzdr(i, 1, 1, 1) &
-                    - c%dydr(i, 1, 1, 1) * c%dzdt(i, 1, 1, 1)
-
-               c%dsdy(i, 1, 1, 1) = c%dxdr(i, 1, 1, 1) * c%dzdt(i, 1, 1, 1) &
-                    - c%dxdt(i, 1, 1, 1) * c%dzdr(i, 1, 1, 1)
-
-               c%dsdz(i, 1, 1, 1) = c%dxdt(i, 1, 1, 1) * c%dydr(i, 1, 1, 1) &
-                    - c%dxdr(i, 1, 1, 1) * c%dydt(i, 1, 1, 1)
-            end do
-            !$omp end do simd
-            !$omp do simd
-            do i = 1, ntot
-               c%dtdx(i, 1, 1, 1) = c%dydr(i, 1, 1, 1) * c%dzds(i, 1, 1, 1) &
-                    - c%dyds(i, 1, 1, 1) * c%dzdr(i, 1, 1, 1)
-
-               c%dtdy(i, 1, 1, 1) = c%dxds(i, 1, 1, 1) * c%dzdr(i, 1, 1, 1) &
-                    - c%dxdr(i, 1, 1, 1) * c%dzds(i, 1, 1, 1)
-
-               c%dtdz(i, 1, 1, 1) = c%dxdr(i, 1, 1, 1) * c%dyds(i, 1, 1, 1) &
-                    - c%dxds(i, 1, 1, 1) * c%dydr(i, 1, 1, 1)
-            end do
-            !$omp end do simd
-            !$omp end parallel
-         end if
+         call cpu_coef_generate_dxyzdrst(dxdr, dydr, dzdr, &
+              dxds, dyds, dzds, dxdt, dydt, dzdt, &
+              c%dof%x%x, c%dof%y%x, c%dof%z%x, &
+              c%Xh%dx, c%Xh%dyt, c%Xh%dzt, &
+              c%Xh%lx, c%Xh%ly, c%Xh%lz, c%msh%nelv, c%msh%gdim)
+         call cpu_coef_generate_jac(jac, dxdr, dydr, dzdr, &
+              dxds, dyds, dzds, dxdt, dydt, dzdt, ntot, c%msh%gdim)
+         call cpu_coef_generate_drstdxyz(drdx, drdy, drdz, &
+              dsdx, dsdy, dsdz, dtdx, dtdy, dtdz, &
+              dxdr, dydr, dzdr, dxds, dyds, dzds, dxdt, dydt, dzdt, &
+              ntot, c%msh%gdim)
          call invers2(jacinv, jac, ntot)
       end if
     end associate
@@ -1179,7 +1078,7 @@ contains
   !! @note Current implementation assumes regular shaped hex elements
   subroutine coef_generate_geo(c)
     type(coef_t), intent(inout) :: c
-    integer :: e, i, lxyz, ntot
+    integer :: lxyz, ntot
 
     lxyz = c%Xh%lx * c%Xh%ly * c%Xh%lz
     ntot = c%dof%size()
@@ -1211,97 +1110,12 @@ contains
        end if
 
     else
-       if (c%msh%gdim .eq. 2) then
-
-          do i = 1, ntot
-             c%G11(i, 1, 1, 1) = c%drdx(i, 1, 1, 1) * c%drdx(i, 1, 1, 1) &
-                  + c%drdy(i, 1, 1, 1) * c%drdy(i, 1, 1, 1)
-
-             c%G22(i, 1, 1, 1) = c%dsdx(i, 1, 1, 1) * c%dsdx(i, 1, 1, 1) &
-                  + c%dsdy(i, 1, 1, 1) * c%dsdy(i, 1, 1, 1)
-
-             c%G12(i, 1, 1, 1) = c%drdx(i, 1, 1, 1) * c%dsdx(i, 1, 1, 1) &
-                  + c%drdy(i, 1, 1, 1) * c%dsdy(i, 1, 1, 1)
-          end do
-
-          do i = 1, ntot
-             c%G11(i, 1, 1, 1) = c%G11(i, 1, 1, 1) * c%jacinv(i, 1, 1, 1)
-             c%G22(i, 1, 1, 1) = c%G22(i, 1, 1, 1) * c%jacinv(i, 1, 1, 1)
-             c%G12(i, 1, 1, 1) = c%G12(i, 1, 1, 1) * c%jacinv(i, 1, 1, 1)
-             c%G33(i, 1, 1, 1) = 0.0_rp
-             c%G13(i, 1, 1, 1) = 0.0_rp
-             c%G23(i, 1, 1, 1) = 0.0_rp
-          end do
-
-          do concurrent (e = 1:c%msh%nelv)
-             do concurrent (i = 1:lxyz)
-                c%G11(i,1,1,e) = c%G11(i,1,1,e) * c%Xh%w3(i,1,1)
-                c%G22(i,1,1,e) = c%G22(i,1,1,e) * c%Xh%w3(i,1,1)
-                c%G12(i,1,1,e) = c%G12(i,1,1,e) * c%Xh%w3(i,1,1)
-             end do
-          end do
-
-       else
-          !$omp parallel private(i)
-          !$omp do
-          do i = 1, ntot
-             c%G11(i, 1, 1, 1) = c%drdx(i, 1, 1, 1) * c%drdx(i, 1, 1, 1) &
-                  + c%drdy(i, 1, 1, 1) * c%drdy(i, 1, 1, 1) &
-                  + c%drdz(i, 1, 1, 1) * c%drdz(i, 1, 1, 1)
-
-             c%G22(i, 1, 1, 1) = c%dsdx(i, 1, 1, 1) * c%dsdx(i, 1, 1, 1) &
-                  + c%dsdy(i, 1, 1, 1) * c%dsdy(i, 1, 1, 1) &
-                  + c%dsdz(i, 1, 1, 1) * c%dsdz(i, 1, 1, 1)
-
-             c%G33(i, 1, 1, 1) = c%dtdx(i, 1, 1, 1) * c%dtdx(i, 1, 1, 1) &
-                  + c%dtdy(i, 1, 1, 1) * c%dtdy(i, 1, 1, 1) &
-                  + c%dtdz(i, 1, 1, 1) * c%dtdz(i, 1, 1, 1)
-          end do
-          !$omp end do
-          !$omp do
-          do i = 1, ntot
-             c%G11(i, 1, 1, 1) = c%G11(i, 1, 1, 1) * c%jacinv(i, 1, 1, 1)
-             c%G22(i, 1, 1, 1) = c%G22(i, 1, 1, 1) * c%jacinv(i, 1, 1, 1)
-             c%G33(i, 1, 1, 1) = c%G33(i, 1, 1, 1) * c%jacinv(i, 1, 1, 1)
-          end do
-          !$omp end do
-          !$omp do
-          do i = 1, ntot
-             c%G12(i, 1, 1, 1) = c%drdx(i, 1, 1, 1) * c%dsdx(i, 1, 1, 1) &
-                  + c%drdy(i, 1, 1, 1) * c%dsdy(i, 1, 1, 1) &
-                  + c%drdz(i, 1, 1, 1) * c%dsdz(i, 1, 1, 1)
-
-             c%G13(i, 1, 1, 1) = c%drdx(i, 1, 1, 1) * c%dtdx(i, 1, 1, 1) &
-                  + c%drdy(i, 1, 1, 1) * c%dtdy(i, 1, 1, 1) &
-                  + c%drdz(i, 1, 1, 1) * c%dtdz(i, 1, 1, 1)
-
-             c%G23(i, 1, 1, 1) = c%dsdx(i, 1, 1, 1) * c%dtdx(i, 1, 1, 1) &
-                  + c%dsdy(i, 1, 1, 1) * c%dtdy(i, 1, 1, 1) &
-                  + c%dsdz(i, 1, 1, 1) * c%dtdz(i, 1, 1, 1)
-          end do
-          !$omp end do
-          !$omp do
-          do i = 1, ntot
-             c%G12(i, 1, 1, 1) = c%G12(i, 1, 1, 1) * c%jacinv(i, 1, 1, 1)
-             c%G13(i, 1, 1, 1) = c%G13(i, 1, 1, 1) * c%jacinv(i, 1, 1, 1)
-             c%G23(i, 1, 1, 1) = c%G23(i, 1, 1, 1) * c%jacinv(i, 1, 1, 1)
-          end do
-          !$omp end do
-          !$omp do
-          do e = 1, c%msh%nelv
-             do concurrent (i = 1:lxyz)
-                c%G11(i,1,1,e) = c%G11(i,1,1,e) * c%Xh%w3(i,1,1)
-                c%G22(i,1,1,e) = c%G22(i,1,1,e) * c%Xh%w3(i,1,1)
-                c%G12(i,1,1,e) = c%G12(i,1,1,e) * c%Xh%w3(i,1,1)
-
-                c%G33(i,1,1,e) = c%G33(i,1,1,e) * c%Xh%w3(i,1,1)
-                c%G13(i,1,1,e) = c%G13(i,1,1,e) * c%Xh%w3(i,1,1)
-                c%G23(i,1,1,e) = c%G23(i,1,1,e) * c%Xh%w3(i,1,1)
-             end do
-          end do
-          !$omp end do
-          !$omp end parallel
-       end if
+       call cpu_coef_generate_geo(c%G11, c%G12, c%G13, &
+            c%G22, c%G23, c%G33, &
+            c%drdx, c%drdy, c%drdz, &
+            c%dsdx, c%dsdy, c%dsdz, &
+            c%dtdx, c%dtdy, c%dtdz, &
+            c%jacinv, c%Xh%w3, lxyz, c%msh%nelv, c%msh%gdim)
     end if
 
   end subroutine coef_generate_geo
@@ -1813,7 +1627,7 @@ contains
   !! @note This is also a stapleholder, we need to go through the coef class properly.
   subroutine coef_generate_mass(c)
     type(coef_t), intent(inout) :: c
-    integer :: e, i, lxyz, ntot
+    integer :: lxyz, ntot
 
     lxyz = c%Xh%lx * c%Xh%ly * c%Xh%lz
     ntot = c%dof%size()
@@ -1829,15 +1643,8 @@ contains
                sync = (c%scope .eq. COEF_OPERATOR))
        end if
     else
-       !$omp parallel do private(e, i)
-       do e = 1, c%msh%nelv
-          ! Here we need to handle things differently for axis symmetric elements
-          do i = 1, lxyz
-             c%B(i,1,1,e) = c%jac(i,1,1,e) * c%Xh%w3(i,1,1)
-             c%Binv(i,1,1,e) = c%B(i,1,1,e)
-          end do
-       end do
-       !$omp end parallel do
+       call cpu_coef_generate_mass(c%B, c%jac, c%Xh%w3, lxyz, c%msh%nelv)
+       call copy(c%Binv, c%B, ntot)
     end if
 
     !>  @todo cleanup once we have device math in place
@@ -1938,13 +1745,8 @@ contains
   !> Generate facet area and surface normals
   subroutine coef_generate_area_and_normal(coef)
     type(coef_t), intent(inout) :: coef
-    real(kind=rp), allocatable :: a(:,:,:,:)
-    real(kind=rp), allocatable :: b(:,:,:,:)
-    real(kind=rp), allocatable :: c(:,:,:,:)
-    real(kind=rp), allocatable :: dot(:,:,:,:)
-    integer :: n, m, e, i, j, k, lx
-    real(kind=rp) :: weight, len
-    n = coef%dof%size()
+    integer :: m, lx
+
     lx = coef%Xh%lx
 
     if (NEKO_BCKND_DEVICE .eq. 1) then
@@ -1969,145 +1771,12 @@ contains
             m, DEVICE_TO_HOST, sync = .true.)
 
     else
-
-       allocate(a(coef%Xh%lx, coef%Xh%lx, coef%Xh%lx, coef%msh%nelv))
-       allocate(b(coef%Xh%lx, coef%Xh%lx, coef%Xh%lx, coef%msh%nelv))
-       allocate(c(coef%Xh%lx, coef%Xh%lx, coef%Xh%lx, coef%msh%nelv))
-       allocate(dot(coef%Xh%lx, coef%Xh%lx, coef%Xh%lx, coef%msh%nelv))
-
-       !$omp parallel private (e, i, j, k, weight, len)
-
-       ! ds x dt
-       !$omp do simd
-       do i = 1, n
-          a(i, 1, 1, 1) = coef%dyds(i, 1, 1, 1) * coef%dzdt(i, 1, 1, 1) &
-               - coef%dzds(i, 1, 1, 1) * coef%dydt(i, 1, 1, 1)
-
-          b(i, 1, 1, 1) = coef%dzds(i, 1, 1, 1) * coef%dxdt(i, 1, 1, 1) &
-               - coef%dxds(i, 1, 1, 1) * coef%dzdt(i, 1, 1, 1)
-
-          c(i, 1, 1, 1) = coef%dxds(i, 1, 1, 1) * coef%dydt(i, 1, 1, 1) &
-               - coef%dyds(i, 1, 1, 1) * coef%dxdt(i, 1, 1, 1)
-       end do
-       !$omp end do simd
-       !$omp do simd
-       do i = 1, n
-          dot(i, 1, 1, 1) = a(i, 1, 1, 1) * a(i, 1, 1, 1) &
-               + b(i, 1, 1, 1) * b(i, 1, 1, 1) &
-               + c(i, 1, 1, 1) * c(i, 1, 1, 1)
-       end do
-       !$omp end do simd
-       !$omp do
-       do e = 1, coef%msh%nelv
-          do concurrent (k = 1:coef%Xh%lx)
-             do concurrent (j = 1:coef%Xh%lx)
-                weight = coef%Xh%wy(j) * coef%Xh%wz(k)
-                coef%area(j, k, 2, e) = sqrt(dot(lx, j, k, e)) * weight
-                coef%area(j, k, 1, e) = sqrt(dot(1, j, k, e)) * weight
-                coef%nx(j,k, 1, e) = -A(1, j, k, e)
-                coef%nx(j,k, 2, e) = A(lx, j, k, e)
-                coef%ny(j,k, 1, e) = -B(1, j, k, e)
-                coef%ny(j,k, 2, e) = B(lx, j, k, e)
-                coef%nz(j,k, 1, e) = -C(1, j, k, e)
-                coef%nz(j,k, 2, e) = C(lx, j, k, e)
-             end do
-          end do
-       end do
-       !$omp end do
-
-       ! dr x dt
-       !$omp do simd
-       do i = 1, n
-          a(i, 1, 1, 1) = coef%dydr(i, 1, 1, 1) * coef%dzdt(i, 1, 1, 1) &
-               - coef%dzdr(i, 1, 1, 1) * coef%dydt(i, 1, 1, 1)
-
-          b(i, 1, 1, 1) = coef%dzdr(i, 1, 1, 1) * coef%dxdt(i, 1, 1, 1) &
-               - coef%dxdr(i, 1, 1, 1) * coef%dzdt(i, 1, 1, 1)
-
-          c(i, 1, 1, 1) = coef%dxdr(i, 1, 1, 1) * coef%dydt(i, 1, 1, 1) &
-               - coef%dydr(i, 1, 1, 1) * coef%dxdt(i, 1, 1, 1)
-       end do
-       !$omp end do simd
-       !$omp do simd
-       do i = 1, n
-          dot(i, 1, 1, 1) = a(i, 1, 1, 1) * a(i, 1, 1, 1) &
-               + b(i, 1, 1, 1) * b(i, 1, 1, 1) &
-               + c(i, 1, 1, 1) * c(i, 1, 1, 1)
-       end do
-       !$omp end do simd
-       !$omp do
-       do e = 1, coef%msh%nelv
-          do concurrent (k = 1:coef%Xh%lx)
-             do concurrent (j = 1:coef%Xh%lx)
-                weight = coef%Xh%wx(j) * coef%Xh%wz(k)
-                coef%area(j, k, 3, e) = sqrt(dot(j, 1, k, e)) * weight
-                coef%area(j, k, 4, e) = sqrt(dot(j, lx, k, e)) * weight
-                coef%nx(j,k, 3, e) = A(j, 1, k, e)
-                coef%nx(j,k, 4, e) = -A(j, lx, k, e)
-                coef%ny(j,k, 3, e) = B(j, 1, k, e)
-                coef%ny(j,k, 4, e) = -B(j, lx, k, e)
-                coef%nz(j,k, 3, e) = C(j, 1, k, e)
-                coef%nz(j,k, 4, e) = -C(j, lx, k, e)
-             end do
-          end do
-       end do
-       !$omp end do
-       ! dr x ds
-       !$omp do simd
-       do i = 1, n
-          a(i, 1, 1, 1) = coef%dydr(i, 1, 1, 1) * coef%dzds(i, 1, 1, 1) &
-               - coef%dzdr(i, 1, 1, 1) * coef%dyds(i, 1, 1, 1)
-
-          b(i, 1, 1, 1) = coef%dzdr(i, 1, 1, 1) * coef%dxds(i, 1, 1, 1) &
-               - coef%dxdr(i, 1, 1, 1) * coef%dzds(i, 1, 1, 1)
-
-          c(i, 1, 1, 1) = coef%dxdr(i, 1, 1, 1) * coef%dyds(i, 1, 1, 1) &
-               - coef%dydr(i, 1, 1, 1) * coef%dxds(i, 1, 1, 1)
-       end do
-       !$omp end do simd
-       !$omp do simd
-       do i = 1, n
-          dot(i, 1, 1, 1) = a(i, 1, 1, 1) * a(i, 1, 1, 1) &
-               + b(i, 1, 1, 1) * b(i, 1, 1, 1) &
-               + c(i, 1, 1, 1) * c(i, 1, 1, 1)
-       end do
-       !$omp end do simd
-       !$omp do
-       do e = 1, coef%msh%nelv
-          do concurrent (k = 1:coef%Xh%lx)
-             do concurrent (j = 1:coef%Xh%lx)
-                weight = coef%Xh%wx(j) * coef%Xh%wy(k)
-                coef%area(j, k, 5, e) = sqrt(dot(j, k, 1, e)) * weight
-                coef%area(j, k, 6, e) = sqrt(dot(j, k, lx, e)) * weight
-                coef%nx(j,k, 5, e) = -A(j, k, 1, e)
-                coef%nx(j,k, 6, e) = A(j, k, lx, e)
-                coef%ny(j,k, 5, e) = -B(j, k, 1, e)
-                coef%ny(j,k, 6, e) = B(j, k, lx, e)
-                coef%nz(j,k, 5, e) = -C(j, k, 1, e)
-                coef%nz(j,k, 6, e) = C(j, k, lx, e)
-             end do
-          end do
-       end do
-       !$omp end do
-       ! Normalize
-       !$omp do
-       do j = 1, size(coef%nz)
-          len = sqrt(coef%nx(j,1,1,1)**2 + &
-               coef%ny(j,1,1,1)**2 + coef%nz(j,1,1,1)**2)
-          if (len .gt. NEKO_EPS) then
-             coef%nx(j,1,1,1) = coef%nx(j,1,1,1) / len
-             coef%ny(j,1,1,1) = coef%ny(j,1,1,1) / len
-             coef%nz(j,1,1,1) = coef%nz(j,1,1,1) / len
-          end if
-       end do
-       !$omp end do
-       !$omp end parallel
-
-       deallocate(dot)
-       deallocate(c)
-       deallocate(b)
-       deallocate(a)
-
+       call cpu_coef_generate_area_and_normal(coef%area, &
+            coef%nx, coef%ny, coef%nz, &
+            coef%dxdr, coef%dydr, coef%dzdr, &
+            coef%dxds, coef%dyds, coef%dzds, &
+            coef%dxdt, coef%dydt, coef%dzdt, &
+            coef%Xh%wx, coef%Xh%wy, coef%Xh%wz, lx, coef%msh%nelv)
     end if
 
   end subroutine coef_generate_area_and_normal
