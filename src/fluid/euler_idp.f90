@@ -105,6 +105,9 @@ module euler_idp
      type(euler_idp_boundary_t) :: boundary
      type(euler_idp_diagnostics_t) :: diagnostics
      type(euler_idp_diagnostics_t) :: stage_diagnostics(3)
+     !> Ratio of the graph timestep to the floor-aware timestep, maximised
+     !! over the stages of the last completed step. It is at least one.
+     real(kind=rp) :: floor_timestep_ratio = 1.0_rp
      class(euler_idp_backend_t), allocatable :: backend
    contains
      procedure, pass(this) :: init => euler_idp_init
@@ -116,6 +119,8 @@ module euler_idp
      procedure, pass(this) :: invalidate => euler_idp_invalidate
      procedure, pass(this) :: copy_primitives => euler_idp_copy_primitives
      procedure, pass(this) :: free => euler_idp_free
+     procedure, pass(this), private :: update_floor_timestep_ratio => &
+          euler_idp_update_floor_timestep_ratio
   end type euler_idp_t
 
 contains
@@ -309,6 +314,11 @@ contains
   end subroutine euler_idp_prepare
 
   !> Return the graph CFL from the prepared stage cache.
+  !! @details The graph CFL alone does not see the internal-energy floor,
+  !! which can require a smaller step. The value is therefore scaled by the
+  !! tightening seen in the previous step, so that a timestep controller
+  !! aiming at a target CFL below one also stays below the floor-aware limit
+  !! while that limit is active.
   real(kind=rp) function euler_idp_cfl(this, dt) result(cfl)
     class(euler_idp_t), intent(in) :: this
     real(kind=rp), intent(in) :: dt
@@ -318,7 +328,7 @@ contains
          this%stage%prepared_epoch .ne. this%stage%state_epoch) then
        call neko_error('Euler IDP CFL requested before stage preparation')
     end if
-    cfl = this%backend%graph_cfl(dt)
+    cfl = this%backend%graph_cfl(dt) * this%floor_timestep_ratio
   end function euler_idp_cfl
 
   !> Advance one complete limited timestep through the selected backend.
@@ -364,6 +374,7 @@ contains
        call this%apply_boundary(rho, m_x, m_y, m_z, energy, density_bcs, &
             velocity_bcs, pressure_bcs, gamma, time, &
             'Forward Euler final state after boundary conditions')
+       call this%update_floor_timestep_ratio(1)
        diagnostics = this%stage_diagnostics(1)
        this%diagnostics = diagnostics
        return
@@ -409,9 +420,32 @@ contains
     call this%apply_boundary(rho, m_x, m_y, m_z, energy, density_bcs, &
          velocity_bcs, pressure_bcs, gamma, time, &
          'SSPRK3 final state after boundary conditions')
+    call this%update_floor_timestep_ratio(3)
     diagnostics = this%stage_diagnostics(3)
     this%diagnostics = diagnostics
   end subroutine euler_idp_advance
+
+  !> Record how much the internal-energy floor tightened the timestep limit
+  !! in the stages of the step that just completed.
+  !! @param nstages Number of Forward Euler stages in the step.
+  subroutine euler_idp_update_floor_timestep_ratio(this, nstages)
+    class(euler_idp_t), intent(inout) :: this
+    integer, intent(in) :: nstages
+    real(kind=rp) :: floor_rate
+    integer :: i
+
+    this%floor_timestep_ratio = 1.0_rp
+    do i = 1, nstages
+       associate(diag => this%stage_diagnostics(i))
+         if (diag%max_graph_rate .le. 0.0_rp .or. &
+              diag%maximum_floor_timestep .ge. huge(1.0_rp)) cycle
+         if (diag%maximum_floor_timestep .le. 0.0_rp) cycle
+         floor_rate = 1.0_rp / diag%maximum_floor_timestep
+         this%floor_timestep_ratio = max(this%floor_timestep_ratio, &
+              floor_rate / diag%max_graph_rate)
+       end associate
+    end do
+  end subroutine euler_idp_update_floor_timestep_ratio
 
   !> Prepare one boundary-valid state, reusing matching cached graph data.
   subroutine euler_idp_prepare_stage(this, rho, m_x, m_y, m_z, energy, gs, &
@@ -532,6 +566,7 @@ contains
        deallocate(this%backend)
     end if
     this%initialized = .false.
+    this%floor_timestep_ratio = 1.0_rp
     this%time_order = 1
     this%stage = euler_idp_stage_t()
     this%boundary = euler_idp_boundary_t()
