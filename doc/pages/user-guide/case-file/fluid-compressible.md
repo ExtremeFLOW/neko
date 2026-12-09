@@ -136,9 +136,8 @@ can grow between stages. If a stage would still exceed either limit, the
 simulation stops with an error naming the largest admissible time step. In that
 case, lower `target_cfl`.
 
-With the IDP scheme, `slip` boundaries remove the velocity component along the
-averaged nodal wall normal at each boundary node. On curved walls
-this projection does not preserve the local entropy bound, so set
+On curved `slip` or `symmetry` walls, removing the wall-normal velocity after
+the limited update does not preserve the local entropy bound, so set
 `limit_entropy` to `false` in such cases (see the `euler_mach3_cylinder`
 example).
 
