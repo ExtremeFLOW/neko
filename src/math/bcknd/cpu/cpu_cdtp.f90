@@ -45,15 +45,59 @@ contains
     real(kind=rp), intent(in) :: ds(coef%Xh%lxyz, e_end - e_start + 1)
     real(kind=rp), intent(in) :: dt(coef%Xh%lxyz, e_end - e_start + 1)
     integer :: e_len
+    integer :: e
     e_len = e_end - e_start + 1
 
-    if (e_len .eq. 1) then
+    if (coef%Xh%lz .eq. 1) then
+       associate(Xh => coef%Xh)
+         !$omp parallel do if (e_len .gt. 1)
+         do e = 1, e_len
+            ! Like the geometric factors, dr and ds are indexed by the
+            ! absolute element number
+            call cpu_cdtp_2d_el(dtx(1, e), x(1, e), &
+                 dr(1, e_start + e - 1), ds(1, e_start + e - 1), &
+                 Xh%dxt, Xh%dyt, Xh%w3, Xh%lx)
+         end do
+         !$omp end parallel do
+       end associate
+    else if (e_len .eq. 1) then
        call opr_cpu_cdtp_single(dtx, x, dr, ds, dt, coef, e_start)
     else
        call opr_cpu_cdtp_many(dtx, x, dr, ds, dt, coef, e_start, e_len)
     end if
 
   end subroutine opr_cpu_cdtp
+
+  !> Generic kernel for a single two-dimensional element.
+  !! @details There is no dependence on the third reference direction, so
+  !! only the r and s contributions are present.
+  pure subroutine cpu_cdtp_2d_el(dtx, x, dr, ds, dxt, dyt, w3, lx)
+    integer, intent(in) :: lx
+    real(kind=rp), dimension(lx, lx), intent(inout) :: dtx
+    real(kind=rp), dimension(lx, lx), intent(in) :: x, dr, ds
+    real(kind=rp), dimension(lx, lx), intent(in) :: w3
+    real(kind=rp), dimension(lx, lx), intent(in) :: dxt, dyt
+    real(kind=rp), dimension(lx, lx) :: ta1, ta2
+    real(kind=rp) :: tmp
+    integer :: i, j, k
+
+    do j = 1, lx
+       do i = 1, lx
+          ta1(i,j) = x(i,j) * w3(i,j) * dr(i,j)
+          ta2(i,j) = x(i,j) * w3(i,j) * ds(i,j)
+       end do
+    end do
+
+    do j = 1, lx
+       do i = 1, lx
+          tmp = 0.0_rp
+          do k = 1, lx
+             tmp = tmp + dxt(i,k) * ta1(k,j) + dyt(j,k) * ta2(i,k)
+          end do
+          dtx(i,j) = tmp
+       end do
+    end do
+  end subroutine cpu_cdtp_2d_el
 
   subroutine opr_cpu_cdtp_many(dtx, x, dr, ds, dt, coef, e_start, e_len)
     type(coef_t), intent(in) :: coef

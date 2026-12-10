@@ -4,7 +4,8 @@ module tensor_cpu
   implicit none
   private
 
-  public :: tnsr2d_el_cpu, tnsr3d_el_cpu, tnsr3d_cpu, tnsr1_3d_cpu
+  public :: tnsr2d_el_cpu, tnsr3d_el_cpu, tnsr3d_cpu, tnsr1_3d_cpu, &
+       tnsr2d_cpu
 
 contains
 
@@ -29,6 +30,51 @@ contains
     call mxm(work, nv, Bt, nu, v, nv)
 
   end subroutine tnsr2d_el_cpu
+
+  !> Two-dimensional tensor product on all elements.
+  !! @details Applies \f$ v = (A \otimes B^T) u \f$ in each element: the
+  !! one-dimensional operator A along the first reference direction and B
+  !! along the second, taking the elements from order @a nu to order @a nv.
+  !! @param v Result, nv*nv values per element.
+  !! @param nv Output polynomial order.
+  !! @param u Input, nu*nu values per element.
+  !! @param nu Input polynomial order.
+  !! @param A Operator along the first reference direction, (nv, nu).
+  !! @param Bt Transposed operator along the second direction, (nu, nv).
+  !! @param nelv Number of elements.
+  subroutine tnsr2d_cpu(v, nv, u, nu, A, Bt, nelv)
+    integer, intent(in) :: nv, nu, nelv
+    real(kind=rp), intent(inout) :: v(nv, nv, nelv)
+    real(kind=rp), intent(in) :: u(nu, nu, nelv)
+    real(kind=rp), intent(in) :: A(nv, nu), Bt(nu, nv)
+    real(kind=rp) :: work(nv, nu), tmp
+    integer :: ie, i, j, k
+
+    !$omp parallel do private(ie, i, j, k, tmp, work)
+    do ie = 1, nelv
+       do j = 1, nu
+          do i = 1, nv
+             tmp = 0.0_rp
+             do k = 1, nu
+                tmp = tmp + A(i,k) * u(k,j,ie)
+             end do
+             work(i,j) = tmp
+          end do
+       end do
+
+       do j = 1, nv
+          do i = 1, nv
+             tmp = 0.0_rp
+             do k = 1, nu
+                tmp = tmp + work(i,k) * Bt(k,j)
+             end do
+             v(i,j,ie) = tmp
+          end do
+       end do
+    end do
+    !$omp end parallel do
+
+  end subroutine tnsr2d_cpu
 
   !> Three-dimensional tensor product on a single element.
   !! @details Applies \f$ v = (A \otimes B^T \otimes C^T) u \f$, one

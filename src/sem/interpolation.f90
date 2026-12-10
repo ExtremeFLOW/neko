@@ -36,7 +36,7 @@ module interpolation
   use num_types, only : rp
   use device, only : device_map, device_memcpy, HOST_TO_DEVICE, device_unmap
   use fast3d, only : setup_intp
-  use tensor, only : tnsr3d
+  use tensor, only : tnsr3d, tnsr2d
   use tensor_cpu, only : tnsr3d_cpu
   use space, only : space_t, operator(.eq.), GL, GLL
   use utils, only : neko_error
@@ -90,6 +90,11 @@ contains
     type(space_t), intent(inout), target :: Xh
     type(space_t), intent(inout), target :: Yh
     integer :: deg_derivate
+
+    if ((Xh%lz .eq. 1) .neqv. (Yh%lz .eq. 1)) then
+       call neko_error('Cannot interpolate between a two-dimensional ' // &
+            'and a three-dimensional function space')
+    end if
 
     call this%free()
 
@@ -171,9 +176,12 @@ contains
     class(interpolator_t), intent(inout) :: this
     integer :: nel
     type(space_t) :: to_space
-    real(kind=rp), intent(in) :: x(this%Xh%lx, this%Xh%lx, this%Xh%lx, nel)
-    real(kind=rp), intent(inout) :: y(this%Yh%lx, this%Yh%lx, this%Yh%lx, nel)
-    if (to_space .eq. this%Yh) then
+    real(kind=rp), intent(in) :: x(this%Xh%lxyz, nel)
+    real(kind=rp), intent(inout) :: y(this%Yh%lxyz, nel)
+
+    if (this%Xh%lz .eq. 1) then
+       call interpolator_map_2d(this, y, x, nel, to_space)
+    else if (to_space .eq. this%Yh) then
        call tnsr3d(y, this%Yh%lx, x, &
             this%Xh%lx, this%Yh_to_XhT, &
             this%Yh_to_Xh, this%Yh_to_Xh, nel)
@@ -197,9 +205,12 @@ contains
     class(interpolator_t), intent(inout) :: this
     integer :: nel
     type(space_t) :: to_space
-    real(kind=rp), intent(inout) :: x(this%Xh%lx, this%Xh%lx, this%Xh%lx, nel)
-    real(kind=rp), intent(inout) :: y(this%Yh%lx, this%Yh%lx, this%Yh%lx, nel)
-    if (to_space .eq. this%Yh) then
+    real(kind=rp), intent(inout) :: x(this%Xh%lxyz, nel)
+    real(kind=rp), intent(inout) :: y(this%Yh%lxyz, nel)
+
+    if (this%Xh%lz .eq. 1) then
+       call interpolator_map_2d(this, y, x, nel, to_space)
+    else if (to_space .eq. this%Yh) then
        call tnsr3d_cpu(y, this%Yh%lx, x, &
             this%Xh%lx, this%Yh_to_XhT, &
             this%Yh_to_Xh, this%Yh_to_Xh, nel)
@@ -211,6 +222,32 @@ contains
        call neko_error('Invalid interpolation')
     end if
   end subroutine interpolator_map_host
+
+  !> Interpolates an array to one of Xh or Yh, for two-dimensional spaces.
+  !! @details The same one-dimensional operators as in three dimensions are
+  !! applied in the two reference directions of the element.
+  !! @param x Original array.
+  !! @param y Interpolated array.
+  !! @param nel Number of elements in the mesh.
+  !! @param to_space The space to interpolate to, must be either Xh or Yh.
+  !! @note Computed on the host, the only backend for two-dimensional meshes.
+  subroutine interpolator_map_2d(this, y, x, nel, to_space)
+    class(interpolator_t), intent(in) :: this
+    integer, intent(in) :: nel
+    type(space_t), intent(in) :: to_space
+    real(kind=rp), intent(in) :: x(*)
+    real(kind=rp), intent(inout) :: y(*)
+
+    if (to_space .eq. this%Yh) then
+       call tnsr2d(y, this%Yh%lx, x, this%Xh%lx, &
+            this%Yh_to_XhT, this%Yh_to_Xh, nel)
+    else if (to_space .eq. this%Xh) then
+       call tnsr2d(y, this%Xh%lx, x, this%Yh%lx, &
+            this%Yh_to_Xh, this%Yh_to_XhT, nel)
+    else
+       call neko_error('Invalid interpolation')
+    end if
+  end subroutine interpolator_map_2d
 
 
 end module interpolation

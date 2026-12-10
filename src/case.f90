@@ -43,6 +43,7 @@ module case
   use file, only : file_t
   use utils, only : neko_error, mkdir, filename_split, NEKO_FNAME_LEN
   use mesh, only : mesh_t
+  use neko_config, only : NEKO_BCKND_DEVICE, NEKO_BCKND_SX, NEKO_BCKND_XSMM
   use checkpoint, only: chkp_t
   use time_scheme_controller, only : time_scheme_controller_t
   use logger, only : neko_log, NEKO_LOG_QUIET
@@ -270,6 +271,13 @@ contains
        end if
 
        call neko_log%end_section()
+    end if
+
+    ! Two-dimensional simulations only have kernels for the CPU backend
+    if (this%msh%gdim .eq. 2 .and. (NEKO_BCKND_DEVICE .eq. 1 .or. &
+         NEKO_BCKND_SX .eq. 1 .or. NEKO_BCKND_XSMM .eq. 1)) then
+       call neko_error('Two-dimensional meshes are only supported by the ' // &
+            'CPU backend.')
     end if
 
     ! Run user mesh motion routine

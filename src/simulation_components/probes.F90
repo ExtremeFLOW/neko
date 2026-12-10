@@ -468,7 +468,7 @@ contains
     real(kind=rp), dimension(:,:), allocatable :: point_list
     character(len=:), allocatable :: point_zone_name
     class(point_zone_t), pointer :: zone
-    integer :: i, idx, lx, nlindex(4)
+    integer :: i, idx, lx, ly, lz, nlindex(4)
     real(kind=rp) :: x, y, z
 
     ! Ensure only rank 0 reads the coordinates.
@@ -481,10 +481,12 @@ contains
     allocate(point_list(3, zone%size))
 
     lx = dof%Xh%lx
+    ly = dof%Xh%ly
+    lz = dof%Xh%lz
     do i = 1, zone%size
        idx = zone%mask%get(i)
 
-       nlindex = nonlinear_index(idx, lx, lx, lx)
+       nlindex = nonlinear_index(idx, lx, ly, lz)
        x = dof%x%x(nlindex(1), nlindex(2), nlindex(3), nlindex(4))
        y = dof%y%x(nlindex(1), nlindex(2), nlindex(3), nlindex(4))
        z = dof%z%x(nlindex(1), nlindex(2), nlindex(3), nlindex(4))

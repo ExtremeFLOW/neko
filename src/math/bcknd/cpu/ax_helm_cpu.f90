@@ -95,6 +95,10 @@ contains
     integer :: i
 
     !$omp parallel
+    if (Xh%lz .eq. 1) then
+       call ax_helm_2d(w, u, Xh%dx, Xh%dy, Xh%dxt, Xh%dyt, coef%h1, &
+            coef%G11, coef%G22, coef%G12, msh%nelv, Xh%lx)
+    else
     select case(Xh%lx)
     case (14)
        call ax_helm_lx14(w, u, Xh%dx, Xh%dy, Xh%dz, Xh%dxt, Xh%dyt, Xh%dzt, &
@@ -153,6 +157,7 @@ contains
             coef%h1, coef%G11, coef%G22, coef%G33, coef%G12, coef%G13, &
             coef%G23, msh%nelv, Xh%lx)
     end select
+    end if
 
     if (coef%ifh2) then
        !$omp do private(i)
@@ -165,6 +170,94 @@ contains
     !$omp end parallel
 
   end subroutine ax_helm_compute
+
+  !> Generic CPU kernel for the two-dimensional Helmholz matrix-vector
+  !! product, without the mass term.
+  !! @param w Result.
+  !! @param u Velocity field.
+  !! @param Dx Derivative operator in first dimension.
+  !! @param Dy Derivative operator in second dimension.
+  !! @param Dxt Derivative operator transpose in first dimension.
+  !! @param Dyt Derivative operator transpose in second dimension.
+  !! @param h1 Stiffness coefficient.
+  !! @param G11 Geometric factor.
+  !! @param G22 Geometric factor.
+  !! @param G12 Geometric factor.
+  !! @param n Number of elements.
+  !! @param lx Polynomial order.
+  !! @note Must be called from within an OpenMP parallel region.
+  subroutine ax_helm_2d(w, u, Dx, Dy, Dxt, Dyt, h1, G11, G22, G12, n, lx)
+    integer, intent(in) :: n, lx
+    real(kind=rp), intent(inout) :: w(lx, lx, n)
+    real(kind=rp), intent(in) :: u(lx, lx, n)
+    real(kind=rp), intent(in) :: h1(lx, lx, n)
+    real(kind=rp), intent(in) :: G11(lx, lx, n)
+    real(kind=rp), intent(in) :: G22(lx, lx, n)
+    real(kind=rp), intent(in) :: G12(lx, lx, n)
+    real(kind=rp), intent(in) :: Dx(lx, lx)
+    real(kind=rp), intent(in) :: Dy(lx, lx)
+    real(kind=rp), intent(in) :: Dxt(lx, lx)
+    real(kind=rp), intent(in) :: Dyt(lx, lx)
+    real(kind=rp) :: ur(lx, lx)
+    real(kind=rp) :: us(lx, lx)
+    real(kind=rp) :: wur(lx, lx)
+    real(kind=rp) :: wus(lx, lx)
+    real(kind=rp) :: tmp
+    integer :: e, i, j, k
+
+    !$omp do
+    do e = 1, n
+       do j = 1, lx
+          do i = 1, lx
+             tmp = 0.0_rp
+             do k = 1, lx
+                tmp = tmp + Dx(i,k) * u(k,j,e)
+             end do
+             wur(i,j) = tmp
+          end do
+       end do
+
+       do j = 1, lx
+          do i = 1, lx
+             tmp = 0.0_rp
+             do k = 1, lx
+                tmp = tmp + Dy(j,k) * u(i,k,e)
+             end do
+             wus(i,j) = tmp
+          end do
+       end do
+
+       do j = 1, lx
+          do i = 1, lx
+             ur(i,j) = h1(i,j,e) &
+                  * ( G11(i,j,e) * wur(i,j) + G12(i,j,e) * wus(i,j) )
+             us(i,j) = h1(i,j,e) &
+                  * ( G12(i,j,e) * wur(i,j) + G22(i,j,e) * wus(i,j) )
+          end do
+       end do
+
+       do j = 1, lx
+          do i = 1, lx
+             tmp = 0.0_rp
+             do k = 1, lx
+                tmp = tmp + Dxt(i,k) * ur(k,j)
+             end do
+             w(i,j,e) = tmp
+          end do
+       end do
+
+       do j = 1, lx
+          do i = 1, lx
+             tmp = 0.0_rp
+             do k = 1, lx
+                tmp = tmp + Dyt(j,k) * us(i,k)
+             end do
+             w(i,j,e) = w(i,j,e) + tmp
+          end do
+       end do
+    end do
+    !$omp end do
+  end subroutine ax_helm_2d
 
   !> Generic CPU kernel for the Helmholz matrix-vector product.
   !! @param w Result.

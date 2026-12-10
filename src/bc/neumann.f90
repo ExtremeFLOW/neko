@@ -189,8 +189,8 @@ contains
        do i = 1, m
           k = this%facet_node_msk(i)
           facet = this%facet(i)
-          idx = nonlinear_index(k, this%coef%Xh%lx, this%coef%Xh%lx, &
-               this%coef%Xh%lx)
+          idx = nonlinear_index(k, this%coef%Xh%lx, this%coef%Xh%ly, &
+               this%coef%Xh%lz)
           area = 0.0_rp
           select case (facet)
           case (1,2)
@@ -235,8 +235,8 @@ contains
        do i = 1, m
           k = this%facet_node_msk(i)
           facet = this%facet(i)
-          idx = nonlinear_index(k, this%coef%Xh%lx, this%coef%Xh%lx, &
-               this%coef%Xh%lx)
+          idx = nonlinear_index(k, this%coef%Xh%lx, this%coef%Xh%ly, &
+               this%coef%Xh%lz)
           area = 0.0_rp
           select case (facet)
           case (1,2)

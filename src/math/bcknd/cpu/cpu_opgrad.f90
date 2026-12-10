@@ -49,14 +49,58 @@ contains
          intent(in) :: u
     integer :: e_len
 
+    integer :: e
+
     e_len = e_end-e_start+1
 
-    if (e_len .eq. 1) then
+    if (coef%Xh%lz .eq. 1) then
+       associate(Xh => coef%Xh)
+         !$omp parallel do if (e_len .gt. 1)
+         do e = 1, e_len
+            call cpu_opgrad_2d_el(ux(1, e), uy(1, e), uz(1, e), u(1, e), &
+                 Xh%dx, Xh%dy, &
+                 coef%drdx(1, 1, 1, e_start + e - 1), &
+                 coef%dsdx(1, 1, 1, e_start + e - 1), &
+                 coef%drdy(1, 1, 1, e_start + e - 1), &
+                 coef%dsdy(1, 1, 1, e_start + e - 1), &
+                 Xh%w3, Xh%lx)
+         end do
+         !$omp end parallel do
+       end associate
+    else if (e_len .eq. 1) then
        call opr_cpu_opgrad_single(ux, uy, uz, u, coef, e_start)
     else
        call opr_cpu_opgrad_many(ux, uy, uz, u, coef, e_start, e_len)
     end if
   end subroutine opr_cpu_opgrad
+
+  !> Generic kernel for a single two-dimensional element.
+  !! @details The gradient has no component in the third direction.
+  pure subroutine cpu_opgrad_2d_el(ux, uy, uz, u, dx, dy, &
+       drdx, dsdx, drdy, dsdy, w3, lx)
+    integer, intent(in) :: lx
+    real(kind=rp), dimension(lx, lx), intent(inout) :: ux, uy, uz
+    real(kind=rp), dimension(lx, lx), intent(in) :: u
+    real(kind=rp), dimension(lx, lx), intent(in) :: dx, dy
+    real(kind=rp), dimension(lx, lx), intent(in) :: drdx, dsdx, drdy, dsdy
+    real(kind=rp), dimension(lx, lx), intent(in) :: w3
+    real(kind=rp) :: ur, us
+    integer :: i, j, k
+
+    do j = 1, lx
+       do i = 1, lx
+          ur = 0.0_rp
+          us = 0.0_rp
+          do k = 1, lx
+             ur = ur + dx(i,k) * u(k,j)
+             us = us + dy(j,k) * u(i,k)
+          end do
+          ux(i,j) = w3(i,j) * ( drdx(i,j) * ur + dsdx(i,j) * us )
+          uy(i,j) = w3(i,j) * ( drdy(i,j) * ur + dsdy(i,j) * us )
+          uz(i,j) = 0.0_rp
+       end do
+    end do
+  end subroutine cpu_opgrad_2d_el
 
   subroutine opr_cpu_opgrad_many(ux, uy, uz, u, coef, e_start, e_len)
     type(coef_t), intent(in) :: coef
