@@ -311,13 +311,13 @@ As explained in the [case file](case-file.md) page, certain components of the
 simulation can be set to be user defined. These components and their associated
 user functions are:
 
-| Description                   | User function                                                   | JSON Object in the case file                                      |
-| ----------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------|
-| Initial conditions            | [initial_conditions](@ref user-file_user-ic)                    | `case.fluid.initial_condition` or `case.scalar.initial_condition` |
-| Source terms                  | [source_term](@ref user-file_user-f)                            | `case.fluid.source_terms` or  `case.scalar.source_terms`          |
-| Dirichlet boundary conditions | [dirichlet_conditions](@ref user-file_field-dirichlet-update)   | `case.fluid.boundary_conditions` or `case.scalar.boundary_conditions` |
-| Neumann boundary conditions   | [neumann_conditions](@ref user-file_field-neumann-update)       | `case.scalar.boundary_conditions`                                 |
-| Wall-model sampling           | `wall_sampling_gll` or `wall_sampling_distance`                 | `case.fluid.boundary_conditions[].sampling`                       |
+| Description                   | User function                                                 | JSON Object in the case file                                          |
+| ----------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Initial conditions            | [initial_conditions](@ref user-file_user-ic)                  | `case.fluid.initial_condition` or `case.scalar.initial_condition`     |
+| Source terms                  | [source_term](@ref user-file_user-f)                          | `case.fluid.source_terms` or  `case.scalar.source_terms`              |
+| Dirichlet boundary conditions | [dirichlet_conditions](@ref user-file_field-dirichlet-update) | `case.fluid.boundary_conditions` or `case.scalar.boundary_conditions` |
+| Neumann boundary conditions   | [neumann_conditions](@ref user-file_field-neumann-update)     | `case.scalar.boundary_conditions`                                     |
+| Wall-model sampling           | `wall_sampling_gll` or `wall_sampling_distance`               | `case.fluid.boundary_conditions[].sampling`                           |
 
 @note For the sake of simplicity, we refer to the setup with one scalar, i.e.
 `case.scalar` in the JSON. For multiple scalars, the same things apply, but the
@@ -643,11 +643,9 @@ user-file_tips_running-on-gpus) apply when working on field arrays. Use
 The user-defined boundary conditions (`user_velocity`, `user_pressure`,
 `outflow+user`, `normal_outflow+user` for the fluid, and `user_dirichlet` and
 `user_neumann` for the scalar) accept additional keys of your choosing in the
-case file, including keys named `value` or `flux`. Neko does not read such keys
-and the case-file schema does not check their type. The exceptions are the keys
+case file, including keys named `value` or `flux`. The exceptions are the keys
 that `normal_outflow+user` reads as `normal_outflow` does: `value`,
-`file_name`, `interpolate`, `mesh_file_name` and `interpolation`, which the
-schema checks.
+`file_name`, `interpolate`, `mesh_file_name` and `interpolation`.
 
 The boundary condition object does not keep its JSON, and the
 `dirichlet_conditions` and `neumann_conditions` routines receive only the

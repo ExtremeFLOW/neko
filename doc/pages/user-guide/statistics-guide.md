@@ -77,13 +77,13 @@ equation.
 Statistics are enabled in the case file as a simcomp with the added argument
 `avg_direction`, `set_of_stats`, and `start_time`:
 
-| Name              | Description                                                                                                           | Admissible values    | Default value                            |
-| ------------------| --------------------------------------------------------------------------------------------------------------------- | -------------------- | ---------------------------------------- |
-| `start_time`      | Time at which to start gathering statistics.                                                                          | Positive real        | 0                                        |
-| `avg_direction`   | Directions to compute spatial average.                                                                                | x,y,z,xy,xz,yz       | No spatial average                       |
-| `set_of_stats`    | What set of stats to compute.                                                                                         | basic, full          | full                                     |
+| Name              | Description                                                                                                           | Admissible values    | Default value                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------- |
+| `start_time`      | Time at which to start gathering statistics.                                                                          | Positive real        | 0                                                                           |
+| `avg_direction`   | Directions to compute spatial average.                                                                                | x,y,z,xy,xz,yz       | No spatial average                                                          |
+| `set_of_stats`    | What set of stats to compute.                                                                                         | basic, full          | full                                                                        |
 | `compute_value`   | Interval, in timesteps or simulationtime, depending on compute\_control, for sampling the flow fields for statistics. | Positive real or int | `1` timestep, i.e. every timestep (every 50 timesteps or so is recommended) |
-| `output_filename` | User-specified base filename for the output.                                                                           | filename             | `fluid_stats`                            |
+| `output_filename` | User-specified base filename for the output.                                                                          | filename             | `fluid_stats`                                                               |
 
 The run and per-run counters are appended according to
 @ref statistics-output-filenames.
@@ -248,14 +248,14 @@ as a simcomp with an additional argument `field` for the name of the scalar
 field to be averaged, which will be appended to the default prefix of the
 `scalar_stats` field registry entries as `scalar_stats_{field}/*`:
 
-| Name              | Description                                                                                                           | Admissible values    | Default value                            |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------- | ---------------------------------------- |
-| `field`           | Name of the scalar field to be averaged.                                                                              | String               | `s`                                      |
-| `start_time`      | Time at which to start gathering statistics.                                                                          | Positive real        | 0                                        |
-| `avg_direction`   | Directions to compute spatial average.                                                                                | x,y,z,xy,xz,yz       | No spatial average                       |
-| `set_of_stats`    | What set of stats to compute.                                                                                         | basic, full          | full                                     |
+| Name              | Description                                                                                                           | Admissible values    | Default value                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------- |
+| `field`           | Name of the scalar field to be averaged.                                                                              | String               | `s`                                                                         |
+| `start_time`      | Time at which to start gathering statistics.                                                                          | Positive real        | 0                                                                           |
+| `avg_direction`   | Directions to compute spatial average.                                                                                | x,y,z,xy,xz,yz       | No spatial average                                                          |
+| `set_of_stats`    | What set of stats to compute.                                                                                         | basic, full          | full                                                                        |
 | `compute_value`   | Interval, in timesteps or simulationtime, depending on compute\_control, for sampling the flow fields for statistics. | Positive real or int | `1` timestep, i.e. every timestep (every 50 timesteps or so is recommended) |
-| `output_filename` | User-specified base filename for the output.                                                                           | filename             | `scalar_stats_{field}`                   |
+| `output_filename` | User-specified base filename for the output.                                                                          | filename             | `scalar_stats_{field}`                                                      |
 
 
 The scalar field name is part of the default output stem. The run and per-run
@@ -292,51 +292,51 @@ When only the basic set of stats is enabled, only stats 1-5 are computed.
 When averaging across a single spatial direction, `<ws>` is put into `s1` for
 the basic set and `s38` for the full set.
 
-| Number | Statistic                                                                      | Stored in variable (for fld files) |
-| ------ | ------------------------------------------------------------------------------ | ---------------------------------- |
-| 1      | \f$ \langle s \rangle \f$                                                      | Pressure                           |
-| 2      | \f$ \langle us \rangle \f$                                                     | X-Velocity                         |
-| 3      | \f$ \langle vs \rangle \f$                                                     | Y-Velocity                         |
-| 4      | \f$ \langle ws \rangle \f$                                                     | Z-Velocity                         |
-| 5      | \f$ \langle ss \rangle \f$                                                     | Temperature                        |
-| 6      | \f$ \langle sss \rangle \f$ or \f$ \langle ws \rangle \f$ (if 2D and `basic`)  | Scalar 1 (s1)                      |
-| 7      | \f$ \langle ssss \rangle \f$                                                   | Scalar 2 (s2)                      |
-| 8      | \f$ \langle uss \rangle \f$                                                    | s3                                 |
-| 9      | \f$ \langle vss \rangle \f$                                                    | s4                                 |
-| 10     | \f$ \langle wss \rangle \f$                                                    | s5                                 |
-| 11     | \f$ \langle uus \rangle \f$                                                    | s6                                 |
-| 12     | \f$ \langle vvs \rangle \f$                                                    | s7                                 |
-| 13     | \f$ \langle wws \rangle \f$                                                    | s8                                 |
-| 14     | \f$ \langle uvs \rangle \f$                                                    | s9                                 |
-| 15     | \f$ \langle  uws   \rangle \f$                                                 | s10                                |
-| 16     | \f$ \langle  vws   \rangle \f$                                                 | s11                                |
-| 17     | \f$ \langle  ps   \rangle \f$                                                  | s12                                |
-| 18     | \f$ \langle  p \frac{\partial s}{\partial x}  \rangle \f$                      | s13                                |
-| 19     | \f$ \langle  p \frac{\partial s}{\partial y}  \rangle \f$                      | s14                                |
-| 20     | \f$ \langle  p \frac{\partial s}{\partial z}  \rangle \f$                      | s15                                |
-| 21     | \f$ \langle  u \frac{\partial s}{\partial x}  \rangle \f$                      | s17                                |
-| 22     | \f$ \langle  u \frac{\partial s}{\partial y}  \rangle \f$                      | s17                                |
-| 23     | \f$ \langle  u \frac{\partial s}{\partial z}  \rangle \f$                      | s18                                |
-| 24     | \f$ \langle  v \frac{\partial s}{\partial x}  \rangle \f$                      | s19                                |
-| 25     | \f$ \langle  v \frac{\partial s}{\partial y}  \rangle \f$                      | s20                                |
-| 26     | \f$ \langle  v \frac{\partial s}{\partial z}  \rangle \f$                      | s21                                |
-| 27     | \f$ \langle  w \frac{\partial s}{\partial x}  \rangle \f$                      | s22                                |
-| 28     | \f$ \langle  w \frac{\partial s}{\partial y}  \rangle \f$                      | s23                                |
-| 29     | \f$ \langle  w \frac{\partial s}{\partial z}  \rangle \f$                      | s24                                |
-| 30     | \f$ \langle  s \frac{\partial u}{\partial x} \rangle \f$                       | s25                                |
-| 31     | \f$ \langle  s \frac{\partial u}{\partial y} \rangle \f$                       | s26                                |
-| 32     | \f$ \langle  s \frac{\partial u}{\partial z} \rangle \f$                       | s27                                |
-| 33     | \f$ \langle  s \frac{\partial v}{\partial x} \rangle \f$                       | s28                                |
-| 34     | \f$ \langle  s \frac{\partial v}{\partial y} \rangle \f$                       | s29                                |
-| 35     | \f$ \langle  s \frac{\partial v}{\partial z} \rangle \f$                       | s30                                |
-| 36     | \f$ \langle  s \frac{\partial w}{\partial x} \rangle \f$                       | s31                                |
-| 37     | \f$ \langle  s \frac{\partial w}{\partial y} \rangle \f$                       | s32                                |
-| 38     | \f$ \langle  s \frac{\partial w}{\partial z} \rangle \f$                       | s33                                |
-| 39     | \f$ \langle  e_{ss}   \rangle \f$                                              | s34                                |
-| 40     | \f$ \langle  e_{us}   \rangle \f$                                              | s35                                |
-| 41     | \f$ \langle  e_{vs}   \rangle \f$                                              | s36                                |
-| 42     | \f$ \langle  e_{ws}   \rangle \f$                                              | s37                                |
-| -      | \f$ \langle  ws   \rangle \f$   (only if 2D and `full`)                        | s38                                |
+| Number | Statistic                                                                     | Stored in variable (for fld files) |
+| ------ | ----------------------------------------------------------------------------- | ---------------------------------- |
+| 1      | \f$ \langle s \rangle \f$                                                     | Pressure                           |
+| 2      | \f$ \langle us \rangle \f$                                                    | X-Velocity                         |
+| 3      | \f$ \langle vs \rangle \f$                                                    | Y-Velocity                         |
+| 4      | \f$ \langle ws \rangle \f$                                                    | Z-Velocity                         |
+| 5      | \f$ \langle ss \rangle \f$                                                    | Temperature                        |
+| 6      | \f$ \langle sss \rangle \f$ or \f$ \langle ws \rangle \f$ (if 2D and `basic`) | Scalar 1 (s1)                      |
+| 7      | \f$ \langle ssss \rangle \f$                                                  | Scalar 2 (s2)                      |
+| 8      | \f$ \langle uss \rangle \f$                                                   | s3                                 |
+| 9      | \f$ \langle vss \rangle \f$                                                   | s4                                 |
+| 10     | \f$ \langle wss \rangle \f$                                                   | s5                                 |
+| 11     | \f$ \langle uus \rangle \f$                                                   | s6                                 |
+| 12     | \f$ \langle vvs \rangle \f$                                                   | s7                                 |
+| 13     | \f$ \langle wws \rangle \f$                                                   | s8                                 |
+| 14     | \f$ \langle uvs \rangle \f$                                                   | s9                                 |
+| 15     | \f$ \langle  uws   \rangle \f$                                                | s10                                |
+| 16     | \f$ \langle  vws   \rangle \f$                                                | s11                                |
+| 17     | \f$ \langle  ps   \rangle \f$                                                 | s12                                |
+| 18     | \f$ \langle  p \frac{\partial s}{\partial x}  \rangle \f$                     | s13                                |
+| 19     | \f$ \langle  p \frac{\partial s}{\partial y}  \rangle \f$                     | s14                                |
+| 20     | \f$ \langle  p \frac{\partial s}{\partial z}  \rangle \f$                     | s15                                |
+| 21     | \f$ \langle  u \frac{\partial s}{\partial x}  \rangle \f$                     | s17                                |
+| 22     | \f$ \langle  u \frac{\partial s}{\partial y}  \rangle \f$                     | s17                                |
+| 23     | \f$ \langle  u \frac{\partial s}{\partial z}  \rangle \f$                     | s18                                |
+| 24     | \f$ \langle  v \frac{\partial s}{\partial x}  \rangle \f$                     | s19                                |
+| 25     | \f$ \langle  v \frac{\partial s}{\partial y}  \rangle \f$                     | s20                                |
+| 26     | \f$ \langle  v \frac{\partial s}{\partial z}  \rangle \f$                     | s21                                |
+| 27     | \f$ \langle  w \frac{\partial s}{\partial x}  \rangle \f$                     | s22                                |
+| 28     | \f$ \langle  w \frac{\partial s}{\partial y}  \rangle \f$                     | s23                                |
+| 29     | \f$ \langle  w \frac{\partial s}{\partial z}  \rangle \f$                     | s24                                |
+| 30     | \f$ \langle  s \frac{\partial u}{\partial x} \rangle \f$                      | s25                                |
+| 31     | \f$ \langle  s \frac{\partial u}{\partial y} \rangle \f$                      | s26                                |
+| 32     | \f$ \langle  s \frac{\partial u}{\partial z} \rangle \f$                      | s27                                |
+| 33     | \f$ \langle  s \frac{\partial v}{\partial x} \rangle \f$                      | s28                                |
+| 34     | \f$ \langle  s \frac{\partial v}{\partial y} \rangle \f$                      | s29                                |
+| 35     | \f$ \langle  s \frac{\partial v}{\partial z} \rangle \f$                      | s30                                |
+| 36     | \f$ \langle  s \frac{\partial w}{\partial x} \rangle \f$                      | s31                                |
+| 37     | \f$ \langle  s \frac{\partial w}{\partial y} \rangle \f$                      | s32                                |
+| 38     | \f$ \langle  s \frac{\partial w}{\partial z} \rangle \f$                      | s33                                |
+| 39     | \f$ \langle  e_{ss}   \rangle \f$                                             | s34                                |
+| 40     | \f$ \langle  e_{us}   \rangle \f$                                             | s35                                |
+| 41     | \f$ \langle  e_{vs}   \rangle \f$                                             | s36                                |
+| 42     | \f$ \langle  e_{ws}   \rangle \f$                                             | s37                                |
+| -      | \f$ \langle  ws   \rangle \f$   (only if 2D and `full`)                       | s38                                |
 
 where \f$e_{ss}, e_{us}, e_{vs}, e_{ws}\f$ are computed as:
 \f[
@@ -358,13 +358,13 @@ Similar to fluid statistics, fluid SGS statistics are enabled in the case file
 as a simcomp with an additional argument `nut_field` for the name of the eddy
 viscosity field:
 
-| Name                | Description                                                          | Admissible values | Default value |
-| ------------------- | -------------------------------------------------------------------- | ----------------- | ------------- |
-| `nut_field`        | Name of the eddy viscosity field.                       | String  |  `nut`        |
-| `start_time`        | Time at which to start gathering statistics.                        | Positive real     | 0             |
-| `avg_direction`        | Directions to compute spatial average.                         | x,y,z,xy,xz,yz  |  No spatial average           |
-| `compute_value` | Interval, in timesteps or simulationtime, depending on compute\_control, for sampling the flow fields for statistics. | Positive real or int  | `1` timestep, i.e. every timestep (every 50 timesteps or so is recommended)  |
-| `output_filename`        | User-specified base filename for the output.                       | filename  | `fluid_sgs_stats`         |
+| Name              | Description                                                                                                           | Admissible values    | Default value                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------- |
+| `nut_field`       | Name of the eddy viscosity field.                                                                                     | String               | `nut`                                                                       |
+| `start_time`      | Time at which to start gathering statistics.                                                                          | Positive real        | 0                                                                           |
+| `avg_direction`   | Directions to compute spatial average.                                                                                | x,y,z,xy,xz,yz       | No spatial average                                                          |
+| `compute_value`   | Interval, in timesteps or simulationtime, depending on compute\_control, for sampling the flow fields for statistics. | Positive real or int | `1` timestep, i.e. every timestep (every 50 timesteps or so is recommended) |
+| `output_filename` | User-specified base filename for the output.                                                                          | filename             | `fluid_sgs_stats`                                                           |
 
 The run and per-run counters are appended according to
 @ref statistics-output-filenames.
@@ -388,15 +388,15 @@ In addition, one can specify the usual controls for the output, in the same mann
 ~~~~~~~~~~~~~~~
 
 ## List of fields in output files
-| Number | Statistic | Stored in variable (for fld files) |
-| ------ | --------- | ------------------ |
-| 1 | \f$ \langle \nu_t \rangle \f$ | Pressure|
-| 2 | \f$ \langle 2 \nu_t S_{11} \rangle \f$ | X-Velocity|
-| 3 | \f$ \langle 2 \nu_t S_{22} \rangle \f$ | Y-Velocity|
-| 4 | \f$ \langle 2 \nu_t S_{33} \rangle \f$ | Z-Velocity |
-| 5 | \f$ \langle 2 \nu_t S_{12} \rangle \f$ | Temperature|
-| 6 | \f$ \langle 2 \nu_t S_{13} \rangle \f$ | Scalar 1 (s1)|
-| 7 | \f$ \langle 2 \nu_t S_{23} \rangle \f$ | Scalar 2 (s2)|
+| Number | Statistic                              | Stored in variable (for fld files) |
+| ------ | -------------------------------------- | ---------------------------------- |
+| 1      | \f$ \langle \nu_t \rangle \f$          | Pressure                           |
+| 2      | \f$ \langle 2 \nu_t S_{11} \rangle \f$ | X-Velocity                         |
+| 3      | \f$ \langle 2 \nu_t S_{22} \rangle \f$ | Y-Velocity                         |
+| 4      | \f$ \langle 2 \nu_t S_{33} \rangle \f$ | Z-Velocity                         |
+| 5      | \f$ \langle 2 \nu_t S_{12} \rangle \f$ | Temperature                        |
+| 6      | \f$ \langle 2 \nu_t S_{13} \rangle \f$ | Scalar 1 (s1)                      |
+| 7      | \f$ \langle 2 \nu_t S_{23} \rangle \f$ | Scalar 2 (s2)                      |
 
 # Scalar Subgrid-Scale (SGS) Statistics {#scalar-sgs-statistics}
 In the scalar SGS statistics in Neko, subgrid-scale (SGS) contribution to the
@@ -408,17 +408,17 @@ Similar to fluid statistics, scalar SGS statistics are enabled in the case file
 as a simcomp with two additional arguments `field` and `alphat`, where the
 latter is a JSON sub-dictionary:
 
-| Name                | Description                                                          | Admissible values | Default value |
-| ------------------- | -------------------------------------------------------------------- | ----------------- | ------------- |
-| `field`        | Name of the scalar field.                       | String  |  `s`        |
-| `alphat.nut_dependency`                    | Whether the eddy diffusivity depends on the eddy kinematic viscosity.                  | `true` or `false`                                      | -  |
-| `alphat.alphat_field`                    | Name of the turbulent diffusivity field. Required if `nut_dependency` is `false`.                  | String                                      | -  |
-| `alphat.nut_field`                    | Name of the turbulent kinematic viscosity field. Required if `nut_dependency` is `true`.                  | String                                      | -  |
-| `alphat.Pr_t`                         | Turbulent Prandtl number                                          | Positive real                               | -             |
-| `start_time`        | Time at which to start gathering statistics.                        | Positive real     | 0             |
-| `avg_direction`        | Directions to compute spatial average.                         | x,y,z,xy,xz,yz  |  No spatial average           |
-| `compute_value` | Interval, in timesteps or simulationtime, depending on compute\_control, for sampling the flow fields for statistics. | Positive real or int  | `1` timestep, i.e. every timestep (every 50 timesteps or so is recommended)  |
-| `output_filename`        | User-specified base filename for the output.                       | filename  | `scalar_sgs_stats_{field}` |
+| Name                    | Description                                                                                                           | Admissible values    | Default value                                                               |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------- |
+| `field`                 | Name of the scalar field.                                                                                             | String               | `s`                                                                         |
+| `alphat.nut_dependency` | Whether the eddy diffusivity depends on the eddy kinematic viscosity.                                                 | `true` or `false`    | -                                                                           |
+| `alphat.alphat_field`   | Name of the turbulent diffusivity field. Required if `nut_dependency` is `false`.                                     | String               | -                                                                           |
+| `alphat.nut_field`      | Name of the turbulent kinematic viscosity field. Required if `nut_dependency` is `true`.                              | String               | -                                                                           |
+| `alphat.Pr_t`           | Turbulent Prandtl number                                                                                              | Positive real        | -                                                                           |
+| `start_time`            | Time at which to start gathering statistics.                                                                          | Positive real        | 0                                                                           |
+| `avg_direction`         | Directions to compute spatial average.                                                                                | x,y,z,xy,xz,yz       | No spatial average                                                          |
+| `compute_value`         | Interval, in timesteps or simulationtime, depending on compute\_control, for sampling the flow fields for statistics. | Positive real or int | `1` timestep, i.e. every timestep (every 50 timesteps or so is recommended) |
+| `output_filename`       | User-specified base filename for the output.                                                                          | filename             | `scalar_sgs_stats_{field}`                                                  |
 
 The scalar field name is part of the default output stem. The run and per-run
 counters are appended according to @ref statistics-output-filenames.
@@ -476,12 +476,12 @@ the eddy viscosity field divided by the chosen turbulent Prandtl number:
 ~~~~~~~~~~~~~~~
 
 ## List of fields in output files
-| Number | Statistic | Stored in variable (for fld files) |
-| ------ | --------- | ------------------ |
-| 1 | \f$ \langle \alpha_t \rangle \f$ | Pressure|
-| 2 | \f$ \langle \alpha_t \frac{\partial s}{\partial x} \rangle \f$ | X-Velocity|
-| 3 | \f$ \langle \alpha_t \frac{\partial s}{\partial y} \rangle \f$ | Y-Velocity|
-| 4 | \f$ \langle \alpha_t \frac{\partial s}{\partial z} \rangle \f$ | Z-Velocity |
+| Number | Statistic                                                      | Stored in variable (for fld files) |
+| ------ | -------------------------------------------------------------- | ---------------------------------- |
+| 1      | \f$ \langle \alpha_t \rangle \f$                               | Pressure                           |
+| 2      | \f$ \langle \alpha_t \frac{\partial s}{\partial x} \rangle \f$ | X-Velocity                         |
+| 3      | \f$ \langle \alpha_t \frac{\partial s}{\partial y} \rangle \f$ | Y-Velocity                         |
+| 4      | \f$ \langle \alpha_t \frac{\partial s}{\partial z} \rangle \f$ | Z-Velocity                         |
 
 
 # Note to users {#note-to-users}
