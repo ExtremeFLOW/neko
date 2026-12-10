@@ -73,7 +73,7 @@ module source_term_handler
      !> The name of the scheme that owns this source term handler.
      character(len=:), allocatable :: scheme_name
      !> Number of source terms that are not extrapolated in time, counted
-     !! when the terms are added.
+     !! when terms are added or removed.
      integer :: n_unextrapolated = 0
 
    contains
@@ -88,6 +88,9 @@ module source_term_handler
      !> Append a new source term to the source_terms array.
      procedure, pass(this) :: add_source_term => &
           source_term_handler_add_source_term
+     !> Remove a source term from the source_terms array.
+     procedure, pass(this) :: remove_source_term => &
+          source_term_handler_remove_source_term
      !> Read from the json file and initialize the source terms.
      procedure, pass(this) :: add_json_source_terms => &
           source_term_handler_add_json_source_terms
@@ -337,4 +340,51 @@ contains
     call source_term_handler_count_unextrapolated(this)
 
   end subroutine source_term_handler_add_source_term
+
+  !> Remove a source term from the list. The term is freed, and the others
+  !! are kept in their order. Pointers to the kept terms stay associated
+  !! with them only if the caller's handler is a target, or is reached
+  !! through a pointer. The caller must nullify its own pointer to the
+  !! removed term, as the argument is intent(in) and cannot be nullified
+  !! here.
+  !! @param this The source term handler.
+  !! @param source_term The term to remove, as held by the handler. Nothing
+  !! is removed if the handler holds no such term.
+  subroutine source_term_handler_remove_source_term(this, source_term)
+    class(source_term_handler_t), target, intent(inout) :: this
+    class(source_term_t), pointer, intent(in) :: source_term
+    class(source_term_wrapper_t), allocatable, target :: kept(:)
+    integer :: i, i_term, n
+
+    if (.not. allocated(this%source_terms)) return
+
+    ! Found before anything is freed, as the pointer to the term may not be
+    ! compared once the term is freed.
+    i_term = 0
+    do i = 1, size(this%source_terms)
+       if (associated(source_term, this%source_terms(i)%source_term)) then
+          i_term = i
+          exit
+       end if
+    end do
+    if (i_term .eq. 0) return
+
+    ! The kept terms are moved into a target, so that pointers to them stay
+    ! associated with them.
+    allocate(kept(size(this%source_terms) - 1))
+    n = 0
+    do i = 1, size(this%source_terms)
+       if (i .eq. i_term) then
+          call this%source_terms(i)%free()
+       else
+          n = n + 1
+          call move_alloc(this%source_terms(i)%source_term, &
+               kept(n)%source_term)
+       end if
+    end do
+    call move_alloc(kept, this%source_terms)
+
+    call source_term_handler_count_unextrapolated(this)
+
+  end subroutine source_term_handler_remove_source_term
 end module source_term_handler
