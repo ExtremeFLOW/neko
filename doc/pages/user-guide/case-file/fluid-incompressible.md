@@ -402,8 +402,8 @@ A more detailed description of each boundary condition is provided below.
   ```
 
 * `shear_stress`. Non-penetration condition combined with a set shear stress
-   vector. Only works with axis-aligned boundaries, and requires
-   `full_stress_formulation` to be `true`, as Neko stops otherwise. The stress value is
+   vector. Requires `full_stress_formulation` to be `true`, as Neko stops
+   otherwise. The stress value is
    specified by the `value` keyword, which should be an array of 3 reals. It is
    the responsibility of the user to set the vector in the direction parallel
    to the boundary.
@@ -416,10 +416,9 @@ A more detailed description of each boundary condition is provided below.
   ```
 
 * `wall_model`. A shear stress condition where the values are computed by a wall
-   model. Meant to be used for wall-modelled large-eddy simulation. Only works
-   with axis-aligned boundaries, and requires `full_stress_formulation` to be
-   `true`, as Neko stops otherwise. The model is selected using the `model`
-   keyword. Additional configuration depends on the model selected.
+   model. Meant to be used for wall-modelled large-eddy simulation. Requires
+   `full_stress_formulation` to be `true`, as Neko stops otherwise. The model
+   is selected using the `model` keyword. Additional configuration depends on the model selected.
 
    * The `spalding`model requires specifying `kappa` and `B`, which are the
      log-law constants. This model is suitable for smooth walls.
