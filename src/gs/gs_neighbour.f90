@@ -119,7 +119,7 @@ contains
 
     send_total = 0
     do i = 1, nsend
-       this%sendcounts(i) = this%send_dof(this%send_pe(i))%size()
+       this%sendcounts(i) = this%send_dof(i)%size()
        this%sdispls(i) = send_total
        send_total = send_total + this%sendcounts(i)
     end do
@@ -127,7 +127,7 @@ contains
 
     recv_total = 0
     do i = 1, nrecv
-       this%recvcounts(i) = this%recv_dof(this%recv_pe(i))%size()
+       this%recvcounts(i) = this%recv_dof(i)%size()
        this%rdispls(i) = recv_total
        recv_total = recv_total + this%recvcounts(i)
     end do
@@ -225,7 +225,7 @@ contains
        dst = this%send_pe(i)
        off = this%sdispls(i)
        ndst = this%sendcounts(i)
-       select type (dofs => this%send_dof(dst)%data)
+       select type (dofs => this%send_dof(i)%data)
        type is (integer)
           !$omp simd
           do j = 1, ndst
@@ -279,7 +279,7 @@ contains
        src = this%recv_pe(i)
        off = this%rdispls(i)
        nsrc = this%recvcounts(i)
-       select type (dofs => this%recv_dof(src)%data)
+       select type (dofs => this%recv_dof(i)%data)
        type is (integer)
           select case (op)
           case (GS_OP_ADD)
@@ -352,7 +352,7 @@ contains
        dst = this%send_pe(i)
        off = this%sdispls(i)
        ndst = this%sendcounts(i)
-       select type (dofs => this%send_dof(dst)%data)
+       select type (dofs => this%send_dof(i)%data)
        type is (integer)
           do c = 1, nc
              !$omp simd
@@ -413,7 +413,7 @@ contains
        src = this%recv_pe(i)
        off = this%rdispls(i)
        nsrc = this%recvcounts(i)
-       select type (dofs => this%recv_dof(src)%data)
+       select type (dofs => this%recv_dof(i)%data)
        type is (integer)
           select case (op)
           case (GS_OP_ADD)
