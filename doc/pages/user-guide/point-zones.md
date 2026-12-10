@@ -186,11 +186,7 @@ to the case file by registering an allocator for it with the
 `register_point_zone` routine, called from a user module's
 `module_name_register_types` routine. The `geometry` keyword of a point zone in
 the case file can then take the name given in the registration, and it is also
-accepted for the zones listed in the `subsets` of a `combine` zone. The
-JSON schema in `doc/schemas/point-zones.schema.json` checks the built-in
-geometries in full, and accepts any other `geometry` name together with any
-other keys, so that a case file using a custom geometry is accepted by the
-schema validator.
+accepted for the zones listed in the `subsets` of a `combine` zone.
 
 
 ## Using point zones {#point-zones_using-point-zones}
