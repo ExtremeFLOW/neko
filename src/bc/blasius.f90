@@ -199,14 +199,15 @@ contains
 
     associate(xc => this%coef%dof%x%x, yc => this%coef%dof%y%x, &
          zc => this%coef%dof%z%x, nx => this%coef%nx, ny => this%coef%ny, &
-         nz => this%coef%nz, lx => this%coef%Xh%lx)
+         nz => this%coef%nz, lx => this%coef%Xh%lx, ly => this%coef%Xh%ly, &
+         lz => this%coef%Xh%lz)
       m = this%facet_node_msk(0)
       if (strong_) then
          !$omp do
          do i = 1, m
             k = this%facet_node_msk(i)
             facet = this%facet(i)
-            idx = nonlinear_index(k, lx, lx, lx)
+            idx = nonlinear_index(k, lx, ly, lz)
             select case (facet)
             case (1, 2)
                x(k) = this%bla(zc(idx(1), idx(2), idx(3), idx(4)), &
@@ -252,7 +253,8 @@ contains
 
     associate(xc => this%coef%dof%x%x, yc => this%coef%dof%y%x, &
          zc => this%coef%dof%z%x, nx => this%coef%nx, ny => this%coef%ny, &
-         nz => this%coef%nz, lx => this%coef%Xh%lx , &
+         nz => this%coef%nz, lx => this%coef%Xh%lx, ly => this%coef%Xh%ly, &
+         lz => this%coef%Xh%lz, &
          blax_d => this%blax_d, blay_d => this%blay_d, &
          blaz_d => this%blaz_d)
 
@@ -276,7 +278,7 @@ contains
          do i = 1, m
             k = this%facet_node_msk(i)
             facet = this%facet(i)
-            idx = nonlinear_index(k, lx, lx, lx)
+            idx = nonlinear_index(k, lx, ly, lz)
             select case (facet)
             case (1,2)
                bla_x(i) = this%bla(zc(idx(1), idx(2), idx(3), idx(4)), &

@@ -124,7 +124,7 @@ contains
           ux = this%u%x(k,1,1,1)
           uy = this%v%x(k,1,1,1)
           uz = this%w%x(k,1,1,1)
-          idx = nonlinear_index(k, this%Xh%lx, this%Xh%lx, this%Xh%lx)
+          idx = nonlinear_index(k, this%Xh%lx, this%Xh%ly, this%Xh%lz)
           normal_xyz = this%coef%get_normal(idx(1), idx(2), idx(3), idx(4), &
                facet)
           vn = ux*normal_xyz(1) + uy*normal_xyz(2) + uz*normal_xyz(3)
@@ -251,7 +251,7 @@ contains
        do i = 1, m
           k = this%facet_node_msk(i)
           facet = this%facet(i)
-          idx = nonlinear_index(k, this%Xh%lx, this%Xh%lx, this%Xh%lx)
+          idx = nonlinear_index(k, this%Xh%lx, this%Xh%ly, this%Xh%lz)
           normal_xyz = &
                this%coef%get_normal(idx(1), idx(2), idx(3), idx(4), facet)
           temp_x(i) = normal_xyz(1)
