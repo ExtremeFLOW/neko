@@ -298,9 +298,6 @@ contains
     else
        call neko_log%message('Comm         : ' // gs_comm_name(comm_bcknd_))
     end if
-    ! Initialize a stack for each rank containing which dofs to send/recv at
-    ! that rank
-    call gs%comm%init_dofs()
     ! Initialize mapping between local ids and gather-scatter ids
     ! based on the global numbering in dofmap
     call gs_init_mapping(gs)
@@ -1522,7 +1519,7 @@ contains
     integer, allocatable :: rpeer(:), rgsid(:), rperm(:), gperm(:)
     integer(i8) :: gid
     integer :: i, j, n, owner, nrec, peer, shared_gs_id, tmp
-    integer :: a, b, cnt, t
+    integer :: a, b, cnt, t, npeer, ipeer
 
     call send_pe%init()
     call recv_pe%init()
@@ -1612,7 +1609,17 @@ contains
 
     ! Sort by peer; within each peer run, sort by gid and register in that order.
     if (nrec .gt. 0) call sort(rpeer, rperm, nrec)
+
+    ! Each run of equal peers is one rank to exchange dofs with. A stack of
+    ! dofs is kept for each of them, in the order of send_pe and recv_pe
+    npeer = min(nrec, 1)
+    do i = 2, nrec
+       if (rpeer(i) .ne. rpeer(i - 1)) npeer = npeer + 1
+    end do
+    call gs%comm%init_dofs(npeer, npeer)
+
     a = 1
+    ipeer = 0
     do while (a .le. nrec)
        b = a
        do while (b .le. nrec)
@@ -1621,15 +1628,18 @@ contains
        end do
        peer = rpeer(a)
        cnt = b - a
+       ipeer = ipeer + 1
        allocate(gtmp(cnt), gperm(cnt))
        do t = 1, cnt
           gtmp(t) = rgid(rperm(a + t - 1))
        end do
        call gs_sort_i8(gtmp, gperm, cnt)
+       call gs%comm%send_dof(ipeer)%init(cnt)
+       call gs%comm%recv_dof(ipeer)%init(cnt)
        do t = 1, cnt
           shared_gs_id = rgsid(rperm(a + gperm(t) - 1))
-          call gs%comm%send_dof(peer)%push(shared_gs_id)
-          call gs%comm%recv_dof(peer)%push(shared_gs_id)
+          call gs%comm%send_dof(ipeer)%push(shared_gs_id)
+          call gs%comm%recv_dof(ipeer)%push(shared_gs_id)
        end do
        deallocate(gtmp, gperm)
        call send_pe%push(peer)

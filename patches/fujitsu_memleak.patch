@@ -1,15 +1,3 @@
-diff --git a/src/Makefile.am b/src/Makefile.am
-index 545aa290957..1e52ff87b68 100644
---- a/src/Makefile.am
-+++ b/src/Makefile.am
-@@ -475,6 +475,7 @@ neko_fortran_SOURCES = \
- 	wall_models/bcknd/cpu/richardson_cpu.f90\
- 	wall_models/bcknd/device/richardson_device.F90\
- 	wall_models/wall_model_fctry.f90\
-+	common/fujitsu_memleak.f90\
- 	neko.f90
- 
- neko_c_SOURCES = \
 diff --git a/src/common/fujitsu_memleak.f90 b/src/common/fujitsu_memleak.f90
 new file mode 100644
 index 00000000000..5e17141c25b
