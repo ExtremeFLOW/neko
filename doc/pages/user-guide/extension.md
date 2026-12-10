@@ -159,6 +159,7 @@ set `time_order` and `dealias`.
 told from the name of a registered type, so it is accepted by the schemas and
 only reported by Neko, when it fails to find the type.
 
+## When to implement a custom type {#extending_when}
 
 One might wonder whether it's necessary to use this functionality—for example, 
 for source terms—when it's possible to simply use a corresponding user routine 
