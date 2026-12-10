@@ -217,25 +217,25 @@ cover the standard cases. It is also possible to set the velocity and the
 pressure condition separately, see
 [below](@ref case-file_fluid-split-boundary-conditions).
 
-| Boundary Condition  | Velocity            | Pressure         | Description                                                                                                                      |
-| ------------------- | ------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| symmetry            | `symmetry`          |                  | A symmetry plane. Must be axis-aligned.                                                                                          |
-| velocity_value      | `dirichlet`         |                  | A Dirichlet condition for velocity.                                                                                              |
-| expression_velocity | `expression`        |                  | A Dirichlet condition for velocity given by mathematical expressions.                                                            |
-| expression_pressure |                     | `expression`     | A Dirichlet condition for pressure given by a mathematical expression.                                                           |
-| no_slip             | `no_slip`           |                  | A no-slip wall. Either stationary or moving.                                                                                     |
-| outflow             |                     | `zero_dirichlet` | A pressure outlet.                                                                                                               |
-| normal_outflow      | `non_normal`        | `zero_dirichlet` | An Neumann condition for the surface-normal component of velocity combined with a Dirichlet for the surface-parallel components. |
-| outflow+user        |                     | `user_dirichlet` | Same as `outflow` but with user-specified pressure.                                                                              |
-| normal_outflow+user | `non_normal`        | `user_dirichlet` | Same as `normal_outflow` but with user-specified pressure.                                                                       |
-| outflow+dong        |                     | `dong`           | A pressure outlet with the Dong condition applied.                                                                               |
-| normal_outflow+dong | `non_normal`        | `dong`           | The `normal_outflow` with the Dong condition applied.                                                                            |
-| shear_stress        | `shear_stress`      |                  | Prescribed wall shear stress.                                                                                                    |
-| wall_model          | `wall_model`        |                  | Shear stress condition based on a wall model for large-eddy simulation.                                                          |
-| blasius_profile     | `blasius_profile`   |                  | A Blasius velocity profile.                                                                                                      |
-| user_velocity       | `user_dirichlet`    |                  | The `field_dirichlet_vector_t` user-defined Dirichlet condition for velocity.                                                    |
-| user_pressure       |                     | `user_dirichlet` | The `field_dirichlet_t` user-defined Dirichlet condition for pressure.                                                           |
-| overset_interface   | `overset_interface` | `overset_interface` (if `couple_pressure`) | A Dirichlet condition that prescribes values from another Neko simulation running concurrently.        |
+| Boundary Condition  | Velocity            | Pressure                                   | Description                                                                                                                      |
+| ------------------- | ------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| symmetry            | `symmetry`          |                                            | A symmetry plane. Must be axis-aligned.                                                                                          |
+| velocity_value      | `dirichlet`         |                                            | A Dirichlet condition for velocity.                                                                                              |
+| expression_velocity | `expression`        |                                            | A Dirichlet condition for velocity given by mathematical expressions.                                                            |
+| expression_pressure |                     | `expression`                               | A Dirichlet condition for pressure given by a mathematical expression.                                                           |
+| no_slip             | `no_slip`           |                                            | A no-slip wall. Either stationary or moving.                                                                                     |
+| outflow             |                     | `zero_dirichlet`                           | A pressure outlet.                                                                                                               |
+| normal_outflow      | `non_normal`        | `zero_dirichlet`                           | An Neumann condition for the surface-normal component of velocity combined with a Dirichlet for the surface-parallel components. |
+| outflow+user        |                     | `user_dirichlet`                           | Same as `outflow` but with user-specified pressure.                                                                              |
+| normal_outflow+user | `non_normal`        | `user_dirichlet`                           | Same as `normal_outflow` but with user-specified pressure.                                                                       |
+| outflow+dong        |                     | `dong`                                     | A pressure outlet with the Dong condition applied.                                                                               |
+| normal_outflow+dong | `non_normal`        | `dong`                                     | The `normal_outflow` with the Dong condition applied.                                                                            |
+| shear_stress        | `shear_stress`      |                                            | Prescribed wall shear stress.                                                                                                    |
+| wall_model          | `wall_model`        |                                            | Shear stress condition based on a wall model for large-eddy simulation.                                                          |
+| blasius_profile     | `blasius_profile`   |                                            | A Blasius velocity profile.                                                                                                      |
+| user_velocity       | `user_dirichlet`    |                                            | The `field_dirichlet_vector_t` user-defined Dirichlet condition for velocity.                                                    |
+| user_pressure       |                     | `user_dirichlet`                           | The `field_dirichlet_t` user-defined Dirichlet condition for pressure.                                                           |
+| overset_interface   | `overset_interface` | `overset_interface` (if `couple_pressure`) | A Dirichlet condition that prescribes values from another Neko simulation running concurrently.                                  |
 
 A more detailed description of each boundary condition is provided below.
 
@@ -357,8 +357,7 @@ A more detailed description of each boundary condition is provided below.
   pressure. The pressure is specified via the same interface as `user_pressure`,
   see the
   [relevant section](#user-file_field-dirichlet-update) for more information.
-  Unlike plain `outflow`, this type may carry custom keys of your choosing,
-  including one named `value`, see
+  Unlike plain `outflow`, this type may carry custom keys of your choosing, see
   [user-defined condition keys](@ref user-file_user-bc-keys).
 
 * `normal_outflow+user`. Same as `normal_outflow`, but with user-specified
@@ -489,11 +488,10 @@ A more detailed description of each boundary condition is provided below.
     }
   }
   ```
-* `user_velocity`, a Dirichlet boundary for more complex velocity profiles. This boundary
-  condition uses a
-  [more advanced user interface](#user-file_field-dirichlet-update). Custom
-  keys of your choosing are accepted, see
-  [user-defined condition keys](@ref user-file_user-bc-keys).
+* `user_velocity`, a Dirichlet boundary for more complex velocity profiles. This
+  boundary condition uses a [more advanced user
+  interface](#user-file_field-dirichlet-update). Custom keys of your choosing
+  are accepted, see [user-defined condition keys](@ref user-file_user-bc-keys).
   ```json
   {
     "type": "user_velocity",
@@ -523,16 +521,16 @@ A more detailed description of each boundary condition is provided below.
 
   The available inputs are:
 
-  | Name | Description | Admissible values | Default |
-  | ---- | ----------- | ----------------- | ------- |
-  | `zone_indices` | Face zones comprising the overset interface. | Integer array. | Required |
-  | `name` | Name assigned to the boundary condition. | Non-empty string. | Generated from the first zone index. |
-  | `couple_pressure` | Also interpolate and impose pressure from the overlapping simulation. | `true` or `false`. | `false` |
-  | `order` | Order of the IEXT temporal extrapolation applied on the first interface update of each timestep. | Integer from 1 to 3. | `1` |
-  | `relaxation` | Under-relaxation factor for subsequent Schwarz corrections within the same timestep. | Real in \f$(0,1]\f$. | `1.0` |
-  | `interpolation.tolerance` | Tolerance used by the global point search. | Positive real. | `NEKO_EPS*1e3` |
-  | `interpolation.padding` | Padding used by the global point search. | Positive real. | `1e-2` |
-  | `log` | Log the interface RMSE between the current receiver trace and newly interpolated donor data. | `true` or `false`. | `false` |
+  | Name                      | Description                                                                                      | Admissible values    | Default                              |
+  | ------------------------- | ------------------------------------------------------------------------------------------------ | -------------------- | ------------------------------------ |
+  | `zone_indices`            | Face zones comprising the overset interface.                                                     | Integer array.       | Required                             |
+  | `name`                    | Name assigned to the boundary condition.                                                         | Non-empty string.    | Generated from the first zone index. |
+  | `couple_pressure`         | Also interpolate and impose pressure from the overlapping simulation.                            | `true` or `false`.   | `false`                              |
+  | `order`                   | Order of the IEXT temporal extrapolation applied on the first interface update of each timestep. | Integer from 1 to 3. | `1`                                  |
+  | `relaxation`              | Under-relaxation factor for subsequent Schwarz corrections within the same timestep.             | Real in \f$(0,1]\f$. | `1.0`                                |
+  | `interpolation.tolerance` | Tolerance used by the global point search.                                                       | Positive real.       | `NEKO_EPS*1e3`                       |
+  | `interpolation.padding`   | Padding used by the global point search.                                                         | Positive real.       | `1e-2`                               |
+  | `log`                     | Log the interface RMSE between the current receiver trace and newly interpolated donor data.     | `true` or `false`.   | `false`                              |
 
   Pressure coupling is supported and uses the scalar overset implementation.
   Setting `couple_pressure` to `true` applies the same interpolation, IEXT
@@ -751,31 +749,31 @@ no zone has a Dirichlet pressure condition.
 The available velocity condition types are listed below. The keywords they
 accept are the same as for the corresponding joint types.
 
-| Velocity condition  | Description                                                                                                                                            |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| dirichlet           | A Dirichlet condition with a constant `value`. Same as `velocity_value`.                                                                               |
-| expression          | A Dirichlet condition given by expressions. Same as `expression_velocity`.                                                                             |
-| no_slip             | A no-slip wall, see `no_slip`.                                                                                                                         |
-| symmetry            | A symmetry plane, see `symmetry`.                                                                                                                      |
-| non_normal          | A homogeneous Neumann condition for the surface-normal component combined with a Dirichlet for the surface-parallel components, see `normal_outflow`. |
-| neumann             | A Neumann condition on the viscous traction. Without keywords it is homogeneous, i.e. no constraint. The optional `flux`, an array of 3 reals, prescribes a constant traction per unit area, added to the right-hand side of the momentum equation. |
-| shear_stress        | Prescribed wall shear stress, see `shear_stress`.                                                                                                      |
-| wall_model          | Shear stress from a wall model, see `wall_model`.                                                                                                      |
-| blasius_profile     | A Blasius velocity profile, see `blasius_profile`.                                                                                                     |
-| user_dirichlet      | The user-defined Dirichlet condition. Same as `user_velocity`.                                                                                         |
-| overset_interface   | Values from another Neko simulation, see `overset_interface`.                                                                                          |
+| Velocity condition | Description                                                                                                                                                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| dirichlet          | A Dirichlet condition with a constant `value`. Same as `velocity_value`.                                                                                                                                                                            |
+| expression         | A Dirichlet condition given by expressions. Same as `expression_velocity`.                                                                                                                                                                          |
+| no_slip            | A no-slip wall, see `no_slip`.                                                                                                                                                                                                                      |
+| symmetry           | A symmetry plane, see `symmetry`.                                                                                                                                                                                                                   |
+| non_normal         | A homogeneous Neumann condition for the surface-normal component combined with a Dirichlet for the surface-parallel components, see `normal_outflow`.                                                                                               |
+| neumann            | A Neumann condition on the viscous traction. Without keywords it is homogeneous, i.e. no constraint. The optional `flux`, an array of 3 reals, prescribes a constant traction per unit area, added to the right-hand side of the momentum equation. |
+| shear_stress       | Prescribed wall shear stress, see `shear_stress`.                                                                                                                                                                                                   |
+| wall_model         | Shear stress from a wall model, see `wall_model`.                                                                                                                                                                                                   |
+| blasius_profile    | A Blasius velocity profile, see `blasius_profile`.                                                                                                                                                                                                  |
+| user_dirichlet     | The user-defined Dirichlet condition. Same as `user_velocity`.                                                                                                                                                                                      |
+| overset_interface  | Values from another Neko simulation, see `overset_interface`.                                                                                                                                                                                       |
 
 The available pressure condition types are the following.
 
-| Pressure condition  | Description                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------ |
-| dirichlet           | A Dirichlet condition with a constant `value`.                                       |
-| zero_dirichlet      | A zero pressure. The pressure part of `outflow`.                                     |
-| expression          | A Dirichlet condition given by an expression. Same as `expression_pressure`.         |
-| dong                | The Dong outflow condition. The pressure part of `outflow+dong`.                     |
-| neumann             | The Neumann condition of the Pn/Pn scheme, with the normal gradient given by the momentum equation. Takes no keywords. |
-| user_dirichlet      | The user-defined Dirichlet condition. Same as `user_pressure`.                       |
-| overset_interface   | Values from another Neko simulation, see `overset_interface`.                        |
+| Pressure condition | Description                                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| dirichlet          | A Dirichlet condition with a constant `value`.                                                                         |
+| zero_dirichlet     | A zero pressure. The pressure part of `outflow`.                                                                       |
+| expression         | A Dirichlet condition given by an expression. Same as `expression_pressure`.                                           |
+| dong               | The Dong outflow condition. The pressure part of `outflow+dong`.                                                       |
+| neumann            | The Neumann condition of the Pn/Pn scheme, with the normal gradient given by the momentum equation. Takes no keywords. |
+| user_dirichlet     | The user-defined Dirichlet condition. Same as `user_pressure`.                                                         |
+| overset_interface  | Values from another Neko simulation, see `overset_interface`.                                                          |
 
 Custom velocity and pressure condition types can be added from user modules
 with the `register_fluid_pnpn_velocity_bc` and `register_fluid_pnpn_pressure_bc`
@@ -1381,20 +1379,20 @@ appended to it.
 
 The parameters for the sponge source term are summarized in the table below:
 
-| Name                       | Description                                                             | Admissible values                 | Default value     |
-| -------------------------- | ----------------------------------------------------------------------- | --------------------------------- | ----------------- |
-| `amplitudes`               | Sponge forcing strength in each Cartesian direction                     | Array of 3 reals                  | -                 |
-| `baseflow.method`          | Method to define the reference (baseflow) velocity                      | `"constant"`, `"field"`, `"user"`, `"no-op"` | -                 |
-| `baseflow.value`           | Velocity vector for constant baseflow                                   | Array of 3 reals                  | -                 |
-| `baseflow.file_name`       | File containing baseflow velocity field                                 | String                            | -                 |
-| `baseflow.mesh_file_name`  | Mesh file corresponding to the baseflow field                           | String                            | -                 |
-| `baseflow.interpolate`     | Whether to interpolate field values to current mesh                     | Boolean                           | `false`           |
-| `baseflow.interpolation.tolerance` | Tolerance for interpolation convergence, may be a constant name  | Real                              | Global interpolation default |
-| `baseflow.interpolation.padding`   | Padding for the interpolation search, may be a constant name     | Real                              | Global interpolation default |
-| `fringe_registry_name`     | Name of the fringe mask field in `neko_registry`                        | String                            | `"sponge_fringe"` |
-| `baseflow_registry_prefix` | Prefix of the base flow fields in `neko_registry`                       | String                            | `"sponge_bf"`     |
-| `dump_fields`              | If `true`, dumps the fringe and baseflow fields for visualization       | Boolean                           | `false`           |
-| `dump_file_name`           | Name, without extension, of the `fld` file in which to dump the base flow and fringe fields | String        | `spng_fields`     |
+| Name                               | Description                                                                                 | Admissible values                            | Default value                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------- |
+| `amplitudes`                       | Sponge forcing strength in each Cartesian direction                                         | Array of 3 reals                             | -                            |
+| `baseflow.method`                  | Method to define the reference (baseflow) velocity                                          | `"constant"`, `"field"`, `"user"`, `"no-op"` | -                            |
+| `baseflow.value`                   | Velocity vector for constant baseflow                                                       | Array of 3 reals                             | -                            |
+| `baseflow.file_name`               | File containing baseflow velocity field                                                     | String                                       | -                            |
+| `baseflow.mesh_file_name`          | Mesh file corresponding to the baseflow field                                               | String                                       | -                            |
+| `baseflow.interpolate`             | Whether to interpolate field values to current mesh                                         | Boolean                                      | `false`                      |
+| `baseflow.interpolation.tolerance` | Tolerance for interpolation convergence, may be a constant name                             | Real                                         | Global interpolation default |
+| `baseflow.interpolation.padding`   | Padding for the interpolation search, may be a constant name                                | Real                                         | Global interpolation default |
+| `fringe_registry_name`             | Name of the fringe mask field in `neko_registry`                                            | String                                       | `"sponge_fringe"`            |
+| `baseflow_registry_prefix`         | Prefix of the base flow fields in `neko_registry`                                           | String                                       | `"sponge_bf"`                |
+| `dump_fields`                      | If `true`, dumps the fringe and baseflow fields for visualization                           | Boolean                                      | `false`                      |
+| `dump_file_name`                   | Name, without extension, of the `fld` file in which to dump the base flow and fringe fields | String                                       | `spng_fields`                |
 
 
 ## Arbitrary Lagrangian-Eulerian Framework {#case-file_fluid-ale}
@@ -1486,7 +1484,7 @@ Within the `"solver"` block, the parameters of the linear solver used to solve t
 | `monitor`             | Monitor residuals in the linear solver                                    | `true` or `false`              | `false`       |
 | `output_base_shape`   | Enables output of the base shape field \f$ \phi \f$                       | `true` or `false`              | `true`        |
 | `output_stiffness`    | Enables output of the computed mesh stiffness field \f$ h(\mathbf{x}) \f$ | `true` or `false`              | `false`       |
-| `import_base_shape`   | Whether to import \f$ \phi \f$ fields from file                       | `true` or `false`                | `false`       |
+| `import_base_shape`   | Whether to import \f$ \phi \f$ fields from file                           | `true` or `false`              | `false`       |
 
 #### Output Files and Diagnostics
 If the output flags are enabled, Neko will generate `.fld` files during the initialization phase. These files are highly useful for verifying that the mesh deformation fields and stiffness regions are configured correctly before running the simulation:
@@ -1529,15 +1527,15 @@ The `"bodies"` block defines an array of objects, where each object represents a
 
 Each individual body object accepts the following general keywords and base kinematics:
 
-| Name           | Description                                                       | Admissible values          | Default value      |
-| :------------- | :---------------------------------------------------------------- | :------------------------- | :----------------- |
-| `name`         | The name identifier of the body                                   | String                     | `"body_<body_ID>"` |
-| `zone_indices` | The physical boundary zones associated with this body             | Array of positive integers | -                  |
-| `oscillation`  | Sub-object defining the translational oscillation kinematics      | JSON object                | -                  |
-| `rotation`     | Sub-object defining the rotational kinematics applied to the body | JSON object                | -                  |
-| `pivot`        | Sub-object defining the center point for rotational kinematics    | JSON object                | -                  |
-| `stiff_geom`   | Sub-object defining the mesh stiffness region                     | JSON object                | -                  |
-| `base_shape_import_file` | Name of the \f$ \phi \f$ field file to import           | String ending with `f00000` | -                  |
+| Name                     | Description                                                       | Admissible values           | Default value      |
+| :----------------------- | :---------------------------------------------------------------- | :-------------------------- | :----------------- |
+| `name`                   | The name identifier of the body                                   | String                      | `"body_<body_ID>"` |
+| `zone_indices`           | The physical boundary zones associated with this body             | Array of positive integers  | -                  |
+| `oscillation`            | Sub-object defining the translational oscillation kinematics      | JSON object                 | -                  |
+| `rotation`               | Sub-object defining the rotational kinematics applied to the body | JSON object                 | -                  |
+| `pivot`                  | Sub-object defining the center point for rotational kinematics    | JSON object                 | -                  |
+| `stiff_geom`             | Sub-object defining the mesh stiffness region                     | JSON object                 | -                  |
+| `base_shape_import_file` | Name of the \f$ \phi \f$ field file to import                     | String ending with `f00000` | -                  |
 
 @note The body_ID for ALE bodies is defined based on the order in which they are added to the `"bodies"` array, not based on their `"zone_indices"`.
 
@@ -1851,13 +1849,13 @@ For `phmg`, the following keywords are used:
 #### Updating phmg when the mesh changes
 The coarse levels of `phmg` are built once, and are otherwise left at the geometry they were built from. If the mesh changes during the simulation, they can be updated with an `update` block under `preconditioner`.
 
-| Name                             | Description                                                     | Admissible values                 | Default value |
-| -------------------------------- | --------------------------------------------------------------- | --------------------------------- | ------------- |
-| `update.enabled`                 | Update the coarse levels when the mesh changes                 | `true` or `false`                 | `false`       |
-| `update.eigs.enabled`            | Re-estimate the Chebyshev eigenvalues on an update              | `true` or `false`                 | `true`        |
-| `update.eigs.frequency`          | Re-estimate the eigenvalues every N-th update                   | An integer                        | 20             |
-| `update.eigs.warm_start`         | Start the estimation from the previous eigenvector              | `true` or `false`                 | `true`        |
-| `update.eigs.warm_start_iterations` | Power iterations used for a warm started estimation          | An integer                        | 20            |
+| Name                                | Description                                         | Admissible values | Default value |
+| ----------------------------------- | --------------------------------------------------- | ----------------- | ------------- |
+| `update.enabled`                    | Update the coarse levels when the mesh changes      | `true` or `false` | `false`       |
+| `update.eigs.enabled`               | Re-estimate the Chebyshev eigenvalues on an update  | `true` or `false` | `true`        |
+| `update.eigs.frequency`             | Re-estimate the eigenvalues every N-th update       | An integer        | 20            |
+| `update.eigs.warm_start`            | Start the estimation from the previous eigenvector  | `true` or `false` | `true`        |
+| `update.eigs.warm_start_iterations` | Power iterations used for a warm started estimation | An integer        | 20            |
 
 The geometry and the smoother are updated on every mesh change. The `eigs` keywords only control the eigenvalue re-estimation, which is the expensive part.
 
@@ -1886,56 +1884,56 @@ All the parameters are summarized in the table below. This includes all the
 subobjects discussed above, as well as keyword parameters that can be described
 concisely directly in the table.
 
-| Name                                               | Description                                                                                       | Admissible values                                           | Default value |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------- |
-| `scheme`                                           | The fluid solve type.                                                                             | `pnpn`                                                      | -             |
-| `name`                                             | The name associated to the fluid solver.                                                          | String                                                      | `fluid`       |
-| `Re`                                               | The Reynolds number.                                                                              | Positive real                                               | -             |
-| `rho`                                              | The density of the fluid.                                                                         | Positive real                                               | -             |
-| `mu`                                               | The dynamic viscosity of the fluid.                                                               | Positive real                                               | -             |
-| `nut_field`                                        | The name of the turbulent viscosity field.                                                        | String                                                      | -             |
-| `output_control`                                   | Defines the interpretation of `output_value` to define the frequency of writing fluid output files. `org` writes `case.nsamples` outputs, which is then required. | `nsamples`, `simulationtime`, `tsteps`, `never`, `org` | -             |
-| `output_value`                                     | The frequency of sampling in terms of `output_control`.                                           | Positive real or integer                                    | -             |
-| `output_format`                                    | The file format of field data. `fld` and `nek5000` both write `.fld` files.                       | `fld`, `nek5000`, `adios2`, or `vtkhdf`                     | `fld`         |
-| `output_mesh_in_all_files`                         | Indicates if the mesh should be written in every output fld file.                                 | `true` or `false`                                           | `false`       |
-| `output_filename`                                  | The output filename.                                                                              | String                                                      | `field`       |
-| `output_subdivide`                                 | Whether to subdivide spectral elements into linear sub-cells for VTKHDF output.                   | `true` or `false`                                           | `false`       |
-| `initial_condition.type`                           | Initial condition type.                                                                           | `user`, `uniform`, `expression`, `blasius`, `point_zone`, `field` | -       |
-| `initial_condition.value`                          | Value of the velocity initial condition.                                                          | Vector of 3 reals, or of 3 strings if `"type" = "expression"` | -             |
-| `initial_condition.file_name`                      | If `"type"="field"`, the name of the field file to use (e.g. `myfield0.f00034`).                  | String ending with `f*****`                                 | -             |
-| `initial_condition.interpolate`                    | If `"type"="field"`, whether to enable interpolation on the current mesh.                         | `true` or `false`                                           | `false`       |
-| `initial_condition.mesh_file_name`                 | If `"type"="field"` and interpolation is enabled, the name of the field file that contains the mesh coordinates.       | Strings ending with `f*****`                                | `file_name`   |
-| `initial_condition.interpolation.tolerance`        | If `"type"="field"` and interpolation is enabled, the tolerance for the point search.             | Positive real.                                              | `NEKO_EPS*1e3`|
-| `initial_condition.interpolation.padding`          | If `"type"="field"` and interpolation is enabled, the padding for the point search.               | Positive real.                                              | `1e-2`        |
-| `blasius.delta`                                    | Boundary layer thickness in the Blasius profile.                                                  | Positive real                                               | -             |
-| `blasius.freestream_velocity`                      | Free-stream velocity in the Blasius profile.                                                      | Vector of 3 reals                                           | -             |
-| `blasius.approximation`                            | Numerical approximation of the Blasius profile.                                                   | `linear`, `quadratic`, `cubic`, `quartic`, `sin`, `tanh`    | -             |
-| `source_terms`                                     | Array of JSON objects, defining additional source terms.                                          | See list of source terms above                              | -             |
-| `velocity_solver.type`                             | Linear solver for the momentum equation.                                                          | `cg`, `pipecg`, `bicgstab`, `coupled_bicgstab`, `coupled_cg`, `fused_cg`, `fused_coupled_cg`, `cacg`, `gmres`, `cheby` | -             |
-| `velocity_solver.preconditioner.type`              | Linear solver preconditioner for the momentum equation.                                           | `ident`, `hsmg`, `phmg`, `jacobi`                           | -             |
-| `velocity_solver.absolute_tolerance`               | Linear solver convergence criterion for the momentum equation.                                    | Positive real                                               | -             |
-| `velocity_solver.max_iterations`                   | Linear solver max iteration count for the momentum equation.                                      | Positive integer                                            | 1000          |
-| `velocity_solver.space_size`                       | Krylov space size of `gmres` for the momentum equation.                                           | Positive integer                                            | 30            |
-| `velocity_solver.projection_space_size`            | Projection space size for the momentum equation.                                                  | Positive integer                                            | 0             |
-| `velocity_solver.projection_hold_steps`            | Holding steps of the projection for the momentum equation.                                        | Positive integer                                            | 5             |
-| `velocity_solver.monitor`                          | Monitor residuals in the linear solver for the momentum equation.                                 | `true` or `false`                                           | `false`       |
-| `pressure_solver.type`                             | Linear solver for the pressure equation.                                                          | `cg`, `pipecg`, `bicgstab`, `fused_cg`, `cacg`, `gmres`, `cheby` | -             |
-| `pressure_solver.preconditioner.type`              | Linear solver preconditioner for the pressure equation.                                           | `ident`, `hsmg`, `phmg`, `jacobi`                           | -             |
-| `pressure_solver.absolute_tolerance`               | Linear solver convergence criterion for the pressure equation.                                    | Positive real                                               | -             |
-| `pressure_solver.max_iterations`                   | Linear solver max iteration count for the pressure equation.                                      | Positive integer                                            | 1000          |
-| `pressure_solver.space_size`                       | Krylov space size of `gmres` for the pressure equation.                                           | Positive integer                                            | 30            |
-| `pressure_solver.projection_space_size`            | Projection space size for the pressure equation.                                                  | Positive integer                                            | 0             |
-| `pressure_solver.projection_hold_steps`            | Holding steps of the projection for the pressure equation.                                        | Positive integer                                            | 5             |
-| `pressure_solver.projection_reorthogonalize_basis` | Whether to enable pressure projection basis reorthogonalization.                                  | `true` or `false`                                           | `false`       |
-| `pressure_solver.monitor`                          | Monitor residuals in the linear solver for the pressure equation.                                 | `true` or `false`                                           | `false`       |
-| `flow_rate_force.direction`                        | Direction of the forced flow, 1, 2, 3 corresponding to x, y, z.                                   | 1, 2, 3                                                     | -             |
-| `flow_rate_force.value`                            | Bulk velocity or volumetric flow rate.                                                            | Positive real                                               | -             |
-| `flow_rate_force.use_averaged_flow`                | Whether bulk velocity or volumetric flow rate is given by the `value` parameter.                  | `true` or `false`                                           | -             |
-| `flow_rate_force.log`                              | Whether to print the flow-rate forcing log message during the volume-flow adjustment.             | `true` or `false`                                           | `true`        |
-| `freeze`                                           | Whether to fix the velocity field at initial conditions.                                          | `true` or `false`                                           | `false`       |
-| `cyclic`                                           | Whether to treat the periodic boundaries of the mesh as cyclic boundaries, for which rotation matrices are built from the facet normals. An error is issued if the mesh has no periodic boundaries. | `true` or `false` | `false` |
-| `schwarz_iterations`                               | Number of additional Schwarz passes per time step, see [Schwarz iterations](#case-file_fluid-schwarz). May be a constant name. | Non-negative integer          | `0`           |
-| `strict_convergence`                               | Whether to enforce strict convergence in the linear solvers.                                      | `true` or `false`                                           | `false`       |
-| `allow_stabilization`                              | Whether to allow an initial stabilization phase before enforcing strict convergence.              | `true` or `false`                                           | `false`       |
-| `advection`                                        | Whether to compute the advection term.                                                            | `true` or `false`                                           | `true`        |
-| `full_stress_formulation`                          | Whether to use the full form of the visous stress tensor term.                                    | `true` or `false`                                           | `false`       |
+| Name                                               | Description                                                                                                                                                                                         | Admissible values                                                                                                      | Default value  |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------- |
+| `scheme`                                           | The fluid solve type.                                                                                                                                                                               | `pnpn`                                                                                                                 | -              |
+| `name`                                             | The name associated to the fluid solver.                                                                                                                                                            | String                                                                                                                 | `fluid`        |
+| `Re`                                               | The Reynolds number.                                                                                                                                                                                | Positive real                                                                                                          | -              |
+| `rho`                                              | The density of the fluid.                                                                                                                                                                           | Positive real                                                                                                          | -              |
+| `mu`                                               | The dynamic viscosity of the fluid.                                                                                                                                                                 | Positive real                                                                                                          | -              |
+| `nut_field`                                        | The name of the turbulent viscosity field.                                                                                                                                                          | String                                                                                                                 | -              |
+| `output_control`                                   | Defines the interpretation of `output_value` to define the frequency of writing fluid output files. `org` writes `case.nsamples` outputs, which is then required.                                   | `nsamples`, `simulationtime`, `tsteps`, `never`, `org`                                                                 | -              |
+| `output_value`                                     | The frequency of sampling in terms of `output_control`.                                                                                                                                             | Positive real or integer                                                                                               | -              |
+| `output_format`                                    | The file format of field data. `fld` and `nek5000` both write `.fld` files.                                                                                                                         | `fld`, `nek5000`, `adios2`, or `vtkhdf`                                                                                | `fld`          |
+| `output_mesh_in_all_files`                         | Indicates if the mesh should be written in every output fld file.                                                                                                                                   | `true` or `false`                                                                                                      | `false`        |
+| `output_filename`                                  | The output filename.                                                                                                                                                                                | String                                                                                                                 | `field`        |
+| `output_subdivide`                                 | Whether to subdivide spectral elements into linear sub-cells for VTKHDF output.                                                                                                                     | `true` or `false`                                                                                                      | `false`        |
+| `initial_condition.type`                           | Initial condition type.                                                                                                                                                                             | `user`, `uniform`, `expression`, `blasius`, `point_zone`, `field`                                                      | -              |
+| `initial_condition.value`                          | Value of the velocity initial condition.                                                                                                                                                            | Vector of 3 reals, or of 3 strings if `"type" = "expression"`                                                          | -              |
+| `initial_condition.file_name`                      | If `"type"="field"`, the name of the field file to use (e.g. `myfield0.f00034`).                                                                                                                    | String ending with `f*****`                                                                                            | -              |
+| `initial_condition.interpolate`                    | If `"type"="field"`, whether to enable interpolation on the current mesh.                                                                                                                           | `true` or `false`                                                                                                      | `false`        |
+| `initial_condition.mesh_file_name`                 | If `"type"="field"` and interpolation is enabled, the name of the field file that contains the mesh coordinates.                                                                                    | Strings ending with `f*****`                                                                                           | `file_name`    |
+| `initial_condition.interpolation.tolerance`        | If `"type"="field"` and interpolation is enabled, the tolerance for the point search.                                                                                                               | Positive real.                                                                                                         | `NEKO_EPS*1e3` |
+| `initial_condition.interpolation.padding`          | If `"type"="field"` and interpolation is enabled, the padding for the point search.                                                                                                                 | Positive real.                                                                                                         | `1e-2`         |
+| `blasius.delta`                                    | Boundary layer thickness in the Blasius profile.                                                                                                                                                    | Positive real                                                                                                          | -              |
+| `blasius.freestream_velocity`                      | Free-stream velocity in the Blasius profile.                                                                                                                                                        | Vector of 3 reals                                                                                                      | -              |
+| `blasius.approximation`                            | Numerical approximation of the Blasius profile.                                                                                                                                                     | `linear`, `quadratic`, `cubic`, `quartic`, `sin`, `tanh`                                                               | -              |
+| `source_terms`                                     | Array of JSON objects, defining additional source terms.                                                                                                                                            | See list of source terms above                                                                                         | -              |
+| `velocity_solver.type`                             | Linear solver for the momentum equation.                                                                                                                                                            | `cg`, `pipecg`, `bicgstab`, `coupled_bicgstab`, `coupled_cg`, `fused_cg`, `fused_coupled_cg`, `cacg`, `gmres`, `cheby` | -              |
+| `velocity_solver.preconditioner.type`              | Linear solver preconditioner for the momentum equation.                                                                                                                                             | `ident`, `hsmg`, `phmg`, `jacobi`                                                                                      | -              |
+| `velocity_solver.absolute_tolerance`               | Linear solver convergence criterion for the momentum equation.                                                                                                                                      | Positive real                                                                                                          | -              |
+| `velocity_solver.max_iterations`                   | Linear solver max iteration count for the momentum equation.                                                                                                                                        | Positive integer                                                                                                       | 1000           |
+| `velocity_solver.space_size`                       | Krylov space size of `gmres` for the momentum equation.                                                                                                                                             | Positive integer                                                                                                       | 30             |
+| `velocity_solver.projection_space_size`            | Projection space size for the momentum equation.                                                                                                                                                    | Positive integer                                                                                                       | 0              |
+| `velocity_solver.projection_hold_steps`            | Holding steps of the projection for the momentum equation.                                                                                                                                          | Positive integer                                                                                                       | 5              |
+| `velocity_solver.monitor`                          | Monitor residuals in the linear solver for the momentum equation.                                                                                                                                   | `true` or `false`                                                                                                      | `false`        |
+| `pressure_solver.type`                             | Linear solver for the pressure equation.                                                                                                                                                            | `cg`, `pipecg`, `bicgstab`, `fused_cg`, `cacg`, `gmres`, `cheby`                                                       | -              |
+| `pressure_solver.preconditioner.type`              | Linear solver preconditioner for the pressure equation.                                                                                                                                             | `ident`, `hsmg`, `phmg`, `jacobi`                                                                                      | -              |
+| `pressure_solver.absolute_tolerance`               | Linear solver convergence criterion for the pressure equation.                                                                                                                                      | Positive real                                                                                                          | -              |
+| `pressure_solver.max_iterations`                   | Linear solver max iteration count for the pressure equation.                                                                                                                                        | Positive integer                                                                                                       | 1000           |
+| `pressure_solver.space_size`                       | Krylov space size of `gmres` for the pressure equation.                                                                                                                                             | Positive integer                                                                                                       | 30             |
+| `pressure_solver.projection_space_size`            | Projection space size for the pressure equation.                                                                                                                                                    | Positive integer                                                                                                       | 0              |
+| `pressure_solver.projection_hold_steps`            | Holding steps of the projection for the pressure equation.                                                                                                                                          | Positive integer                                                                                                       | 5              |
+| `pressure_solver.projection_reorthogonalize_basis` | Whether to enable pressure projection basis reorthogonalization.                                                                                                                                    | `true` or `false`                                                                                                      | `false`        |
+| `pressure_solver.monitor`                          | Monitor residuals in the linear solver for the pressure equation.                                                                                                                                   | `true` or `false`                                                                                                      | `false`        |
+| `flow_rate_force.direction`                        | Direction of the forced flow, 1, 2, 3 corresponding to x, y, z.                                                                                                                                     | 1, 2, 3                                                                                                                | -              |
+| `flow_rate_force.value`                            | Bulk velocity or volumetric flow rate.                                                                                                                                                              | Positive real                                                                                                          | -              |
+| `flow_rate_force.use_averaged_flow`                | Whether bulk velocity or volumetric flow rate is given by the `value` parameter.                                                                                                                    | `true` or `false`                                                                                                      | -              |
+| `flow_rate_force.log`                              | Whether to print the flow-rate forcing log message during the volume-flow adjustment.                                                                                                               | `true` or `false`                                                                                                      | `true`         |
+| `freeze`                                           | Whether to fix the velocity field at initial conditions.                                                                                                                                            | `true` or `false`                                                                                                      | `false`        |
+| `cyclic`                                           | Whether to treat the periodic boundaries of the mesh as cyclic boundaries, for which rotation matrices are built from the facet normals. An error is issued if the mesh has no periodic boundaries. | `true` or `false`                                                                                                      | `false`        |
+| `schwarz_iterations`                               | Number of additional Schwarz passes per time step, see [Schwarz iterations](#case-file_fluid-schwarz). May be a constant name.                                                                      | Non-negative integer                                                                                                   | `0`            |
+| `strict_convergence`                               | Whether to enforce strict convergence in the linear solvers.                                                                                                                                        | `true` or `false`                                                                                                      | `false`        |
+| `allow_stabilization`                              | Whether to allow an initial stabilization phase before enforcing strict convergence.                                                                                                                | `true` or `false`                                                                                                      | `false`        |
+| `advection`                                        | Whether to compute the advection term.                                                                                                                                                              | `true` or `false`                                                                                                      | `true`         |
+| `full_stress_formulation`                          | Whether to use the full form of the visous stress tensor term.                                                                                                                                      | `true` or `false`                                                                                                      | `false`        |

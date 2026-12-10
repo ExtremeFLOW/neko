@@ -33,13 +33,14 @@ Keys that the schemas do not define are rejected in the objects of built-in
 components, so that a misspelt key, which Neko would silently ignore, does not
 go unnoticed. Other keys are accepted at the top level of the file, next to
 `case`, for instance for the settings of other tools, in `case`, `case.fluid`,
-`case.scalar` and the entries of `case.scalars`, and in user-defined
-components: initial conditions of type `user`, boundary conditions of the
-`user_*` types, of `outflow+user` and `normal_outflow+user` and in the
-`velocity` and `pressure` objects of the split form, and source terms of type
-`user`, whose parameters the user file defines. Linear solver objects, wall
-model entries, and `viscous_regularization` accept further keys as well. Types registered through Neko's extension mechanism are accepted
-by the schemas with any keys, see @ref extending_checking.
+`case.scalar` and the entries of `case.scalars`, and in user-defined components:
+initial conditions of type `user`, boundary conditions of the `user_*` types, of
+`outflow+user` and `normal_outflow+user` and in the `velocity` and `pressure`
+objects of the split form, and source terms of type `user`, whose parameters the
+user file defines. Linear solver objects, wall model entries, and
+`viscous_regularization` accept further keys as well. Types registered through
+Neko's extension mechanism are accepted by the schemas with any keys, see @ref
+extending_checking.
 
 ## Checking a case file {#case-file_checking}
 
@@ -124,27 +125,27 @@ set up a single equation, simplifying the layout.
 This object is mostly used as a high-level container for all the other objects,
 but also defines several parameters that pertain to the simulation as a whole.
 
-| Name                  | Description                                                                                           | Admissible values                               | Default value |
-| --------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ------------- |
-| `no_defaults`         | Prevents filling in default values to case file entries.                                              | `true` or `false`                               | `false`       |
-| `mesh_file`           | The name of the mesh file.                                                                            | Strings ending with `.nmsh`                     | -             |
-| `output_boundary`     | Whether to write a `bdry0.f0000` file with boundary labels. Can be used to check boundary conditions. | `true` or `false`                               | `false`       |
-| `output_directory`    | Folder for redirecting solver output. A trailing `/` is added if missing, and the folder is created by the first MPI rank if it does not exist. | Path to a directory | Empty, i.e. the working directory |
-| `output_precision`    | Whether to output snapshots in single or double precision                                             | `single` or `double`                            | `single`      |
-| `output_layout`       | Data layout for `adios2` files. (Choose `2` or `3` for ADIOS2 supported compressors BigWhoop or ZFP.) | Positive integer `1`, `2`, `3`                  | `1`           |
-| `load_balancing`      | Whether to apply load balancing.                                                                      | `true` or `false`                               | `false`       |
-| `output_partitions`   | Whether to write a `partitions.vtk` file with domain partitioning.                                    | `true` or `false`                               | `false`       |
-| `output_checkpoints`  | Whether to output checkpoints, i.e. restart files. Required.                                          | `true` or `false`                               | -             |
-| `checkpoint_control`  | Defines the interpretation of `checkpoint_value` to define the frequency of writing checkpoint files. | `nsamples`, `simulationtime`, `tsteps`, `never` | -             |
-| `checkpoint_value`    | The frequency of sampling in terms of `checkpoint_control`.                                           | Positive real or integer                        | -             |
-| `checkpoint_filename` | The filename of written checkpoint.                                                                   | Strings such as `my_name`                       | `fluid`       |
-| `checkpoint_format`   | The file format of checkpoints                                                                        | `chkp` or `hdf5`                                | `chkp`        |
-| `restart_file`        | Checkpoint to use for a restart from previous data                                                    | Strings ending with `.chkp`, `.h5`, or `.hdf5`  | -             |
-| `restart_mesh_file`   | If the restart file is on a different mesh, specify the .nmsh file used to generate it here           | Strings ending with `.nmsh`                     | -             |
-| `mesh2mesh_tolerance` | Tolerance for the restart when restarting from another mesh. | Positive reals                  | 1e-6          |
-| `job_timelimit`       | The maximum wall clock duration of the simulation.                                                    | String formatted as [[[DD-]HH:]MM:]SS           | No limit      |
-| `output_at_end`       | Whether to always write all enabled output at the end of the run.                                     | `true` or `false`                               | `true`        |
-| `output_at_start`     | Whether to write the initial state of the simulation. Checkpoints and statistics never do.            | `true` or `false`                               | `true`        |
+| Name                  | Description                                                                                                                                     | Admissible values                               | Default value                     |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------- |
+| `no_defaults`         | Prevents filling in default values to case file entries.                                                                                        | `true` or `false`                               | `false`                           |
+| `mesh_file`           | The name of the mesh file.                                                                                                                      | Strings ending with `.nmsh`                     | -                                 |
+| `output_boundary`     | Whether to write a `bdry0.f0000` file with boundary labels. Can be used to check boundary conditions.                                           | `true` or `false`                               | `false`                           |
+| `output_directory`    | Folder for redirecting solver output. A trailing `/` is added if missing, and the folder is created by the first MPI rank if it does not exist. | Path to a directory                             | Empty, i.e. the working directory |
+| `output_precision`    | Whether to output snapshots in single or double precision                                                                                       | `single` or `double`                            | `single`                          |
+| `output_layout`       | Data layout for `adios2` files. (Choose `2` or `3` for ADIOS2 supported compressors BigWhoop or ZFP.)                                           | Positive integer `1`, `2`, `3`                  | `1`                               |
+| `load_balancing`      | Whether to apply load balancing.                                                                                                                | `true` or `false`                               | `false`                           |
+| `output_partitions`   | Whether to write a `partitions.vtk` file with domain partitioning.                                                                              | `true` or `false`                               | `false`                           |
+| `output_checkpoints`  | Whether to output checkpoints, i.e. restart files. Required.                                                                                    | `true` or `false`                               | -                                 |
+| `checkpoint_control`  | Defines the interpretation of `checkpoint_value` to define the frequency of writing checkpoint files.                                           | `nsamples`, `simulationtime`, `tsteps`, `never` | -                                 |
+| `checkpoint_value`    | The frequency of sampling in terms of `checkpoint_control`.                                                                                     | Positive real or integer                        | -                                 |
+| `checkpoint_filename` | The filename of written checkpoint.                                                                                                             | Strings such as `my_name`                       | `fluid`                           |
+| `checkpoint_format`   | The file format of checkpoints                                                                                                                  | `chkp` or `hdf5`                                | `chkp`                            |
+| `restart_file`        | Checkpoint to use for a restart from previous data                                                                                              | Strings ending with `.chkp`, `.h5`, or `.hdf5`  | -                                 |
+| `restart_mesh_file`   | If the restart file is on a different mesh, specify the .nmsh file used to generate it here                                                     | Strings ending with `.nmsh`                     | -                                 |
+| `mesh2mesh_tolerance` | Tolerance for the restart when restarting from another mesh.                                                                                    | Positive reals                                  | 1e-6                              |
+| `job_timelimit`       | The maximum wall clock duration of the simulation.                                                                                              | String formatted as [[[DD-]HH:]MM:]SS           | No limit                          |
+| `output_at_end`       | Whether to always write all enabled output at the end of the run.                                                                               | `true` or `false`                               | `true`                            |
+| `output_at_start`     | Whether to write the initial state of the simulation. Checkpoints and statistics never do.                                                      | `true` or `false`                               | `true`                            |
 
 Some additional practical comments are provided regarding the output triggered
 by `job_timelimit` and `output_at_end` keywords.
@@ -206,8 +207,9 @@ instead be defined as a string, pointing to the name of the corresponding
 parameter in the `constants` object. As an example, recall that output frequency
 is controlled by the keyword `output_value`. It is a plausible scenario that the
 frequency is the same for multiple solvers, simulation components, etc. Assuming
-a simulation with both the [fluid](@ref case-file_fluid) and a [simulation
-component](@ref simcomps) that writes output, the following could be used.
+a simulation with both the [fluid](@ref case-file_fluid) and a 
+[simulation component](@ref simcomps) that writes output, the following could be
+used.
 
 ```json
 {
@@ -273,14 +275,14 @@ without writing a [user file](@ref user-file).
 
 The following can be used in an expression.
 
-| Kind        | Available                                                                                                                     |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Coordinates | `x`, `y`, `z`                                                                                                                 |
-| Time        | `t`, `dt`, where the parameter is evaluated during the simulation                                                             |
-| Constants   | `pi`, and any scalar declared under `case.constants`                                                                          |
-| Operators   | `+`, `-`, `*`, `/`, `^` (also written `**`), parentheses                                                                      |
+| Kind        | Available                                                                                                                        |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Coordinates | `x`, `y`, `z`                                                                                                                    |
+| Time        | `t`, `dt`, where the parameter is evaluated during the simulation                                                                |
+| Constants   | `pi`, and any scalar declared under `case.constants`                                                                             |
+| Operators   | `+`, `-`, `*`, `/`, `^` (also written `**`), parentheses                                                                         |
 | Functions   | `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`, `exp`, `log`, `log10`, `sqrt`, `abs`, `erf`, `erfc`, `step` |
-|             | `atan2(y, x)`, `min(a, b)`, `max(a, b)`, `mod(a, b)`                                                                          |
+|             | `atan2(y, x)`, `min(a, b)`, `max(a, b)`, `mod(a, b)`                                                                             |
 
 `step(a)` is `0` for `a < 0` and `1` otherwise. Precedence and associativity
 follow Fortran, so `-x^2` is `-(x^2)` and `2^3^2` is `2^(3^2)`.
@@ -300,22 +302,22 @@ to the variable time-stepping algorithm. For the variable timestep, one can
 specify a `timestep`, such that the first timestep will be assigned to the
 smallest of `timestep` and the value calculated from the target CFL number.
 
-| Name                       | Description                                                                                 | Admissible values                 | Default value |
-| -------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------- | ------------- |
-| `start_time`               | Start time at which the simulation is initiated.                                            | Non-negative reals                | `0.0`         |
-| `end_time`                 | Final time after which the simulation is stopped.                                           | Positive reals                    | -             |
-| `timestep`                 | Time-step size                                                                              | Positive reals                    | -             |
-| `variable_timestep`        | Whether to use variable dt                                                                  | `true` or `false`                 | `false`       |
-| `max_timestep`             | Maximum time-step size when variable time step is activated                                 | Positive reals                    | `huge`        |
-| `min_timestep`             | Minimum time-step size when variable time step is activated                                 | Non-negative reals                | `0.0`         |
-| `target_cfl`               | The desired CFL number                                                                      | Positive real                     | `0.4`         |
-| `max_update_frequency`     | Minimum number of time steps between two time-step updates triggered by CFL deviation       | Non-negative integer              | `0`           |
-| `min_update_frequency`     | Maximum number of time steps before forcing a time-step update                              | Non-negative integer              | `huge`        |
-| `max_dt_increase_factor`   | The maximum scaling factor to increase time step                                            | Positive real greater than `1`    | `1.2`         |
-| `min_dt_decrease_factor`   | The minimum scaling factor to decrease time step                                            | Positive real less than `1`       | `0.5`         |
-| `cfl_deviation_tolerance`  | The tolerance of the deviation from the target CFL number                                   | Positive real less than `1`       | `0.2`         |
-| `cfl_running_avg_coeff`    | The running average coefficient `a` where `cfl_avg_new = a * cfl_new + (1-a) * cfl_avg_old` | Positive real between `0` and `1` | `0.5`         |
-| `exact_output_time`        | Whether to fit the variable `dt` so that the sampling and output times are reached exactly   | `true` or `false`                 | `false`       |
+| Name                      | Description                                                                                 | Admissible values                 | Default value |
+| ------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------- | ------------- |
+| `start_time`              | Start time at which the simulation is initiated.                                            | Non-negative reals                | `0.0`         |
+| `end_time`                | Final time after which the simulation is stopped.                                           | Positive reals                    | -             |
+| `timestep`                | Time-step size                                                                              | Positive reals                    | -             |
+| `variable_timestep`       | Whether to use variable dt                                                                  | `true` or `false`                 | `false`       |
+| `max_timestep`            | Maximum time-step size when variable time step is activated                                 | Positive reals                    | `huge`        |
+| `min_timestep`            | Minimum time-step size when variable time step is activated                                 | Non-negative reals                | `0.0`         |
+| `target_cfl`              | The desired CFL number                                                                      | Positive real                     | `0.4`         |
+| `max_update_frequency`    | Minimum number of time steps between two time-step updates triggered by CFL deviation       | Non-negative integer              | `0`           |
+| `min_update_frequency`    | Maximum number of time steps before forcing a time-step update                              | Non-negative integer              | `huge`        |
+| `max_dt_increase_factor`  | The maximum scaling factor to increase time step                                            | Positive real greater than `1`    | `1.2`         |
+| `min_dt_decrease_factor`  | The minimum scaling factor to decrease time step                                            | Positive real less than `1`       | `0.5`         |
+| `cfl_deviation_tolerance` | The tolerance of the deviation from the target CFL number                                   | Positive real less than `1`       | `0.2`         |
+| `cfl_running_avg_coeff`   | The running average coefficient `a` where `cfl_avg_new = a * cfl_new + (1-a) * cfl_avg_old` | Positive real between `0` and `1` | `0.5`         |
+| `exact_output_time`       | Whether to fit the variable `dt` so that the sampling and output times are reached exactly  | `true` or `false`                 | `false`       |
 
 ### Restarts and joblimit
 Restarts will restart the simulation from the exact state at a given time that
@@ -360,16 +362,16 @@ For a description of the boundary conditions themselves, see below.
 ## Numerics
 Used to define the properties of the numerical discretization.
 
-| Name                         | Description                                                                                                     | Admissible values          | Default value                   |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------- |
-| `polynomial_order`           | The order of the polynomial basis.                                                                              | Integers >= 1 (typically 5 to 9 for `compressible`); the `hsmg` preconditioner requires >= 2 | -                               |
-| `time_order`                 | The order of the time integration scheme. For `pnpn` this is required, see the `time_scheme_controller` type documentation for details. For `compressible` it is the order of the Runge-Kutta scheme. | 1, 2, 3 for `pnpn`; 1, 2, 3, 4 for `compressible` | Required for `pnpn`; `4` for `compressible` |
-| `dealias`                    | Whether to apply dealiasing to advection terms. Required for `pnpn`.                                            | `true` or `false`          | -                               |
-| `dealiased_polynomial_order` | The number of points (i.e. the polynomial order plus one) in the higher-order space used in the dealiasing.      | Integer                    | `3(polynomial_order + 1)/2`, with integer division |
-| `oifs`                       | Whether to apply the Operator-Integration-Factor-Splitting (OIFS).                                              | `true` or `false`          | `false`                         |
-| `oifs_target_cfl`            | The desired OIFS-CFL number. Requires variable_timestep = true in the time control object.                      | Positive real              | `1.9`                           |
-| `compress_geometric_factors` | Whether the standard Helmholtz operators of the fluid, the scalars and the multigrid levels read the geometric factors from one copy per distinct element shape, which cuts their memory traffic on meshes of repeated shapes. The copies are held on top of the full factors. CPU, SX and device backends, not XSMM. | `true` or `false` | `false` |
-| `compress_geometric_factors_tolerance` | Tolerance on the absolute difference of the geometric factors, summed over the quadrature points of an element with the off-diagonal factors counted twice, under which two elements share them. As it is absolute, it depends on the size of the elements. | Non-negative real | `1e-7` |
+| Name                                   | Description                                                                                                                                                                                                                                                                                                           | Admissible values                                                                            | Default value                                      |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `polynomial_order`                     | The order of the polynomial basis.                                                                                                                                                                                                                                                                                    | Integers >= 1 (typically 5 to 9 for `compressible`); the `hsmg` preconditioner requires >= 2 | -                                                  |
+| `time_order`                           | The order of the time integration scheme. For `pnpn` this is required, see the `time_scheme_controller` type documentation for details. For `compressible` it is the order of the Runge-Kutta scheme.                                                                                                                 | 1, 2, 3 for `pnpn`; 1, 2, 3, 4 for `compressible`                                            | Required for `pnpn`; `4` for `compressible`        |
+| `dealias`                              | Whether to apply dealiasing to advection terms. Required for `pnpn`.                                                                                                                                                                                                                                                  | `true` or `false`                                                                            | -                                                  |
+| `dealiased_polynomial_order`           | The number of points (i.e. the polynomial order plus one) in the higher-order space used in the dealiasing.                                                                                                                                                                                                           | Integer                                                                                      | `3(polynomial_order + 1)/2`, with integer division |
+| `oifs`                                 | Whether to apply the Operator-Integration-Factor-Splitting (OIFS).                                                                                                                                                                                                                                                    | `true` or `false`                                                                            | `false`                                            |
+| `oifs_target_cfl`                      | The desired OIFS-CFL number. Requires variable_timestep = true in the time control object.                                                                                                                                                                                                                            | Positive real                                                                                | `1.9`                                              |
+| `compress_geometric_factors`           | Whether the standard Helmholtz operators of the fluid, the scalars and the multigrid levels read the geometric factors from one copy per distinct element shape, which cuts their memory traffic on meshes of repeated shapes. The copies are held on top of the full factors. CPU, SX and device backends, not XSMM. | `true` or `false`                                                                            | `false`                                            |
+| `compress_geometric_factors_tolerance` | Tolerance on the absolute difference of the geometric factors, summed over the quadrature points of an element with the off-diagonal factors counted twice, under which two elements share them. As it is absolute, it depends on the size of the elements.                                                           | Non-negative real                                                                            | `1e-7`                                             |
 
 ## Solvers {#case-file_solvers}
 
