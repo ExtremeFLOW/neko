@@ -159,9 +159,6 @@
         },
         "comment": {
           "$ref": "#/$defs/nonEmptyString"
-        },
-        "is_user": {
-          "const": false
         }
       },
       "allOf": [
@@ -527,21 +524,6 @@
     "simulationComponent": {
       "oneOf": [
         {
-          "type": "object",
-          "required": [
-            "is_user"
-          ],
-          "properties": {
-            "is_user": {
-              "const": true
-            },
-            "type": {
-              "$ref": "#/$defs/nonEmptyString"
-            }
-          },
-          "additionalProperties": true
-        },
-        {
           "$ref": "urn:neko:schema:simcomps:lambda2#/$defs/simulationComponent"
         },
         {
@@ -615,6 +597,43 @@
         },
         {
           "$ref": "urn:neko:schema:simcomps:wall_shear_stress#/$defs/simulationComponent"
+        },
+        {
+          "$ref": "#/$defs/simcompBase",
+          "not": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "boundary_operation",
+                  "boundary_flux",
+                  "lagrangian_particles",
+                  "lambda2",
+                  "probes",
+                  "les_model",
+                  "field_writer",
+                  "fluid_stats",
+                  "fluid_sgs_stats",
+                  "scalar_stats",
+                  "scalar_sgs_stats",
+                  "gradient",
+                  "divergence",
+                  "curl",
+                  "derivative",
+                  "weak_gradient",
+                  "force_torque",
+                  "spatial_average",
+                  "user_stats",
+                  "spectral_error",
+                  "data_streamer",
+                  "field_subsampler",
+                  "artificial_viscosity_model",
+                  "wall_shear_stress",
+                  "boundary_data_writer"
+                ]
+              }
+            },
+            "required": ["type"]
+          }
         }
       ]
     }

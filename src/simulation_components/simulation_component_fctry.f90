@@ -102,11 +102,6 @@ contains
     class(case_t), intent(inout), target :: case
     character(len=:), allocatable :: type_name
     character(len=:), allocatable :: type_string
-    logical :: is_user
-
-    ! Check if this is a user-defined component
-    call json_get_or_default(json, "is_user", is_user, .false.)
-    if (is_user) return
 
     ! Get the type name
     call json_get(json, "type", type_name)
