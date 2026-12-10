@@ -193,6 +193,7 @@ Source terms</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 Linear solver configuration</h1>
 <p>Should be provided as an object under the <span class="tt">solver</span> keyword. For available configuration options, see the corresponding documentation for the fliud. A standard choice would be <span class="tt">"type": "<a class="el" href="../../d9/df6/namespacecg.html" title="Defines various Conjugate Gradient methods.">cg</a>"</span> and <span class="tt">"preconditioner": "<a class="el" href="../../dd/d49/namespacejacobi.html" title="Jacobi preconditioner.">jacobi</a>"</span>.</p>
+<p>As for the fluid, the solver can be configured with strict convergence criteria, by setting the <span class="tt">strict_convergence</span> keyword of the scalar to <span class="tt">true</span>. If the solver does not converge to the specified tolerance within the specified number of iterations, the simulation will then be terminated, rather than only reporting it in the log. Unlike the fluid, a scalar has no <span class="tt">allow_stabilization</span> keyword, so a strict scalar terminates the simulation at its first solve that does not converge, including at the start of the run. The keyword belongs to each scalar, so with several scalars under <span class="tt">case.scalars</span> it is set for each of them separately. The <span class="tt">case.fluid.strict_convergence</span> keyword does not apply to the scalars.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 Full parameter table</h1>
 <table class="markdownTable">
@@ -244,6 +245,8 @@ Full parameter table</h1>
 <td class="markdownTableBodyNone"><span class="tt">solver.projection_space_size</span>  </td><td class="markdownTableBodyNone">Projection space size for the scalar equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">0  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">solver.projection_hold_steps</span>  </td><td class="markdownTableBodyNone">Holding steps of the projection for the scalar equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">5  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">strict_convergence</span>  </td><td class="markdownTableBodyNone">Whether to enforce strict convergence in the linear solver.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 </table>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

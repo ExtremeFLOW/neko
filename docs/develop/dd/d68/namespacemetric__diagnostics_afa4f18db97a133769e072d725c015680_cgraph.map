@@ -1,0 +1,10 @@
+<map id="metric_diagnostics::metric_diagnostics_compute" name="metric_diagnostics::metric_diagnostics_compute">
+<area shape="rect" id="Node000001" title="Compute the metric tensor condition numbers over the mesh." alt="" coords="5,40,158,102"/>
+<area shape="rect" id="Node000002" href="$dd/d47/namespacemath.html#a4dee0ddc9e1916e3215f327be312d1a4" title="Eigenvalues of a symmetric 2x2 matrix, descending." alt="" coords="206,5,332,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,48,204,36,199,39,159,52"/>
+<area shape="rect" id="Node000003" href="$dd/d47/namespacemath.html#a1af3b037676205343205709097c649ac" title="Eigenvalues of a symmetric 3x3 matrix, descending." alt="" coords="206,57,332,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,69,193,70,188,72,158,74"/>
+<area shape="rect" id="Node000004" href="$dd/d47/namespacemath.html#aa96bddc7b993fc15b1fa1263b875044d" title="Max of a vector of length n." alt="" coords="217,133,321,161"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="158,99,221,126,216,127,157,105"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="236,132,231,124,235,115,248,109,269,107,291,109,304,118,299,118,289,114,269,112,250,114,239,119,236,124,241,134"/>
+</map>

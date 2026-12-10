@@ -78,11 +78,12 @@ var searchData=
   ['metal_5fvcross_75',['metal_vcross',['../dc/d1d/interfacemetal__math_1_1metal__vcross.html',1,'metal_math']]],
   ['metal_5fvdot3_76',['metal_vdot3',['../dd/d08/interfacemetal__math_1_1metal__vdot3.html',1,'metal_math']]],
   ['metal_5fvlsc3_77',['metal_vlsc3',['../dd/d6c/interfacemetal__math_1_1metal__vlsc3.html',1,'metal_math']]],
-  ['mixed_5fbc_5ft_78',['mixed_bc_t',['../d0/de5/structmixed__bc_1_1mixed__bc__t.html',1,'mixed_bc']]],
-  ['morph_5foverset_5finterface_79',['morph_overset_interface',['../dc/d33/interfaceoverset__interface_1_1morph__overset__interface.html',1,'overset_interface']]],
-  ['most_5ft_80',['most_t',['../de/d0b/structmost_1_1most__t.html',1,'most']]],
-  ['multigrid_5ft_81',['multigrid_t',['../dd/d1b/structhsmg_1_1multigrid__t.html',1,'hsmg']]],
-  ['mxm_5fblas_82',['mxm_blas',['../dc/dac/interfacemxm__wrapper_1_1mxm__blas.html',1,'mxm_wrapper']]],
-  ['mxm_5flibxsmm_83',['mxm_libxsmm',['../de/dd8/interfacemxm__wrapper_1_1mxm__libxsmm.html',1,'mxm_wrapper']]],
-  ['my_5fsource_5fterm_5ft_84',['my_source_term_t',['../d4/dc1/structcustom__types_1_1my__source__term__t.html',1,'custom_types']]]
+  ['metric_5fdiagnostics_5ft_78',['metric_diagnostics_t',['../d3/db9/structmetric__diagnostics_1_1metric__diagnostics__t.html',1,'metric_diagnostics']]],
+  ['mixed_5fbc_5ft_79',['mixed_bc_t',['../d0/de5/structmixed__bc_1_1mixed__bc__t.html',1,'mixed_bc']]],
+  ['morph_5foverset_5finterface_80',['morph_overset_interface',['../dc/d33/interfaceoverset__interface_1_1morph__overset__interface.html',1,'overset_interface']]],
+  ['most_5ft_81',['most_t',['../de/d0b/structmost_1_1most__t.html',1,'most']]],
+  ['multigrid_5ft_82',['multigrid_t',['../dd/d1b/structhsmg_1_1multigrid__t.html',1,'hsmg']]],
+  ['mxm_5fblas_83',['mxm_blas',['../dc/dac/interfacemxm__wrapper_1_1mxm__blas.html',1,'mxm_wrapper']]],
+  ['mxm_5flibxsmm_84',['mxm_libxsmm',['../de/dd8/interfacemxm__wrapper_1_1mxm__libxsmm.html',1,'mxm_wrapper']]],
+  ['my_5fsource_5fterm_5ft_85',['my_source_term_t',['../d4/dc1/structcustom__types_1_1my__source__term__t.html',1,'custom_types']]]
 ];

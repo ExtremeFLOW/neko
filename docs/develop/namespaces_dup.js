@@ -514,6 +514,7 @@ var namespaces_dup =
     [ "metal_intf", "d0/d8c/namespacemetal__intf.html", null ],
     [ "metal_mappings", "da/da1/namespacemetal__mappings.html", "da/da1/namespacemetal__mappings" ],
     [ "metal_math", "d8/dae/namespacemetal__math.html", "d8/dae/namespacemetal__math" ],
+    [ "metric_diagnostics", "dd/d68/namespacemetric__diagnostics.html", "dd/d68/namespacemetric__diagnostics" ],
     [ "mixed_bc", "d0/d15/namespacemixed__bc.html", "d0/d15/namespacemixed__bc" ],
     [ "most", "de/dfa/namespacemost.html", "de/dfa/namespacemost" ],
     [ "most_cpu", "d6/db7/namespacemost__cpu.html", "d6/db7/namespacemost__cpu" ],

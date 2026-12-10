@@ -2289,11 +2289,11 @@ $(function(){initNavTree('d6/dc0/math_8F90_source.html','../../',''); });
 <div class="line"><a id="l01994" name="l01994"></a><span class="lineno"> 1994</span><span class="comment">  !! 6% error on \f$ \kappa \f$ at 1e6 and lose it entirely near 1e7,</span></div>
 <div class="line"><a id="l01995" name="l01995"></a><span class="lineno"> 1995</span><span class="comment">  !! exactly where the answer matters most.</span></div>
 <div class="line"><a id="l01996" name="l01996"></a><span class="lineno"> 1996</span><span class="comment">  !!</span></div>
-<div class="line"><a id="l01997" name="l01997"></a><span class="lineno"> 1997</span><span class="comment">  !! @note Both call sites in coef_metric_condition() pass a matrix scaled to</span></div>
-<div class="line"><a id="l01998" name="l01998"></a><span class="lineno"> 1998</span><span class="comment">  !! unit magnitude: the geometric factors divided by their largest entry, and</span></div>
-<div class="line"><a id="l01999" name="l01999"></a><span class="lineno"> 1999</span><span class="comment">  !! the same factors Jacobi scaled to a unit diagonal. The latter is exactly</span></div>
-<div class="line"><a id="l02000" name="l02000"></a><span class="lineno"> 2000</span><span class="comment">  !! the identity for an orthogonal element, which is why the isotropic branch</span></div>
-<div class="line"><a id="l02001" name="l02001"></a><span class="lineno"> 2001</span><span class="comment">  !! above is not merely defensive.</span></div>
+<div class="line"><a id="l01997" name="l01997"></a><span class="lineno"> 1997</span><span class="comment">  !! @note Both call sites in metric_diagnostics_compute() pass a matrix scaled</span></div>
+<div class="line"><a id="l01998" name="l01998"></a><span class="lineno"> 1998</span><span class="comment">  !! to unit magnitude: the geometric factors divided by their largest entry,</span></div>
+<div class="line"><a id="l01999" name="l01999"></a><span class="lineno"> 1999</span><span class="comment">  !! and the same factors Jacobi scaled to a unit diagonal. The latter is</span></div>
+<div class="line"><a id="l02000" name="l02000"></a><span class="lineno"> 2000</span><span class="comment">  !! exactly the identity for an orthogonal element, which is why the isotropic</span></div>
+<div class="line"><a id="l02001" name="l02001"></a><span class="lineno"> 2001</span><span class="comment">  !! branch above is not merely defensive.</span></div>
 <div class="line"><a id="l02002" name="l02002"></a><span class="lineno"> 2002</span><span class="comment">  !!</span></div>
 <div class="line"><a id="l02003" name="l02003"></a><span class="lineno"> 2003</span><span class="comment">  !! @param a11 Diagonal entry (1,1).</span></div>
 <div class="line"><a id="l02004" name="l02004"></a><span class="lineno"> 2004</span><span class="comment">  !! @param a22 Diagonal entry (2,2).</span></div>

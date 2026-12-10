@@ -462,40 +462,41 @@ $(function(){initNavTree('dc/d4b/ale__routines__cpu_8f90_source.html','../../','
 <div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span> </div>
 <div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keyword">call </span>rzero(ab_coeffs, 4)</div>
 <div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    <span class="keywordflow">if</span> (trim(scheme_type) .eq. <span class="stringliteral">&#39;ab&#39;</span>) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>       dt_history(1) = <a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(time%dt, kind=rp)</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>       dt_history(2) = <a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(time%dtlag(1), kind=rp)</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>       dt_history(3) = <a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(time%dtlag(2), kind=rp)</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>       <span class="keyword">call </span>ab_scheme_obj%compute_coeffs(ab_coeffs, dt_history, nadv)</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>       <span class="keyword">call </span>neko_error(<span class="stringliteral">&quot;ALE: Unknown mesh time-integration scheme&quot;</span>)</div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span><span class="keywordflow">    end if</span></div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span> </div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    n = c_xh%dof%size()</div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span> </div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    <span class="comment">!$omp parallel do private(i, j)</span></div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    <span class="keywordflow">do</span> i = 1, n</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>       c_xh%dof%x%x(i, 1, 1, 1) = c_xh%dof%x%x(i, 1, 1, 1) + &amp;</div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>            time%dt * ab_coeffs(1) * wm_x%x(i, 1, 1, 1)</div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>       c_xh%dof%y%x(i, 1, 1, 1) = c_xh%dof%y%x(i, 1, 1, 1) + &amp;</div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>            time%dt * ab_coeffs(1) * wm_y%x(i, 1, 1, 1)</div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>       c_xh%dof%z%x(i, 1, 1, 1) = c_xh%dof%z%x(i, 1, 1, 1) + &amp;</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>            time%dt * ab_coeffs(1) * wm_z%x(i, 1, 1, 1)</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span> </div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>       <span class="keywordflow">do</span> j = 2, nadv</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>          c_xh%dof%x%x(i, 1, 1, 1) = c_xh%dof%x%x(i, 1, 1, 1) + &amp;</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>               time%dt * ab_coeffs(j) * wm_x_lag%lf(j - 1)%x(i, 1, 1, 1)</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>          c_xh%dof%y%x(i, 1, 1, 1) = c_xh%dof%y%x(i, 1, 1, 1) + &amp;</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>               time%dt * ab_coeffs(j) * wm_y_lag%lf(j - 1)%x(i, 1, 1, 1)</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>          c_xh%dof%z%x(i, 1, 1, 1) = c_xh%dof%z%x(i, 1, 1, 1) + &amp;</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>               time%dt * ab_coeffs(j) * wm_z_lag%lf(j - 1)%x(i, 1, 1, 1)</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span><span class="keywordflow">       end do</span></div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span> </div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span><span class="keywordflow">    end do</span></div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    <span class="comment">!$omp end parallel do</span></div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>       <span class="comment">! dtlag(1) =&gt; dt of this step, dtlag(2:3) =&gt; previous steps</span></div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>       dt_history(1) = <a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(time%dtlag(1), kind=rp)</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>       dt_history(2) = <a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(time%dtlag(2), kind=rp)</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>       dt_history(3) = <a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(time%dtlag(3), kind=rp)</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>       <span class="keyword">call </span>ab_scheme_obj%compute_coeffs(ab_coeffs, dt_history, nadv)</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>       <span class="keyword">call </span>neko_error(<span class="stringliteral">&quot;ALE: Unknown mesh time-integration scheme&quot;</span>)</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span><span class="keywordflow">    end if</span></div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span> </div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    n = c_xh%dof%size()</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span> </div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    <span class="comment">!$omp parallel do private(i, j)</span></div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    <span class="keywordflow">do</span> i = 1, n</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>       c_xh%dof%x%x(i, 1, 1, 1) = c_xh%dof%x%x(i, 1, 1, 1) + &amp;</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>            time%dt * ab_coeffs(1) * wm_x%x(i, 1, 1, 1)</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>       c_xh%dof%y%x(i, 1, 1, 1) = c_xh%dof%y%x(i, 1, 1, 1) + &amp;</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>            time%dt * ab_coeffs(1) * wm_y%x(i, 1, 1, 1)</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>       c_xh%dof%z%x(i, 1, 1, 1) = c_xh%dof%z%x(i, 1, 1, 1) + &amp;</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>            time%dt * ab_coeffs(1) * wm_z%x(i, 1, 1, 1)</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span> </div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>       <span class="keywordflow">do</span> j = 2, nadv</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>          c_xh%dof%x%x(i, 1, 1, 1) = c_xh%dof%x%x(i, 1, 1, 1) + &amp;</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>               time%dt * ab_coeffs(j) * wm_x_lag%lf(j - 1)%x(i, 1, 1, 1)</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>          c_xh%dof%y%x(i, 1, 1, 1) = c_xh%dof%y%x(i, 1, 1, 1) + &amp;</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>               time%dt * ab_coeffs(j) * wm_y_lag%lf(j - 1)%x(i, 1, 1, 1)</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>          c_xh%dof%z%x(i, 1, 1, 1) = c_xh%dof%z%x(i, 1, 1, 1) + &amp;</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>               time%dt * ab_coeffs(j) * wm_z_lag%lf(j - 1)%x(i, 1, 1, 1)</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span><span class="keywordflow">       end do</span></div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span> </div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span><span class="keywordflow">    end do</span></div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    <span class="comment">!$omp end parallel do</span></div>
 </div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>  <span class="keyword">end subroutine </span><a class="code hl_function" href="../../d3/d1b/namespaceale__routines__cpu.html#afeaabcb60c806c7d3bdf2b6cb2c788b8">update_ale_mesh_cpu</a></div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span> </div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span><span class="keyword">end module </span><a class="code hl_namespace" href="../../d3/d1b/namespaceale__routines__cpu.html">ale_routines_cpu</a></div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>  <span class="keyword">end subroutine </span><a class="code hl_function" href="../../d3/d1b/namespaceale__routines__cpu.html#afeaabcb60c806c7d3bdf2b6cb2c788b8">update_ale_mesh_cpu</a></div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span> </div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span><span class="keyword">end module </span><a class="code hl_namespace" href="../../d3/d1b/namespaceale__routines__cpu.html">ale_routines_cpu</a></div>
 <div class="ttc" id="adevice__config_8h_html_a11d147c64891830c9e79b3315b1b2e21"><div class="ttname"><a href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a></div><div class="ttdeci">double real</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dc8/device__config_8h_source.html#l00012">device_config.h:12</a></div></div>
 <div class="ttc" id="ainterfaceutils_1_1neko__error_html"><div class="ttname"><a href="../../d7/d83/interfaceutils_1_1neko__error.html">utils::neko_error</a></div><div class="ttdef"><b>Definition</b> <a href="../../df/d80/utils_8f90_source.html#l00046">utils.f90:46</a></div></div>
 <div class="ttc" id="anamespaceab__time__scheme_html"><div class="ttname"><a href="../../dc/df5/namespaceab__time__scheme.html">ab_time_scheme</a></div><div class="ttdoc">Adam-Bashforth scheme for time integration.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d46/ab__time__scheme_8f90_source.html#l00061">ab_time_scheme.f90:61</a></div></div>
@@ -527,7 +528,7 @@ $(function(){initNavTree('dc/d4b/ale__routines__cpu_8f90_source.html','../../','
 <div class="ttc" id="astructab__time__scheme_1_1ab__time__scheme__t_html"><div class="ttname"><a href="../../d2/d88/structab__time__scheme_1_1ab__time__scheme__t.html">ab_time_scheme::ab_time_scheme_t</a></div><div class="ttdoc">Explicit Adam-Bashforth scheme for time integration.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/d46/ab__time__scheme_8f90_source.html#l00075">ab_time_scheme.f90:75</a></div></div>
 <div class="ttc" id="astructale__rigid__kinematics_1_1ale__config__t_html"><div class="ttname"><a href="../../d1/d1b/structale__rigid__kinematics_1_1ale__config__t.html">ale_rigid_kinematics::ale_config_t</a></div><div class="ttdoc">Global ALE Configuration.</div><div class="ttdef"><b>Definition</b> <a href="../../da/d01/ale__rigid__kinematics_8f90_source.html#l00106">ale_rigid_kinematics.f90:106</a></div></div>
 <div class="ttc" id="astructale__rigid__kinematics_1_1body__kinematics__t_html"><div class="ttname"><a href="../../de/da9/structale__rigid__kinematics_1_1body__kinematics__t.html">ale_rigid_kinematics::body_kinematics_t</a></div><div class="ttdoc">Calculated Kinematics for a body at current time.</div><div class="ttdef"><b>Definition</b> <a href="../../da/d01/ale__rigid__kinematics_8f90_source.html#l00118">ale_rigid_kinematics.f90:118</a></div></div>
-<div class="ttc" id="astructcoefs_1_1coef__t_html"><div class="ttname"><a href="../../d0/dea/structcoefs_1_1coef__t.html">coefs::coef_t</a></div><div class="ttdoc">Coefficients defined on a given (mesh, ) tuple. Arrays use indices (i,j,k,e): element e,...</div><div class="ttdef"><b>Definition</b> <a href="../../db/d85/coef_8f90_source.html#l00136">coef.f90:136</a></div></div>
+<div class="ttc" id="astructcoefs_1_1coef__t_html"><div class="ttname"><a href="../../d0/dea/structcoefs_1_1coef__t.html">coefs::coef_t</a></div><div class="ttdoc">Coefficients defined on a given (mesh, ) tuple. Arrays use indices (i,j,k,e): element e,...</div><div class="ttdef"><b>Definition</b> <a href="../../db/d85/coef_8f90_source.html#l00084">coef.f90:84</a></div></div>
 <div class="ttc" id="astructfield_1_1field__t_html"><div class="ttname"><a href="../../d3/d5f/structfield_1_1field__t.html">field::field_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../d3/dc1/field_8f90_source.html#l00048">field.f90:48</a></div></div>
 <div class="ttc" id="astructfield__series_1_1field__series__t_html"><div class="ttname"><a href="../../d1/d6e/structfield__series_1_1field__series__t.html">field_series::field_series_t</a></div><div class="ttdoc">Stores a series (sequence) of fields, logically connected to a base field, and arranged according to ...</div><div class="ttdef"><b>Definition</b> <a href="../../db/dd7/field__series_8f90_source.html#l00042">field_series.f90:42</a></div></div>
 <div class="ttc" id="astructmesh_1_1mesh__t_html"><div class="ttname"><a href="../../d7/d28/structmesh_1_1mesh__t.html">mesh::mesh_t</a></div><div class="ttdef"><b>Definition</b> <a href="../../de/d0a/mesh_8f90_source.html#l00073">mesh.f90:73</a></div></div>

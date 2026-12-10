@@ -1,106 +1,108 @@
 <map id="deardorff::deardorff_t" name="deardorff::deardorff_t">
-<area shape="rect" id="Node000001" title="Implements the deardorff LES model." alt="" coords="3519,397,3678,425"/>
-<area shape="rect" id="Node000002" href="$df/d6c/structles__model_1_1les__model__t.html" title="Base abstract type for LES models based on the Boussinesq approximation." alt="" coords="3294,331,3470,358"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3445,361,3554,397,3548,397,3444,366"/>
-<area shape="rect" id="Node000003" href="$d5/d79/structtime__scheme__controller_1_1time__scheme__controller__t.html" title="Implements the logic to compute the time coefficients for the advection and diffusion operators in a ..." alt="" coords="2911,133,3109,178"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3124,176,3199,200,3272,234,3303,257,3331,282,3372,331,3367,329,3327,286,3300,261,3269,239,3197,205,3124,181"/>
-<area shape="rect" id="Node000004" href="$d2/d90/structext__time__scheme_1_1ext__time__scheme__t.html" title="Explicit extrapolation scheme for time integration." alt="" coords="2579,133,2745,178"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2760,153,2913,155,2908,156,2761,158"/>
+<area shape="rect" id="Node000001" title="Implements the deardorff LES model." alt="" coords="3532,690,3691,718"/>
+<area shape="rect" id="Node000002" href="$df/d6c/structles__model_1_1les__model__t.html" title="Base abstract type for LES models based on the Boussinesq approximation." alt="" coords="3307,517,3483,545"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3427,552,3595,691,3590,689,3425,557"/>
+<area shape="rect" id="Node000003" href="$d5/d79/structtime__scheme__controller_1_1time__scheme__controller__t.html" title="Implements the logic to compute the time coefficients for the advection and diffusion operators in a ..." alt="" coords="2924,137,3122,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3059,190,3382,517,3377,516,3057,195"/>
+<area shape="rect" id="Node000004" href="$d2/d90/structext__time__scheme_1_1ext__time__scheme__t.html" title="Explicit extrapolation scheme for time integration." alt="" coords="2579,202,2745,247"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2759,210,2900,187,2937,181,2932,183,2900,192,2761,215"/>
 <area shape="rect" id="Node000005" href="$de/da4/structtime__scheme_1_1time__scheme__t.html" title="Base abstract class for time integration schemes." alt="" coords="2255,141,2473,169"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="2488,153,2581,155,2576,156,2489,158"/>
-<area shape="rect" id="Node000006" href="$d2/d88/structab__time__scheme_1_1ab__time__scheme__t.html" title="Explicit Adam&#45;Bashforth scheme for time integration." alt="" coords="2584,202,2740,247"/>
-<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="2442,171,2586,206,2581,207,2442,176"/>
-<area shape="rect" id="Node000007" href="$d7/dac/structbdf__time__scheme_1_1bdf__time__scheme__t.html" title="Implicit backward&#45;differencing scheme for time integration." alt="" coords="2579,6,2745,51"/>
-<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="2412,132,2605,52,2610,50,2414,137"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="2755,207,2886,183,2917,179,2922,178,2888,188,2756,213"/>
-<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="2760,26,2825,35,2888,54,2918,70,2946,90,2991,133,2986,132,2943,94,2916,75,2886,59,2824,40,2761,32"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="2442,170,2581,205,2576,205,2442,176"/>
+<area shape="rect" id="Node000006" href="$d2/d88/structab__time__scheme_1_1ab__time__scheme__t.html" title="Explicit Adam&#45;Bashforth scheme for time integration." alt="" coords="2584,9,2740,53"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="2413,132,2604,55,2609,53,2415,137"/>
+<area shape="rect" id="Node000007" href="$d7/dac/structbdf__time__scheme_1_1bdf__time__scheme__t.html" title="Implicit backward&#45;differencing scheme for time integration." alt="" coords="2579,133,2745,177"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="2488,152,2581,155,2576,155,2489,158"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="2755,26,2828,34,2865,43,2901,55,2932,72,2960,93,3005,137,3000,136,2957,97,2929,76,2899,60,2864,48,2827,40,2755,32"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="2760,155,2769,155,2926,158,2921,159,2769,160,2761,160"/>
 <area shape="rect" id="Node000008" href="$d3/d5b/structvector_1_1vector__t.html" title=" " alt="" coords="2600,81,2724,109"/>
-<area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="2739,103,2887,126,2913,133,2908,133,2887,131,2739,108"/>
-<area shape="rect" id="Node000009" href="$d1/d6e/structfield__series_1_1field__series__t.html" title="Stores a series (sequence) of fields, logically connected to a base field, and arranged according to ..." alt="" coords="2944,314,3076,359"/>
-<area shape="poly" id="edge10_Node000002_Node000009" title=" " alt="" coords="3091,339,3133,341,3297,345,3292,346,3133,346,3091,344"/>
-<area shape="rect" id="Node000010" href="$d3/d5f/structfield_1_1field__t.html" title=" " alt="" coords="2613,424,2710,452"/>
-<area shape="poly" id="edge63_Node000001_Node000010" title=" " alt="" coords="2726,434,3270,418,3521,413,3516,414,3270,424,2726,439"/>
-<area shape="poly" id="edge54_Node000002_Node000010" title=" " alt="" coords="2678,408,2715,362,2740,339,2768,320,2814,301,2873,285,2942,273,3016,264,3091,259,3161,258,3222,262,3271,271,3299,283,3326,298,3368,331,3362,330,3323,302,3297,287,3270,276,3222,267,3161,263,3091,264,3017,269,2943,278,2875,291,2815,306,2770,324,2743,343,2719,366,2681,413"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="2725,417,2941,356,2947,355,2726,422"/>
-<area shape="rect" id="Node000011" href="$da/d99/structspace_1_1space__t.html" title="The function space for the SEM solution fields." alt="" coords="1992,617,2109,645"/>
-<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="2067,602,2098,561,2119,540,2143,524,2208,509,2339,486,2610,446,2615,445,2340,491,2209,514,2145,528,2122,545,2102,565,2069,606"/>
-<area shape="rect" id="Node000037" href="$d0/df0/structdofmap_1_1dofmap__t.html" title=" " alt="" coords="2293,600,2435,628"/>
-<area shape="poly" id="edge53_Node000037_Node000011" title=" " alt="" coords="2125,630,2231,627,2290,624,2296,623,2231,632,2125,635"/>
-<area shape="rect" id="Node000039" href="$d0/dea/structcoefs_1_1coef__t.html" title="Coefficients defined on a given (mesh, ) tuple. Arrays use indices (i,j,k,e): element e,..." alt="" coords="2958,583,3062,610"/>
-<area shape="poly" id="edge56_Node000039_Node000011" title=" " alt="" coords="2125,641,2244,659,2398,676,2571,685,2659,685,2745,681,2817,675,2886,658,2941,634,2984,612,2989,610,2943,639,2888,663,2818,680,2745,686,2659,690,2570,690,2397,681,2243,664,2125,647"/>
-<area shape="rect" id="Node000012" href="$d7/d28/structmesh_1_1mesh__t.html" title=" " alt="" coords="1994,420,2107,448"/>
-<area shape="poly" id="edge13_Node000010_Node000012" title=" " alt="" coords="2122,432,2616,437,2610,438,2123,437"/>
-<area shape="poly" id="edge52_Node000037_Node000012" title=" " alt="" coords="2083,455,2146,498,2248,555,2335,600,2329,599,2245,559,2143,502,2082,460"/>
-<area shape="poly" id="edge57_Node000039_Node000012" title=" " alt="" coords="2122,414,2243,391,2318,381,2400,374,2486,372,2574,376,2662,388,2746,410,2787,426,2826,447,2899,495,2958,544,2998,583,2993,582,2954,548,2896,499,2824,452,2784,431,2744,415,2661,394,2574,381,2486,377,2400,379,2319,386,2244,396,2123,419"/>
-<area shape="rect" id="Node000013" href="$db/d6f/structpoint_1_1point__t.html" title="A point in &#160;with coordinates ." alt="" coords="184,240,292,268"/>
-<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="252,225,284,176,331,120,360,95,392,74,427,60,465,55,1705,55,1742,59,1777,68,1810,83,1841,103,1896,152,1943,212,1981,274,2012,333,2047,421,2042,419,2007,335,1977,276,1938,215,1892,156,1837,107,1807,88,1775,73,1741,64,1705,61,465,61,429,66,395,79,363,99,335,124,288,179,256,228"/>
-<area shape="rect" id="Node000018" href="$df/ddf/structhtable_1_1h__store__t.html" title="Typed, contiguous storage for the keys or the data of a hash table." alt="" coords="401,661,532,689"/>
-<area shape="poly" id="edge20_Node000018_Node000013" title=" " alt="" coords="256,279,460,661,455,662,252,283"/>
-<area shape="rect" id="Node000014" href="$da/d8b/structentity_1_1entity__t.html" title="Base type for an entity." alt="" coords="5,240,122,268"/>
-<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="136,252,186,252,182,256,139,256"/>
-<area shape="rect" id="Node000015" href="$d1/d4c/structmesh_1_1mesh__element__t.html" title=" " alt="" coords="1616,532,1791,560"/>
-<area shape="poly" id="edge16_Node000012_Node000015" title=" " alt="" coords="1806,552,1882,547,1920,539,1956,526,1982,509,2006,488,2038,450,2043,447,2009,492,1986,514,1958,531,1921,544,1882,552,1806,558"/>
-<area shape="rect" id="Node000016" href="$db/d4d/structhtable_1_1htable__i4__t.html" title="Integer based hash table." alt="" coords="906,735,1049,762"/>
-<area shape="poly" id="edge17_Node000012_Node000016" title=" " alt="" coords="1064,752,1171,756,1303,756,1448,750,1592,733,1702,719,1789,707,1828,696,1868,679,1910,654,1955,619,1975,599,1991,577,2017,528,2034,482,2044,450,2048,446,2039,484,2022,530,1996,580,1979,603,1959,623,1913,658,1870,684,1830,701,1790,712,1702,724,1593,739,1448,755,1303,762,1171,761,1064,757"/>
-<area shape="rect" id="Node000027" href="$d6/db2/structuset_1_1uset__i4__t.html" title="Integer based unordered set." alt="" coords="1288,656,1404,684"/>
-<area shape="poly" id="edge33_Node000027_Node000016" title=" " alt="" coords="1064,734,1230,702,1299,685,1304,684,1231,707,1065,739"/>
-<area shape="rect" id="Node000017" href="$d0/d2e/structhtable_1_1htable__t.html" title="Base type for a hash table." alt="" coords="631,735,754,762"/>
-<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="770,746,909,748,903,749,770,751"/>
-<area shape="rect" id="Node000041" href="$df/da3/structhtable_1_1htable__i8__t.html" title="Integer*8 based hash table." alt="" coords="1815,807,1957,834"/>
-<area shape="poly" id="edge62_Node000041_Node000017" title=" " alt="" coords="742,766,791,783,849,800,912,813,976,818,1528,818,1817,821,1812,821,1528,823,976,823,911,818,848,805,789,788,742,771"/>
-<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="527,692,650,734,645,734,526,697"/>
-<area shape="rect" id="Node000019" href="$d5/d16/structtuple_1_1tuple__i4__t.html" title="Integer based 2&#45;tuple." alt="" coords="175,472,301,500"/>
-<area shape="poly" id="edge21_Node000018_Node000019" title=" " alt="" coords="265,508,331,568,448,661,443,662,328,572,264,513"/>
-<area shape="rect" id="Node000031" href="$d2/d94/structfacet__zone_1_1facet__zone__t.html" title=" " alt="" coords="1255,392,1438,420"/>
-<area shape="poly" id="edge37_Node000031_Node000019" title=" " alt="" coords="316,467,388,456,465,451,832,451,946,448,1060,439,1257,419,1252,420,1061,445,946,453,832,457,465,457,389,461,318,472"/>
-<area shape="rect" id="Node000032" href="$d0/d39/structfacet__zone_1_1facet__zone__periodic__t.html" title=" " alt="" coords="1618,317,1789,362"/>
-<area shape="poly" id="edge41_Node000032_Node000019" title=" " alt="" coords="246,456,273,391,293,352,317,312,347,277,381,247,421,227,465,219,832,219,1003,216,1137,211,1270,217,1347,226,1439,242,1498,256,1556,275,1655,316,1650,316,1554,280,1496,261,1437,247,1347,232,1269,222,1137,217,1003,221,832,225,465,225,422,232,384,251,351,280,322,316,297,354,277,393,251,459"/>
-<area shape="rect" id="Node000020" href="$d1/d3b/structtuple_1_1tuple__t.html" title="Base type for an n&#45;tuple." alt="" coords="10,521,117,549"/>
-<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="128,515,189,498,185,502,131,519"/>
-<area shape="rect" id="Node000021" href="$dd/de4/structtuple_1_1tuple4__i4__t.html" title="Integer based 4&#45;tuple." alt="" coords="171,560,305,588"/>
-<area shape="poly" id="edge24_Node000021_Node000020" title=" " alt="" coords="131,548,175,558,170,561,133,553"/>
-<area shape="poly" id="edge23_Node000018_Node000021" title=" " alt="" coords="256,598,287,639,308,657,330,671,365,681,404,684,398,685,364,686,328,676,304,661,284,643,254,604"/>
-<area shape="poly" id="edge43_Node000032_Node000021" title=" " alt="" coords="320,571,465,571,832,571,1005,576,1230,577,1342,570,1445,556,1490,545,1530,531,1564,515,1590,495,1600,482,1605,470,1604,443,1602,415,1606,400,1614,384,1641,363,1646,361,1618,388,1611,402,1608,416,1609,443,1610,471,1605,485,1594,499,1567,519,1532,536,1492,550,1446,561,1343,575,1230,582,1005,581,832,577,465,577,321,577"/>
-<area shape="rect" id="Node000022" href="$dc/d02/structhtable_1_1h__cptr__t.html" title=" " alt="" coords="177,717,299,745"/>
-<area shape="poly" id="edge25_Node000018_Node000022" title=" " alt="" coords="315,735,346,733,377,727,415,709,446,691,451,688,418,714,378,732,347,738,316,740"/>
-<area shape="rect" id="Node000023" href="$d2/d45/structstack_1_1stack__i4__t.html" title="Integer based stack." alt="" coords="1462,457,1592,485"/>
-<area shape="poly" id="edge26_Node000012_Node000023" title=" " alt="" coords="1608,469,1790,463,1898,452,1996,442,1991,443,1899,458,1791,468,1608,474"/>
-<area shape="rect" id="Node000024" href="$d2/dbd/structstack_1_1stack__t.html" title="Base type for a stack." alt="" coords="637,317,748,345"/>
-<area shape="poly" id="edge27_Node000023_Node000024" title=" " alt="" coords="734,350,801,383,887,420,986,456,1088,482,1159,491,1230,482,1254,473,1308,465,1363,462,1464,466,1459,466,1364,467,1309,470,1255,478,1231,487,1159,496,1087,487,984,461,885,425,799,387,734,355"/>
-<area shape="rect" id="Node000026" href="$d1/d93/structstack_1_1stack__i4t2__t.html" title="Integer 2&#45;tuple based stack." alt="" coords="906,364,1049,392"/>
-<area shape="poly" id="edge30_Node000026_Node000024" title=" " alt="" coords="763,340,908,366,903,367,764,345"/>
-<area shape="rect" id="Node000033" href="$df/d1c/structstack_1_1stack__i4t4__t.html" title="Integer 4&#45;tuple based stack." alt="" coords="1087,277,1231,305"/>
-<area shape="poly" id="edge45_Node000033_Node000024" title=" " alt="" coords="764,323,1089,296,1084,299,765,328"/>
-<area shape="rect" id="Node000036" href="$d1/ddd/structstack_1_1stack__curve__t.html" title="Curved element stack." alt="" coords="900,157,1055,185"/>
-<area shape="poly" id="edge49_Node000036_Node000024" title=" " alt="" coords="739,308,867,248,917,214,956,187,961,184,920,219,869,252,742,313"/>
-<area shape="rect" id="Node000025" href="$d4/ddd/structdistdata_1_1distdata__t.html" title=" " alt="" coords="1630,585,1777,613"/>
-<area shape="poly" id="edge28_Node000012_Node000025" title=" " alt="" coords="1792,611,1833,613,1875,610,1917,600,1956,583,1974,570,1990,553,2015,515,2033,477,2044,450,2048,446,2038,479,2020,518,1994,557,1977,574,1958,588,1919,605,1876,615,1833,618,1792,617"/>
-<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="1041,394,1657,584,1652,586,1040,399"/>
-<area shape="poly" id="edge38_Node000031_Node000026" title=" " alt="" coords="1064,384,1088,386,1257,400,1252,401,1087,391,1065,389"/>
-<area shape="poly" id="edge42_Node000032_Node000026" title=" " alt="" coords="1064,363,1087,361,1379,343,1620,339,1615,341,1379,349,1088,366,1065,368"/>
-<area shape="poly" id="edge31_Node000025_Node000027" title=" " alt="" coords="1420,677,1503,680,1548,676,1592,666,1619,656,1644,641,1684,615,1689,613,1647,646,1621,661,1593,671,1549,681,1504,685,1420,683"/>
-<area shape="rect" id="Node000028" href="$d8/d9e/structuset_1_1uset__t.html" title="Base type for an unordered set." alt="" coords="929,611,1026,638"/>
-<area shape="poly" id="edge32_Node000027_Node000028" title=" " alt="" coords="1042,624,1132,629,1231,641,1293,655,1288,655,1230,646,1131,635,1042,629"/>
-<area shape="rect" id="Node000029" href="$dc/d23/structhtable_1_1htable__iter__i4__t.html" title="Iterator for an integer based hash table." alt="" coords="892,663,1063,690"/>
-<area shape="poly" id="edge34_Node000027_Node000029" title=" " alt="" coords="1079,672,1291,671,1285,671,1079,677"/>
-<area shape="rect" id="Node000030" href="$d1/dec/structhtable_1_1htable__iter__t.html" title="Base type for a hash table iterator." alt="" coords="617,663,769,690"/>
-<area shape="poly" id="edge35_Node000029_Node000030" title=" " alt="" coords="785,674,894,676,889,677,785,679"/>
-<area shape="poly" id="edge36_Node000012_Node000031" title=" " alt="" coords="1453,407,1996,431,1991,432,1454,413"/>
-<area shape="poly" id="edge40_Node000032_Node000031" title=" " alt="" coords="1439,386,1620,355,1615,356,1440,391"/>
-<area shape="poly" id="edge39_Node000012_Node000032" title=" " alt="" coords="1804,353,1880,369,1958,390,2024,420,2019,419,1956,395,1879,374,1804,358"/>
-<area shape="poly" id="edge44_Node000032_Node000033" title=" " alt="" coords="1246,294,1593,323,1620,328,1615,329,1592,329,1246,300"/>
-<area shape="rect" id="Node000034" href="$dd/d69/structcurve_1_1curve__t.html" title=" " alt="" coords="1290,121,1403,149"/>
-<area shape="poly" id="edge46_Node000012_Node000034" title=" " alt="" coords="1418,137,1503,146,1593,165,1702,195,1786,223,1865,262,1959,325,1985,348,2009,373,2043,421,2038,419,2004,377,1981,352,1955,329,1863,267,1784,228,1700,200,1592,170,1502,151,1419,142"/>
-<area shape="rect" id="Node000035" href="$d0/d10/structstructs_1_1struct__curve__t.html" title=" " alt="" coords="895,105,1060,133"/>
-<area shape="poly" id="edge47_Node000034_Node000035" title=" " alt="" coords="1075,121,1292,132,1287,134,1076,126"/>
-<area shape="poly" id="edge48_Node000034_Node000036" title=" " alt="" coords="1070,168,1149,165,1230,158,1292,148,1287,150,1231,163,1149,170,1071,174"/>
-<area shape="poly" id="edge50_Node000010_Node000037" title=" " alt="" coords="2449,593,2502,575,2553,549,2583,525,2610,499,2648,454,2653,451,2614,502,2587,529,2556,553,2504,580,2450,598"/>
-<area shape="poly" id="edge58_Node000039_Node000037" title=" " alt="" coords="2450,609,2960,598,2955,598,2450,614"/>
-<area shape="rect" id="Node000040" href="$dd/db8/structgather__scatter_1_1gs__t.html" title="Gather&#45;scatter kernel." alt="" coords="2587,644,2737,672"/>
-<area shape="poly" id="edge60_Node000040_Node000037" title=" " alt="" coords="2446,629,2497,638,2589,651,2583,651,2496,643,2446,634"/>
-<area shape="rect" id="Node000038" href="$d2/de3/structtensor4_1_1tensor4__t.html" title=" " alt="" coords="1981,751,2120,778"/>
-<area shape="poly" id="edge51_Node000037_Node000038" title=" " alt="" coords="2135,749,2184,732,2230,706,2238,696,2241,687,2245,676,2253,665,2286,642,2318,629,2323,628,2288,647,2257,669,2250,679,2246,689,2242,699,2233,710,2186,737,2136,754"/>
-<area shape="poly" id="edge55_Node000002_Node000039" title=" " alt="" coords="3077,581,3122,568,3172,550,3222,526,3269,497,3304,463,3334,424,3372,360,3376,357,3338,427,3308,466,3272,501,3225,531,3174,555,3124,573,3078,586"/>
-<area shape="poly" id="edge59_Node000039_Node000040" title=" " alt="" coords="2752,654,2818,648,2886,638,2933,624,2973,612,2979,611,2935,629,2888,643,2819,654,2752,659"/>
-<area shape="poly" id="edge61_Node000040_Node000041" title=" " alt="" coords="1972,811,2095,798,2231,776,2395,732,2608,673,2614,672,2397,737,2232,782,2096,803,1973,817"/>
+<area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="2738,103,2900,130,2926,137,2921,137,2900,135,2738,108"/>
+<area shape="rect" id="Node000009" href="$d1/d6e/structfield__series_1_1field__series__t.html" title="Stores a series (sequence) of fields, logically connected to a base field, and arranged according to ..." alt="" coords="2958,594,3089,639"/>
+<area shape="poly" id="edge10_Node000002_Node000009" title=" " alt="" coords="3104,628,3192,633,3238,628,3282,617,3313,602,3340,583,3379,546,3384,544,3343,587,3315,607,3284,622,3239,633,3192,638,3104,634"/>
+<area shape="rect" id="Node000010" href="$d3/d5f/structfield_1_1field__t.html" title=" " alt="" coords="2613,582,2710,610"/>
+<area shape="poly" id="edge64_Node000001_Node000010" title=" " alt="" coords="2723,613,2911,664,3028,689,3147,707,3215,710,3283,707,3534,706,3529,706,3283,713,3215,715,3146,713,3027,694,2910,669,2723,618"/>
+<area shape="poly" id="edge54_Node000002_Node000010" title=" " alt="" coords="2711,574,2768,558,2916,537,3063,527,3198,524,3310,527,3304,528,3198,529,3064,532,2916,542,2770,563,2712,579"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="2726,601,2769,605,2960,615,2955,616,2769,610,2726,606"/>
+<area shape="rect" id="Node000011" href="$da/d99/structspace_1_1space__t.html" title="The function space for the SEM solution fields." alt="" coords="1992,316,2109,343"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="2121,346,2177,365,2233,390,2257,407,2323,455,2373,494,2425,528,2498,562,2557,579,2615,592,2610,592,2555,585,2496,567,2423,532,2370,498,2319,459,2254,411,2230,395,2175,370,2120,351"/>
+<area shape="rect" id="Node000037" href="$d0/df0/structdofmap_1_1dofmap__t.html" title=" " alt="" coords="2293,345,2435,373"/>
+<area shape="poly" id="edge53_Node000037_Node000011" title=" " alt="" coords="2125,334,2295,352,2290,353,2125,339"/>
+<area shape="rect" id="Node000039" href="$d0/dea/structcoefs_1_1coef__t.html" title="Coefficients defined on a given (mesh, ) tuple. Arrays use indices (i,j,k,e): element e,..." alt="" coords="2971,425,3075,453"/>
+<area shape="poly" id="edge57_Node000039_Node000011" title=" " alt="" coords="2119,310,2144,306,2188,304,2231,306,2376,303,2488,299,2601,299,2745,307,2825,312,2860,318,2901,334,2935,354,2966,378,3012,425,3007,424,2963,382,2932,358,2899,339,2858,323,2825,317,2745,312,2601,304,2489,304,2376,309,2231,311,2188,309,2145,311,2120,315"/>
+<area shape="rect" id="Node000012" href="$d7/d28/structmesh_1_1mesh__t.html" title=" " alt="" coords="1994,570,2107,598"/>
+<area shape="poly" id="edge13_Node000010_Node000012" title=" " alt="" coords="2123,585,2317,592,2555,595,2615,597,2610,597,2555,600,2317,597,2123,590"/>
+<area shape="poly" id="edge52_Node000037_Node000012" title=" " alt="" coords="2069,555,2101,513,2143,469,2195,426,2254,394,2310,374,2315,373,2256,399,2198,431,2146,473,2105,517,2072,560"/>
+<area shape="poly" id="edge58_Node000039_Node000012" title=" " alt="" coords="2122,571,2144,568,2349,547,2554,527,2745,500,2822,490,2899,475,2979,454,2984,453,2901,480,2823,495,2745,506,2555,532,2350,553,2145,574,2123,576"/>
+<area shape="rect" id="Node000013" href="$db/d6f/structpoint_1_1point__t.html" title="A point in &#160;with coordinates ." alt="" coords="184,237,292,265"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="305,232,382,219,465,212,1705,212,1781,210,1843,210,1871,214,1900,224,1928,241,1959,266,1974,287,1978,307,1979,329,1984,354,2047,571,2043,569,1978,356,1974,329,1973,308,1969,289,1955,270,1925,246,1897,229,1870,220,1842,215,1781,215,1705,218,465,218,383,224,308,237"/>
+<area shape="rect" id="Node000018" href="$df/ddf/structhtable_1_1h__store__t.html" title="Typed, contiguous storage for the keys or the data of a hash table." alt="" coords="401,354,532,382"/>
+<area shape="poly" id="edge20_Node000018_Node000013" title=" " alt="" coords="280,270,440,353,435,355,281,275"/>
+<area shape="rect" id="Node000014" href="$da/d8b/structentity_1_1entity__t.html" title="Base type for an entity." alt="" coords="5,237,122,265"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="136,249,186,249,182,253,139,253"/>
+<area shape="rect" id="Node000015" href="$d1/d4c/structmesh_1_1mesh__element__t.html" title=" " alt="" coords="1616,632,1791,659"/>
+<area shape="poly" id="edge16_Node000012_Node000015" title=" " alt="" coords="1806,644,1880,639,1956,625,1992,612,2023,600,2028,598,1995,617,1958,631,1881,644,1806,650"/>
+<area shape="rect" id="Node000016" href="$db/d4d/structhtable_1_1htable__i4__t.html" title="Integer based hash table." alt="" coords="906,316,1049,343"/>
+<area shape="poly" id="edge17_Node000012_Node000016" title=" " alt="" coords="1064,324,1145,323,1231,326,1444,340,1530,349,1610,363,1688,384,1769,414,1857,454,1958,509,2002,539,2037,571,2032,570,1999,543,1956,513,1855,459,1767,419,1687,389,1609,368,1530,355,1443,345,1231,331,1145,328,1065,329"/>
+<area shape="rect" id="Node000027" href="$d6/db2/structuset_1_1uset__i4__t.html" title="Integer based unordered set." alt="" coords="1288,410,1404,438"/>
+<area shape="poly" id="edge33_Node000027_Node000016" title=" " alt="" coords="1059,345,1088,351,1160,365,1231,382,1310,410,1305,410,1230,387,1159,370,1087,356,1060,350"/>
+<area shape="rect" id="Node000017" href="$d0/d2e/structhtable_1_1htable__t.html" title="Base type for a hash table." alt="" coords="631,316,754,343"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="769,327,909,329,904,331,771,332"/>
+<area shape="rect" id="Node000042" href="$df/da3/structhtable_1_1htable__i8__t.html" title="Integer*8 based hash table." alt="" coords="1815,280,1957,307"/>
+<area shape="poly" id="edge63_Node000042_Node000017" title=" " alt="" coords="754,309,858,285,917,277,976,274,1529,274,1682,278,1817,288,1812,289,1682,283,1528,279,976,279,918,282,859,291,757,314"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="546,352,633,339,629,342,548,357"/>
+<area shape="rect" id="Node000019" href="$d5/d16/structtuple_1_1tuple__i4__t.html" title="Integer based 2&#45;tuple." alt="" coords="175,545,301,573"/>
+<area shape="poly" id="edge21_Node000018_Node000019" title=" " alt="" coords="277,535,326,505,376,467,420,422,457,380,453,385,424,425,379,471,329,509,281,539"/>
+<area shape="rect" id="Node000031" href="$d2/d94/structfacet__zone_1_1facet__zone__t.html" title=" " alt="" coords="1255,654,1438,682"/>
+<area shape="poly" id="edge37_Node000031_Node000019" title=" " alt="" coords="316,559,483,567,710,582,969,606,1231,640,1289,654,1284,654,1230,646,969,611,710,588,483,572,318,564"/>
+<area shape="rect" id="Node000032" href="$d0/d39/structfacet__zone_1_1facet__zone__periodic__t.html" title=" " alt="" coords="1618,683,1789,728"/>
+<area shape="poly" id="edge41_Node000032_Node000019" title=" " alt="" coords="317,569,531,598,793,625,974,633,1116,631,1257,630,1438,640,1516,649,1593,666,1643,683,1638,683,1592,671,1515,654,1438,646,1257,635,1116,636,974,638,793,631,531,604,317,574"/>
+<area shape="rect" id="Node000020" href="$d1/d3b/structtuple_1_1tuple__t.html" title="Base type for an n&#45;tuple." alt="" coords="10,506,117,534"/>
+<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="131,533,177,543,172,546,133,538"/>
+<area shape="rect" id="Node000021" href="$dd/de4/structtuple_1_1tuple4__i4__t.html" title="Integer based 4&#45;tuple." alt="" coords="171,474,305,502"/>
+<area shape="poly" id="edge24_Node000021_Node000020" title=" " alt="" coords="131,506,173,499,169,503,134,510"/>
+<area shape="poly" id="edge23_Node000018_Node000021" title=" " alt="" coords="278,465,440,381,437,385,282,469"/>
+<area shape="poly" id="edge43_Node000032_Node000021" title=" " alt="" coords="320,486,465,486,1348,486,1376,490,1397,500,1439,531,1521,577,1555,601,1594,636,1606,653,1618,669,1637,683,1632,682,1615,673,1602,656,1590,639,1552,605,1518,582,1437,536,1394,505,1374,495,1347,491,465,491,322,491"/>
+<area shape="rect" id="Node000022" href="$dc/d02/structhtable_1_1h__cptr__t.html" title=" " alt="" coords="177,354,299,382"/>
+<area shape="poly" id="edge25_Node000018_Node000022" title=" " alt="" coords="314,366,403,367,399,370,316,371"/>
+<area shape="rect" id="Node000023" href="$d2/d45/structstack_1_1stack__i4__t.html" title="Integer based stack." alt="" coords="1462,924,1592,951"/>
+<area shape="poly" id="edge26_Node000012_Node000023" title=" " alt="" coords="1607,949,1689,956,1782,951,1829,943,1875,928,1917,908,1955,880,1983,847,2005,810,2021,770,2033,728,2045,652,2048,601,2051,597,2050,652,2038,729,2027,771,2010,812,1988,851,1959,884,1920,912,1877,933,1831,948,1783,956,1689,961,1607,955"/>
+<area shape="rect" id="Node000024" href="$d2/dbd/structstack_1_1stack__t.html" title="Base type for a stack." alt="" coords="637,792,748,819"/>
+<area shape="poly" id="edge27_Node000023_Node000024" title=" " alt="" coords="726,826,800,872,845,894,893,911,970,929,1050,941,1130,948,1209,951,1352,950,1459,945,1464,945,1352,955,1209,957,1130,953,1049,946,969,934,891,916,843,899,798,877,725,831"/>
+<area shape="rect" id="Node000026" href="$d1/d93/structstack_1_1stack__i4t2__t.html" title="Integer 2&#45;tuple based stack." alt="" coords="906,670,1049,698"/>
+<area shape="poly" id="edge30_Node000026_Node000024" title=" " alt="" coords="741,783,940,699,945,698,743,788"/>
+<area shape="rect" id="Node000033" href="$df/d1c/structstack_1_1stack__i4t4__t.html" title="Integer 4&#45;tuple based stack." alt="" coords="1087,770,1231,798"/>
+<area shape="poly" id="edge45_Node000033_Node000024" title=" " alt="" coords="764,800,1089,787,1084,788,764,805"/>
+<area shape="rect" id="Node000036" href="$d1/ddd/structstack_1_1stack__curve__t.html" title="Curved element stack." alt="" coords="900,821,1055,849"/>
+<area shape="poly" id="edge49_Node000036_Node000024" title=" " alt="" coords="764,810,903,827,897,827,764,816"/>
+<area shape="rect" id="Node000025" href="$d4/ddd/structdistdata_1_1distdata__t.html" title=" " alt="" coords="1630,508,1777,535"/>
+<area shape="poly" id="edge28_Node000012_Node000025" title=" " alt="" coords="1792,534,1957,563,1996,573,1991,573,1957,568,1792,539"/>
+<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="1025,662,1087,640,1236,602,1386,571,1632,531,1627,533,1387,576,1237,607,1088,646,1027,667"/>
+<area shape="poly" id="edge38_Node000031_Node000026" title=" " alt="" coords="1064,678,1257,672,1252,673,1065,683"/>
+<area shape="poly" id="edge42_Node000032_Node000026" title=" " alt="" coords="1065,695,1156,707,1255,716,1346,719,1438,716,1620,711,1615,711,1438,721,1346,724,1255,721,1156,712,1065,700"/>
+<area shape="poly" id="edge31_Node000025_Node000027" title=" " alt="" coords="1420,434,1517,453,1593,471,1677,507,1671,507,1592,476,1516,458,1420,440"/>
+<area shape="rect" id="Node000028" href="$d8/d9e/structuset_1_1uset__t.html" title="Base type for an unordered set." alt="" coords="929,424,1026,451"/>
+<area shape="poly" id="edge32_Node000027_Node000028" title=" " alt="" coords="1041,436,1231,434,1290,431,1285,432,1231,439,1042,442"/>
+<area shape="rect" id="Node000029" href="$dc/d23/structhtable_1_1htable__iter__i4__t.html" title="Iterator for an integer based hash table." alt="" coords="892,372,1063,399"/>
+<area shape="poly" id="edge34_Node000027_Node000029" title=" " alt="" coords="1051,401,1088,407,1194,417,1291,423,1285,424,1194,422,1087,412,1052,406"/>
+<area shape="rect" id="Node000030" href="$d1/dec/structhtable_1_1htable__iter__t.html" title="Base type for a hash table iterator." alt="" coords="617,372,769,399"/>
+<area shape="poly" id="edge35_Node000029_Node000030" title=" " alt="" coords="784,383,894,385,889,387,785,388"/>
+<area shape="poly" id="edge36_Node000012_Node000031" title=" " alt="" coords="1433,648,1616,618,1715,607,1814,600,1996,588,1991,589,1815,606,1716,613,1617,623,1434,654"/>
+<area shape="poly" id="edge40_Node000032_Node000031" title=" " alt="" coords="1454,677,1620,697,1615,697,1454,682"/>
+<area shape="poly" id="edge39_Node000012_Node000032" title=" " alt="" coords="1804,707,1881,699,1919,689,1956,675,1982,658,2005,637,2038,600,2042,597,2009,641,1985,663,1958,680,1921,694,1882,704,1805,712"/>
+<area shape="poly" id="edge44_Node000032_Node000033" title=" " alt="" coords="1224,800,1255,805,1347,814,1387,813,1437,805,1499,790,1558,770,1656,729,1661,728,1560,775,1500,795,1439,810,1387,818,1347,819,1254,810,1224,805"/>
+<area shape="rect" id="Node000034" href="$dd/d69/structcurve_1_1curve__t.html" title=" " alt="" coords="1290,874,1403,902"/>
+<area shape="poly" id="edge46_Node000012_Node000034" title=" " alt="" coords="1419,881,1530,867,1670,837,1744,815,1818,787,1889,753,1955,712,1985,685,2009,653,2041,600,2045,597,2014,656,1989,688,1959,716,1892,758,1820,792,1746,820,1671,842,1531,872,1419,886"/>
+<area shape="rect" id="Node000035" href="$d0/d10/structstructs_1_1struct__curve__t.html" title=" " alt="" coords="895,874,1060,902"/>
+<area shape="poly" id="edge47_Node000034_Node000035" title=" " alt="" coords="1076,886,1292,888,1286,888,1076,891"/>
+<area shape="poly" id="edge48_Node000034_Node000036" title=" " alt="" coords="1071,839,1231,859,1292,874,1287,874,1230,864,1070,845"/>
+<area shape="poly" id="edge50_Node000010_Node000037" title=" " alt="" coords="2448,377,2475,394,2485,409,2489,423,2491,437,2499,452,2561,509,2646,583,2641,581,2557,513,2495,455,2486,439,2484,424,2480,411,2471,398,2447,382"/>
+<area shape="poly" id="edge59_Node000039_Node000037" title=" " alt="" coords="2450,344,2504,347,2531,354,2556,365,2565,374,2569,384,2572,394,2580,402,2601,408,2639,414,2746,424,2973,437,2968,438,2746,429,2638,420,2600,414,2577,406,2568,397,2564,386,2561,377,2553,369,2529,359,2503,352,2450,349"/>
+<area shape="rect" id="Node000041" href="$dd/db8/structgather__scatter_1_1gs__t.html" title="Gather&#45;scatter kernel." alt="" coords="2587,464,2737,491"/>
+<area shape="poly" id="edge61_Node000041_Node000037" title=" " alt="" coords="2445,375,2501,394,2556,421,2569,432,2580,443,2617,464,2612,463,2577,448,2565,436,2553,425,2499,399,2445,380"/>
+<area shape="rect" id="Node000038" href="$d2/de3/structtensor4_1_1tensor4__t.html" title=" " alt="" coords="1981,226,2120,254"/>
+<area shape="poly" id="edge51_Node000037_Node000038" title=" " alt="" coords="2104,257,2232,306,2328,345,2323,344,2230,311,2104,263"/>
+<area shape="poly" id="edge55_Node000002_Node000039" title=" " alt="" coords="3091,453,3339,517,3333,517,3090,458"/>
+<area shape="rect" id="Node000040" href="$d3/db9/structmetric__diagnostics_1_1metric__diagnostics__t.html" title="Conditioning diagnostics of the geometric factors &#160;of a mesh. Set by compute()." alt="" coords="2580,322,2744,367"/>
+<area shape="poly" id="edge56_Node000039_Node000040" title=" " alt="" coords="2759,361,2901,395,2985,425,2980,424,2899,400,2759,366"/>
+<area shape="poly" id="edge60_Node000039_Node000041" title=" " alt="" coords="2752,470,2900,457,2973,449,2968,449,2900,463,2753,476"/>
+<area shape="poly" id="edge62_Node000041_Node000042" title=" " alt="" coords="1941,312,1959,324,1972,338,1983,353,2024,401,2056,440,2091,471,2145,499,2181,507,2229,512,2348,510,2476,499,2589,488,2584,489,2477,504,2349,515,2229,517,2180,513,2143,504,2088,476,2052,443,2020,404,1979,357,1968,341,1955,328,1940,318"/>
 </map>

@@ -857,6 +857,7 @@ var hierarchy =
     [ "metal_math::metal_vcross", "dc/d1d/interfacemetal__math_1_1metal__vcross.html", null ],
     [ "metal_math::metal_vdot3", "dd/d08/interfacemetal__math_1_1metal__vdot3.html", null ],
     [ "metal_math::metal_vlsc3", "dd/d6c/interfacemetal__math_1_1metal__vlsc3.html", null ],
+    [ "metric_diagnostics::metric_diagnostics_t", "d3/db9/structmetric__diagnostics_1_1metric__diagnostics__t.html", null ],
     [ "overset_interface::morph_overset_interface", "dc/d33/interfaceoverset__interface_1_1morph__overset__interface.html", null ],
     [ "hsmg::multigrid_t", "dd/d1b/structhsmg_1_1multigrid__t.html", null ],
     [ "mxm_wrapper::mxm_blas", "dc/dac/interfacemxm__wrapper_1_1mxm__blas.html", null ],

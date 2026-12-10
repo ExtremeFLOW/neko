@@ -2366,6 +2366,16 @@ Here is the caller graph for this function:</div>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="../../d6/dc0/math_8F90_source.html#l01961">1961</a> of file <a class="el" href="../../d6/dc0/math_8F90_source.html">math.F90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dd/d47/namespacemath_a4dee0ddc9e1916e3215f327be312d1a4_icgraph.png" border="0" usemap="#add/d47/namespacemath_a4dee0ddc9e1916e3215f327be312d1a4_icgraph" loading="lazy" alt=""/></div>
+<map name="add/d47/namespacemath_a4dee0ddc9e1916e3215f327be312d1a4_icgraph" id="add/d47/namespacemath_a4dee0ddc9e1916e3215f327be312d1a4_icgraph">
+<area shape="rect" title="Eigenvalues of a symmetric 2x2 matrix, descending." alt="" coords="206,22,332,50"/>
+<area shape="rect" href="../../dd/d68/namespacemetric__diagnostics.html#afa4f18db97a133769e072d725c015680" title="Compute the metric tensor condition numbers over the mesh." alt="" coords="5,5,158,67"/>
+<area shape="poly" title=" " alt="" coords="188,37,158,39,158,34,193,36"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -2425,7 +2435,7 @@ Here is the caller graph for this function:</div>
 <p>Closed form via the characteristic polynomial of the deviatoric part, which avoids an iterative solve for what is a per quadrature point diagnostic. A diagonal matrix is handled by the general path and comes back exact; only the isotropic case is special, because the deviatoric scaling is singular there.</p>
 <dl class="section note"><dt>Note</dt><dd>The smallest root is a difference of terms of order \( \lambda_{max} \), so its relative accuracy degrades as \( \epsilon \kappa \) &ndash; about 1e-10 at the 1e6 condition numbers this is used to detect, which is ample for a threshold test but would not be if \( \kappa \) approached \( 1/\epsilon \). That is why this works in double regardless of what <em class="arg">rp</em> is: in a single precision build the same amplification against \( \epsilon_{sp} \) would put a 6% error on \( \kappa \) at 1e6 and lose it entirely near 1e7, exactly where the answer matters most.</dd>
 <dd>
-Both call sites in coef_metric_condition() pass a matrix scaled to unit magnitude: the geometric factors divided by their largest entry, and the same factors Jacobi scaled to a unit diagonal. The latter is exactly the identity for an orthogonal element, which is why the isotropic branch above is not merely defensive.</dd></dl>
+Both call sites in metric_diagnostics_compute() pass a matrix scaled to unit magnitude: the geometric factors divided by their largest entry, and the same factors Jacobi scaled to a unit diagonal. The latter is exactly the identity for an orthogonal element, which is why the isotropic branch above is not merely defensive.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">a11</td><td>Diagonal entry (1,1). </td></tr>
@@ -2442,6 +2452,16 @@ Both call sites in coef_metric_condition() pass a matrix scaled to unit magnitud
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="../../d6/dc0/math_8F90_source.html#l02012">2012</a> of file <a class="el" href="../../d6/dc0/math_8F90_source.html">math.F90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../dd/d47/namespacemath_a1af3b037676205343205709097c649ac_icgraph.png" border="0" usemap="#add/d47/namespacemath_a1af3b037676205343205709097c649ac_icgraph" loading="lazy" alt=""/></div>
+<map name="add/d47/namespacemath_a1af3b037676205343205709097c649ac_icgraph" id="add/d47/namespacemath_a1af3b037676205343205709097c649ac_icgraph">
+<area shape="rect" title="Eigenvalues of a symmetric 3x3 matrix, descending." alt="" coords="206,22,332,50"/>
+<area shape="rect" href="../../dd/d68/namespacemetric__diagnostics.html#afa4f18db97a133769e072d725c015680" title="Compute the metric tensor condition numbers over the mesh." alt="" coords="5,5,158,67"/>
+<area shape="poly" title=" " alt="" coords="188,37,158,39,158,34,193,36"/>
+</map>
+</div>
 
 </div>
 </div>
@@ -2795,22 +2815,24 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/d47/namespacemath_aa96bddc7b993fc15b1fa1263b875044d_icgraph.png" border="0" usemap="#add/d47/namespacemath_aa96bddc7b993fc15b1fa1263b875044d_icgraph" loading="lazy" alt=""/></div>
 <map name="add/d47/namespacemath_aa96bddc7b993fc15b1fa1263b875044d_icgraph" id="add/d47/namespacemath_aa96bddc7b993fc15b1fa1263b875044d_icgraph">
-<area shape="rect" title="Max of a vector of length n." alt="" coords="461,182,565,210"/>
-<area shape="poly" title=" " alt="" coords="546,167,535,163,513,161,492,163,481,168,478,173,483,183,478,181,473,173,477,164,491,158,513,156,537,158,551,167"/>
+<area shape="rect" title="Max of a vector of length n." alt="" coords="461,212,565,239"/>
+<area shape="poly" title=" " alt="" coords="546,196,535,193,513,190,492,192,481,197,478,202,483,212,478,210,473,203,477,193,491,187,513,185,537,188,551,196"/>
 <area shape="rect" href="../../dd/d61/namespaceentropy__viscosity.html#a7c66cb381c6418f63ea5d9b8e9191df7" title="Compute and limit the entropy viscosity coefficient." alt="" coords="213,5,413,67"/>
-<area shape="poly" title=" " alt="" coords="492,169,458,126,411,82,393,70,393,65,415,78,462,123,497,170"/>
+<area shape="poly" title=" " alt="" coords="496,197,462,141,439,110,411,82,395,70,395,65,415,78,443,106,467,138,502,198"/>
 <area shape="rect" href="../../d5/de6/namespacefield__math.html#a668616d38a8bc5c5f732edcca70d6be3" title="Global maximum of all elements in a field ." alt="" coords="226,92,400,119"/>
-<area shape="poly" title=" " alt="" coords="479,173,448,153,412,133,383,123,382,117,414,128,451,148,485,173"/>
+<area shape="poly" title=" " alt="" coords="489,200,455,166,412,133,388,123,388,117,414,129,459,162,494,200"/>
 <area shape="rect" href="../../d6/d21/namespacefluid__volflow.html#a003e20288f366dbf084c6bdc75e4d4a2" title="Compute flow adjustment." alt="" coords="240,143,386,188"/>
-<area shape="poly" title=" " alt="" coords="443,186,387,179,386,174,448,185"/>
+<area shape="poly" title=" " alt="" coords="448,207,387,190,386,185,453,206"/>
 <area shape="rect" href="../../d8/d8b/namespacemap__1d.html#a0de5072eebc7b008f2127668b3460649" title=" " alt="" coords="232,212,394,239"/>
-<area shape="poly" title=" " alt="" coords="443,207,395,216,393,211,448,205"/>
+<area shape="poly" title=" " alt="" coords="443,226,395,228,393,223,448,225"/>
 <area shape="rect" href="../../dc/d12/namespacematrix__math.html#a0d31fef5fc2197fff35a09c6cc5a8ed0" title="Global maximum of all elements in a matrix ." alt="" coords="235,263,391,308"/>
-<area shape="poly" title=" " alt="" coords="478,217,414,253,385,265,383,260,412,248,473,219"/>
-<area shape="rect" href="../../d3/d0d/namespacevector__math.html#ac65a6beac86fbbb6fdd9620d3ab26bca" title="Global maximum of all elements in a vector ." alt="" coords="237,332,389,377"/>
-<area shape="poly" title=" " alt="" coords="499,222,464,274,441,300,415,322,390,336,388,331,411,318,437,296,460,271,494,225"/>
-<area shape="rect" href="../../df/d21/namespaceboundary__operation.html#af93337275d76664b10544bc13755b90f" title="Compute and optionally output the requested boundary operations." alt="" coords="5,324,165,386"/>
-<area shape="poly" title=" " alt="" coords="219,355,165,357,165,352,224,354"/>
+<area shape="poly" title=" " alt="" coords="448,245,391,265,389,260,453,243"/>
+<area shape="rect" href="../../dd/d68/namespacemetric__diagnostics.html#afa4f18db97a133769e072d725c015680" title="Compute the metric tensor condition numbers over the mesh." alt="" coords="237,332,389,394"/>
+<area shape="poly" title=" " alt="" coords="492,250,457,288,415,322,391,336,388,331,411,318,454,284,488,253"/>
+<area shape="rect" href="../../d3/d0d/namespacevector__math.html#ac65a6beac86fbbb6fdd9620d3ab26bca" title="Global maximum of all elements in a vector ." alt="" coords="237,418,389,462"/>
+<area shape="poly" title=" " alt="" coords="505,252,493,290,474,331,448,372,415,408,390,423,388,418,411,403,444,369,469,328,488,288,501,256"/>
+<area shape="rect" href="../../df/d21/namespaceboundary__operation.html#af93337275d76664b10544bc13755b90f" title="Compute and optionally output the requested boundary operations." alt="" coords="5,409,165,471"/>
+<area shape="poly" title=" " alt="" coords="219,441,165,443,165,438,224,440"/>
 </map>
 </div>
 

@@ -12,7 +12,7 @@
 <area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="137,509,222,490,218,494,140,514"/>
 <area shape="rect" id="Node000018" href="$d6/dbe/namespacecoefs.html#af4bc052c7d759da9d20f84872216f462" title="Generate mass matrix B for the given mesh and space." alt="" coords="197,512,396,540"/>
 <area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="148,523,183,524,179,527,151,528"/>
-<area shape="rect" id="Node000019" href="$d6/dbe/namespacecoefs.html#ab213da30e14982fe1d5f8f43ab8863ae" title="Compute the metric tensor condition numbers over the mesh." alt="" coords="226,564,367,608"/>
+<area shape="rect" id="Node000019" href="$d6/dbe/namespacecoefs.html#ab213da30e14982fe1d5f8f43ab8863ae" title="Compute the conditioning diagnostics of the geometric factors and log them, see metric_diagnostics_t." alt="" coords="226,564,367,608"/>
 <area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="130,538,213,561,208,564,131,543"/>
 <area shape="rect" id="Node000020" href="$d6/dbe/namespacecoefs.html#a3a141a5760f7f1290e2acddf139ac88a" title="Release the coefficients that COEF_OPERATOR does not retain." alt="" coords="223,633,370,678"/>
 <area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="93,538,139,577,198,618,211,626,206,627,195,623,136,581,93,543"/>

@@ -123,7 +123,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a1b615b359ab35faee3c6522857bdac33" id="r_a1b615b359ab35faee3c6522857bdac33"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b615b359ab35faee3c6522857bdac33">coef_generate_geo</a> (c)</td></tr>
 <tr class="memdesc:a1b615b359ab35faee3c6522857bdac33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate geometric data for the given mesh.  <br /></td></tr>
 <tr class="memitem:ab213da30e14982fe1d5f8f43ab8863ae" id="r_ab213da30e14982fe1d5f8f43ab8863ae"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab213da30e14982fe1d5f8f43ab8863ae">coef_metric_condition</a> (this)</td></tr>
-<tr class="memdesc:ab213da30e14982fe1d5f8f43ab8863ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the metric tensor condition numbers over the mesh.  <br /></td></tr>
+<tr class="memdesc:ab213da30e14982fe1d5f8f43ab8863ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the conditioning diagnostics of the geometric factors and log them, see <a class="el" href="../../d3/db9/structmetric__diagnostics_1_1metric__diagnostics__t.html" title="Conditioning diagnostics of the geometric factors  of a mesh. Set by compute().">metric_diagnostics_t</a>.  <br /></td></tr>
 <tr class="memitem:a4b12817c197702957ed4eafd36e26150" id="r_a4b12817c197702957ed4eafd36e26150"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b12817c197702957ed4eafd36e26150">coef_enable_geo_compression</a> (this, tol)</td></tr>
 <tr class="memdesc:a4b12817c197702957ed4eafd36e26150"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable compressed geometric factors.  <br /></td></tr>
 <tr class="memitem:a25beafcbb6727f7313c267d9da250acb" id="r_a25beafcbb6727f7313c267d9da250acb"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25beafcbb6727f7313c267d9da250acb">coef_generate_geo_compr</a> (c, verbose)</td></tr>
@@ -150,10 +150,6 @@ Functions/Subroutines</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ac218afed6e2fc2dd7e59121cb2de18d2" id="r_ac218afed6e2fc2dd7e59121cb2de18d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac218afed6e2fc2dd7e59121cb2de18d2">neko_metric_cond_sp</a> = 1.0e4_rp</td></tr>
-<tr class="memdesc:ac218afed6e2fc2dd7e59121cb2de18d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest metric condition number for which single precision <em>arithmetic</em> on the geometric factors \( G_{ij} \) is considered safe, i.e. an <em class="arg">rp</em> = <em class="arg">sp</em> build.  <br /></td></tr>
-<tr class="memitem:ab18a023f50f810b07e1b0b2ca61957b3" id="r_ab18a023f50f810b07e1b0b2ca61957b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab18a023f50f810b07e1b0b2ca61957b3">neko_metric_perturb_max</a> = 1.0e-5_rp</td></tr>
-<tr class="memdesc:ab18a023f50f810b07e1b0b2ca61957b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest predicted relative perturbation of the element Helmholtz operator, in its own energy norm, for which single precision geometric factors are considered safe.  <br /></td></tr>
 <tr class="memitem:a07a820be7478b4195685972287a9771e" id="r_a07a820be7478b4195685972287a9771e"><td class="memItemLeft" align="right" valign="top">integer, parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07a820be7478b4195685972287a9771e">coef_full</a> = 0</td></tr>
 <tr class="memdesc:a07a820be7478b4195685972287a9771e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retain every coefficient. The default, and the only scope that supports recompute_metrics(), generate_cyclic_bc(), get_area(), get_normal() and any consumer of jac, jacinv, Binv or the derivative arrays.  <br /></td></tr>
 <tr class="memitem:a3b291e180f1af9b8321657a3c52d6964" id="r_a3b291e180f1af9b8321657a3c52d6964"><td class="memItemLeft" align="right" valign="top">integer, parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b291e180f1af9b8321657a3c52d6964">coef_operator</a> = 1</td></tr>
@@ -193,7 +189,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01577">1577</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01273">1273</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -232,7 +228,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l02215">2215</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01911">1911</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 
 </div>
 </div>
@@ -259,7 +255,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00603">603</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00522">522</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -296,7 +292,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01757">1757</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01453">1453</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -339,7 +335,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01939">1939</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01635">1635</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -378,7 +374,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l02115">2115</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01811">1811</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -415,7 +411,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00991">991</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00910">910</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -489,7 +485,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <dl class="section note"><dt>Note</dt><dd>Current implementation assumes regular shaped hex elements </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01180">1180</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01099">1099</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -539,7 +535,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>This could be faster with various tweaks </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01621">1621</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01317">1317</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -590,7 +586,7 @@ Here is the caller graph for this function:</div>
 <dl class="section note"><dt>Note</dt><dd>This is also a stapleholder, we need to go through the coef class properly. </dd></dl>
 <dl class="todo"><dt><b><a class="el" href="../../dd/da0/todo.html#_todo000032">Todo</a></b></dt><dd>cleanup once we have device math in place </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01814">1814</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01510">1510</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -654,7 +650,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <dl class="section note"><dt>Note</dt><dd>Pure, see the note on <a class="el" href="#a4d34532e89acebdb72fddd6f72f8090d" title="Facet normal at a point.">coef_get_normal()</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01922">1922</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01618">1618</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 
 </div>
 </div>
@@ -706,7 +702,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <dl class="section note"><dt>Note</dt><dd>Pure, so it cannot reject a <a class="el" href="../../d0/dea/structcoefs_1_1coef__t.html" title="Coefficients defined on a given (mesh, ) tuple. Arrays use indices (i,j,k,e): element e,...">coef_t</a> that lacks the normals. Consumers assert that themselves at setup, see <a class="el" href="#ac1f20a6fb2255ce94759199ec7637bc4" title="Abort unless this coef holds the facet areas and normals.">coef_require_facets()</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01898">1898</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01594">1594</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 
 </div>
 </div>
@@ -751,7 +747,7 @@ Here is the caller graph for this function:</div>
 <dl class="todo"><dt><b><a class="el" href="../../dd/da0/todo.html#_todo000031">Todo</a></b></dt><dd>Be clever and try to avoid allocating zeroed geom. factors </dd></dl>
 <p>Default values correspond to no rotation</p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00376">376</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00295">295</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -770,7 +766,7 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="137,509,222,490,218,494,140,514"/>
 <area shape="rect" href="../../d6/dbe/namespacecoefs.html#af4bc052c7d759da9d20f84872216f462" title="Generate mass matrix B for the given mesh and space." alt="" coords="197,512,396,540"/>
 <area shape="poly" title=" " alt="" coords="148,523,183,524,179,527,151,528"/>
-<area shape="rect" href="../../d6/dbe/namespacecoefs.html#ab213da30e14982fe1d5f8f43ab8863ae" title="Compute the metric tensor condition numbers over the mesh." alt="" coords="226,564,367,608"/>
+<area shape="rect" href="../../d6/dbe/namespacecoefs.html#ab213da30e14982fe1d5f8f43ab8863ae" title="Compute the conditioning diagnostics of the geometric factors and log them, see metric_diagnostics_t." alt="" coords="226,564,367,608"/>
 <area shape="poly" title=" " alt="" coords="130,538,213,561,208,564,131,543"/>
 <area shape="rect" href="../../d6/dbe/namespacecoefs.html#a3a141a5760f7f1290e2acddf139ac88a" title="Release the coefficients that COEF_OPERATOR does not retain." alt="" coords="223,633,370,678"/>
 <area shape="poly" title=" " alt="" coords="93,538,139,577,198,618,211,626,206,627,195,623,136,581,93,543"/>
@@ -835,7 +831,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00327">327</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00246">246</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 
 </div>
 </div>
@@ -861,20 +857,15 @@ Here is the call graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>The stored geometric factors are \( G = w_3 J M \), where \( M \) is the metric matrix at a quadrature point. Both \( w_3 \) and the Jacobian are scalar multipliers, so \( \kappa(G) = \kappa(M) \) and the condition number of the stored \( G_{ij} \) is a pure property of the element geometry.</p>
-<p>Two numbers are computed, because reduced precision <em>arithmetic</em> and reduced precision <em>storage</em> are limited by different properties of the element.</p>
-<p>metric_cond is \( \kappa(G) \) and it governs the arithmetic. Applying \( D^T G D \) in precision \( \epsilon \) accumulates a quadratic form whose smallest eigendirection contributes a term of relative size \( 1/\kappa(G) \), which is lost once \( \kappa(G) \gtrsim 1/\epsilon \): about \( 1.7\times 10^{7} \) in single precision against \( 9\times 10^{15} \) in double. Below that the error grows as \( \epsilon\kappa(G) \); past it the local operator can turn indefinite and a Krylov solve breaks down rather than degrading. \( \kappa(G) \) grows as the square of the element aspect ratio, so a wall resolved boundary layer can approach the single precision limit while remaining ten orders clear of the double precision one. The single precision warning below is keyed on it.</p>
-<p>metric_scaled_cond is \( \kappa(C) \) for the Jacobi scaled metric \( C_{ij} = G_{ij}/\sqrt{G_{ii}G_{jj}} \), the matrix of cosines between the contravariant basis vectors, and it governs storage. Rounding \( G_{ij} \) to a lower precision is a componentwise <em>relative</em> perturbation, so writing \( G = \Delta C \Delta \) with \( \Delta = \mathrm{diag}(\sqrt{G_{ii}}) \) the diagonal scaling passes through the rounding unchanged and cancels in every quadratic form. What remains bounds the relative perturbation of the element operator in its own energy norm by \( \epsilon\kappa(C) \), independent of the aspect ratio, of \( \kappa(G) \), of h and of the polynomial order: element stretching is invisible to storage rounding and only skew matters. Definiteness survives while \( \lambda_{min}(C) &gt; 3\epsilon \), which in two dimensions means element edges more than about \( 0.02^\circ \) from parallel, so for storage this is a degenerate element test rather than an aspect ratio limit.</p>
-<p>The two combine <em>additively</em> rather than as a pair of thresholds, because they are multiplied by different unit roundoffs &ndash; that of the precision \( G_{ij} \) is held in, and that of the precision the contraction accumulates in. metric_perturb reports \( \epsilon_{sp}\kappa(C) + \epsilon_{rp}\kappa(G) \), the predicted relative perturbation of the element operator were the factors held in single precision, and metric_sp_safe thresholds that against NEKO_METRIC_PERTURB_MAX. Gating on \( \kappa(G) \) alone is conservative by the square of the aspect ratio on a double precision build; gating on \( \kappa(C) \) alone would call an <em class="arg">rp</em> = <em class="arg">sp</em> build safe on a wall resolved mesh, which it is not.</p>
 <dl class="section note"><dt>Note</dt><dd>On device builds the host copy of \( G_{ij} \) is only refreshed at initialization, so this refreshes it itself when called later. It is not called from recompute_metrics(); a moving mesh that deforms significantly should invoke it explicitly. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01367">1367</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01236">1236</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d6/dbe/namespacecoefs_ab213da30e14982fe1d5f8f43ab8863ae_icgraph.png" border="0" usemap="#ad6/dbe/namespacecoefs_ab213da30e14982fe1d5f8f43ab8863ae_icgraph" loading="lazy" alt=""/></div>
 <map name="ad6/dbe/namespacecoefs_ab213da30e14982fe1d5f8f43ab8863ae_icgraph" id="ad6/dbe/namespacecoefs_ab213da30e14982fe1d5f8f43ab8863ae_icgraph">
-<area shape="rect" title="Compute the metric tensor condition numbers over the mesh." alt="" coords="197,5,338,50"/>
+<area shape="rect" title="Compute the conditioning diagnostics of the geometric factors and log them, see metric_diagnostics_t." alt="" coords="197,5,338,50"/>
 <area shape="rect" href="../../d6/dbe/namespacecoefs.html#a4fd6fc1c4fc98d7fa254f37aedf70f92" title="Initialize coefficients." alt="" coords="5,14,149,42"/>
 <area shape="poly" title=" " alt="" coords="178,28,149,30,149,25,184,27"/>
 </map>
@@ -905,7 +896,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l02191">2191</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01887">1887</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -982,7 +973,7 @@ Here is the call graph for this function:</div>
 <p>The derivative arrays, the Jacobian and its inverse are scratch for \( G_{ij} \) and B, and are dead once those exist. Binv, the facet areas and the normals are never read when applying an operator. Called at the end of init; a no-op under COEF_FULL.</p>
 <dl class="section note"><dt>Note</dt><dd>area and the normals are not allocated at all under COEF_OPERATOR. They are listed here so the set of released coefficients is stated in one place. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00857">857</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00776">776</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1029,7 +1020,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01883">1883</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01579">1579</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 
 </div>
 </div>
@@ -1056,7 +1047,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l02252">2252</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l01948">1948</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 
 </div>
 </div>
@@ -1073,7 +1064,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00119">119</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00067">67</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 
 </div>
 </div>
@@ -1091,49 +1082,7 @@ Here is the caller graph for this function:</div>
 <p>The derivative arrays, jac and jacinv are scratch for \( G_{ij} \) and B, and Binv, area and the facet normals are never read by an operator, so all of them are released once the metrics are built. The work feeding only those is skipped as well: the facet metrics, the gather-scatter behind Binv, the volume reduction and the metric conditioning diagnostic.</p>
 <p>Intended for multigrid levels, which read nothing else &ndash; see hsmg_init() and phmg_init(). The geometry cannot be rebuilt without the derivative arrays, so this scope is incompatible with a moving mesh. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00132">132</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
-
-</div>
-</div>
-<a id="ac218afed6e2fc2dd7e59121cb2de18d2" name="ac218afed6e2fc2dd7e59121cb2de18d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac218afed6e2fc2dd7e59121cb2de18d2">&#9670;&#160;</a></span>neko_metric_cond_sp</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), parameter, public coefs::neko_metric_cond_sp = 1.0e4_rp</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>The hard limit is \( 1/\epsilon_{sp} \approx 1.7\times 10^{7} \), past which the smallest eigendirection of the metric is lost in the quadratic form and the element operator can lose positive definiteness. This keeps three orders of margin, which accepts isotropic, graded and channel interior meshes and rejects wall resolved ones; at the threshold itself the element operator already carries a relative error of order \( \epsilon_{sp}\kappa(G) \sim 10^{-3} \).</p>
-<p>This threshold is about definiteness margin and is used only for the warning in <a class="el" href="#ab213da30e14982fe1d5f8f43ab8863ae" title="Compute the metric tensor condition numbers over the mesh.">coef_metric_condition()</a>. Whether reduced precision is <em>accurate</em> enough on a given mesh is a separate question, answered by NEKO_METRIC_PERTURB_MAX and metric_sp_safe. </p>
-
 <p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00080">80</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
-
-</div>
-</div>
-<a id="ab18a023f50f810b07e1b0b2ca61957b3" name="ab18a023f50f810b07e1b0b2ca61957b3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab18a023f50f810b07e1b0b2ca61957b3">&#9670;&#160;</a></span>neko_metric_perturb_max</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), parameter, public coefs::neko_metric_perturb_max = 1.0e-5_rp</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>The two metric condition numbers do not compete for a single threshold: they are multiplied by different unit roundoffs. Rounding \( G_{ij} \) for <em>storage</em> is a componentwise relative perturbation, and once the diagonal scaling in \( G = \Delta C \Delta \) cancels it contributes \( \epsilon_{store}\kappa(C) \) &ndash; element skew only. <em>Accumulating</em> \( D^T G D \) loses the smallest eigendirection of the metric and contributes \( \epsilon_{accum}\kappa(G) \) &ndash; aspect ratio squared. So the estimate is additive,</p>
-<p class="formulaDsp">
-\[ \delta \approx \epsilon_{store}\kappa(C)
-                       + \epsilon_{accum}\kappa(G), \]
-</p>
-<p>which needs no test on the build: an all double build is limited by neither term until \( \kappa(G) \sim 10^{13} \), a double build holding \( G_{ij} \) in single is limited by skew, and an <em class="arg">rp</em> = <em class="arg">sp</em> build is limited by aspect ratio, as it should be.</p>
-<p>At \( 10^{-5} \) the storage term alone admits \( \kappa(C) \) up to about 84, i.e. element edges down to roughly \( 12^\circ \) apart, which is every mesh that is not close to degenerate. A well resolved double precision run whose discretisation error is smaller than this may want it tighter; <a class="el" href="#ab213da30e14982fe1d5f8f43ab8863ae" title="Compute the metric tensor condition numbers over the mesh.">coef_metric_condition()</a> logs the estimate itself every run, so the value on a given mesh can be read rather than guessed, and reports when it is exceeded.</p>
-<dl class="section note"><dt>Note</dt><dd>The storage term is a genuine bound. The accumulation term is a bound up to a modest \( O(l_x) \) constant &ndash; measured about 4 at \( l_x = 6 \) &ndash; so leave margin. </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="../../db/d85/coef_8f90_source.html#l00114">114</a> of file <a class="el" href="../../db/d85/coef_8f90_source.html">coef.f90</a>.</p>
 
 </div>
 </div>

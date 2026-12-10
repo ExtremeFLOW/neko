@@ -1280,6 +1280,9 @@ var annotated_dup =
       [ "metal_pwmin_sca3", "db/d2b/interfacemetal__math_1_1metal__pwmin__sca3.html", "db/d2b/interfacemetal__math_1_1metal__pwmin__sca3" ],
       [ "metal_iadd", "d0/deb/interfacemetal__math_1_1metal__iadd.html", "d0/deb/interfacemetal__math_1_1metal__iadd" ]
     ] ],
+    [ "metric_diagnostics", "dd/d68/namespacemetric__diagnostics.html", [
+      [ "metric_diagnostics_t", "d3/db9/structmetric__diagnostics_1_1metric__diagnostics__t.html", "d3/db9/structmetric__diagnostics_1_1metric__diagnostics__t" ]
+    ] ],
     [ "mixed_bc", "d0/d15/namespacemixed__bc.html", [
       [ "mixed_bc_t", "d0/de5/structmixed__bc_1_1mixed__bc__t.html", "d0/de5/structmixed__bc_1_1mixed__bc__t" ]
     ] ],
