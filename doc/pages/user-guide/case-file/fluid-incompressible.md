@@ -864,10 +864,10 @@ introduced. Furthermore, the `start_time` and `end_time` keywords can be used to
 set a time frame for when the source term is active. This applies to the
 user-defined source terms as well, whose execution can additionally be
 controlled directly in the user code. By default, all source terms are active
-during the entire simulation. For the `constant`, `field`, `boussinesq`,
-`user`, `gradient_jump_penalty`, `hpfrt` and `sponge` source terms,
-all source terms accept the name of a real constant for `start_time` and
-`end_time`, as an alternative to a literal real.
+during the entire simulation, that is, `start_time` defaults to 0 and
+`end_time` to the largest representable real. For every source term, each of
+`start_time` and `end_time` can be given either as a literal real or as the
+name of a real constant.
 
 The following types are currently implemented.
 
