@@ -7,9 +7,34 @@ module test_point_zone_registry
   use json_module, only : json_file
   use point_zone, only : point_zone_t
   use point_zone_registry, only : neko_point_zone_registry
+  use neko_config, only : NEKO_BCKND_DEVICE
+  use device, only : device_init, device_finalize
   implicit none
 
+  @TestCase
+  type, extends(TestCase) :: test_point_zone_reg
+   contains
+     procedure :: setUp
+     procedure :: tearDown
+  end type test_point_zone_reg
+
 contains
+
+  subroutine setUp(this)
+    class(test_point_zone_reg), intent(inout) :: this
+    if (NEKO_BCKND_DEVICE .eq. 1) then
+       call device_init
+    end if
+  end subroutine setUp
+
+  subroutine tearDown(this)
+    class(test_point_zone_reg), intent(inout) :: this
+    ! A failed assertion returns before the test frees the registry.
+    call neko_point_zone_registry%free()
+    if (NEKO_BCKND_DEVICE .eq. 1) then
+       call device_finalize
+    end if
+  end subroutine tearDown
 
   !> The single unit hexahedron [0, 1]^3, on one rank.
   subroutine unit_hex_mesh(msh)
@@ -23,7 +48,8 @@ contains
   !> A combine zone listing several registry zones by name must use each of
   !! them, not the first one repeatedly.
   @test
-  subroutine test_combine_named_zones()
+  subroutine test_combine_named_zones(this)
+    class(test_point_zone_reg), intent(inout) :: this
     type(mesh_t) :: msh
     type(json_file) :: json
     class(point_zone_t), pointer :: pz
@@ -59,7 +85,8 @@ contains
   !> A combine zone mixing named and inline subsets must pair each named
   !! subset with its own registry zone, whatever the order of the subsets.
   @test
-  subroutine test_combine_interleaved_zones()
+  subroutine test_combine_interleaved_zones(this)
+    class(test_point_zone_reg), intent(inout) :: this
     type(mesh_t) :: msh
     type(json_file) :: json
     class(point_zone_t), pointer :: pz
