@@ -75,12 +75,17 @@ associated computations and output. However, this can be modified by using the
 `output_control` and `output_value` for the output to disk. The parameters
 for the `_control` values are the same as for the fluid and checkpointing.
 Additionally, one can set `output_control` to `global` and `never`. The former
-will sync the `output_` parameter to that of the fluid. Choosing `never` will
-suppress output all together. If no parameters for the `output_` parameters are
+will sync the `output_` parameter to that of the fluid. For most components,
+choosing `never` suppresses output altogether. If no `output_` parameters are
 provided, they are set to be the same as for `compute_`. In order to simplify
 the configuration, the `compute_control` can be set to `fluid_output` to sync
 the computation to the fluid output. All `_value` keywords can also be strings
 pointing to an entry under `constants.scalars`.
+
+The [probes component](@ref simcomp_probes_sampling_output) writes every
+computed sample immediately. Its `output_` parameters control HDF5 file
+rotation and do not suppress samples or control CSV output. Use
+`compute_control: "never"` to disable probe sampling.
 
 For simcomps that compute 3D fields, the output can be either added to the main
 `.fld` file, containing velocity and pressure, or saved to a separate file. For
@@ -335,6 +340,56 @@ Optional arguments:
 It is also possible to set a `start_time` before which the probes will not be
 executed (same behavior as the statistics).
 
+#### Sampling and output {#simcomp_probes_sampling_output}
+
+Use `compute_control` and `compute_value` to set the probe sampling schedule.
+Every computed sample is written to disk immediately, after `start_time` has
+been reached. Probes do not buffer samples for a later output event. If
+`compute_control` is omitted, probes compute and write following `compute_control`,
+even if `output_control` is specified.
+
+The output format determines the meaning of `output_control` and
+`output_value`:
+
+- **CSV:** Every computed sample is appended to the same file. The
+  `output_` parameters do not filter samples or rotate files. In particular,
+  `output_control: "never"` still writes every computed sample.
+- **HDF5:** Every computed sample is written to the current file. The
+  `output_` parameters set the schedule for closing that file and opening
+  the next numbered file. At a sampling step when an output event is due,
+  the current sample is written before the file is rotated.
+  `output_control: "never"` is the default behaviour and disables rotation, keeping all samples in one
+  file for the run. Omitting the output schedule, or setting it to the same
+  control mode and value as the compute schedule, also keeps one file for
+  the run.
+
+To disable probe sampling and sample output in either format, set
+`compute_control: "never"`. The output file and probe coordinates are still
+initialised.
+
+For example, the following configuration requests a compute interval of 10
+time steps and an HDF5 file rotation interval of 100 time steps:
+
+~~~~~~~~~~~~~~~{.json}
+{
+  "type": "probes",
+  "fields": ["u", "v", "w", "p"],
+  "output_file": "probes.hdf5",
+  "compute_control": "tsteps",
+  "compute_value": 10,
+  "output_control": "tsteps",
+  "output_value": 100,
+  "points": [
+    {"type": "points", "coordinates": [0.25, 0.25, 0.25]}
+  ]
+}
+~~~~~~~~~~~~~~~
+
+Changing `output_file` to `probes.csv` writes the same samples every 10 time
+steps to one CSV file; the output schedule has no effect on those samples.
+
+The `output_control` is meant to be used for fault-tolerance, to avoid losing all probes on node failure, since HDF5 files might be unrecoverable if not closed properly. THe default is, however, to simply use one file per run.
+
 #### Supported types
 
 - `file`: Reads a list of points from a CSV file. The name of the file is
@@ -478,6 +533,9 @@ output, where each new sample is appended directly under the `probes` group:
 ~~~~~~~~~~~~~~~
 
 Note that here the sample time is stored as a dedicated variable.
+With `append_output=true`, the HDF5 file stays open until the simulation ends.
+Each sample is written when it is produced.
+
 ### field_writer {#simcomp_field_writer}
 Outputs registered 3D fields to a file. Requires a list of field names
 in the `fields` keyword. Primarily to be used for outputting new fields defined
@@ -722,19 +780,29 @@ keywords:
   - `dynamic_smagorinsky`: The dynamic Smagorinsky model.
     - `test_filter`: The test filter for the dynamic Smagorinsky model
   - `vreman`: The Vreman model. Configured by the following additional keywords:
-    - `c`: The model constant, defaults to 0.07.
-    - `buoyancy_correction`: Whether or not to apply a correction to the eddy
-      viscosity field based on the local Richardson number as described by Moeng
-      and Sullivan 2015 (http://dx.doi.org/10.1016/B978-0-12-382225-3.00201-2).
-      Defaults to `false`.
+    - `c`: The model constant, defaults to 0.07, which corresponds to the
+      Smagorinsky constant 0.17 through `c = 2.5 c_s^2` (Vreman 2004).
+    - `buoyancy_correction`: Whether or not to apply the buoyancy correction
+      of Lilly (1962) to the eddy viscosity, `nut * sqrt(1 - Ri / Ri_c)` for
+      `Ri <= Ri_c` and zero above, with the local Richardson number
+      `Ri = N^2 / |S|^2`. Here `N^2` is the squared Brunt-Vaisala frequency and
+      `|S|^2 = 2 S_ij S_ij` the squared magnitude of the resolved strain rate,
+      both averaged over the elements sharing a node. Defaults to `false`.
       - `true`: Add a buoyancy correction according to the following parameters:
         - `scalar_field`: Name of the scalar field based on which the buoyancy
           effect is computed.
         - `Ri_c`: The critical Richardson number.
         - `reference_temperature`: The reference temperature for computation of
           the Richardson number.
-        - `g`: The gravity vector.
+        - `g`: The gravity vector, pointing in the direction of gravity, e.g.
+          `[0, 0, -9.81]`.
       - `false`: Compute the standard Vreman eddy viscosity.
+    - With `buoyancy_correction`, the scalar eddy diffusivity then follows from the (corrected) eddy viscosity
+      through a constant turbulent Prandtl number, i.e. `"alphat":
+      {"nut_dependency": true, "nut_field": <nut_field>, "Pr_t": Pr_t}` in the
+      scalar. In Lilly's derivation the critical Richardson number equals the
+      turbulent Prandtl number, so a consistent choice is `Ri_c = Pr_t`
+      (e.g. 1/3).
   - `sigma`: The Sigma model. Configured by the following additional keyword:
     - `c`: The model constant, defaults to 1.35.
   - `wale`: The WALE model. Configured by the following additional keyword:
@@ -744,7 +812,8 @@ keywords:
     Configured by the following additional keyword:
     - `c_k`: The model constant, defaults to 0.1.
     - `T0`: The reference temperature.
-    - `g`: The gravity vector.
+    - `g`: The gravity vector, pointing in the direction of gravity, e.g.
+      `[0, 0, -9.81]`.
     - `temperature_field`: The field name of the temperature field,
       defaults to `temperature`.
     - `TKE_field`: The field name of the turbulent kinetic energy (TKE) field,
