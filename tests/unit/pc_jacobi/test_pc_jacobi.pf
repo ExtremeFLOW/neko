@@ -99,9 +99,9 @@ contains
   end subroutine test_jacobi_helmholtz
 
   !> A parallelepiped sheared in the y-z plane, which has G23 as its only
-  !! non-zero cross term. The deformed-element flag of the mesh only checks
-  !! the edges along x against the other edges, so it does not mark this
-  !! element as deformed.
+  !! non-zero cross term. The CPU kernels add the cross terms only on
+  !! elements flagged as deformed, so this also checks that the mesh flags
+  !! an element whose only non-orthogonal edge pair is the one along y and z.
   @test(npes=[1])
   subroutine test_jacobi_sheared_element(this)
     class(test_pc_jacobi_case), intent(inout) :: this
