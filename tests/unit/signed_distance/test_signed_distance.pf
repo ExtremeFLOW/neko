@@ -89,7 +89,7 @@ contains
     real(kind=dp), parameter :: h = 0.2_dp
     real(kind=dp), parameter :: radius = 0.1_dp
     real(kind=dp), allocatable :: exact(:), s(:)
-    real(kind=rp), allocatable :: d(:)
+    real(kind=rp), allocatable :: d(:), expected(:)
     integer :: i, k, n, n_out(0:3)
     real(kind=dp) :: excess(3)
 
@@ -120,8 +120,8 @@ contains
 
     call sample(this, cube, d, radius)
     @assertEqual(0, count_wrong_signs(d, s), message = 'wrong sign, radius')
-    @assertEqual(real(sign(min(abs(exact), radius), exact), rp), d, &
-         tolerance = 10 * NEKO_EPS)
+    expected = real(sign(min(abs(exact), radius), exact), rp)
+    @assertEqual(expected, d, tolerance = 10 * NEKO_EPS)
 
     call cube%free()
   end subroutine test_cube_distance
@@ -134,7 +134,7 @@ contains
     type(tri_mesh_t) :: octahedron
     real(kind=dp), parameter :: r = 0.3_dp
     real(kind=dp), allocatable :: s(:)
-    real(kind=rp), allocatable :: d(:)
+    real(kind=rp), allocatable :: d(:), expected(:)
 
     call make_octahedron(octahedron, centre, r)
     call octahedron_side(this, r, s)
@@ -142,8 +142,8 @@ contains
 
     call sample(this, octahedron, d)
     @assertEqual(0, count_wrong_signs(d, s), message = 'wrong sign')
-    @assertEqual(real(pack(s, s .lt. 0.0_dp), rp), pack(d, s .lt. 0.0_dp), &
-         tolerance = 10 * NEKO_EPS)
+    expected = real(pack(s, s .lt. 0.0_dp), rp)
+    @assertEqual(expected, pack(d, s .lt. 0.0_dp), tolerance = 10 * NEKO_EPS)
 
     call sample(this, octahedron, d, 0.1_dp)
     @assertEqual(0, count_wrong_signs(d, s), message = 'wrong sign, radius')
