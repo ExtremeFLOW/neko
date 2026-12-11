@@ -105,6 +105,13 @@ __kernel void cdtp_kernel_lx##LX(__global real * __restrict__ dtx,             \
   }                                                                            \
 }
 
+/*
+ * Reals of work-group local memory the kernel needs at a given size.
+ * A size beyond the 32 KB every device must provide, in double
+ * precision, is built only where it fits, see opencl_kernel_jit.
+ */
+#define CDTP_LOCAL_MEM(LX) (3 * LX * LX * LX + 3 * LX * LX)
+
 DEFINE_CDTP_KERNEL(2, 256)
 DEFINE_CDTP_KERNEL(3, 256)
 DEFINE_CDTP_KERNEL(4, 256)
@@ -114,9 +121,15 @@ DEFINE_CDTP_KERNEL(7, 256)
 DEFINE_CDTP_KERNEL(8, 256)
 DEFINE_CDTP_KERNEL(9, 256)
 DEFINE_CDTP_KERNEL(10, 256)
+#if CDTP_LOCAL_MEM(11) <= NEKO_LOCAL_MEM_REALS
 DEFINE_CDTP_KERNEL(11, 256)
+#endif
+#if CDTP_LOCAL_MEM(12) <= NEKO_LOCAL_MEM_REALS
 DEFINE_CDTP_KERNEL(12, 256)
+#endif
+#if CDTP_LOCAL_MEM(13) <= NEKO_LOCAL_MEM_REALS
 DEFINE_CDTP_KERNEL(13, 256)
+#endif
 
 #define DEFINE_CDTP_KERNEL_KSTEP(LX)                                           \
 __kernel void cdtp_kernel_kstep_lx##LX(__global real * __restrict__ dtx,       \

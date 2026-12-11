@@ -137,6 +137,10 @@ void opencl_ax_helm(void *w, void *u, void *dx, void *dy, void *dz,
 
 #define CASE(LX)                                                                \
   case LX:                                                                      \
+      if (autotune_ax_helm[LX] == 0 &&                                          \
+          !opencl_kernel_exists(ax_helm_program,                                \
+                                STR(ax_helm_kernel_lx##LX)))                    \
+        autotune_ax_helm[LX] = 2;                                               \
       if(autotune_ax_helm[LX] == 0 ) {                                          \
         char *env_value = NULL;                                                 \
         char neko_log_buf[80];                                                  \

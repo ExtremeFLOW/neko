@@ -127,6 +127,10 @@ void opencl_cdtp(void *dtx, void *x,
 
 #define CASE(LX)                                                                \
   case LX:                                                                      \
+      if (autotune_cdtp[LX] == 0 &&                                             \
+          !opencl_kernel_exists(cdtp_program,                                   \
+                                STR(cdtp_kernel_lx##LX)))                       \
+        autotune_cdtp[LX] = 2;                                                  \
       if(autotune_cdtp[LX] == 0 ) {                                             \
         char *env_value = NULL;                                                 \
         char neko_log_buf[80];                                                  \

@@ -239,6 +239,13 @@ __kernel void lambda2_kernel_lx##LX(__global real * __restrict__ lambda2,      \
   }                                                                            \
 }                              
                                                                                
+/*
+ * Reals of work-group local memory the kernel needs at a given size.
+ * A size beyond the 32 KB every device must provide, in double
+ * precision, is built only where it fits, see opencl_kernel_jit.
+ */
+#define LAMBDA2_LOCAL_MEM(LX) (3 * LX * LX * LX + 3 * LX * LX)
+
 DEFINE_LAMBDA2_KERNEL(1, 256)
 DEFINE_LAMBDA2_KERNEL(2, 256)
 DEFINE_LAMBDA2_KERNEL(3, 256)
@@ -249,8 +256,12 @@ DEFINE_LAMBDA2_KERNEL(7, 256)
 DEFINE_LAMBDA2_KERNEL(8, 256)
 DEFINE_LAMBDA2_KERNEL(9, 256)
 DEFINE_LAMBDA2_KERNEL(10, 256)
+#if LAMBDA2_LOCAL_MEM(11) <= NEKO_LOCAL_MEM_REALS
 DEFINE_LAMBDA2_KERNEL(11, 256)
+#endif
+#if LAMBDA2_LOCAL_MEM(12) <= NEKO_LOCAL_MEM_REALS
 DEFINE_LAMBDA2_KERNEL(12, 256)
+#endif
 
 
 #endif // __MATH_LAMBDA2_KERNEL_CL__

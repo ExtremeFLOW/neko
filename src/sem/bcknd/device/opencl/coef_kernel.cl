@@ -247,6 +247,13 @@ void coef_generate_dxyz_kernel_lx##LX(__global real * __restrict__ dxdr,       \
   }                                                                            \
 }
 
+/*
+ * Reals of work-group local memory the kernel needs at a given size.
+ * A size beyond the 32 KB every device must provide, in double
+ * precision, is built only where it fits, see opencl_kernel_jit.
+ */
+#define COEF_DXYZ_LOCAL_MEM(LX) (LX * LX * LX + 3 * LX * LX)
+
 DEFINE_GENERATE_DXYZ_KERNEL(2, 256)
 DEFINE_GENERATE_DXYZ_KERNEL(3, 256)
 DEFINE_GENERATE_DXYZ_KERNEL(4, 256)
@@ -261,7 +268,9 @@ DEFINE_GENERATE_DXYZ_KERNEL(12, 256)
 DEFINE_GENERATE_DXYZ_KERNEL(13, 256)
 DEFINE_GENERATE_DXYZ_KERNEL(14, 256)
 DEFINE_GENERATE_DXYZ_KERNEL(15, 256)
+#if COEF_DXYZ_LOCAL_MEM(16) <= NEKO_LOCAL_MEM_REALS
 DEFINE_GENERATE_DXYZ_KERNEL(16, 256)
+#endif
 
 /**
  * Device kernel for coef drst
