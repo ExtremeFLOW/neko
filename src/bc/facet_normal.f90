@@ -340,8 +340,8 @@ contains
        this%msk_to_unique(i) = htable_data
        facet = this%facet(i)
 
-       idx = nonlinear_index(this%facet_node_msk(i), this%Xh%lx, this%Xh%lx, &
-            this%Xh%lx)
+       idx = nonlinear_index(this%facet_node_msk(i), this%Xh%lx, this%Xh%ly, &
+            this%Xh%lz)
        normal = this%coef%get_normal(idx(1), idx(2), idx(3), idx(4), facet)
        area = this%coef%get_area(idx(1), idx(2), idx(3), idx(4), facet)
        normal = normal * area !Scale normal by area
@@ -387,8 +387,8 @@ contains
        htable_data = this%msk_to_unique(i)
        facet = this%facet(i)
 
-       idx = nonlinear_index(this%facet_node_msk(i), this%Xh%lx, this%Xh%lx, &
-            this%Xh%lx)
+       idx = nonlinear_index(this%facet_node_msk(i), this%Xh%lx, this%Xh%ly, &
+            this%Xh%lz)
        normal = this%coef%get_normal(idx(1), idx(2), idx(3), idx(4), facet)
        area = this%coef%get_area(idx(1), idx(2), idx(3), idx(4), facet)
        normal = normal * area !Scale normal by area
