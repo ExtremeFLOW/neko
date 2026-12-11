@@ -17,6 +17,7 @@ SUBDIRS = tuple\
 	  gather_scatter\
 	  ax\
 	  krylov\
+	  pc_jacobi\
 	  bc\
 	  fluid_pnpn_bc\
 	  signal\
@@ -56,6 +57,7 @@ SUBDIRS = tuple\
 	  geo_compression\
 	  restart_consistency\
 	  crystal_router\
+	  signed_distance\
 	  reichardt\
 	  templates/serial
 
@@ -80,6 +82,7 @@ TESTS = device/device_test\
 	gather_scatter/gather_scatter_test\
 	ax/ax_test\
 	krylov/krylov_test\
+	pc_jacobi/pc_jacobi_test\
 	bc/bc_test\
 	fluid_pnpn_bc/fluid_pnpn_bc_test\
 	signal/signal_test\
@@ -117,15 +120,19 @@ TESTS = device/device_test\
 	geo_compression/geo_compression_test\
 	restart_consistency/restart_consistency_test\
 	crystal_router/crystal_router_test\
+	signed_distance/signed_distance_test\
 	reichardt/reichardt_test\
 	templates/serial/serial_test
 
 # Note we need to list .pf and runner scripts manually
 EXTRA_DIST = \
 	mesh/test_mesh_parallel.pf\
+	mesh/test_mesh_deformed.pf\
 	quad/test_quad.pf\
 	gather_scatter/test_gather_scatter_parallel.pf\
 	ax/test_ax_factory.pf\
+	pc_jacobi/test_pc_jacobi.pf\
+	pc_jacobi/pc_jacobi_test\
 	krylov/test_krylov.pf\
 	hex/test_hex.pf\
 	tet/test_tet.pf\
@@ -228,6 +235,8 @@ EXTRA_DIST = \
 	geo_compression/geo_compression_test\
 	restart_consistency/test_restart_consistency.pf\
 	restart_consistency/restart_consistency_test\
+	signed_distance/test_signed_distance.pf\
+	signed_distance/signed_distance_test\
 	htable/test_htable_r4.pf\
 	templates/parallel/test_parallel.pf\
 	templates/parallel/parallel_test\

@@ -20,6 +20,7 @@ test-suite.log
 !matrix/matrix_test
 !math/math_test
 !mean_field/mean_field_test
+!pc_jacobi/pc_jacobi_test
 !mesh/mesh_test
 !point_interpolation/point_interpolation_test
 !templates/parallel/parallel_test
@@ -30,6 +31,7 @@ test-suite.log
 !restart_consistency/restart_consistency_test
 !restart_consistency_hdf5/restart_consistency_hdf5_test
 !geo_compression/geo_compression_test
+!signed_distance/signed_distance_test
 
 # Processed files
 **.inc
@@ -54,6 +56,7 @@ hex/hex_test
 htable/htable_test
 krylov/krylov_test
 mathops/mathops_test
+pc_jacobi/pc_jacobi_suite
 point/point_test
 quad/quad_test
 octree/octree_test
@@ -99,4 +102,5 @@ checkpoint_payload/checkpoint_payload_test
 wall_sampling/wall_sampling_suite
 crystal_router/crystal_router_suite
 geo_compression/geo_compression_suite
+signed_distance/signed_distance_suite
 reichardt/reichardt_test

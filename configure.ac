@@ -488,6 +488,7 @@ AC_CONFIG_FILES([tests/unit/stack/Makefile\
         tests/unit/gather_scatter/Makefile\
         tests/unit/ax/Makefile\
         tests/unit/krylov/Makefile\
+        tests/unit/pc_jacobi/Makefile\
         tests/unit/bc/Makefile\
         tests/unit/fluid_pnpn_bc/Makefile\
         tests/unit/signal/Makefile\
@@ -527,6 +528,7 @@ AC_CONFIG_FILES([tests/unit/stack/Makefile\
         tests/unit/runtime_stats/Makefile\
         tests/unit/crystal_router/Makefile\
         tests/unit/geo_compression/Makefile\
+        tests/unit/signed_distance/Makefile\
         tests/unit/reichardt/Makefile\
         tests/unit/templates/serial/Makefile])
 
