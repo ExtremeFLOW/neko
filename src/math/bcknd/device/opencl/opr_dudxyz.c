@@ -125,6 +125,10 @@ void opencl_dudxyz(void *du, void *u,
 
 #define CASE(LX)                                                                \
   case LX:                                                                      \
+      if (autotune_dudxyz[LX] == 0 &&                                           \
+          !opencl_kernel_exists(dudxyz_program,                                 \
+                                STR(dudxyz_kernel_lx##LX)))                     \
+        autotune_dudxyz[LX] = 2;                                                \
       if(autotune_dudxyz[LX] == 0 ) {                                           \
         char *env_value = NULL;                                                 \
         char neko_log_buf[80];                                                  \

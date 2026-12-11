@@ -144,6 +144,13 @@ __kernel void ax_helm_kernel_lx##LX(__global real * __restrict__ w,            \
   }                                                                            \
 }
 
+/*
+ * Reals of work-group local memory the kernel needs at a given size.
+ * A size beyond the 32 KB every device must provide, in double
+ * precision, is built only where it fits, see opencl_kernel_jit.
+ */
+#define AX_HELM_LOCAL_MEM(LX) (4 * LX * LX * LX + 6 * LX * LX)
+
 DEFINE_AX_HELM_KERNEL(2, 256)
 DEFINE_AX_HELM_KERNEL(3, 256)
 DEFINE_AX_HELM_KERNEL(4, 256)
@@ -152,9 +159,15 @@ DEFINE_AX_HELM_KERNEL(6, 256)
 DEFINE_AX_HELM_KERNEL(7, 256)
 DEFINE_AX_HELM_KERNEL(8, 256)
 DEFINE_AX_HELM_KERNEL(9, 256)
+#if AX_HELM_LOCAL_MEM(10) <= NEKO_LOCAL_MEM_REALS
 DEFINE_AX_HELM_KERNEL(10, 256)
+#endif
+#if AX_HELM_LOCAL_MEM(11) <= NEKO_LOCAL_MEM_REALS
 DEFINE_AX_HELM_KERNEL(11, 256)
+#endif
+#if AX_HELM_LOCAL_MEM(12) <= NEKO_LOCAL_MEM_REALS
 DEFINE_AX_HELM_KERNEL(12, 256)
+#endif
 
 
 #define DEFINE_AX_HELM_KERNEL_KSTEP(LX)                                        \

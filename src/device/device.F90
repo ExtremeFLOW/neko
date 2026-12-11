@@ -310,6 +310,9 @@ contains
     type(c_ptr), optional :: strm
     type(c_ptr) :: stream
     logical :: sync_device
+#ifdef HAVE_OPENCL
+    type(c_ptr), target :: fill_event
+#endif
 
     if (present(sync)) then
        sync_device = sync
@@ -335,8 +338,14 @@ contains
     end if
 #elif HAVE_OPENCL
     if (clEnqueueFillBuffer(stream, x_d, c_loc(v), c_sizeof(v), 0_i8, &
-         s, 0, C_NULL_PTR, C_NULL_PTR) .ne. CL_SUCCESS) then
+         s, 0, C_NULL_PTR, c_loc(fill_event)) .ne. CL_SUCCESS) then
        call neko_error('Device memset async failed')
+    end if
+    if (clWaitForEvents(1, c_loc(fill_event)) .ne. CL_SUCCESS) then
+       call neko_error('Device memset wait failed')
+    end if
+    if (clReleaseEvent(fill_event) .ne. CL_SUCCESS) then
+       call neko_error('Device memset event release failed')
     end if
 #elif HAVE_METAL
     if (metalMemset(x_d, v, s) .ne. metalSuccess) then

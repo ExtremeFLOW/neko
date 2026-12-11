@@ -108,6 +108,13 @@ __kernel void dudxyz_kernel_lx##LX(__global real * __restrict__ du,            \
   }                                                                            \
 }
 
+/*
+ * Reals of work-group local memory the kernel needs at a given size.
+ * A size beyond the 32 KB every device must provide, in double
+ * precision, is built only where it fits, see opencl_kernel_jit.
+ */
+#define DUDXYZ_LOCAL_MEM(LX) (5 * LX * LX * LX + 3 * LX * LX)
+
 DEFINE_DUDXYZ_KERNEL(2, 256)
 DEFINE_DUDXYZ_KERNEL(3, 256)
 DEFINE_DUDXYZ_KERNEL(4, 256)
@@ -116,8 +123,12 @@ DEFINE_DUDXYZ_KERNEL(6, 256)
 DEFINE_DUDXYZ_KERNEL(7, 256)
 DEFINE_DUDXYZ_KERNEL(8, 256)
 DEFINE_DUDXYZ_KERNEL(9, 256)
+#if DUDXYZ_LOCAL_MEM(10) <= NEKO_LOCAL_MEM_REALS
 DEFINE_DUDXYZ_KERNEL(10, 256)
+#endif
+#if DUDXYZ_LOCAL_MEM(11) <= NEKO_LOCAL_MEM_REALS
 DEFINE_DUDXYZ_KERNEL(11, 256)
+#endif
 
 #define DEFINE_DUDXYZ_KERNEL_KSTEP(LX)                                         \
 __kernel                                                                       \

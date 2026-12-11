@@ -90,6 +90,13 @@ __kernel void tnsr3d_kernel_n##N(__global real  * __restrict__  v,             \
   }                                                                            \
 }
 
+/*
+ * Reals of work-group local memory the kernel needs at a given size.
+ * A size beyond the 32 KB every device must provide, in double
+ * precision, is built only where it fits, see opencl_kernel_jit.
+ */
+#define TNSR3D_LOCAL_MEM(N) (2 * N * N * N)
+
 DEFINE_TNSR3D_KERNEL(2)
 DEFINE_TNSR3D_KERNEL(3)
 DEFINE_TNSR3D_KERNEL(4)
@@ -101,10 +108,18 @@ DEFINE_TNSR3D_KERNEL(9)
 DEFINE_TNSR3D_KERNEL(10)
 DEFINE_TNSR3D_KERNEL(11)
 DEFINE_TNSR3D_KERNEL(12)
+#if TNSR3D_LOCAL_MEM(13) <= NEKO_LOCAL_MEM_REALS
 DEFINE_TNSR3D_KERNEL(13)
+#endif
+#if TNSR3D_LOCAL_MEM(14) <= NEKO_LOCAL_MEM_REALS
 DEFINE_TNSR3D_KERNEL(14)
+#endif
+#if TNSR3D_LOCAL_MEM(15) <= NEKO_LOCAL_MEM_REALS
 DEFINE_TNSR3D_KERNEL(15)
+#endif
+#if TNSR3D_LOCAL_MEM(16) <= NEKO_LOCAL_MEM_REALS
 DEFINE_TNSR3D_KERNEL(16)
+#endif
 
 #define DEFINE_TNSR3D_EL_KERNEL(N)                                             \
 __kernel void tnsr3d_el_kernel_n##N(__global real  * __restrict__  v,          \
@@ -176,7 +191,11 @@ DEFINE_TNSR3D_EL_KERNEL(9)
 DEFINE_TNSR3D_EL_KERNEL(10)
 DEFINE_TNSR3D_EL_KERNEL(11)
 DEFINE_TNSR3D_EL_KERNEL(12)
+#if TNSR3D_LOCAL_MEM(13) <= NEKO_LOCAL_MEM_REALS
 DEFINE_TNSR3D_EL_KERNEL(13)
+#endif
+#if TNSR3D_LOCAL_MEM(14) <= NEKO_LOCAL_MEM_REALS
 DEFINE_TNSR3D_EL_KERNEL(14)
+#endif
 
 #endif // __MATH_TENSOR_KERNEL_CL__

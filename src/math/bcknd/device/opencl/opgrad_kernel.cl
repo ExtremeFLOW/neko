@@ -118,7 +118,16 @@ __kernel void opgrad_kernel_lx##LX(__global real * __restrict__ ux,            \
   }                                                                            \
 }
 
+/*
+ * Reals of work-group local memory the kernel needs at a given size.
+ * A size beyond the 32 KB every device must provide, in double
+ * precision, is built only where it fits, see opencl_kernel_jit.
+ */
+#define OPGRAD_LOCAL_MEM(LX) (LX * LX * LX + 3 * LX * LX)
+
+#if OPGRAD_LOCAL_MEM(16) <= NEKO_LOCAL_MEM_REALS
 DEFINE_OPGRAD_KERNEL(16, 256)
+#endif
 DEFINE_OPGRAD_KERNEL(15, 256)
 DEFINE_OPGRAD_KERNEL(14, 256)
 DEFINE_OPGRAD_KERNEL(13, 256)

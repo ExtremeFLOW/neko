@@ -148,6 +148,13 @@ __kernel void fdm_do_fast_kernel_nl##NL(__global real * __restrict__ e,        \
   }                                                                            \
 }
 
+/*
+ * Reals of work-group local memory the kernel needs at a given size.
+ * A size beyond the 32 KB every device must provide, in double
+ * precision, is built only where it fits, see opencl_kernel_jit.
+ */
+#define FDM_LOCAL_MEM(NL) (2 * NL * NL * NL + 3 * NL * NL)
+
 DEFINE_FDM_DO_FAST_KERNEL(2)
 DEFINE_FDM_DO_FAST_KERNEL(3)
 DEFINE_FDM_DO_FAST_KERNEL(4)
@@ -159,9 +166,15 @@ DEFINE_FDM_DO_FAST_KERNEL(9)
 DEFINE_FDM_DO_FAST_KERNEL(10)
 DEFINE_FDM_DO_FAST_KERNEL(11)
 DEFINE_FDM_DO_FAST_KERNEL(12)
+#if FDM_LOCAL_MEM(13) <= NEKO_LOCAL_MEM_REALS
 DEFINE_FDM_DO_FAST_KERNEL(13)
+#endif
+#if FDM_LOCAL_MEM(14) <= NEKO_LOCAL_MEM_REALS
 DEFINE_FDM_DO_FAST_KERNEL(14)
+#endif
+#if FDM_LOCAL_MEM(15) <= NEKO_LOCAL_MEM_REALS
 DEFINE_FDM_DO_FAST_KERNEL(15)
+#endif
 
 
 #endif // __MATH_FDM_KERNEL_CL__
