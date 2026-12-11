@@ -41,7 +41,7 @@ def test_scalar_profile_regions(launcher_script, log_file, tmp_path):
         [
             get_genmeshbox(),
             "0", "1", "0", "1", "0", "1",
-            "2", "2", "2",
+            "3", "3", "3",
             ".true.", ".true.", ".true.",
         ],
         cwd=tmp_path,
