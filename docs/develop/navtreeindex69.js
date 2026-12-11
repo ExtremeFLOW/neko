@@ -1,5 +1,9 @@
 var NAVTREEINDEX69 =
 {
+"d8/da0/namespacelogger.html#aea23bca657681dfcdf10ce6024e73f02":[1,0,266,27],
+"d8/da0/namespacelogger.html#aede702c1206d7daf96f4f06dcc03b178":[1,0,266,10],
+"d8/da0/namespacelogger.html#af26458fdb2a8632e8c01296fc65f962b":[1,0,266,19],
+"d8/da0/namespacelogger.html#afb89964ae557bfbbe4ece672e5d18e3f":[1,0,266,7],
 "d8/da1/gs__device__nccl_8F90.html":[3,0,3,13,0,1,8],
 "d8/da1/gs__device__nccl_8F90_source.html":[3,0,3,13,0,1,8],
 "d8/da1/interfacelpt__periodic__bc__device_1_1hip__lpt__periodic__bc__wrap__translational.html":[1,0,272,0],
@@ -13,8 +17,8 @@ var NAVTREEINDEX69 =
 "d8/da1/namespaceartificial__viscosity__model.html#aac38a8bbd67d41255b210baaff671628":[1,0,15,11],
 "d8/da1/namespaceartificial__viscosity__model.html#affbedfc64ea67abc518faafea55c4be1":[1,0,15,10],
 "d8/da1/vreman__nut_8c.html":[3,0,3,16,0,1,2,4],
-"d8/da1/vreman__nut_8c.html#a43f4f3bbf402316fc2377beaac8e8bc5":[3,0,3,16,0,1,2,4,0],
-"d8/da1/vreman__nut_8c.html#ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47":[3,0,3,16,0,1,2,4,1],
+"d8/da1/vreman__nut_8c.html#a01457ba958783a18bf572bd9945d72c9":[3,0,3,16,0,1,2,4,0],
+"d8/da1/vreman__nut_8c.html#a43f4f3bbf402316fc2377beaac8e8bc5":[3,0,3,16,0,1,2,4,1],
 "d8/da1/vreman__nut_8c_source.html":[3,0,3,16,0,1,2,4],
 "d8/da5/namespacepde__filter.html":[1,0,330],
 "d8/da5/namespacepde__filter.html#a1d2ca2d7d14338bcf6f56dda533807ac":[1,0,330,3],
@@ -245,9 +249,5 @@ var NAVTREEINDEX69 =
 "d8/dca/interfacehip__math_1_1hip__masked__copy__0.html":[2,0,216,1],
 "d8/dca/interfacehip__math_1_1hip__masked__copy__0.html#af3c18d180adb310a834ec8872fe2f3be":[1,0,244,1,0],
 "d8/dca/interfacehip__math_1_1hip__masked__copy__0.html#af3c18d180adb310a834ec8872fe2f3be":[2,0,216,1,0],
-"d8/dca/smagorinsky__nut_8c.html":[3,0,3,16,0,1,2,3],
-"d8/dca/smagorinsky__nut_8c.html#ad037a140a8f74419bd2733b9ca25aea0":[3,0,3,16,0,1,2,3,0],
-"d8/dca/smagorinsky__nut_8c_source.html":[3,0,3,16,0,1,2,3],
-"d8/dca/structdevice__jacobi_1_1device__jacobi__t.html":[1,0,129,0],
-"d8/dca/structdevice__jacobi_1_1device__jacobi__t.html":[2,0,113,0]
+"d8/dca/smagorinsky__nut_8c.html":[3,0,3,16,0,1,2,3]
 };

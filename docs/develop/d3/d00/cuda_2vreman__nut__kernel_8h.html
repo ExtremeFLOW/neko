@@ -131,10 +131,126 @@ This graph shows which files directly or indirectly include this file:</div>
 Functions</h2></td></tr>
 <tr class="memitem:a15dd53900eaf0926d219760be54527e8" id="r_a15dd53900eaf0926d219760be54527e8"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a15dd53900eaf0926d219760be54527e8 template"><td class="memItemLeft" align="right" valign="top">__global__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15dd53900eaf0926d219760be54527e8">vreman_nut_compute</a> (const T *__restrict__ a11, const T *__restrict__ a12, const T *__restrict__ a13, const T *__restrict__ a21, const T *__restrict__ a22, const T *__restrict__ a23, const T *__restrict__ a31, const T *__restrict__ a32, const T *__restrict__ a33, const T *__restrict__ delta, T *__restrict__ nut, const T *__restrict__ mult, const T c, const T eps, const int n)</td></tr>
-<tr class="memitem:a5c122bd41a54b2a6cf5b2bf2c52d24b6" id="r_a5c122bd41a54b2a6cf5b2bf2c52d24b6"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a5c122bd41a54b2a6cf5b2bf2c52d24b6 template"><td class="memItemLeft" align="right" valign="top">__global__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c122bd41a54b2a6cf5b2bf2c52d24b6">vreman_nut_compute_buoy</a> (const T *__restrict__ a11, const T *__restrict__ a12, const T *__restrict__ a13, const T *__restrict__ a21, const T *__restrict__ a22, const T *__restrict__ a23, const T *__restrict__ a31, const T *__restrict__ a32, const T *__restrict__ a33, const T *__restrict__ delta, T *__restrict__ nut, const T *__restrict__ mult, const T c, const T eps, const int n, const T *__restrict__ dTdx, const T *__restrict__ dTdy, const T *__restrict__ dTdz, const T n1, const T n2, const T n3, const T g1, const T g2, const T g3, const T ri_c, const T ref_temp)</td></tr>
+<tr class="memitem:ab1f4d786089c8a9d78588effb44636cc" id="r_ab1f4d786089c8a9d78588effb44636cc"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ab1f4d786089c8a9d78588effb44636cc template"><td class="memItemLeft" align="right" valign="top">__global__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1f4d786089c8a9d78588effb44636cc">vreman_buoyancy</a> (const T *__restrict__ a11, const T *__restrict__ a12, const T *__restrict__ a13, const T *__restrict__ a21, const T *__restrict__ a22, const T *__restrict__ a23, const T *__restrict__ a31, const T *__restrict__ a32, const T *__restrict__ a33, const T *__restrict__ gdT, T *nut, const T *__restrict__ mult, const T ri_c, const T ref_temp, const T eps, const int n)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ab1f4d786089c8a9d78588effb44636cc" name="ab1f4d786089c8a9d78588effb44636cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1f4d786089c8a9d78588effb44636cc">&#9670;&#160;</a></span>vreman_buoyancy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">__global__ void vreman_buoyancy </td>
+          <td>(</td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a11</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a12</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a13</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a21</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a22</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a23</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a31</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a32</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a33</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>gdT</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>nut</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>mult</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>ri_c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>ref_temp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>eps</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Richardson-number correction of Lilly (1962), Ri = N^2 / |S|^2, for the Vreman model, applied to an already computed element-local nut field (before the final gather-scatter average). The velocity gradients a_ij are gather-scatter sums, so they are scaled by mult to obtain the averaged gradient before forming |S|^2. gdT is the interface-averaged -g*grad(T), with g pointing downwards (hence the minus sign), so Ri is single-valued. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d3/d00/cuda_2vreman__nut__kernel_8h_source.html#l00109">109</a> of file <a class="el" href="../../d3/d00/cuda_2vreman__nut__kernel_8h_source.html">vreman_nut_kernel.h</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d3/d00/cuda_2vreman__nut__kernel_8h_ab1f4d786089c8a9d78588effb44636cc_icgraph.png" border="0" usemap="#ad3/d00/cuda_2vreman__nut__kernel_8h_ab1f4d786089c8a9d78588effb44636cc_icgraph" loading="lazy" alt=""/></div>
+<map name="ad3/d00/cuda_2vreman__nut__kernel_8h_ab1f4d786089c8a9d78588effb44636cc_icgraph" id="ad3/d00/cuda_2vreman__nut__kernel_8h_ab1f4d786089c8a9d78588effb44636cc_icgraph">
+<area shape="rect" title=" " alt="" coords="941,88,1082,115"/>
+<area shape="rect" href="../../d7/dff/vreman__nut_8cu.html#a73e6b1ad0353cfa2b3ed59934643c96e" title=" " alt="" coords="713,61,893,89"/>
+<area shape="poly" title=" " alt="" coords="922,90,893,89,893,84,928,91"/>
+<area shape="rect" href="../../de/dbe/vreman__nut_8hip.html#a170881f2b176a495e2fc9b250c0d31b9" title=" " alt="" coords="719,113,887,141"/>
+<area shape="poly" title=" " alt="" coords="928,112,888,119,888,114,923,112"/>
+<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#acfabf8b5373bebd5e4970d3b125976eb" title="Apply the Richardson&#45;number correction of Lilly (1962), Ri = N^2 / |S|^2, to the Vreman eddy viscosit..." alt="" coords="474,52,665,97"/>
+<area shape="poly" title=" " alt="" coords="695,75,666,77,666,72,701,75"/>
+<area shape="rect" href="../../d2/da4/interfacedevice__vreman__nut_1_1hip__vreman__buoyancy.html#a6f0a93db332942c48eac68bbdfaacec3" title=" " alt="" coords="248,5,424,67"/>
+<area shape="poly" title=" " alt="" coords="456,57,425,53,425,48,462,56"/>
+<area shape="rect" href="../../dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="247,91,426,136"/>
+<area shape="poly" title=" " alt="" coords="462,93,427,101,426,96,456,94"/>
+<area shape="rect" href="../../d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="5,100,199,127"/>
+<area shape="poly" title=" " alt="" coords="228,114,199,116,199,111,234,113"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a15dd53900eaf0926d219760be54527e8" name="a15dd53900eaf0926d219760be54527e8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a15dd53900eaf0926d219760be54527e8">&#9670;&#160;</a></span>vreman_nut_compute()</h2>
 
@@ -228,184 +344,19 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d3/d00/cuda_2vreman__nut__kernel_8h_a15dd53900eaf0926d219760be54527e8_icgraph.png" border="0" usemap="#ad3/d00/cuda_2vreman__nut__kernel_8h_a15dd53900eaf0926d219760be54527e8_icgraph" loading="lazy" alt=""/></div>
 <map name="ad3/d00/cuda_2vreman__nut__kernel_8h_a15dd53900eaf0926d219760be54527e8_icgraph" id="ad3/d00/cuda_2vreman__nut__kernel_8h_a15dd53900eaf0926d219760be54527e8_icgraph">
-<area shape="rect" title=" " alt="" coords="996,100,1159,128"/>
-<area shape="rect" href="../../d7/dff/vreman__nut_8cu.html#a122418b267f58b58a53de723ad8e1f48" title=" " alt="" coords="746,74,948,101"/>
-<area shape="poly" title=" " alt="" coords="977,103,948,102,948,96,983,103"/>
-<area shape="rect" href="../../de/dbe/vreman__nut_8hip.html#a9dc1687d12131faf7a034e709f861a8b" title=" " alt="" coords="752,126,942,153"/>
-<area shape="poly" title=" " alt="" coords="983,124,943,132,942,126,977,125"/>
-<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#ac53720ad8de120f63fdfe365beb039b1" title="Compute the eddy viscosity field for the Sigma model indevice." alt="" coords="485,65,698,110"/>
-<area shape="poly" title=" " alt="" coords="728,87,699,90,699,85,733,87"/>
-<area shape="rect" href="../../dc/d46/interfacedevice__vreman__nut_1_1hip__vreman__nut__compute__buoy.html#a16ecb643dd5acdb329f0b243936a793f" title=" " alt="" coords="247,5,437,84"/>
-<area shape="poly" title=" " alt="" coords="467,67,438,64,438,58,472,66"/>
-<area shape="rect" href="../../dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="252,108,432,152"/>
-<area shape="poly" title=" " alt="" coords="472,108,433,117,432,112,467,109"/>
-<area shape="rect" href="../../d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="5,116,199,144"/>
-<area shape="poly" title=" " alt="" coords="234,130,199,133,199,127,239,130"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a5c122bd41a54b2a6cf5b2bf2c52d24b6" name="a5c122bd41a54b2a6cf5b2bf2c52d24b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c122bd41a54b2a6cf5b2bf2c52d24b6">&#9670;&#160;</a></span>vreman_nut_compute_buoy()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">__global__ void vreman_nut_compute_buoy </td>
-          <td>(</td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a11</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a12</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a13</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a21</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a22</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a23</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a31</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a32</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>a33</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>delta</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>nut</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>mult</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>eps</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dTdx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dTdy</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dTdz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>n1</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>n2</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>n3</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>g1</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>g2</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>g3</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>ri_c</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>ref_temp</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d3/d00/cuda_2vreman__nut__kernel_8h_source.html#l00100">100</a> of file <a class="el" href="../../d3/d00/cuda_2vreman__nut__kernel_8h_source.html">vreman_nut_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d3/d00/cuda_2vreman__nut__kernel_8h_a5c122bd41a54b2a6cf5b2bf2c52d24b6_icgraph.png" border="0" usemap="#ad3/d00/cuda_2vreman__nut__kernel_8h_a5c122bd41a54b2a6cf5b2bf2c52d24b6_icgraph" loading="lazy" alt=""/></div>
-<map name="ad3/d00/cuda_2vreman__nut__kernel_8h_a5c122bd41a54b2a6cf5b2bf2c52d24b6_icgraph" id="ad3/d00/cuda_2vreman__nut__kernel_8h_a5c122bd41a54b2a6cf5b2bf2c52d24b6_icgraph">
-<area shape="rect" title=" " alt="" coords="1074,100,1276,128"/>
-<area shape="rect" href="../../d7/dff/vreman__nut_8cu.html#ae7c1e3020468ff890690b760e9bbdf62" title=" " alt="" coords="785,74,1026,101"/>
-<area shape="poly" title=" " alt="" coords="1055,102,1026,102,1026,97,1061,103"/>
-<area shape="rect" href="../../de/dbe/vreman__nut_8hip.html#a8cc305228a449005f2dea1597c321910" title=" " alt="" coords="791,126,1020,153"/>
-<area shape="poly" title=" " alt="" coords="1061,125,1021,131,1020,126,1055,125"/>
-<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#acb6233012f81d00a8afa12fd5e6d58f9" title=" " alt="" coords="485,65,737,110"/>
-<area shape="poly" title=" " alt="" coords="767,87,738,90,738,85,772,87"/>
-<area shape="rect" href="../../dc/d46/interfacedevice__vreman__nut_1_1hip__vreman__nut__compute__buoy.html#a16ecb643dd5acdb329f0b243936a793f" title=" " alt="" coords="247,5,437,84"/>
-<area shape="poly" title=" " alt="" coords="467,65,438,62,438,57,473,65"/>
-<area shape="rect" href="../../dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="252,108,432,152"/>
-<area shape="poly" title=" " alt="" coords="472,109,432,118,431,113,467,110"/>
-<area shape="rect" href="../../d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="5,116,199,144"/>
-<area shape="poly" title=" " alt="" coords="234,130,199,133,199,127,239,130"/>
+<area shape="rect" title=" " alt="" coords="985,88,1148,115"/>
+<area shape="rect" href="../../d7/dff/vreman__nut_8cu.html#a122418b267f58b58a53de723ad8e1f48" title=" " alt="" coords="735,61,937,89"/>
+<area shape="poly" title=" " alt="" coords="966,90,937,89,937,84,972,90"/>
+<area shape="rect" href="../../de/dbe/vreman__nut_8hip.html#a9dc1687d12131faf7a034e709f861a8b" title=" " alt="" coords="741,113,931,141"/>
+<area shape="poly" title=" " alt="" coords="972,112,932,119,931,114,966,112"/>
+<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#ac53720ad8de120f63fdfe365beb039b1" title="Compute the isotropic Vreman eddy viscosity on the device." alt="" coords="474,52,687,97"/>
+<area shape="poly" title=" " alt="" coords="717,75,688,77,688,72,722,75"/>
+<area shape="rect" href="../../d2/da4/interfacedevice__vreman__nut_1_1hip__vreman__buoyancy.html#a6f0a93db332942c48eac68bbdfaacec3" title=" " alt="" coords="248,5,424,67"/>
+<area shape="poly" title=" " alt="" coords="456,56,425,53,425,47,461,55"/>
+<area shape="rect" href="../../dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="247,91,426,136"/>
+<area shape="poly" title=" " alt="" coords="461,94,427,102,426,97,456,95"/>
+<area shape="rect" href="../../d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="5,100,199,127"/>
+<area shape="poly" title=" " alt="" coords="228,114,199,116,199,111,234,113"/>
 </map>
 </div>
 

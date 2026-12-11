@@ -254,10 +254,14 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a069e98ff7819a74b39a1b818b5d40bcd" id="r_a069e98ff7819a74b39a1b818b5d40bcd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a069e98ff7819a74b39a1b818b5d40bcd">c</a></td></tr>
 <tr class="memdesc:a069e98ff7819a74b39a1b818b5d40bcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Model constant, defaults to 0.07.  <br /></td></tr>
 <tr class="memitem:a48356f26c09e52be2145870d5eb89707" id="r_a48356f26c09e52be2145870d5eb89707"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48356f26c09e52be2145870d5eb89707">ri_c</a></td></tr>
+<tr class="memdesc:a48356f26c09e52be2145870d5eb89707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Critical Richardson number and reference temperature.  <br /></td></tr>
 <tr class="memitem:a185a9285a30985ea842115f1b066f013" id="r_a185a9285a30985ea842115f1b066f013"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a185a9285a30985ea842115f1b066f013">ref_temp</a></td></tr>
 <tr class="memitem:a0aee8d75c9f1c038808de5fd936e51ec" id="r_a0aee8d75c9f1c038808de5fd936e51ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0aee8d75c9f1c038808de5fd936e51ec">g</a></td></tr>
-<tr class="memitem:a6be9316e3149e996524d18b748ccb943" id="r_a6be9316e3149e996524d18b748ccb943"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6be9316e3149e996524d18b748ccb943">if_corr</a></td></tr>
+<tr class="memdesc:a0aee8d75c9f1c038808de5fd936e51ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gravity vector.  <br /></td></tr>
+<tr class="memitem:a6be9316e3149e996524d18b748ccb943" id="r_a6be9316e3149e996524d18b748ccb943"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6be9316e3149e996524d18b748ccb943">if_corr</a> = .false.</td></tr>
+<tr class="memdesc:a6be9316e3149e996524d18b748ccb943"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether to apply the Richardson-number correction.  <br /></td></tr>
 <tr class="memitem:a528ed1385cc12d4e21cdebfabe9875e3" id="r_a528ed1385cc12d4e21cdebfabe9875e3"><td class="memItemLeft" align="right" valign="top">character(len=:), allocatable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a528ed1385cc12d4e21cdebfabe9875e3">scalar_name</a></td></tr>
+<tr class="memdesc:a528ed1385cc12d4e21cdebfabe9875e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the scalar field used for the stability treatment.  <br /></td></tr>
 <tr class="memitem:a0d0e89828dee76c8cbadd904762b270c" id="r_a0d0e89828dee76c8cbadd904762b270c"><td class="memItemLeft" align="right" valign="top">type(time_scheme_controller_t), pointer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d6c/structles__model_1_1les__model__t.html#a0d0e89828dee76c8cbadd904762b270c">ext_bdf</a> =&gt; null()</td></tr>
 <tr class="memdesc:a0d0e89828dee76c8cbadd904762b270c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the extrapolation scheme.  <br /></td></tr>
 <tr class="memitem:aafd6f33b1e71f58fc467f56993cf02c4" id="r_aafd6f33b1e71f58fc467f56993cf02c4"><td class="memItemLeft" align="right" valign="top">type(field_series_t), pointer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d6c/structles__model_1_1les__model__t.html#aafd6f33b1e71f58fc467f56993cf02c4">ulag</a> =&gt; null()</td></tr>
@@ -349,7 +353,7 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00070">70</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00074">74</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
 
 </div>
 </div>
@@ -422,7 +426,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00068">68</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00072">72</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
 
 </div>
 </div>
@@ -520,7 +524,7 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00063">63</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00067">67</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
 
 </div>
 </div>
@@ -650,15 +654,15 @@ Public Attributes</h2></td></tr>
     <tr><td class="paramname">delta_type</td><td>The type of filter size. </td></tr>
     <tr><td class="paramname">if_ext</td><td>Whether to extrapolate the velocity. </td></tr>
     <tr><td class="paramname">if_corr</td><td>Whether to apply buoyancy correction. </td></tr>
-    <tr><td class="paramname">scalar_name</td><td>The name of the scalar field for buoyancy correction. </td></tr>
+    <tr><td class="paramname">scalar_name</td><td>The name of the scalar field for the stability treatment. </td></tr>
     <tr><td class="paramname">ri_c</td><td>Critical Richardson number. </td></tr>
     <tr><td class="paramname">ref_temp</td><td>Reference temperature for Richardson number. </td></tr>
-    <tr><td class="paramname">g</td><td>The gravity vector. </td></tr>
+    <tr><td class="paramname">g</td><td>The gravity vector, pointing in the direction of gravity. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00065">65</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00069">69</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
 
 </div>
 </div>
@@ -787,7 +791,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00058">58</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00060">60</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
 
 </div>
 </div>
@@ -798,12 +802,12 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">logical vreman::vreman_t::if_corr</td>
+          <td class="memname">logical vreman::vreman_t::if_corr = .false.</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00059">59</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00062">62</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
 
 </div>
 </div>
@@ -867,7 +871,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00057">57</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00058">58</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
 
 </div>
 </div>
@@ -883,7 +887,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00057">57</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00058">58</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
 
 </div>
 </div>
@@ -899,7 +903,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00060">60</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d02/vreman_8f90_source.html#l00064">64</a> of file <a class="el" href="../../d3/d02/vreman_8f90_source.html">vreman.f90</a>.</p>
 
 </div>
 </div>

@@ -1,0 +1,22 @@
+<map id="device_vreman_nut::hip_vreman_buoyancy::hip_vreman_buoyancy" name="device_vreman_nut::hip_vreman_buoyancy::hip_vreman_buoyancy">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,67,182,129"/>
+<area shape="rect" id="Node000002" href="$db/d3c/namespacedevice__vreman__nut.html#acfabf8b5373bebd5e4970d3b125976eb" title="Apply the Richardson&#45;number correction of Lilly (1962), Ri = N^2 / |S|^2, to the Vreman eddy viscosit..." alt="" coords="241,41,432,86"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,83,228,78,223,80,183,88"/>
+<area shape="rect" id="Node000007" href="$db/d3c/namespacedevice__vreman__nut.html#ac53720ad8de120f63fdfe365beb039b1" title="Compute the isotropic Vreman eddy viscosity on the device." alt="" coords="230,110,443,155"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="182,108,217,115,211,116,182,113"/>
+<area shape="rect" id="Node000003" href="$d7/dff/vreman__nut_8cu.html#a73e6b1ad0353cfa2b3ed59934643c96e" title=" " alt="" coords="508,5,687,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="432,44,499,36,494,37,433,50"/>
+<area shape="rect" id="Node000005" href="$d8/da1/vreman__nut_8c.html#a01457ba958783a18bf572bd9945d72c9" title=" " alt="" coords="502,57,693,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="432,63,489,67,484,68,433,69"/>
+<area shape="rect" id="Node000004" href="$d3/d00/cuda_2vreman__nut__kernel_8h.html#ab1f4d786089c8a9d78588effb44636cc" title=" " alt="" coords="763,5,905,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="687,17,751,19,745,20,688,22"/>
+<area shape="rect" id="Node000006" href="$d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="768,83,900,110"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="694,79,756,88,750,88,694,84"/>
+<area shape="rect" id="Node000008" href="$d7/dff/vreman__nut_8cu.html#a122418b267f58b58a53de723ad8e1f48" title=" " alt="" coords="497,161,698,189"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="444,147,496,158,491,158,443,153"/>
+<area shape="rect" id="Node000010" href="$d8/da1/vreman__nut_8c.html#a43f4f3bbf402316fc2377beaac8e8bc5" title=" " alt="" coords="491,109,704,137"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="443,126,478,127,473,128,444,131"/>
+<area shape="rect" id="Node000009" href="$d3/d00/cuda_2vreman__nut__kernel_8h.html#a15dd53900eaf0926d219760be54527e8" title=" " alt="" coords="752,161,916,189"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="699,173,739,175,734,175,699,178"/>
+<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="705,108,750,106,756,105,705,114"/>
+</map>

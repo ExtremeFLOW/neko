@@ -578,18 +578,20 @@ les_model</h2>
 </ul>
 </li>
 <li><span class="tt"><a class="el" href="../../d4/d6e/namespacevreman.html" title="Implements vreman_t.">vreman</a></span>: The Vreman model. Configured by the following additional keywords:<ul>
-<li><span class="tt">c</span>: The model constant, defaults to 0.07.</li>
-<li><span class="tt">buoyancy_correction</span>: Whether or not to apply a correction to the eddy viscosity field based on the local Richardson number as described by Moeng and Sullivan 2015 (<a href="http://dx.doi.org/10.1016/B978-0-12-382225-3.00201-2">http://dx.doi.org/10.1016/B978-0-12-382225-3.00201-2</a>). Defaults to <span class="tt">false</span>.<ul>
+<li><span class="tt">c</span>: The model constant, defaults to 0.07, which corresponds to the Smagorinsky constant 0.17 through <span class="tt">c = 2.5 c_s^2</span> (Vreman 2004).</li>
+<li><span class="tt">buoyancy_correction</span>: Whether or not to apply the buoyancy correction of Lilly (1962) to the eddy viscosity, <span class="tt">nut * sqrt(1 - Ri / Ri_c)</span> for <span class="tt">Ri &lt;= Ri_c</span> and zero above, with the local Richardson number <span class="tt">Ri = N^2 / |S|^2</span>. Here <span class="tt">N^2</span> is the squared Brunt-Vaisala frequency and <span class="tt">|S|^2 = 2 S_ij S_ij</span> the squared magnitude of the resolved strain rate, both averaged over the elements sharing a node. Defaults to <span class="tt">false</span>.<ul>
 <li><span class="tt">true</span>: Add a buoyancy correction according to the following parameters:<ul>
 <li><span class="tt">scalar_field</span>: Name of the scalar field based on which the buoyancy effect is computed.</li>
 <li><span class="tt">Ri_c</span>: The critical Richardson number.</li>
 <li><span class="tt">reference_temperature</span>: The reference temperature for computation of the Richardson number.</li>
-<li><span class="tt">g</span>: The gravity vector.</li>
+<li><span class="tt">g</span>: The gravity vector, pointing in the direction of gravity, e.g. <span class="tt">[0, 0, -9.81]</span>.</li>
 </ul>
 </li>
 <li><span class="tt">false</span>: Compute the standard Vreman eddy viscosity.</li>
 </ul>
 </li>
+<li>With <span class="tt">buoyancy_correction</span>, the scalar eddy diffusivity then follows from the (corrected) eddy viscosity through a constant turbulent Prandtl number, i.e. <span class="tt">"alphat":
+      {"nut_dependency": true, "nut_field": &lt;nut_field&gt;, "Pr_t": Pr_t}</span> in the scalar. In Lilly's derivation the critical Richardson number equals the turbulent Prandtl number, so a consistent choice is <span class="tt">Ri_c = Pr_t</span> (e.g. 1/3).</li>
 </ul>
 </li>
 <li><span class="tt"><a class="el" href="../../d6/dcd/namespacesigma.html" title="Implements sigma_t.">sigma</a></span>: The Sigma model. Configured by the following additional keyword:<ul>
@@ -603,7 +605,7 @@ les_model</h2>
 <li><span class="tt"><a class="el" href="../../d2/dee/namespacedeardorff.html" title="Implements deardorff_t.">deardorff</a></span>: The Deardorff model dedicated for atmospheric boundary-layer applications. Please find the usage in <span class="tt">examples/shear_convection_ABL</span>. Configured by the following additional keyword:<ul>
 <li><span class="tt">c_k</span>: The model constant, defaults to 0.1.</li>
 <li><span class="tt">T0</span>: The reference temperature.</li>
-<li><span class="tt">g</span>: The gravity vector.</li>
+<li><span class="tt">g</span>: The gravity vector, pointing in the direction of gravity, e.g. <span class="tt">[0, 0, -9.81]</span>.</li>
 <li><span class="tt">temperature_field</span>: The field name of the temperature field, defaults to <span class="tt">temperature</span>.</li>
 <li><span class="tt">TKE_field</span>: The field name of the turbulent kinetic energy (TKE) field, defaults to <span class="tt">TKE</span>.</li>
 <li><span class="tt">temperature_alphat_field</span>: The field name of the eddy diffusivity field for the temperature equation, defaults to <span class="tt">temperature_alphat</span>.</li>

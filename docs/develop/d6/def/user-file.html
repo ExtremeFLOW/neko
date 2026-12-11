@@ -722,8 +722,17 @@ Custom rigid body motion</h2>
 <p>end subroutine set_velocity</p>
 <div class="fragment"><div class="line">Finally, compile using `makeneko` and provide both the `user.f90` and</div>
 <div class="line">`mykernel.cu` file.</div>
-</div><!-- fragment --><p> bash makeneko user.f90 mykernel.cu </p>
-<dl class="section note"><dt>Note</dt><dd><span class="tt">makeneko</span> does currently only support custom kernels written in CUDA or HIP.</dd></dl>
+</div><!-- fragment --><p> bash makeneko user.f90 mykernel.cu </p><div class="fragment"><div class="line">@note `makeneko` does currently only support custom kernels written in CUDA or HIP.</div>
+<div class="line"> </div>
+<div class="line">`makeneko` defines the same feature macros that Neko was built with, such as</div>
+<div class="line">`HAVE_CUDA`, `HAVE_HIP` and `HAVE_OPENCL`. If the user file has the `.F90`</div>
+<div class="line">extension, it is preprocessed, and the backend can be selected with the same</div>
+<div class="line">`#ifdef` blocks used in the Neko sources. Additional libraries, object files and</div>
+<div class="line">compiler flags can be passed on the command line, for example to call cuBLAS</div>
+<div class="line">from the user file:</div>
+</div><!-- fragment --><p> bash makeneko user.F90 mykernel.cu -Wl,-lcublas </p>
+<p>Linker options are given with the compiler driver syntax <span class="tt">-Wl,&lt;options&gt;</span>, e.g. <span class="tt">-Wl,-L/path/to/lib,-lmylib</span>. They are added to the link line after the user sources, in the order given, together with any object files and libraries. Arguments starting with <span class="tt">-I</span>, <span class="tt">-D</span> or <span class="tt">-U</span> are passed to all compilers, and all other arguments starting with <span class="tt">-</span> are passed to the Fortran compiler.</p>
+<p></p>
 </blockquote>
 <h2 class="doxsection"><a class="anchor" id="user-file_tips_registries"></a>
 Registries</h2>

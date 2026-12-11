@@ -1,5 +1,9 @@
 var NAVTREEINDEX92 =
 {
+"db/d28/structcheby_1_1cheby__t.html#a39467d0a5f0620de72b7a1a6e68e93d0":[1,0,76,0,1],
+"db/d28/structcheby_1_1cheby__t.html#a39467d0a5f0620de72b7a1a6e68e93d0":[2,0,70,0,1],
+"db/d28/structcheby_1_1cheby__t.html#a40de8cb1945c6e0596b658908543426b":[1,0,76,0,31],
+"db/d28/structcheby_1_1cheby__t.html#a40de8cb1945c6e0596b658908543426b":[2,0,70,0,31],
 "db/d28/structcheby_1_1cheby__t.html#a4f01bfbf0a5979a60a0612e504c64489":[1,0,76,0,9],
 "db/d28/structcheby_1_1cheby__t.html#a4f01bfbf0a5979a60a0612e504c64489":[2,0,70,0,9],
 "db/d28/structcheby_1_1cheby__t.html#a5e251d2bc6a9922b4d3cb8bcd82d22dc":[1,0,76,0,2],
@@ -226,8 +230,8 @@ var NAVTREEINDEX92 =
 "db/d3b/interfacemetal__math_1_1metal__addsqr2s2.html#a5fed4e4d1f8e3106065212ddac1f854e":[1,0,294,22,0],
 "db/d3b/interfacemetal__math_1_1metal__addsqr2s2.html#a5fed4e4d1f8e3106065212ddac1f854e":[2,0,258,22,0],
 "db/d3c/namespacedevice__vreman__nut.html":[1,0,140],
-"db/d3c/namespacedevice__vreman__nut.html#ac53720ad8de120f63fdfe365beb039b1":[1,0,140,2],
-"db/d3c/namespacedevice__vreman__nut.html#acb6233012f81d00a8afa12fd5e6d58f9":[1,0,140,3],
+"db/d3c/namespacedevice__vreman__nut.html#ac53720ad8de120f63fdfe365beb039b1":[1,0,140,3],
+"db/d3c/namespacedevice__vreman__nut.html#acfabf8b5373bebd5e4970d3b125976eb":[1,0,140,2],
 "db/d3c/structscalar__residual__cpu_1_1scalar__residual__cpu__t.html":[1,0,385,0],
 "db/d3c/structscalar__residual__cpu_1_1scalar__residual__cpu__t.html":[2,0,333,0],
 "db/d3c/structscalar__residual__cpu_1_1scalar__residual__cpu__t.html#a79290e8f7e1d70b99c9855a5c99bb174":[1,0,385,0,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX92 =
 "db/d3d/namespacecg__cpld__device.html#afd7fd730f8f4dd28dcc0e3857b25621e":[1,0,73,3],
 "db/d3f/local__interpolation_8cu.html":[3,0,3,25,0,0,0,2],
 "db/d3f/local__interpolation_8cu.html#a2a7977aae41750848f2cd5e4580738ca":[3,0,3,25,0,0,0,2,0],
-"db/d3f/local__interpolation_8cu.html#abfc020605295052eec2c79f3ef4e6527":[3,0,3,25,0,0,0,2,2],
-"db/d3f/local__interpolation_8cu.html#ae1c28445a73e6d30f63ea56a4128a06e":[3,0,3,25,0,0,0,2,1],
-"db/d3f/local__interpolation_8cu_source.html":[3,0,3,25,0,0,0,2],
-"db/d3f/structax__helm__full__device_1_1ax__helm__full__device__t.html":[1,0,25,0],
-"db/d3f/structax__helm__full__device_1_1ax__helm__full__device__t.html":[2,0,24,0]
+"db/d3f/local__interpolation_8cu.html#abfc020605295052eec2c79f3ef4e6527":[3,0,3,25,0,0,0,2,2]
 };

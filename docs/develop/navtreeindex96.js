@@ -1,5 +1,9 @@
 var NAVTREEINDEX96 =
 {
+"db/d98/structcg_1_1cg__t.html#ae8a534ecb4c929c5b11f08dc363fc85b":[1,0,71,0,27],
+"db/d98/structcg_1_1cg__t.html#ae8a534ecb4c929c5b11f08dc363fc85b":[2,0,65,0,27],
+"db/d98/structcg_1_1cg__t.html#aeec0dc845eecbf135d94945f24a937dd":[1,0,71,0,20],
+"db/d98/structcg_1_1cg__t.html#aeec0dc845eecbf135d94945f24a937dd":[2,0,65,0,20],
 "db/d98/structcg_1_1cg__t.html#af1e58ddd50f07c06f09799dfc7e9933c":[1,0,71,0,10],
 "db/d98/structcg_1_1cg__t.html#af1e58ddd50f07c06f09799dfc7e9933c":[2,0,65,0,10],
 "db/d98/structcg_1_1cg__t.html#af6c3149eabae0ec84ebd45346a4b39fc":[1,0,71,0,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX96 =
 "db/da7/interfacetensor_1_1transpose.html#a616623d4da436910b8a031607caceb1b":[2,0,379,0,1],
 "db/da7/interfacetensor_1_1transpose.html#aabfe4f7cf9ad2bc6d21efb14bd796cff":[1,0,440,0,0],
 "db/da7/interfacetensor_1_1transpose.html#aabfe4f7cf9ad2bc6d21efb14bd796cff":[2,0,379,0,0],
-"db/dac/check_8cu.html":[3,0,3,8,0,2],
-"db/dac/check_8cu.html#aae0ba72accf90129e4e098341ca2f798":[3,0,3,8,0,2,0],
-"db/dac/check_8cu_source.html":[3,0,3,8,0,2],
-"db/daf/interfacehip__math_1_1hip__pwmax__vec2.html":[1,0,244,54],
-"db/daf/interfacehip__math_1_1hip__pwmax__vec2.html":[2,0,216,54]
+"db/dac/check_8cu.html":[3,0,3,8,0,2]
 };

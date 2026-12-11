@@ -1,5 +1,9 @@
 var NAVTREEINDEX70 =
 {
+"d8/dca/smagorinsky__nut_8c.html#ad037a140a8f74419bd2733b9ca25aea0":[3,0,3,16,0,1,2,3,0],
+"d8/dca/smagorinsky__nut_8c_source.html":[3,0,3,16,0,1,2,3],
+"d8/dca/structdevice__jacobi_1_1device__jacobi__t.html":[1,0,129,0],
+"d8/dca/structdevice__jacobi_1_1device__jacobi__t.html":[2,0,113,0],
 "d8/dca/structdevice__jacobi_1_1device__jacobi__t.html#a0c6d6d99b093e7cf2193d184f3e8b880":[1,0,129,0,11],
 "d8/dca/structdevice__jacobi_1_1device__jacobi__t.html#a0c6d6d99b093e7cf2193d184f3e8b880":[2,0,113,0,11],
 "d8/dca/structdevice__jacobi_1_1device__jacobi__t.html#a265fdd4ee86cb585d2531ecf861fd32f":[1,0,129,0,6],
@@ -245,9 +249,5 @@ var NAVTREEINDEX70 =
 "d8/dd6/structwall__shear__stress__simcomp_1_1wall__shear__stress__t.html#a12f3dabdb732b2b49a37ad2fea7cbd40":[2,0,421,0,6],
 "d8/dd6/structwall__shear__stress__simcomp_1_1wall__shear__stress__t.html#a145dc699b0a9b032554cdf480c7f771e":[1,0,494,0,39],
 "d8/dd6/structwall__shear__stress__simcomp_1_1wall__shear__stress__t.html#a145dc699b0a9b032554cdf480c7f771e":[2,0,421,0,39],
-"d8/dd6/structwall__shear__stress__simcomp_1_1wall__shear__stress__t.html#a1abf1fcfd3015efd9cc0b9d4d3a0125b":[1,0,494,0,17],
-"d8/dd6/structwall__shear__stress__simcomp_1_1wall__shear__stress__t.html#a1abf1fcfd3015efd9cc0b9d4d3a0125b":[2,0,421,0,17],
-"d8/dd6/structwall__shear__stress__simcomp_1_1wall__shear__stress__t.html#a1dbc18c451a6ab9f829ca821b8122008":[1,0,494,0,46],
-"d8/dd6/structwall__shear__stress__simcomp_1_1wall__shear__stress__t.html#a1dbc18c451a6ab9f829ca821b8122008":[2,0,421,0,46],
-"d8/dd6/structwall__shear__stress__simcomp_1_1wall__shear__stress__t.html#a20b1b8e0b5e95dcee7d7112af2fad4a4":[1,0,494,0,40]
+"d8/dd6/structwall__shear__stress__simcomp_1_1wall__shear__stress__t.html#a1abf1fcfd3015efd9cc0b9d4d3a0125b":[1,0,494,0,17]
 };

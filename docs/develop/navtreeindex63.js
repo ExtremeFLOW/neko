@@ -1,5 +1,9 @@
 var NAVTREEINDEX63 =
 {
+"d7/df4/cuda_2sigma__nut__kernel_8h.html#a155316606e93f2ad765dfe753eb45d7e":[3,0,3,16,0,1,0,5,0],
+"d7/df4/cuda_2sigma__nut__kernel_8h_source.html":[3,0,3,16,0,1,0,5],
+"d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html":[1,0,196,13],
+"d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html":[2,0,170,13],
 "d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html#a382bc58296b41c96fe967206f0f8a066":[1,0,196,13,0],
 "d7/df5/interfacefluid__scheme__base_1_1fluid__scheme__allocate.html#a382bc58296b41c96fe967206f0f8a066":[2,0,170,13,0],
 "d7/df6/structbc_1_1bc__ptr__t.html":[1,0,40,1],
@@ -129,8 +133,8 @@ var NAVTREEINDEX63 =
 "d7/dff/namespacefluid__scheme__incompressible.html#aabbb671c1c404b6d11c7c40a5cc02d43":[1,0,199,5],
 "d7/dff/namespacefluid__scheme__incompressible.html#abf392def30c85c4fb3e14fb9739f5ab9":[1,0,199,6],
 "d7/dff/vreman__nut_8cu.html":[3,0,3,16,0,1,0,8],
-"d7/dff/vreman__nut_8cu.html#a122418b267f58b58a53de723ad8e1f48":[3,0,3,16,0,1,0,8,0],
-"d7/dff/vreman__nut_8cu.html#ae7c1e3020468ff890690b760e9bbdf62":[3,0,3,16,0,1,0,8,1],
+"d7/dff/vreman__nut_8cu.html#a122418b267f58b58a53de723ad8e1f48":[3,0,3,16,0,1,0,8,1],
+"d7/dff/vreman__nut_8cu.html#a73e6b1ad0353cfa2b3ed59934643c96e":[3,0,3,16,0,1,0,8,0],
 "d7/dff/vreman__nut_8cu_source.html":[3,0,3,16,0,1,0,8],
 "d8/d00/fld-format.html":[0,4,2],
 "d8/d00/fld-format.html#autotoc_md10":[0,4,2,2,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX63 =
 "d8/d07/structdata__streamer__simcomp_1_1data__streamer__simcomp__t.html#ae51a7cdb03cda7e4460ee4bc645aef01":[2,0,95,0,29],
 "d8/d07/structdata__streamer__simcomp_1_1data__streamer__simcomp__t.html#ae7bfd09bcf4ed21331b9798d57249ae1":[1,0,109,0,20],
 "d8/d07/structdata__streamer__simcomp_1_1data__streamer__simcomp__t.html#ae7bfd09bcf4ed21331b9798d57249ae1":[2,0,95,0,20],
-"d8/d07/structdata__streamer__simcomp_1_1data__streamer__simcomp__t.html#ae8f72a1d601dafd9585ac05ad4c85210":[1,0,109,0,25],
-"d8/d07/structdata__streamer__simcomp_1_1data__streamer__simcomp__t.html#ae8f72a1d601dafd9585ac05ad4c85210":[2,0,95,0,25],
-"d8/d07/structdata__streamer__simcomp_1_1data__streamer__simcomp__t.html#af80d3ebdd69b66b3db6fd3f9b6c4c542":[1,0,109,0,10],
-"d8/d07/structdata__streamer__simcomp_1_1data__streamer__simcomp__t.html#af80d3ebdd69b66b3db6fd3f9b6c4c542":[2,0,95,0,10],
-"d8/d07/structdata__streamer__simcomp_1_1data__streamer__simcomp__t.html#af9c0b27676fef9e7fb196249313e6edc":[1,0,109,0,3]
+"d8/d07/structdata__streamer__simcomp_1_1data__streamer__simcomp__t.html#ae8f72a1d601dafd9585ac05ad4c85210":[1,0,109,0,25]
 };

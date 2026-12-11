@@ -1,0 +1,11 @@
+<map id="cuda_vreman_buoyancy" name="cuda_vreman_buoyancy">
+<area shape="rect" id="Node000001" title=" " alt="" coords="713,61,893,89"/>
+<area shape="rect" id="Node000002" href="$db/d3c/namespacedevice__vreman__nut.html#acfabf8b5373bebd5e4970d3b125976eb" title="Apply the Richardson&#45;number correction of Lilly (1962), Ri = N^2 / |S|^2, to the Vreman eddy viscosit..." alt="" coords="474,52,665,97"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="695,75,666,77,666,72,701,75"/>
+<area shape="rect" id="Node000003" href="$d2/da4/interfacedevice__vreman__nut_1_1hip__vreman__buoyancy.html#a6f0a93db332942c48eac68bbdfaacec3" title=" " alt="" coords="248,5,424,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="456,57,425,53,425,48,462,56"/>
+<area shape="rect" id="Node000004" href="$dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="247,91,426,136"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="462,93,427,101,426,96,456,93"/>
+<area shape="rect" id="Node000005" href="$d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="5,100,199,127"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="228,114,199,116,199,111,234,113"/>
+</map>

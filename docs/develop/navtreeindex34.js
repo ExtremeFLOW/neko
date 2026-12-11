@@ -1,5 +1,9 @@
 var NAVTREEINDEX34 =
 {
+"d4/d43/interfacedevice__wale__nut_1_1hip__wale__nut__compute.html":[2,0,125,0],
+"d4/d43/interfacedevice__wale__nut_1_1hip__wale__nut__compute.html#a6e4391cf1ffdbfa1b841b6ff80f82010":[1,0,141,0,0],
+"d4/d43/interfacedevice__wale__nut_1_1hip__wale__nut__compute.html#a6e4391cf1ffdbfa1b841b6ff80f82010":[2,0,125,0,0],
+"d4/d45/buffer_8F90.html":[3,0,3,14,0,0],
 "d4/d45/buffer_8F90_source.html":[3,0,3,14,0,0],
 "d4/d46/interfacecuda__mappings_1_1cuda__smooth__step.html":[1,0,101,0],
 "d4/d46/interfacecuda__mappings_1_1cuda__smooth__step.html":[2,0,88,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX34 =
 "d4/d6d/interfacevector__bc__projector_1_1vector__bc__projector__init__intrf.html":[1,0,472,4],
 "d4/d6d/interfacevector__bc__projector_1_1vector__bc__projector__init__intrf.html":[2,0,406,4],
 "d4/d6d/interfacevector__bc__projector_1_1vector__bc__projector__init__intrf.html#a738909f12052a030efb62eba2eadb23e":[1,0,472,4,0],
-"d4/d6d/interfacevector__bc__projector_1_1vector__bc__projector__init__intrf.html#a738909f12052a030efb62eba2eadb23e":[2,0,406,4,0],
-"d4/d6d/interfaceviscous__regularization_1_1reg__update.html":[1,0,476,3],
-"d4/d6d/interfaceviscous__regularization_1_1reg__update.html":[2,0,409,3],
-"d4/d6d/interfaceviscous__regularization_1_1reg__update.html#a6d5d2f20e81aa120bae95898703c805d":[1,0,476,3,0],
-"d4/d6d/interfaceviscous__regularization_1_1reg__update.html#a6d5d2f20e81aa120bae95898703c805d":[2,0,409,3,0]
+"d4/d6d/interfacevector__bc__projector_1_1vector__bc__projector__init__intrf.html#a738909f12052a030efb62eba2eadb23e":[2,0,406,4,0]
 };

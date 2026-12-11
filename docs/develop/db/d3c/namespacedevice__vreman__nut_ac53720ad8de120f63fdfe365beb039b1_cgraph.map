@@ -1,5 +1,5 @@
 <map id="device_vreman_nut::device_vreman_nut_compute" name="device_vreman_nut::device_vreman_nut_compute">
-<area shape="rect" id="Node000001" title="Compute the eddy viscosity field for the Sigma model indevice." alt="" coords="5,24,219,68"/>
+<area shape="rect" id="Node000001" title="Compute the isotropic Vreman eddy viscosity on the device." alt="" coords="5,24,219,68"/>
 <area shape="rect" id="Node000002" href="$d7/dff/vreman__nut_8cu.html#a122418b267f58b58a53de723ad8e1f48" title=" " alt="" coords="273,5,474,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,32,260,31,254,32,220,38"/>
 <area shape="rect" id="Node000004" href="$d8/da1/vreman__nut_8c.html#a43f4f3bbf402316fc2377beaac8e8bc5" title=" " alt="" coords="267,57,480,85"/>

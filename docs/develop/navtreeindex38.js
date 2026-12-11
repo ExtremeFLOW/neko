@@ -1,5 +1,9 @@
 var NAVTREEINDEX38 =
 {
+"d4/dfb/interfaceale__routines__device_1_1compute__cheap__dist__hip.html#a8b8ccebc9df0c4f3144bae1c0bc0b420":[1,0,13,2,0],
+"d4/dfb/interfaceale__routines__device_1_1compute__cheap__dist__hip.html#a8b8ccebc9df0c4f3144bae1c0bc0b420":[2,0,12,2,0],
+"d4/dfd/interfacecuda__intf_1_1cudamalloc.html":[1,0,100,0],
+"d4/dfd/interfacecuda__intf_1_1cudamalloc.html":[2,0,87,0],
 "d4/dfd/interfacecuda__intf_1_1cudamalloc.html#a58fb89af23e5c0668d6580412eb9fb25":[1,0,100,0,0],
 "d4/dfd/interfacecuda__intf_1_1cudamalloc.html#a58fb89af23e5c0668d6580412eb9fb25":[2,0,87,0,0],
 "d4/dfe/structax__helm__svv__factorized__full__device_1_1ax__helm__svv__factorized__full__device__t.html":[1,0,30,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX38 =
 "d5/d13/interfacecuda__math_1_1cuda__add5s4.html":[2,0,89,28],
 "d5/d13/interfacecuda__math_1_1cuda__add5s4.html#abe70ec73c716202d1f25bf39419e071d":[1,0,102,28,0],
 "d5/d13/interfacecuda__math_1_1cuda__add5s4.html#abe70ec73c716202d1f25bf39419e071d":[2,0,89,28,0],
-"d5/d15/compressible__res__device_8F90.html":[3,0,3,11,0,2,4],
-"d5/d15/compressible__res__device_8F90_source.html":[3,0,3,11,0,2,4],
-"d5/d15/namespacewall__shear__stress__simcomp.html":[1,0,494],
-"d5/d15/namespacewall__shear__stress__simcomp.html#a104a6b346676b8749c8f1f13fb5e4cae":[1,0,494,1],
-"d5/d15/namespacewall__shear__stress__simcomp.html#a46d6754cc4c7f386f2222c89df3bdf9e":[1,0,494,5]
+"d5/d15/compressible__res__device_8F90.html":[3,0,3,11,0,2,4]
 };

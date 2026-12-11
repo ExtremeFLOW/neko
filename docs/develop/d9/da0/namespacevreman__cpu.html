@@ -188,7 +188,7 @@ Functions/Subroutines</h2></td></tr>
     <tr><td class="paramname">delta</td><td>The LES lengthscale. </td></tr>
     <tr><td class="paramname">c</td><td>The Vreman model constant </td></tr>
     <tr><td class="paramname">if_corr</td><td>Whether to apply buoyancy correction. </td></tr>
-    <tr><td class="paramname">scalar_name</td><td>The name of the scalar field for buoyancy correction. </td></tr>
+    <tr><td class="paramname">scalar_name</td><td>The name of the scalar field for the stability treatment. </td></tr>
     <tr><td class="paramname">ri_c</td><td>Critical Richardson number. </td></tr>
     <tr><td class="paramname">ref_temp</td><td>Reference temperature for Richardson number. </td></tr>
     <tr><td class="paramname">g</td><td>The gravity vector. </td></tr>
@@ -196,17 +196,15 @@ Functions/Subroutines</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d9/d46/vreman__cpu_8f90_source.html#l00065">65</a> of file <a class="el" href="../../d9/d46/vreman__cpu_8f90_source.html">vreman_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d9/d46/vreman__cpu_8f90_source.html#l00064">64</a> of file <a class="el" href="../../d9/d46/vreman__cpu_8f90_source.html">vreman_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d9/da0/namespacevreman__cpu_aa03fd0abec8a671168f801c2c28552e7_cgraph.png" border="0" usemap="#ad9/da0/namespacevreman__cpu_aa03fd0abec8a671168f801c2c28552e7_cgraph" loading="lazy" alt=""/></div>
 <map name="ad9/da0/namespacevreman__cpu_aa03fd0abec8a671168f801c2c28552e7_cgraph" id="ad9/da0/namespacevreman__cpu_aa03fd0abec8a671168f801c2c28552e7_cgraph">
-<area shape="rect" title="Compute eddy viscosity on the CPU." alt="" coords="5,24,165,68"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#aa4aff8f68518460c91d81c9f905b2e2b" title="Vector multiplication ." alt="" coords="216,5,306,33"/>
-<area shape="poly" title=" " alt="" coords="164,31,203,28,198,29,166,36"/>
-<area shape="rect" href="../../dd/d47/namespacemath.html#a155d47fa505e5ff12ff46fd4a8003875" title="Compute multiplication sum ." alt="" coords="213,57,310,85"/>
-<area shape="poly" title=" " alt="" coords="165,55,200,62,195,62,165,60"/>
+<area shape="rect" title="Compute eddy viscosity on the CPU." alt="" coords="5,5,165,50"/>
+<area shape="rect" href="../../dd/d47/namespacemath.html#aa4aff8f68518460c91d81c9f905b2e2b" title="Vector multiplication ." alt="" coords="213,14,303,42"/>
+<area shape="poly" title=" " alt="" coords="165,25,200,27,194,28,165,30"/>
 </map>
 </div>
 <div class="dynheader">

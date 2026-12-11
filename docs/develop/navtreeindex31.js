@@ -1,5 +1,9 @@
 var NAVTREEINDEX31 =
 {
+"d3/d98/interfacegs__device__mpi_1_1hip__gs__pack.html":[2,0,203,2],
+"d3/d98/interfacegs__device__mpi_1_1hip__gs__pack.html#a12379519c0637f10223126bbbe73ba51":[1,0,229,2,0],
+"d3/d98/interfacegs__device__mpi_1_1hip__gs__pack.html#a12379519c0637f10223126bbbe73ba51":[2,0,203,2,0],
+"d3/d9a/____init_____8py.html":[3,0,3,21,0,0],
 "d3/d9a/____init_____8py_source.html":[3,0,3,21,0,0],
 "d3/d9a/constrain__mixed__bc_8c.html":[3,0,3,3,0,0,3,1],
 "d3/d9a/constrain__mixed__bc_8c.html#a3d8b50a4ccbd2748836362ba75973e3e":[3,0,3,3,0,0,3,1,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX31 =
 "d3/dd8/structspatial__average__output_1_1spatial__average__output__t.html#acfd0d44945488d176cffa1cf258c6205":[2,0,364,0,10],
 "d3/dd8/structspatial__average__output_1_1spatial__average__output__t.html#adf461dea61d83b5cc030eec5d76f5730":[1,0,422,0,11],
 "d3/dd8/structspatial__average__output_1_1spatial__average__output__t.html#adf461dea61d83b5cc030eec5d76f5730":[2,0,364,0,11],
-"d3/dd8/structspatial__average__output_1_1spatial__average__output__t.html#ae07d24750681c81283914f8b3496304c":[1,0,422,0,9],
-"d3/dd8/structspatial__average__output_1_1spatial__average__output__t.html#ae07d24750681c81283914f8b3496304c":[2,0,364,0,9],
-"d3/dd8/structspatial__average__output_1_1spatial__average__output__t.html#ae826ec67f2b57b6c9a83df4bdc4cc767":[1,0,422,0,13],
-"d3/dd8/structspatial__average__output_1_1spatial__average__output__t.html#ae826ec67f2b57b6c9a83df4bdc4cc767":[2,0,364,0,13],
-"d3/dd8/structspatial__average__output_1_1spatial__average__output__t.html#af5d4cdfe7ed6d35653ed43bd9367359f":[1,0,422,0,6]
+"d3/dd8/structspatial__average__output_1_1spatial__average__output__t.html#ae07d24750681c81283914f8b3496304c":[1,0,422,0,9]
 };

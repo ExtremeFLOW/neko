@@ -137,9 +137,129 @@ Include dependency graph for vreman_nut.c:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a43f4f3bbf402316fc2377beaac8e8bc5" id="r_a43f4f3bbf402316fc2377beaac8e8bc5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43f4f3bbf402316fc2377beaac8e8bc5">opencl_vreman_nut_compute</a> (void *a11, void *a12, void *a13, void *a21, void *a22, void *a23, void *a31, void *a32, void *a33, void *delta, void *nut, void *mult, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *c, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *eps, int *n)</td></tr>
-<tr class="memitem:ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47" id="r_ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47">opencl_vreman_nut_compute_buoy</a> (void *a11, void *a12, void *a13, void *a21, void *a22, void *a23, void *a31, void *a32, void *a33, void *delta, void *nut, void *mult, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *c, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *eps, int *n, void *dTdx, void *dTdy, void *dTdz, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *g, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *ri_c, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *ref_temp)</td></tr>
+<tr class="memitem:a01457ba958783a18bf572bd9945d72c9" id="r_a01457ba958783a18bf572bd9945d72c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01457ba958783a18bf572bd9945d72c9">opencl_vreman_buoyancy</a> (void *a11, void *a12, void *a13, void *a21, void *a22, void *a23, void *a31, void *a32, void *a33, void *gdT, void *nut, void *mult, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *ri_c, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *ref_temp, <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *eps, int *n)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a01457ba958783a18bf572bd9945d72c9" name="a01457ba958783a18bf572bd9945d72c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01457ba958783a18bf572bd9945d72c9">&#9670;&#160;</a></span>opencl_vreman_buoyancy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void opencl_vreman_buoyancy </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a11</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a12</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a13</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a21</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a22</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a23</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a31</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a32</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a33</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>gdT</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>nut</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>mult</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *</td>          <td class="paramname"><span class="paramname"><em>ri_c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *</td>          <td class="paramname"><span class="paramname"><em>ref_temp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *</td>          <td class="paramname"><span class="paramname"><em>eps</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Fortran wrapper for the OpenCL Vreman stability kernel </p><dl class="section note"><dt>Note</dt><dd><em class="arg">gdT</em> is the interface-averaged g . grad(T), g pointing upwards. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/da1/vreman__nut_8c_source.html#l00099">99</a> of file <a class="el" href="../../d8/da1/vreman__nut_8c_source.html">vreman_nut.c</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/da1/vreman__nut_8c_a01457ba958783a18bf572bd9945d72c9_cgraph.png" border="0" usemap="#ad8/da1/vreman__nut_8c_a01457ba958783a18bf572bd9945d72c9_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/da1/vreman__nut_8c_a01457ba958783a18bf572bd9945d72c9_cgraph" id="ad8/da1/vreman__nut_8c_a01457ba958783a18bf572bd9945d72c9_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,197,33"/>
+<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="245,5,376,33"/>
+<area shape="poly" title=" " alt="" coords="197,17,232,19,227,19,197,22"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d8/da1/vreman__nut_8c_a01457ba958783a18bf572bd9945d72c9_icgraph.png" border="0" usemap="#ad8/da1/vreman__nut_8c_a01457ba958783a18bf572bd9945d72c9_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/da1/vreman__nut_8c_a01457ba958783a18bf572bd9945d72c9_icgraph" id="ad8/da1/vreman__nut_8c_a01457ba958783a18bf572bd9945d72c9_icgraph">
+<area shape="rect" title=" " alt="" coords="713,61,905,89"/>
+<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#acfabf8b5373bebd5e4970d3b125976eb" title="Apply the Richardson&#45;number correction of Lilly (1962), Ri = N^2 / |S|^2, to the Vreman eddy viscosit..." alt="" coords="474,52,665,97"/>
+<area shape="poly" title=" " alt="" coords="695,75,666,77,666,72,700,75"/>
+<area shape="rect" href="../../d2/da4/interfacedevice__vreman__nut_1_1hip__vreman__buoyancy.html#a6f0a93db332942c48eac68bbdfaacec3" title=" " alt="" coords="248,5,424,67"/>
+<area shape="poly" title=" " alt="" coords="456,57,425,53,425,48,462,56"/>
+<area shape="rect" href="../../dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="247,91,426,136"/>
+<area shape="poly" title=" " alt="" coords="462,93,427,101,426,96,456,93"/>
+<area shape="rect" href="../../d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="5,100,199,127"/>
+<area shape="poly" title=" " alt="" coords="228,114,199,116,199,111,234,113"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a43f4f3bbf402316fc2377beaac8e8bc5" name="a43f4f3bbf402316fc2377beaac8e8bc5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a43f4f3bbf402316fc2377beaac8e8bc5">&#9670;&#160;</a></span>opencl_vreman_nut_compute()</h2>
 
@@ -241,160 +361,15 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d8/da1/vreman__nut_8c_a43f4f3bbf402316fc2377beaac8e8bc5_icgraph.png" border="0" usemap="#ad8/da1/vreman__nut_8c_a43f4f3bbf402316fc2377beaac8e8bc5_icgraph" loading="lazy" alt=""/></div>
 <map name="ad8/da1/vreman__nut_8c_a43f4f3bbf402316fc2377beaac8e8bc5_icgraph" id="ad8/da1/vreman__nut_8c_a43f4f3bbf402316fc2377beaac8e8bc5_icgraph">
-<area shape="rect" title=" " alt="" coords="746,74,960,101"/>
-<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#ac53720ad8de120f63fdfe365beb039b1" title="Compute the eddy viscosity field for the Sigma model indevice." alt="" coords="485,65,698,110"/>
-<area shape="poly" title=" " alt="" coords="728,87,699,90,699,85,733,87"/>
-<area shape="rect" href="../../dc/d46/interfacedevice__vreman__nut_1_1hip__vreman__nut__compute__buoy.html#a16ecb643dd5acdb329f0b243936a793f" title=" " alt="" coords="247,5,437,84"/>
-<area shape="poly" title=" " alt="" coords="467,67,438,64,438,58,472,66"/>
-<area shape="rect" href="../../dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="252,108,432,152"/>
-<area shape="poly" title=" " alt="" coords="472,108,433,117,432,112,467,108"/>
-<area shape="rect" href="../../d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="5,116,199,144"/>
-<area shape="poly" title=" " alt="" coords="234,130,199,133,199,127,239,130"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47" name="ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47">&#9670;&#160;</a></span>opencl_vreman_nut_compute_buoy()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void opencl_vreman_nut_compute_buoy </td>
-          <td>(</td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a11</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a12</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a13</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a21</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a22</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a23</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a31</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a32</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>a33</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>delta</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>nut</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>mult</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *</td>          <td class="paramname"><span class="paramname"><em>eps</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dTdx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dTdy</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>dTdz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *</td>          <td class="paramname"><span class="paramname"><em>ri_c</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a> *</td>          <td class="paramname"><span class="paramname"><em>ref_temp</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Fortran wrapper for the OpenCL buoyancy-corrected Vreman kernel </p><dl class="section note"><dt>Note</dt><dd><em class="arg">g</em> is the (unnormalised) gravity vector; the shear direction uses the normalised vector, the buoyancy term the original one. </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="../../d8/da1/vreman__nut_8c_source.html#l00100">100</a> of file <a class="el" href="../../d8/da1/vreman__nut_8c_source.html">vreman_nut.c</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/da1/vreman__nut_8c_ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47_cgraph.png" border="0" usemap="#ad8/da1/vreman__nut_8c_ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/da1/vreman__nut_8c_ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47_cgraph" id="ad8/da1/vreman__nut_8c_ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,258,33"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="306,5,437,33"/>
-<area shape="poly" title=" " alt="" coords="258,17,292,19,287,19,258,22"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/da1/vreman__nut_8c_ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47_icgraph.png" border="0" usemap="#ad8/da1/vreman__nut_8c_ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/da1/vreman__nut_8c_ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47_icgraph" id="ad8/da1/vreman__nut_8c_ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47_icgraph">
-<area shape="rect" title=" " alt="" coords="785,74,1038,101"/>
-<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#acb6233012f81d00a8afa12fd5e6d58f9" title=" " alt="" coords="485,65,737,110"/>
-<area shape="poly" title=" " alt="" coords="767,87,738,90,738,85,772,87"/>
-<area shape="rect" href="../../dc/d46/interfacedevice__vreman__nut_1_1hip__vreman__nut__compute__buoy.html#a16ecb643dd5acdb329f0b243936a793f" title=" " alt="" coords="247,5,437,84"/>
-<area shape="poly" title=" " alt="" coords="467,65,438,62,438,57,473,65"/>
-<area shape="rect" href="../../dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="252,108,432,152"/>
-<area shape="poly" title=" " alt="" coords="472,109,432,118,431,113,467,110"/>
-<area shape="rect" href="../../d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="5,116,199,144"/>
-<area shape="poly" title=" " alt="" coords="234,130,199,133,199,127,239,130"/>
+<area shape="rect" title=" " alt="" coords="735,61,949,89"/>
+<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#ac53720ad8de120f63fdfe365beb039b1" title="Compute the isotropic Vreman eddy viscosity on the device." alt="" coords="474,52,687,97"/>
+<area shape="poly" title=" " alt="" coords="717,75,688,77,688,72,722,75"/>
+<area shape="rect" href="../../d2/da4/interfacedevice__vreman__nut_1_1hip__vreman__buoyancy.html#a6f0a93db332942c48eac68bbdfaacec3" title=" " alt="" coords="248,5,424,67"/>
+<area shape="poly" title=" " alt="" coords="456,56,425,53,425,47,461,55"/>
+<area shape="rect" href="../../dd/dcb/namespacevreman__device.html#a32773bd59b9b5ff0a00f963ba940ef37" title="Compute eddy viscosity on the device." alt="" coords="247,91,426,136"/>
+<area shape="poly" title=" " alt="" coords="461,94,427,102,426,97,456,95"/>
+<area shape="rect" href="../../d4/d6e/namespacevreman.html#a83a0531f4d84533dc1c0599c3a132485" title="Compute eddy viscosity." alt="" coords="5,100,199,127"/>
+<area shape="poly" title=" " alt="" coords="228,114,199,116,199,111,234,113"/>
 </map>
 </div>
 

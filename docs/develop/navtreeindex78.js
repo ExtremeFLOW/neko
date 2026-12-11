@@ -1,5 +1,9 @@
 var NAVTREEINDEX78 =
 {
+"d9/dbc/namespaceuser__intf.html#aa9d76b696c09264a3f87ada150d8b6c4":[1,0,466,14],
+"d9/dbc/namespaceuser__intf.html#aac41cc7514c9d17b187c2e6672280f13":[1,0,466,25],
+"d9/dbc/namespaceuser__intf.html#ab71276a797a070246953294097e951e1":[1,0,466,18],
+"d9/dbc/namespaceuser__intf.html#ab7bfdcca6bea65d2ec8d8a8f93813b7d":[1,0,466,27],
 "d9/dbc/namespaceuser__intf.html#ac588ec14b17a02a48e4da7a0903cc18b":[1,0,466,23],
 "d9/dbc/namespaceuser__intf.html#acfdf4e006e4d70aa9db3fe3b6d08899e":[1,0,466,21],
 "d9/dbc/namespaceuser__intf.html#ad89327afeb07e47f11b5c6568efca174":[1,0,466,28],
@@ -245,9 +249,5 @@ var NAVTREEINDEX78 =
 "d9/df1/structre2_1_1re2v2__xyz__t.html#abe9e50e0dfc0f8477f5059e142b74c15":[2,0,309,6,3],
 "d9/df1/structre2_1_1re2v2__xyz__t.html#afee23c1179c43b247e8b6a02960dba29":[1,0,356,6,0],
 "d9/df1/structre2_1_1re2v2__xyz__t.html#afee23c1179c43b247e8b6a02960dba29":[2,0,309,6,0],
-"d9/df2/interfacebc_1_1bc__apply__scalar.html":[1,0,40,6],
-"d9/df2/interfacebc_1_1bc__apply__scalar.html":[2,0,39,6],
-"d9/df2/interfacebc_1_1bc__apply__scalar.html#a28f35d751645a896f1339bcfe29858a1":[1,0,40,6,0],
-"d9/df2/interfacebc_1_1bc__apply__scalar.html#a28f35d751645a896f1339bcfe29858a1":[2,0,39,6,0],
-"d9/df2/interfacecuda__math_1_1cuda__sub2.html":[1,0,102,35]
+"d9/df2/interfacebc_1_1bc__apply__scalar.html":[1,0,40,6]
 };

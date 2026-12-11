@@ -1,5 +1,9 @@
 var NAVTREEINDEX37 =
 {
+"d4/dc1/structcustom__types_1_1my__source__term__t.html#ad75dc74b9e86a6039eaf5b5a3c535e17":[1,0,105,0,1],
+"d4/dc1/structcustom__types_1_1my__source__term__t.html#ad75dc74b9e86a6039eaf5b5a3c535e17":[2,0,92,0,1],
+"d4/dc1/structcustom__types_1_1my__source__term__t.html#ad8b8d2a80107edb53b2d57054c608079":[1,0,105,0,2],
+"d4/dc1/structcustom__types_1_1my__source__term__t.html#ad8b8d2a80107edb53b2d57054c608079":[2,0,92,0,2],
 "d4/dc1/structcustom__types_1_1my__source__term__t.html#aef4203c049e709cbc855edca89fa298e":[1,0,105,0,12],
 "d4/dc1/structcustom__types_1_1my__source__term__t.html#aef4203c049e709cbc855edca89fa298e":[2,0,92,0,12],
 "d4/dc2/pnpn__stress__res_8cu.html":[3,0,3,11,1,0,1,0,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX37 =
 "d4/df9/tree__amg__utils_8f90.html":[3,0,3,20,6],
 "d4/df9/tree__amg__utils_8f90_source.html":[3,0,3,20,6],
 "d4/dfb/interfaceale__routines__device_1_1compute__cheap__dist__hip.html":[1,0,13,2],
-"d4/dfb/interfaceale__routines__device_1_1compute__cheap__dist__hip.html":[2,0,12,2],
-"d4/dfb/interfaceale__routines__device_1_1compute__cheap__dist__hip.html#a8b8ccebc9df0c4f3144bae1c0bc0b420":[1,0,13,2,0],
-"d4/dfb/interfaceale__routines__device_1_1compute__cheap__dist__hip.html#a8b8ccebc9df0c4f3144bae1c0bc0b420":[2,0,12,2,0],
-"d4/dfd/interfacecuda__intf_1_1cudamalloc.html":[1,0,100,0],
-"d4/dfd/interfacecuda__intf_1_1cudamalloc.html":[2,0,87,0]
+"d4/dfb/interfaceale__routines__device_1_1compute__cheap__dist__hip.html":[2,0,12,2]
 };

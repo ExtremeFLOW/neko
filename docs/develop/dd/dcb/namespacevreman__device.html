@@ -188,42 +188,46 @@ Functions/Subroutines</h2></td></tr>
     <tr><td class="paramname">delta</td><td>The LES lengthscale. </td></tr>
     <tr><td class="paramname">c</td><td>The Vreman model constant </td></tr>
     <tr><td class="paramname">if_corr</td><td>Whether to apply buoyancy correction. </td></tr>
-    <tr><td class="paramname">scalar_name</td><td>The name of the scalar field for buoyancy correction. </td></tr>
+    <tr><td class="paramname">scalar_name</td><td>The name of the scalar field for the stability treatment. </td></tr>
     <tr><td class="paramname">ri_c</td><td>Critical Richardson number. </td></tr>
     <tr><td class="paramname">ref_temp</td><td>Reference temperature for Richardson number. </td></tr>
-    <tr><td class="paramname">g</td><td>The gravity vector. </td></tr>
+    <tr><td class="paramname">g</td><td>The gravity vector, pointing upwards (reversed at init). </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/dcb/vreman__device_8f90_source.html#l00068">68</a> of file <a class="el" href="../../dc/dcb/vreman__device_8f90_source.html">vreman_device.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/dcb/vreman__device_8f90_source.html#l00069">69</a> of file <a class="el" href="../../dc/dcb/vreman__device_8f90_source.html">vreman_device.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../dd/dcb/namespacevreman__device_a32773bd59b9b5ff0a00f963ba940ef37_cgraph.png" border="0" usemap="#add/dcb/namespacevreman__device_a32773bd59b9b5ff0a00f963ba940ef37_cgraph" loading="lazy" alt=""/></div>
 <map name="add/dcb/namespacevreman__device_a32773bd59b9b5ff0a00f963ba940ef37_cgraph" id="add/dcb/namespacevreman__device_a32773bd59b9b5ff0a00f963ba940ef37_cgraph">
-<area shape="rect" title="Compute eddy viscosity on the device." alt="" coords="5,57,185,102"/>
-<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a94ac78fc9b96b2e3ac600603c1afafb1" title="Vector multiplication ." alt="" coords="264,5,454,33"/>
-<area shape="poly" title=" " alt="" coords="183,54,232,42,271,35,266,38,233,47,185,59"/>
-<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#ac53720ad8de120f63fdfe365beb039b1" title="Compute the eddy viscosity field for the Sigma model indevice." alt="" coords="252,57,466,102"/>
-<area shape="poly" title=" " alt="" coords="185,77,239,78,234,80,186,82"/>
-<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#acb6233012f81d00a8afa12fd5e6d58f9" title=" " alt="" coords="233,126,485,171"/>
-<area shape="poly" title=" " alt="" coords="183,99,259,121,254,123,183,105"/>
-<area shape="rect" href="../../d7/dff/vreman__nut_8cu.html#a122418b267f58b58a53de723ad8e1f48" title=" " alt="" coords="558,21,760,49"/>
-<area shape="poly" title=" " alt="" coords="465,61,547,51,542,52,466,66"/>
-<area shape="rect" href="../../d8/da1/vreman__nut_8c.html#a43f4f3bbf402316fc2377beaac8e8bc5" title=" " alt="" coords="552,73,766,101"/>
-<area shape="poly" title=" " alt="" coords="466,79,539,84,534,84,466,85"/>
-<area shape="rect" href="../../d3/d00/cuda_2vreman__nut__kernel_8h.html#a15dd53900eaf0926d219760be54527e8" title=" " alt="" coords="853,21,1016,49"/>
-<area shape="poly" title=" " alt="" coords="760,33,840,35,835,35,761,38"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="869,99,1000,126"/>
-<area shape="poly" title=" " alt="" coords="766,94,856,105,851,105,766,100"/>
-<area shape="rect" href="../../d7/dff/vreman__nut_8cu.html#ae7c1e3020468ff890690b760e9bbdf62" title=" " alt="" coords="539,177,779,205"/>
-<area shape="poly" title=" " alt="" coords="486,164,545,175,540,175,485,169"/>
-<area shape="rect" href="../../d8/da1/vreman__nut_8c.html#ac6ad8e6f5bfa3e4a82ebd15c3aa7ca47" title=" " alt="" coords="533,125,785,153"/>
-<area shape="poly" title=" " alt="" coords="485,142,520,143,515,144,486,147"/>
-<area shape="rect" href="../../d3/d00/cuda_2vreman__nut__kernel_8h.html#a5c122bd41a54b2a6cf5b2bf2c52d24b6" title=" " alt="" coords="833,177,1036,205"/>
-<area shape="poly" title=" " alt="" coords="780,189,820,191,815,191,780,194"/>
-<area shape="poly" title=" " alt="" coords="785,124,856,120,851,121,786,130"/>
+<area shape="rect" title="Compute eddy viscosity on the device." alt="" coords="5,135,185,179"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a1bd061bc66a9917394de645ffd09e1f0" title="Vector addition with scalar multiplication &#160;(multiplication on first argument)." alt="" coords="261,5,418,50"/>
+<area shape="poly" title=" " alt="" coords="122,132,172,96,231,60,249,54,245,57,234,65,175,100,126,136"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#acf1e1cf693b74a6c6f9c069cbc10fd55" title="Multiplication by constant c ." alt="" coords="261,75,418,119"/>
+<area shape="poly" title=" " alt="" coords="184,133,249,118,244,121,186,137"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#a94ac78fc9b96b2e3ac600603c1afafb1" title="Vector multiplication ." alt="" coords="244,143,434,171"/>
+<area shape="poly" title=" " alt="" coords="184,154,231,156,226,158,186,160"/>
+<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#acfabf8b5373bebd5e4970d3b125976eb" title="Apply the Richardson&#45;number correction of Lilly (1962), Ri = N^2 / |S|^2, to the Vreman eddy viscosit..." alt="" coords="244,195,435,239"/>
+<area shape="poly" title=" " alt="" coords="185,176,234,190,229,191,186,182"/>
+<area shape="rect" href="../../db/d3c/namespacedevice__vreman__nut.html#ac53720ad8de120f63fdfe365beb039b1" title="Compute the isotropic Vreman eddy viscosity on the device." alt="" coords="233,264,446,309"/>
+<area shape="poly" title=" " alt="" coords="124,177,175,214,234,249,249,258,243,258,231,254,172,218,124,183"/>
+<area shape="rect" href="../../d7/dff/vreman__nut_8cu.html#a73e6b1ad0353cfa2b3ed59934643c96e" title=" " alt="" coords="511,159,690,187"/>
+<area shape="poly" title=" " alt="" coords="435,198,502,189,497,191,436,203"/>
+<area shape="rect" href="../../d8/da1/vreman__nut_8c.html#a01457ba958783a18bf572bd9945d72c9" title=" " alt="" coords="505,211,696,239"/>
+<area shape="poly" title=" " alt="" coords="435,217,492,221,487,222,436,223"/>
+<area shape="rect" href="../../d3/d00/cuda_2vreman__nut__kernel_8h.html#ab1f4d786089c8a9d78588effb44636cc" title=" " alt="" coords="766,159,908,187"/>
+<area shape="poly" title=" " alt="" coords="690,170,754,173,748,173,691,176"/>
+<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="771,236,903,264"/>
+<area shape="poly" title=" " alt="" coords="697,233,759,242,753,242,697,238"/>
+<area shape="rect" href="../../d7/dff/vreman__nut_8cu.html#a122418b267f58b58a53de723ad8e1f48" title=" " alt="" coords="500,315,701,343"/>
+<area shape="poly" title=" " alt="" coords="447,301,499,312,494,312,446,306"/>
+<area shape="rect" href="../../d8/da1/vreman__nut_8c.html#a43f4f3bbf402316fc2377beaac8e8bc5" title=" " alt="" coords="494,263,707,291"/>
+<area shape="poly" title=" " alt="" coords="446,280,481,281,476,282,447,285"/>
+<area shape="rect" href="../../d3/d00/cuda_2vreman__nut__kernel_8h.html#a15dd53900eaf0926d219760be54527e8" title=" " alt="" coords="755,315,919,343"/>
+<area shape="poly" title=" " alt="" coords="702,326,742,329,737,329,702,332"/>
+<area shape="poly" title=" " alt="" coords="708,262,753,260,759,259,708,268"/>
 </map>
 </div>
 <div class="dynheader">

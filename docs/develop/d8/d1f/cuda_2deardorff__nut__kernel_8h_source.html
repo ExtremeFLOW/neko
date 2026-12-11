@@ -187,7 +187,7 @@ $(function(){initNavTree('d8/d1f/cuda_2deardorff__nut__kernel_8h_source.html','.
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    }</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keyword">const</span> T TKE_r = TKE[<a class="code hl_variable" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>];</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    N2 = (dTdx_r * g1 + dTdy_r * g2 + dTdz_r * g3) / T0;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    N2 = - (dTdx_r * g1 + dTdy_r * g2 + dTdz_r * g3) / T0;</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">if</span> (N2 &gt; 0.0) {</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>      l = 0.76 * sqrt(TKE_r / N2);</div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>      l = min(l, delta_r);</div>
@@ -210,16 +210,14 @@ $(function(){initNavTree('d8/d1f/cuda_2deardorff__nut__kernel_8h_source.html','.
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    shear = nut[<a class="code hl_variable" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>] * (s11*a11_r + s12*a12_r + s13*a13_r</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                    + s12*a21_r + s22*a22_r + s23*a23_r</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>                    + s13*a31_r + s23*a32_r + s33*a33_r);</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    buoyancy = - (dTdx_r * g1 + </div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                  dTdy_r * g2 + </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                  dTdz_r * g3) * temperature_alphat[<a class="code hl_variable" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>] / T0;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    dissipation = - (0.19 + 0.74 * l/delta_r) * sqrt(TKE_r*TKE_r*TKE_r) / l;</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    TKE_source[<a class="code hl_variable" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>] = shear + buoyancy + dissipation;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>  }</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>}</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    buoyancy = N2 * temperature_alphat[<a class="code hl_variable" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>];</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    dissipation = - (0.19 + 0.74 * l/delta_r) * sqrt(TKE_r*TKE_r*TKE_r) / l;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    TKE_source[<a class="code hl_variable" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>] = shear + buoyancy + dissipation;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>  }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
 </div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="preprocessor">#endif </span><span class="comment">// __COMMON_DEARDORFF_NUT_KERNEL_H__</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="preprocessor">#endif </span><span class="comment">// __COMMON_DEARDORFF_NUT_KERNEL_H__</span></div>
 <div class="ttc" id="acuda_2ax__helm__compr__kernel_8h_html_a516e79afaff41160487af846f7360b3d"><div class="ttname"><a href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a></div><div class="ttdeci">const int i</div><div class="ttdef"><b>Definition</b> <a href="../../db/da1/cuda_2ax__helm__compr__kernel_8h_source.html#l00246">ax_helm_compr_kernel.h:246</a></div></div>
 <div class="ttc" id="acuda_2deardorff__nut__kernel_8h_html_a152aa265932a4fbf77dbeb865c03eeaf"><div class="ttname"><a href="../../d8/d1f/cuda_2deardorff__nut__kernel_8h.html#a152aa265932a4fbf77dbeb865c03eeaf">deardorff_nut_compute</a></div><div class="ttdeci">__global__ void deardorff_nut_compute(T *__restrict__ TKE, const T *__restrict__ dTdx, const T *__restrict__ dTdy, const T *__restrict__ dTdz, const T *__restrict__ a11, const T *__restrict__ a12, const T *__restrict__ a13, const T *__restrict__ a21, const T *__restrict__ a22, const T *__restrict__ a23, const T *__restrict__ a31, const T *__restrict__ a32, const T *__restrict__ a33, const T *__restrict__ delta, T *__restrict__ nut, T *__restrict__ temperature_alphat, T *__restrict__ TKE_alphat, T *__restrict__ TKE_source, const T c_k, const T T0, const T g1, const T g2, const T g3, const T eps, const int n)</div><div class="ttdef"><b>Definition</b> <a href="#l00043">deardorff_nut_kernel.h:43</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
