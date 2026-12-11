@@ -214,9 +214,6 @@
             },
             "name": {
               "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "value": {
-              "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
             }
           },
           "additionalProperties": true
@@ -241,6 +238,12 @@
             "flux": {
               "anyOf": [
                 {"$ref": "urn:neko:schema:common#/$defs/numberOrRef"},
+                {
+                  "type": "array",
+                  "items": {"type": "number", "x-neko-real": true},
+                  "minItems": 1,
+                  "maxItems": 1
+                },
                 {"$ref": "urn:neko:schema:common#/$defs/vector3"}
               ]
             }
@@ -262,9 +265,6 @@
             },
             "name": {
               "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "flux": {
-              "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
             }
           },
           "additionalProperties": true
@@ -417,11 +417,23 @@
             }
           },
           "else": {
-            "required": ["initial_condition", "solver"]
+            "required": ["solver"]
           }
         }
       ],
       "additionalProperties": true
+    },
+    "scalarInitialConditionRequired": {
+      "$comment": "Applied when the case does not restart, as a restart does not read the initial condition of the scalars",
+      "if": {
+        "required": ["enabled"],
+        "properties": {
+          "enabled": {"const": false}
+        }
+      },
+      "else": {
+        "required": ["initial_condition"]
+      }
     }
   }
 }

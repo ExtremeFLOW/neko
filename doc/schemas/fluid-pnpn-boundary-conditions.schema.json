@@ -105,12 +105,14 @@
                   "oneOf": [
                     {
                       "type": "number",
+                      "x-neko-real": true,
                       "exclusiveMinimum": 0
                     },
                     {
                       "type": "array",
                       "items": {
                         "type": "number",
+                        "x-neko-real": true,
                         "exclusiveMinimum": 0
                       },
                       "minItems": 1
@@ -152,688 +154,842 @@
       "additionalProperties": true
     },
     "fluidPnpnBoundaryCondition": {
-      "oneOf": [
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices"
-          ],
-          "properties": {
-            "type": {
-              "const": "symmetry"
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            }
-          },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices"
-          ],
-          "properties": {
-            "type": {
-              "enum": [
-                "outflow",
-                "outflow+user"
-              ]
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "value": {
-              "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
-            }
-          },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices"
-          ],
-          "oneOf": [
-            {
-              "required": [
-                "value"
-              ]
-            },
-            {
-              "required": [
-                "file_name"
-              ]
-            }
-          ],
-          "dependentRequired": {
-            "interpolate": [
-              "file_name"
+      "if": {
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
             ],
-            "mesh_file_name": [
-              "file_name"
-            ],
-            "interpolation": [
-              "file_name"
-            ]
-          },
-          "properties": {
-            "type": {
-              "enum": [
-                "normal_outflow",
-                "normal_outflow+user"
-              ]
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "value": {
-              "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
-            },
-            "file_name": {
-              "type": "string",
-              "pattern": "\\.f[0-9]{5}$"
-            },
-            "interpolate": {
-              "type": "boolean"
-            },
-            "mesh_file_name": {
-              "type": "string",
-              "pattern": "\\.f[0-9]{5}$"
-            },
-            "interpolation": {
-              "type": "object",
-              "properties": {
-                "tolerance": {
-                  "type": "number",
-                  "x-neko-real": true,
-                  "exclusiveMinimum": 0
-                },
-                "padding": {
-                  "type": "number",
-                  "x-neko-real": true,
-                  "exclusiveMinimum": 0
-                }
+            "properties": {
+              "type": {
+                "const": "symmetry"
               },
-              "additionalProperties": false
-            }
-          },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices"
-          ],
-          "properties": {
-            "type": {
-              "enum": [
-                "outflow+dong"
-              ]
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "value": {
-              "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
-            },
-            "delta": {
-              "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-            },
-            "velocity_scale": {
-              "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-            }
-          },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices"
-          ],
-          "oneOf": [
-            {
-              "required": [
-                "value"
-              ]
-            },
-            {
-              "required": [
-                "file_name"
-              ]
-            }
-          ],
-          "dependentRequired": {
-            "interpolate": [
-              "file_name"
-            ],
-            "mesh_file_name": [
-              "file_name"
-            ],
-            "interpolation": [
-              "file_name"
-            ]
-          },
-          "properties": {
-            "type": {
-              "const": "normal_outflow+dong"
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "value": {
-              "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
-            },
-            "file_name": {
-              "type": "string",
-              "pattern": "\\.f[0-9]{5}$"
-            },
-            "interpolate": {
-              "type": "boolean"
-            },
-            "mesh_file_name": {
-              "type": "string",
-              "pattern": "\\.f[0-9]{5}$"
-            },
-            "interpolation": {
-              "type": "object",
-              "properties": {
-                "tolerance": {
-                  "type": "number",
-                  "x-neko-real": true,
-                  "exclusiveMinimum": 0
-                },
-                "padding": {
-                  "type": "number",
-                  "x-neko-real": true,
-                  "exclusiveMinimum": 0
-                }
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
               },
-              "additionalProperties": false
-            },
-            "delta": {
-              "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-            },
-            "velocity_scale": {
-              "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-            }
-          },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices"
-          ],
-          "properties": {
-            "type": {
-              "const": "overset_interface"
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "couple_pressure": {
-              "type": "boolean"
-            },
-            "interpolation": {
-              "type": "object",
-              "properties": {
-                "tolerance": {
-                  "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
-                },
-                "padding": {
-                  "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
-                }
-              },
-              "additionalProperties": false
-            },
-            "order": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 3
-            },
-            "relaxation": {
-              "type": "number",
-              "x-neko-real": true,
-              "exclusiveMinimum": 0,
-              "maximum": 1
-            },
-            "log": {
-              "type": "boolean"
-            }
-          },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices",
-            "value"
-          ],
-          "properties": {
-            "type": {
-              "const": "velocity_value"
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "value": {
-              "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
-            }
-          },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices",
-            "value"
-          ],
-          "properties": {
-            "type": {
-              "const": "expression_velocity"
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "value": {
-              "type": "array",
-              "minItems": 3,
-              "maxItems": 3,
-              "items": {
+              "name": {
                 "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
               }
-            }
+            },
+            "additionalProperties": false
           },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices",
-            "value"
-          ],
-          "properties": {
-            "type": {
-              "const": "expression_pressure"
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
+            ],
+            "properties": {
+              "type": {
+                "const": "outflow"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "value": false
             },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "value": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            }
+            "additionalProperties": false
           },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices"
-          ],
-          "properties": {
-            "type": {
-              "const": "no_slip"
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
+            ],
+            "properties": {
+              "type": {
+                "const": "outflow+user"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              }
             },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "moving": {
-              "type": "boolean"
-            }
+            "additionalProperties": true
           },
-          "additionalProperties": false
-        },
-        {
-          "allOf": [
-            {
-              "$ref": "#/$defs/wallModelBase"
-            },
-            {
-              "type": "object",
-              "required": [
-                "kappa",
-                "B"
-              ],
-              "properties": {
-                "model": {
-                  "const": "cai_sagaut_model_ii"
-                },
-                "kappa": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "B": {
-                  "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
-                },
-                "p": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "s": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                }
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "value"
+                ]
               },
-              "additionalProperties": true
-            }
-          ]
-        },
-        {
-          "allOf": [
-            {
-              "$ref": "#/$defs/wallModelBase"
-            },
-            {
-              "type": "object",
-              "required": [
-                "kappa",
-                "B"
+              {
+                "required": [
+                  "file_name"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "interpolate": [
+                "file_name"
               ],
-              "properties": {
-                "model": {
-                  "const": "spalding"
-                },
-                "kappa": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "B": {
-                  "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
-                }
-              },
-              "additionalProperties": true
-            }
-          ]
-        },
-        {
-          "allOf": [
-            {
-              "$ref": "#/$defs/wallModelBase"
-            },
-            {
-              "type": "object",
-              "required": [
-                "kappa"
+              "mesh_file_name": [
+                "file_name"
               ],
-              "properties": {
-                "model": {
-                  "const": "reichardt"
-                },
-                "kappa": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "C": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "B1": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "B2": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                }
-              },
-              "additionalProperties": true
-            }
-          ]
-        },
-        {
-          "allOf": [
-            {
-              "$ref": "#/$defs/wallModelBase"
-            },
-            {
-              "type": "object",
-              "required": [
-                "z0"
-              ],
-              "properties": {
-                "model": {
-                  "const": "rough_log_law"
-                },
-                "kappa": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "B": {
-                  "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
-                },
-                "z0": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                }
-              },
-              "additionalProperties": true
-            }
-          ]
-        },
-        {
-          "allOf": [
-            {
-              "$ref": "#/$defs/wallModelBase"
-            },
-            {
-              "type": "object",
-              "required": [
-                "z0",
-                "type_of_temp_bc",
-                "scalar_field",
-                "bottom_bc_flux_or_temp",
-                "g"
-              ],
-              "properties": {
-                "model": {
-                  "const": "most"
-                },
-                "kappa": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "Pr": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "z0": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "z0h": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "g": {
-                  "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
-                },
-                "scalar_field": {
-                  "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-                },
-                "type_of_temp_bc": {
-                  "type": "string",
-                  "enum": [
-                    "neumann",
-                    "dirichlet"
-                  ]
-                },
-                "bottom_bc_flux_or_temp": {
-                  "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
-                },
-                "time_dependent_temp_bc": {
-                  "type": "boolean"
-                }
-              },
-              "additionalProperties": true
-            }
-          ]
-        },
-        {
-          "allOf": [
-            {
-              "$ref": "#/$defs/wallModelBase"
-            },
-            {
-              "type": "object",
-              "required": [
-                "z0",
-                "type_of_temp_bc",
-                "scalar_field",
-                "bottom_bc_flux_or_temp",
-                "g"
-              ],
-              "properties": {
-                "model": {
-                  "const": "richardson"
-                },
-                "kappa": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "Pr": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "z0": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "z0h": {
-                  "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-                },
-                "g": {
-                  "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
-                },
-                "scalar_field": {
-                  "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-                },
-                "type_of_temp_bc": {
-                  "type": "string",
-                  "enum": [
-                    "neumann",
-                    "dirichlet"
-                  ]
-                },
-                "bottom_bc_flux_or_temp": {
-                  "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
-                },
-                "time_dependent_temp_bc": {
-                  "type": "boolean"
-                }
-              },
-              "additionalProperties": true
-            }
-          ]
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices"
-          ],
-          "properties": {
-            "type": {
-              "enum": [
-                "user_velocity",
-                "user_pressure"
+              "interpolation": [
+                "file_name"
               ]
             },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+            "properties": {
+              "type": {
+                "const": "normal_outflow"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "value": {
+                "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
+              },
+              "file_name": {
+                "type": "string",
+                "pattern": "\\.f[0-9]{5}$"
+              },
+              "interpolate": {
+                "type": "boolean"
+              },
+              "mesh_file_name": {
+                "type": "string",
+                "pattern": "\\.f[0-9]{5}$"
+              },
+              "interpolation": {
+                "type": "object",
+                "properties": {
+                  "tolerance": {
+                    "type": "number",
+                    "x-neko-real": true,
+                    "exclusiveMinimum": 0
+                  },
+                  "padding": {
+                    "type": "number",
+                    "x-neko-real": true,
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
             },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            }
+            "additionalProperties": false
           },
-          "additionalProperties": true
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices",
-            "value"
-          ],
-          "properties": {
-            "type": {
-              "const": "shear_stress"
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "value": {
-              "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
-            }
-          },
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "required": [
-            "type",
-            "zone_indices",
-            "delta",
-            "freestream_velocity",
-            "approximation"
-          ],
-          "properties": {
-            "type": {
-              "const": "blasius_profile"
-            },
-            "zone_indices": {
-              "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
-            },
-            "name": {
-              "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
-            },
-            "delta": {
-              "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
-            },
-            "freestream_velocity": {
-              "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
-            },
-            "approximation": {
-              "type": "string",
-              "enum": [
-                "linear",
-                "quadratic",
-                "cubic",
-                "quartic",
-                "sin",
-                "tanh"
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "required": [
+                  "file_name"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "interpolate": [
+                "file_name"
+              ],
+              "mesh_file_name": [
+                "file_name"
+              ],
+              "interpolation": [
+                "file_name"
               ]
-            }
+            },
+            "properties": {
+              "type": {
+                "const": "normal_outflow+user"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "value": {
+                "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
+              },
+              "file_name": {
+                "type": "string",
+                "pattern": "\\.f[0-9]{5}$"
+              },
+              "interpolate": {
+                "type": "boolean"
+              },
+              "mesh_file_name": {
+                "type": "string",
+                "pattern": "\\.f[0-9]{5}$"
+              },
+              "interpolation": {
+                "type": "object",
+                "properties": {
+                  "tolerance": {
+                    "type": "number",
+                    "x-neko-real": true,
+                    "exclusiveMinimum": 0
+                  },
+                  "padding": {
+                    "type": "number",
+                    "x-neko-real": true,
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": true
           },
-          "additionalProperties": false
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "outflow+dong"
+                ]
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "value": false,
+              "delta": {
+                "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+              },
+              "velocity_scale": {
+                "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "required": [
+                  "file_name"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "interpolate": [
+                "file_name"
+              ],
+              "mesh_file_name": [
+                "file_name"
+              ],
+              "interpolation": [
+                "file_name"
+              ]
+            },
+            "properties": {
+              "type": {
+                "const": "normal_outflow+dong"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "value": {
+                "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
+              },
+              "file_name": {
+                "type": "string",
+                "pattern": "\\.f[0-9]{5}$"
+              },
+              "interpolate": {
+                "type": "boolean"
+              },
+              "mesh_file_name": {
+                "type": "string",
+                "pattern": "\\.f[0-9]{5}$"
+              },
+              "interpolation": {
+                "type": "object",
+                "properties": {
+                  "tolerance": {
+                    "type": "number",
+                    "x-neko-real": true,
+                    "exclusiveMinimum": 0
+                  },
+                  "padding": {
+                    "type": "number",
+                    "x-neko-real": true,
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "additionalProperties": false
+              },
+              "delta": {
+                "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+              },
+              "velocity_scale": {
+                "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
+            ],
+            "properties": {
+              "type": {
+                "const": "overset_interface"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "couple_pressure": {
+                "type": "boolean"
+              },
+              "interpolation": {
+                "type": "object",
+                "properties": {
+                  "tolerance": {
+                    "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
+                  },
+                  "padding": {
+                    "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "relaxation": {
+                "type": "number",
+                "x-neko-real": true,
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "log": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices",
+              "value"
+            ],
+            "properties": {
+              "type": {
+                "const": "velocity_value"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "value": {
+                "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices",
+              "value"
+            ],
+            "properties": {
+              "type": {
+                "const": "expression_velocity"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "value": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices",
+              "value"
+            ],
+            "properties": {
+              "type": {
+                "const": "expression_pressure"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "value": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
+            ],
+            "properties": {
+              "type": {
+                "const": "no_slip"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "moving": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "description": "A wall model registered through the extension mechanism, which defines its own keys.",
+            "allOf": [
+              {
+                "$ref": "#/$defs/wallModelBase"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+                  }
+                },
+                "not": {
+                  "properties": {
+                    "model": {
+                      "enum": [
+                        "cai_sagaut_model_ii",
+                        "spalding",
+                        "reichardt",
+                        "rough_log_law",
+                        "most",
+                        "richardson"
+                      ]
+                    }
+                  },
+                  "required": ["model"]
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/wallModelBase"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kappa",
+                  "B"
+                ],
+                "properties": {
+                  "model": {
+                    "const": "cai_sagaut_model_ii"
+                  },
+                  "kappa": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "B": {
+                    "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
+                  },
+                  "p": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "s": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/wallModelBase"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kappa",
+                  "B"
+                ],
+                "properties": {
+                  "model": {
+                    "const": "spalding"
+                  },
+                  "kappa": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "B": {
+                    "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/wallModelBase"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kappa"
+                ],
+                "properties": {
+                  "model": {
+                    "const": "reichardt"
+                  },
+                  "kappa": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "C": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "B1": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "B2": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/wallModelBase"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "z0"
+                ],
+                "properties": {
+                  "model": {
+                    "const": "rough_log_law"
+                  },
+                  "kappa": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "B": {
+                    "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
+                  },
+                  "z0": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/wallModelBase"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "z0",
+                  "type_of_temp_bc",
+                  "scalar_field",
+                  "bottom_bc_flux_or_temp",
+                  "g"
+                ],
+                "properties": {
+                  "model": {
+                    "const": "most"
+                  },
+                  "kappa": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "Pr": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "z0": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "z0h": {
+                    "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
+                  },
+                  "g": {
+                    "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
+                  },
+                  "scalar_field": {
+                    "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+                  },
+                  "type_of_temp_bc": {
+                    "type": "string",
+                    "enum": [
+                      "neumann",
+                      "dirichlet"
+                    ]
+                  },
+                  "bottom_bc_flux_or_temp": {
+                    "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
+                  },
+                  "time_dependent_temp_bc": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/$defs/wallModelBase"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "z0",
+                  "type_of_temp_bc",
+                  "scalar_field",
+                  "bottom_bc_flux_or_temp",
+                  "g"
+                ],
+                "properties": {
+                  "model": {
+                    "const": "richardson"
+                  },
+                  "kappa": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "Pr": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "z0": {
+                    "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+                  },
+                  "z0h": {
+                    "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
+                  },
+                  "g": {
+                    "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
+                  },
+                  "scalar_field": {
+                    "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+                  },
+                  "type_of_temp_bc": {
+                    "type": "string",
+                    "enum": [
+                      "neumann",
+                      "dirichlet"
+                    ]
+                  },
+                  "bottom_bc_flux_or_temp": {
+                    "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
+                  },
+                  "time_dependent_temp_bc": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "user_velocity",
+                  "user_pressure"
+                ]
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices",
+              "value"
+            ],
+            "properties": {
+              "type": {
+                "const": "shear_stress"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "value": {
+                "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "zone_indices",
+              "delta",
+              "freestream_velocity",
+              "approximation"
+            ],
+            "properties": {
+              "type": {
+                "const": "blasius_profile"
+              },
+              "zone_indices": {
+                "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+              },
+              "name": {
+                "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+              },
+              "delta": {
+                "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+              },
+              "freestream_velocity": {
+                "$ref": "urn:neko:schema:common#/$defs/vector3OrRef"
+              },
+              "approximation": {
+                "type": "string",
+                "enum": [
+                  "linear",
+                  "quadratic",
+                  "cubic",
+                  "quartic",
+                  "sin",
+                  "tanh"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "else": {
+        "type": "object",
+        "required": [
+          "zone_indices",
+          "velocity",
+          "pressure"
+        ],
+        "properties": {
+          "zone_indices": {
+            "$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"
+          },
+          "name": {
+            "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+          },
+          "velocity": {
+            "$ref": "#/$defs/splitBoundaryConditionPart"
+          },
+          "pressure": {
+            "$ref": "#/$defs/splitBoundaryConditionPart"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "splitBoundaryConditionPart": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
         }
-      ]
+      },
+      "additionalProperties": true
     }
   }
 }

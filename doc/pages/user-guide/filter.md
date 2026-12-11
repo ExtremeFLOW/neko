@@ -22,13 +22,13 @@ The filter has the
 following input parameters:
 
 
-| Name | Description  | Admissible values | Default value |
-|------|--------------|-------------------|---------------|
-| `r` | \f$r\f$ is the above equation. | Real | - |
-| `tol`| The desired tolerance used when solving the system. | Real | `0.0000000001` |
-| `max_iter` | Maximum number of iterations when solving the system. | Integer | `200` |
-| `solver` | Numerical solver used to solve the system. | `cg`,`gmres`, `gmres` | `cg` |
-| `preconditioner` | Pre-conditioner used to solve the system. | `ident`, `hsmg`, `jacobi` | `jacobi`  |
+| Name             | Description                                           | Admissible values         | Default value  |
+| ---------------- | ----------------------------------------------------- | ------------------------- | -------------- |
+| `r`              | \f$r\f$ is the above equation.                        | Real                      | -              |
+| `tol`            | The desired tolerance used when solving the system.   | Real                      | `0.0000000001` |
+| `max_iter`       | Maximum number of iterations when solving the system. | Integer                   | `200`          |
+| `solver`         | Numerical solver used to solve the system.            | `cg`,`gmres`, `gmres`     | `cg`           |
+| `preconditioner` | Pre-conditioner used to solve the system.             | `ident`, `hsmg`, `jacobi` | `jacobi`       |
 
 
 
@@ -40,22 +40,27 @@ The user can also modify `elementwise_filter_type` and `transfer_function` accor
 
 `elementwise_filter_type` is an optional string to specify the type of usage of the polynomial for the filter.
 
-| Name                         | Polynomials |
-| ---------------------------- | -------------------------- |
-| `nonBoyd`                    | i-th order polynomials L_i(x) |
-| `Boyd`                       | L_i(x) for i<2, L_i(x) - L_{i-2}(x) for i>=2|
+| Name      | Polynomials                                  |
+| --------- | -------------------------------------------- |
+| `nonBoyd` | i-th order polynomials L_i(x)                |
+| `Boyd`    | L_i(x) for i<2, L_i(x) - L_{i-2}(x) for i>=2 |
 
 The kernel is defined through an optional array `transfer_function` whose size is the number of polynomials. The indices of `transfer_function` corresponds to the polynomial order in ascending order. `transfer_function` is initialized to be all `1` such that the filter has no effect by default unless further defined.
 
 One could set up the elementwise_filter in the following way for polynomial order `7`.
 ~~~~~~~~~~~~~~~{.json}
-"filter": {
-    "type": "elementwise",
+{
     "elementwise_filter_type": "Boyd",
     "transfer_function": [1,1,1,0.7,0.3,0,0,0]
 }
 ~~~~~~~~~~~~~~~
-One could also refer to `dynamic_smagorinsky.f90` for an example of using `elementwise_filter_t` in the neko code.
+The initialisation of `elementwise_filter_t` from a JSON object reads only the
+keywords `elementwise_filter_type` and `transfer_function`. Where this object is
+placed in the case file is decided by the code using the filter, e.g.
+`test_filter` of the `dynamic_smagorinsky` model of the \ref simcomp_les_model
+simcomp, which does not accept a `transfer_function`. One could also refer to
+`dynamic_smagorinsky.f90` for an example of using `elementwise_filter_t` in the
+neko code.
 
 ## High-pass filter relaxation source term {#filter_hpfrt}
 

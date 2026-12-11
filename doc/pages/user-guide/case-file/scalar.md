@@ -1,8 +1,10 @@
 # Scalar {#case-file_scalar}
 The scalar object allows to add a scalar transport equation to the solution. The
 solution variable is called `s` by default, but can be controlled by the
- `field_name` entry in the case file. In the fld files, it is saved as
-`temperature`. Some properties of the object are inherited from `fluid`: the
+`name` entry in the case file. When several scalars are defined in the `scalars`
+array, the default names are `s_1`, `s_2`, and so on, except that an array with
+a single entry gives that entry the name `s`. In the fld files, it is
+saved as `temperature`. Some properties of the object are inherited from `fluid`: the
 value of the density, and the output control.
 
 ## Material properties
@@ -57,7 +59,7 @@ The following types of conditions are available for the scalar:
   ```json
   {
     "type": "dirichlet",
-    "value": 1,
+    "value": 1.0,
     "zone_indices": [1, 2]
   }
   ```
@@ -75,12 +77,14 @@ The following types of conditions are available for the scalar:
   ```json
   {
     "type": "neumann",
-    "flux": 1,
+    "flux": 1.0,
     "zone_indices": [1, 2]
   }
   ```
 * `user_dirichlet`. User-updated Dirichlet boundary condition, see the
   [user-file documentation](@ref user-file_field-dirichlet-update).
+  Custom keys of your choosing, including `value` or `flux`, are accepted,
+  see [user-defined condition keys](@ref user-file_user-bc-keys).
   ```json
   {
     "type": "user_dirichlet",
@@ -89,14 +93,8 @@ The following types of conditions are available for the scalar:
   ```
 * `user_neumann`. User-updated Neumann boundary condition, see the
   [user-file documentation](@ref user-file_field-neumann-update).
-  ```json
-  {
-    "type": "user_neumann",
-    "zone_indices": [1, 2]
-  }
-  ```
-* `user_neumann`. User-defined scalar flux, configured through the
-  [user-file Neumann callback](@ref user-file_field-neumann-update).
+  Custom keys of your choosing, including `value` or `flux`, are accepted,
+  see [user-defined condition keys](@ref user-file_user-bc-keys).
   ```json
   {
     "type": "user_neumann",
@@ -127,7 +125,8 @@ The following types of conditions are available for the scalar:
 ## Initial conditions
 
 The object `initial_condition` is used to provide initial conditions.
-It is mandatory.
+It is mandatory, except when the case restarts from a checkpoint with
+`case.restart_file`, as the initial condition is then not read.
 The means of prescribing the values are controlled via the `type` keyword:
 
 1. `user`, the values are set inside the compiled user file as explained in the
@@ -145,23 +144,39 @@ file documentation.
    }
    ~~~~~~~~~~~~~~~
 4. `point_zone`, the values are set to a constant base value, supplied under the
-   `base_value` keyword, and then assigned a zone value inside a point zone. The
-   point zone is specified by the `zone_name` keyword, and should be defined in the
-   `case.point_zones` object. See more about [point zones](@ref point-zones).
+   `base_value` keyword, and then assigned the value given under the
+   `zone_value` keyword inside a point zone. The point zone is specified by the
+   `zone_name` keyword, and should be defined in the `case.point_zones` object.
+   See more about [point zones](@ref point-zones).
 5. `field`, where the initial condition is retrieved from a field file. Works
    in the same way as for the fluid. See the
-   [fluid section](@ref case-file_fluid-ic) for detailed explanations.
+   [fluid section](@ref case-file_fluid-ic) for detailed explanations. In
+   addition to the keywords described there, `target_index` selects which
+   field in the file is read. It is a non-negative integer, where 0 is the
+   temperature. It defaults to the position of the scalar among the enabled
+   scalars, counted from 0, which is where Neko writes it: the first scalar
+   goes in the temperature field and the following ones in scalars 1, 2, and
+   so on, whatever their names. Scalars with `enabled` set to `false` are not
+   counted. When initialising from a file written with a different set of
+   enabled scalars, set `target_index` explicitly, otherwise the fields are
+   read shifted. The keywords `interpolation.tolerance` and
+   `interpolation.padding` may also be names of real constants.
 
 ## Source terms
 
-The configuration of source terms is the same as for the fluid. A demonstration
-of using source terms for the scalar can be found in the `scalar_mms` example.
+The configuration of source terms is the same as for the fluid, but only the
+types `constant` (with a single value in `values`), `field` (with a single name
+in `field_names`), `user`, `gradient_jump_penalty` and `hpfrt` are available
+for the scalar. The other source terms of the fluid act on the three velocity
+components, which have no meaning for a scalar. A demonstration of using
+source terms for the scalar can be found in the `scalar_mms` example.
 
 ## Linear solver configuration
 
 Should be provided as an object under the `solver` keyword. For available
 configuration options, see the corresponding documentation for the fliud. A
-standard choice would be `"type": "cg"` and `"preconditioner": "jacobi"`.
+standard choice would be `"type": "cg"` and `"preconditioner": {"type":
+"jacobi"}`.
 
 As for the fluid, the solver can be configured with strict convergence
 criteria, by setting the `strict_convergence` keyword of the scalar to `true`.
@@ -176,29 +191,29 @@ does not apply to the scalars.
 
 ## Full parameter table
 
-| Name                           | Description                                                           | Admissible values                           | Default value |
-| ------------------------------ | --------------------------------------------------------------------- | ------------------------------------------- | ------------- |
-| `enabled`                      | Whether to enable the scalar computation.                             | `true` or `false`                           | `true`        |
-| `name`                         | The name associated to the scalar solver.                             | String                                      | `scalar`      |
-| `field_name`                   | The name of the solution in the field registry.                       | A string                                    | `s`           |
-| `Pe`                           | The Peclet number.                                                    | Positive real                               | -             |
-| `cp`                           | Specific heat capacity.                                               | Positive real                               | -             |
-| `lambda`                       | Thermal conductivity.                                                 | Positive real                               | -             |
-| `alphat.nut_dependency`        | Whether the eddy diffusivity depends on the eddy kinematic viscosity. | `true` or `false`                           | -             |
-| `alphat.alphat_field`          | Name of the turbulent diffusivity field.                              | String                                      | Empty string  |
-| `alphat.nut_field`             | Name of the turbulent kinematic viscosity field.                      | String                                      | Empty string  |
-| `alphat.Pr_t`                  | Turbulent Prandtl number                                              | Positive real                               | -             |
-| `boundary_types`               | Boundary types/conditions labels.                                     | Array of strings                            | -             |
-| `initial_condition.type`       | Initial condition type.                                               | `user`, `uniform`, `expression`, `point_zone`, `field` | -           |
-| `initial_condition.value`      | Value of the scalar initial condition.                                | Real, or a string if `"type" = "expression"` | -             |
-| `source_terms`                 | Array of JSON objects, defining additional source terms.              | See list of source terms above              | -             |
-| `gradient_jump_penalty`        | Array of JSON objects, defining additional gradient jump penalty.     | See list of gradient jump penalty above     | -             |
-| `advection`                    | Whether to compute the advetion term.                                 | `true` or `false`                           | `true`        |
-| `solver.type`                  | Linear solver for scalar equation.                                    | `cg`, `pipecg`, `bicgstab`, `cacg`, `gmres` | -             |
-| `solver.preconditioner.type`   | Linear solver preconditioner for the momentum equation.               | `ident`, `hsmg`, `jacobi`                   | -             |
-| `solver.absolute_tolerance`    | Linear solver convergence criterion for the momentum equation.        | Positive real                               | -             |
-| `solver.max_iterations`        | Linear solver max iteration count for the scalar equation.            | Positive integer                            | 1000          |
-| `solver.space_size`            | Krylov space size of `gmres` for the scalar equation.                 | Positive integer                            | 30            |
-| `solver.projection_space_size` | Projection space size for the scalar equation.                        | Positive integer                            | 0             |
-| `solver.projection_hold_steps` | Holding steps of the projection for the scalar equation.              | Positive integer                            | 5             |
-| `strict_convergence`           | Whether to enforce strict convergence in the linear solver.           | `true` or `false`                           | `false`       |
+| Name                           | Description                                                                                                                                                                                                                      | Admissible values                                                | Default value                                                                                                  |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `enabled`                      | Whether to enable the scalar computation. If `false`, `initial_condition` and `solver` are not required. For an entry of `scalars`, the entry is skipped, and the other entries keep their position-based default names `s_<i>`. | `true` or `false`                                                | `true`                                                                                                         |
+| `scheme`                       | The scalar solver scheme.                                                                                                                                                                                                        | `pnpn`                                                           | `pnpn`                                                                                                         |
+| `name`                         | The name associated to the scalar solver, which is also the name of the solution in the field registry.                                                                                                                          | A string                                                         | `s` for a single scalar or a `scalars` array with one entry, `s_<i>` for entry `i` of a longer `scalars` array |
+| `freeze`                       | Whether to skip the time step of the scalar equation, leaving the field unchanged.                                                                                                                                               | `true` or `false`                                                | `false`                                                                                                        |
+| `Pe`                           | The Peclet number.                                                                                                                                                                                                               | Positive real                                                    | -                                                                                                              |
+| `cp`                           | Specific heat capacity.                                                                                                                                                                                                          | Positive real                                                    | -                                                                                                              |
+| `lambda`                       | Thermal conductivity.                                                                                                                                                                                                            | Positive real                                                    | -                                                                                                              |
+| `alphat.nut_dependency`        | Whether the eddy diffusivity depends on the eddy kinematic viscosity.                                                                                                                                                            | `true` or `false`                                                | -                                                                                                              |
+| `alphat.alphat_field`          | Name of the turbulent diffusivity field. Required if `nut_dependency` is `false`.                                                                                                                                                | String                                                           | -                                                                                                              |
+| `alphat.nut_field`             | Name of the turbulent kinematic viscosity field. Required if `nut_dependency` is `true`.                                                                                                                                         | String                                                           | -                                                                                                              |
+| `alphat.Pr_t`                  | Turbulent Prandtl number. Required if `nut_dependency` is `true`.                                                                                                                                                                | Positive real                                                    | -                                                                                                              |
+| `boundary_conditions`          | Array of JSON objects, defining the boundary conditions.                                                                                                                                                                         | See list of boundary conditions above                            | -                                                                                                              |
+| `initial_condition.type`       | Initial condition type. Not read when the case restarts.                                                                                                                                                                         | `user`, `uniform`, `expression`, `point_zone`, `field`           | -                                                                                                              |
+| `initial_condition.value`      | Value of the scalar initial condition.                                                                                                                                                                                           | Real, or a string if `"type" = "expression"`                     | -                                                                                                              |
+| `source_terms`                 | Array of JSON objects, defining additional source terms.                                                                                                                                                                         | See list of source terms above                                   | -                                                                                                              |
+| `advection`                    | Whether to compute the advetion term.                                                                                                                                                                                            | `true` or `false`                                                | `true`                                                                                                         |
+| `solver.type`                  | Linear solver for scalar equation.                                                                                                                                                                                               | `cg`, `pipecg`, `bicgstab`, `cacg`, `gmres`, `fused_cg`, `cheby` | -                                                                                                              |
+| `solver.preconditioner.type`   | Linear solver preconditioner for the momentum equation.                                                                                                                                                                          | `ident`, `hsmg`, `phmg`, `jacobi`                                | -                                                                                                              |
+| `solver.absolute_tolerance`    | Linear solver convergence criterion for the momentum equation.                                                                                                                                                                   | Positive real                                                    | -                                                                                                              |
+| `solver.max_iterations`        | Linear solver max iteration count for the scalar equation.                                                                                                                                                                       | Positive integer                                                 | 1000                                                                                                           |
+| `solver.space_size`            | Krylov space size of `gmres` for the scalar equation.                                                                                                                                                                            | Positive integer                                                 | 30                                                                                                             |
+| `solver.projection_space_size` | Projection space size for the scalar equation.                                                                                                                                                                                   | Positive integer                                                 | 0                                                                                                              |
+| `solver.projection_hold_steps` | Holding steps of the projection for the scalar equation.                                                                                                                                                                         | Positive integer                                                 | 5                                                                                                              |
+| `strict_convergence`           | Whether to enforce strict convergence in the linear solver.                                                                                                                                                                      | `true` or `false`                                                | `false`                                                                                                        |
