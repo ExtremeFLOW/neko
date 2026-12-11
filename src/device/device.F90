@@ -367,6 +367,12 @@ contains
        copy_stream = glb_cmd_queue
     end if
 
+    ! Nothing to copy from an empty array; c_loc needs a nonzero size
+    if (n .eq. 0) then
+       if (sync) call device_sync_stream(copy_stream)
+       return
+    end if
+
     select type (x)
     type is (integer)
        s = n * int(4, c_size_t)
@@ -403,6 +409,12 @@ contains
        copy_stream = strm
     else
        copy_stream = glb_cmd_queue
+    end if
+
+    ! Nothing to copy from an empty array; c_loc needs a nonzero size
+    if (n .eq. 0) then
+       if (sync) call device_sync_stream(copy_stream)
+       return
     end if
 
     select type (x)
@@ -443,6 +455,12 @@ contains
        copy_stream = glb_cmd_queue
     end if
 
+    ! Nothing to copy from an empty array; c_loc needs a nonzero size
+    if (n .eq. 0) then
+       if (sync) call device_sync_stream(copy_stream)
+       return
+    end if
+
     select type (x)
     type is (integer)
        s = n * int(4, c_size_t)
@@ -479,6 +497,12 @@ contains
        copy_stream = strm
     else
        copy_stream = glb_cmd_queue
+    end if
+
+    ! Nothing to copy from an empty array; c_loc needs a nonzero size
+    if (n .eq. 0) then
+       if (sync) call device_sync_stream(copy_stream)
+       return
     end if
 
     select type (x)
@@ -823,6 +847,9 @@ contains
     class(*), intent(inout), target :: x(:)
     type(h_cptr_t) :: htbl_ptr_h, htbl_ptr_d
 
+    ! Empty arrays are never associated; c_loc needs a nonzero size
+    if (size(x) .eq. 0) return
+
     select type (x)
     type is (integer)
        htbl_ptr_h%ptr = c_loc(x)
@@ -846,6 +873,9 @@ contains
   subroutine device_deassociate_r2(x)
     class(*), intent(inout), target :: x(:,:)
     type(h_cptr_t) :: htbl_ptr_h, htbl_ptr_d
+
+    ! Empty arrays are never associated; c_loc needs a nonzero size
+    if (size(x) .eq. 0) return
 
     select type (x)
     type is (integer)
@@ -871,6 +901,9 @@ contains
     class(*), intent(inout), target :: x(:,:,:)
     type(h_cptr_t) :: htbl_ptr_h, htbl_ptr_d
 
+    ! Empty arrays are never associated; c_loc needs a nonzero size
+    if (size(x) .eq. 0) return
+
     select type (x)
     type is (integer)
        htbl_ptr_h%ptr = c_loc(x)
@@ -894,6 +927,9 @@ contains
   subroutine device_deassociate_r4(x)
     class(*), intent(inout), target :: x(:,:,:,:)
     type(h_cptr_t) :: htbl_ptr_h, htbl_ptr_d
+
+    ! Empty arrays are never associated; c_loc needs a nonzero size
+    if (size(x) .eq. 0) return
 
     select type (x)
     type is (integer)
@@ -961,6 +997,12 @@ contains
        call neko_error('Device pointer already associated')
     end if
 
+    ! x_d stays null for an empty array; c_loc needs a nonzero size
+    if (n .eq. 0) then
+       call device_sync()
+       return
+    end if
+
     select type (x)
     type is (integer)
        s = n * int(4, c_size_t)
@@ -993,6 +1035,12 @@ contains
 
     if (c_associated(x_d)) then
        call neko_error('Device pointer already associated')
+    end if
+
+    ! x_d stays null for an empty array; c_loc needs a nonzero size
+    if (n .eq. 0) then
+       call device_sync()
+       return
     end if
 
     select type (x)
@@ -1029,6 +1077,12 @@ contains
        call neko_error('Device pointer already associated')
     end if
 
+    ! x_d stays null for an empty array; c_loc needs a nonzero size
+    if (n .eq. 0) then
+       call device_sync()
+       return
+    end if
+
     select type (x)
     type is (integer)
        s = n * int(4, c_size_t)
@@ -1061,6 +1115,12 @@ contains
 
     if (c_associated(x_d)) then
        call neko_error('Device pointer already associated')
+    end if
+
+    ! x_d stays null for an empty array; c_loc needs a nonzero size
+    if (n .eq. 0) then
+       call device_sync()
+       return
     end if
 
     select type (x)
@@ -1239,6 +1299,12 @@ contains
     type(h_cptr_t) :: htbl_ptr_h, htbl_ptr_d
     logical :: assoc
 
+    ! Empty arrays are never associated; c_loc needs a nonzero size
+    if (size(x) .eq. 0) then
+       assoc = .false.
+       return
+    end if
+
     select type (x)
     type is (integer)
        htbl_ptr_h%ptr = c_loc(x)
@@ -1265,6 +1331,12 @@ contains
     class(*), intent(inout), target :: x(:,:)
     type(h_cptr_t) :: htbl_ptr_h, htbl_ptr_d
     logical :: assoc
+
+    ! Empty arrays are never associated; c_loc needs a nonzero size
+    if (size(x) .eq. 0) then
+       assoc = .false.
+       return
+    end if
 
     select type (x)
     type is (integer)
@@ -1293,6 +1365,12 @@ contains
     type(h_cptr_t) :: htbl_ptr_h, htbl_ptr_d
     logical :: assoc
 
+    ! Empty arrays are never associated; c_loc needs a nonzero size
+    if (size(x) .eq. 0) then
+       assoc = .false.
+       return
+    end if
+
     select type (x)
     type is (integer)
        htbl_ptr_h%ptr = c_loc(x)
@@ -1319,6 +1397,12 @@ contains
     class(*), intent(inout), target :: x(:,:,:,:)
     type(h_cptr_t) :: htbl_ptr_h, htbl_ptr_d
     logical :: assoc
+
+    ! Empty arrays are never associated; c_loc needs a nonzero size
+    if (size(x) .eq. 0) then
+       assoc = .false.
+       return
+    end if
 
     select type (x)
     type is (integer)
@@ -1349,6 +1433,9 @@ contains
 
     device_get_ptr_r1 = C_NULL_PTR
 
+    ! Empty arrays map to a null pointer; c_loc needs a nonzero size
+    if (size(x) .eq. 0) return
+
     select type (x)
     type is (integer)
        htbl_ptr_h%ptr = c_loc(x)
@@ -1376,6 +1463,9 @@ contains
     type(c_ptr) :: device_get_ptr_r2
 
     device_get_ptr_r2 = C_NULL_PTR
+
+    ! Empty arrays map to a null pointer; c_loc needs a nonzero size
+    if (size(x) .eq. 0) return
 
     select type (x)
     type is (integer)
@@ -1405,6 +1495,9 @@ contains
 
     device_get_ptr_r3 = C_NULL_PTR
 
+    ! Empty arrays map to a null pointer; c_loc needs a nonzero size
+    if (size(x) .eq. 0) return
+
     select type (x)
     type is (integer)
        htbl_ptr_h%ptr = c_loc(x)
@@ -1432,6 +1525,9 @@ contains
     type(c_ptr) :: device_get_ptr_r4
 
     device_get_ptr_r4 = C_NULL_PTR
+
+    ! Empty arrays map to a null pointer; c_loc needs a nonzero size
+    if (size(x) .eq. 0) return
 
     select type (x)
     type is (integer)
