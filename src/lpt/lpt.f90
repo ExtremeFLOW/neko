@@ -49,7 +49,7 @@ module lpt
   use utils, only : neko_error
   use file, only : file_t
   use matrix, only : matrix_t
-  use vector_math, only : vector_add2s2, vector_cfill, vector_cmult2, &
+  use vector_math, only : vector_add2s2, vector_cfill, &
        vector_col2, vector_col3, vector_invcol2, vector_sqrt_inplace, &
        vector_power, vector_sub3, vector_vdot3, vector_cmult, &
        vector_cadd
@@ -58,6 +58,9 @@ module lpt
   use lpt_migrate, only : lpt_migrate_t, LPT_MIGRATE_TO_OWNER, &
        LPT_MIGRATE_NONE
   use lpt_output, only : lpt_output_t
+  use lpt_wall_geometry, only : lpt_wall_geometry_t
+  use neko_config, only : NEKO_BCKND_DEVICE, NEKO_BCKND_OPENCL, &
+       NEKO_BCKND_METAL
   use comm, only : pe_rank
   use csv_file, only : csv_file_t
   use vector, only : vector_t
@@ -65,6 +68,7 @@ module lpt
   use device, only : DEVICE_TO_HOST
   use profiler, only : profiler_start_region, profiler_end_region
   use scratch_registry, only : neko_scratch_registry
+  use, intrinsic :: iso_c_binding, only : c_ptr, C_NULL_PTR
   implicit none
   private
 
@@ -85,9 +89,22 @@ module lpt
      integer :: history_len = 0
      logical :: inertia = .false.
      real(kind=rp) :: nonlinear_coefficient, nonlinear_exponent
+     !> Elastic wall collisions with the zones of case.fluid.curved_wall_indices
+     !! (trajectory search on the high-order wall geometry) and/or of
+     !! case.fluid.flat_wall_indices (each wall facet treated as a plane).
      logical :: elastic_wall_enabled = .false.
-     integer, allocatable :: wall_zone_indices(:)
-     logical, allocatable :: wall_facet_mask(:, :)
+     logical :: curved_wall_enabled = .false.
+     logical :: flat_wall_enabled = .false.
+     integer, allocatable :: curved_wall_indices(:)
+     integer, allocatable :: flat_wall_indices(:)
+     !> Facets of the curved and of the flat wall zones, (2*gdim, nelv).
+     logical, allocatable :: curved_wall_facet_mask(:, :)
+     logical, allocatable :: flat_wall_facet_mask(:, :)
+     !> Integer copy of flat_wall_facet_mask for the device kernels.
+     integer, allocatable :: flat_wall_facet_mask_i(:, :)
+     type(c_ptr) :: flat_wall_facet_mask_d = C_NULL_PTR
+     !> High-order geometry of the curved wall zones.
+     type(lpt_wall_geometry_t) :: wall_geom
      type(time_state_t) :: lpt_time
      logical :: lpt_time_initialized = .false.
      type(global_interpolation_t) :: global_interp
@@ -119,11 +136,22 @@ module lpt
   interface
      !> Build a mask of elastic wall facets from configured mesh zone ids.
      module subroutine lpt_init_wall_facet_mask(wall_facet_mask, msh, &
-          wall_zone_indices)
+          wall_zone_indices, key)
        logical, allocatable, intent(inout) :: wall_facet_mask(:, :)
        type(mesh_t), intent(in) :: msh
        integer, intent(in) :: wall_zone_indices(:)
+       character(len=*), intent(in) :: key
      end subroutine lpt_init_wall_facet_mask
+
+     !> Copy the flat wall facet mask to the device.
+     module subroutine lpt_flat_wall_mask_to_device(this)
+       class(lpt_t), intent(inout) :: this
+     end subroutine lpt_flat_wall_mask_to_device
+
+     !> Release the device copy of the flat wall facet mask.
+     module subroutine lpt_flat_wall_mask_free(this)
+       class(lpt_t), intent(inout) :: this
+     end subroutine lpt_flat_wall_mask_free
 
      !> Reflect particles and histories after elastic wall contact.
      module subroutine lpt_handle_elastic_wall_collisions(this, x_old, y_old, &
@@ -152,6 +180,7 @@ contains
     character(len=:), allocatable :: output_path
     integer :: migration_strategy_id
     integer :: snapshots_per_file
+    integer :: i
     integer :: snapshots_per_file_type
     logical :: snapshots_per_file_found
 
@@ -197,22 +226,52 @@ contains
     this%v_field => neko_registry%get_field_by_name("v")
     this%w_field => neko_registry%get_field_by_name("w")
 
+    ! Elastic walls: curved zones use the trajectory search on the
+    ! high-order wall geometry, flat zones the cheaper plane reflection.
     if (case%params%valid_path("case.fluid.wall_zone_indices")) then
-       call json_get(case%params, "case.fluid.wall_zone_indices", &
-            this%wall_zone_indices)
-       if (.not. this%inertia .and. size(this%wall_zone_indices) .gt. 0) then
-          call neko_error("lpt wall_zone_indices requires inertia = true")
-       end if
-       this%elastic_wall_enabled = size(this%wall_zone_indices) .gt. 0
-       if (this%elastic_wall_enabled .and. &
-            migration_strategy_id .eq. LPT_MIGRATE_NONE) then
+       call neko_error("case.fluid.wall_zone_indices has been replaced " // &
+            "by case.fluid.flat_wall_indices and " // &
+            "case.fluid.curved_wall_indices")
+    end if
+    if (case%params%valid_path("case.fluid.curved_wall_indices")) then
+       call json_get(case%params, "case.fluid.curved_wall_indices", &
+            this%curved_wall_indices)
+       this%curved_wall_enabled = size(this%curved_wall_indices) .gt. 0
+    end if
+    if (case%params%valid_path("case.fluid.flat_wall_indices")) then
+       call json_get(case%params, "case.fluid.flat_wall_indices", &
+            this%flat_wall_indices)
+       this%flat_wall_enabled = size(this%flat_wall_indices) .gt. 0
+    end if
+    this%elastic_wall_enabled = (this%curved_wall_enabled .or. &
+         this%flat_wall_enabled) .and. this%inertia
+    if (this%elastic_wall_enabled) then
+       if (migration_strategy_id .eq. LPT_MIGRATE_NONE) then
           call neko_error("lpt migration_strategy = none is not " // &
                "compatible with elastic wall collisions")
        end if
-       if (this%elastic_wall_enabled) then
-          call lpt_init_wall_facet_mask(this%wall_facet_mask, this%msh, &
-               this%wall_zone_indices)
+    end if
+    if (this%curved_wall_enabled .and. this%flat_wall_enabled) then
+       if (any([(any(this%flat_wall_indices .eq. &
+            this%curved_wall_indices(i)), &
+            i = 1, size(this%curved_wall_indices))])) then
+          call neko_error("a zone is listed in both flat_wall_indices " // &
+               "and curved_wall_indices")
        end if
+    end if
+    if (this%flat_wall_enabled .and. &
+         (NEKO_BCKND_OPENCL .eq. 1 .or. NEKO_BCKND_METAL .eq. 1)) then
+       call neko_error("lpt flat_wall_indices is only supported on the " // &
+            "CPU, CUDA and HIP backends; use curved_wall_indices")
+    end if
+    if (this%curved_wall_enabled) then
+       call lpt_init_wall_facet_mask(this%curved_wall_facet_mask, &
+            this%msh, this%curved_wall_indices, "curved_wall_indices")
+    end if
+    if (this%flat_wall_enabled) then
+       call lpt_init_wall_facet_mask(this%flat_wall_facet_mask, this%msh, &
+            this%flat_wall_indices, "flat_wall_indices")
+       if (NEKO_BCKND_DEVICE .eq. 1) call lpt_flat_wall_mask_to_device(this)
     end if
 
     call this%read_particles_json(json)
@@ -224,6 +283,17 @@ contains
          params_subdict = interp_subdict)
     call this%periodic_bc%init(case%fluid%msh, case%fluid%dm_Xh, &
          case%fluid%c_Xh)
+    ! High-order geometry of the curved walls, on the host and copied to
+    ! the device.
+    if (this%curved_wall_enabled) then
+       block
+         real(kind=rp), allocatable :: images(:,:)
+         call lpt_wall_periodic_images(this%periodic_bc, images)
+         call this%wall_geom%init(this%msh, this%dm_Xh, this%coef, &
+              this%curved_wall_facet_mask, images)
+       end block
+       if (NEKO_BCKND_DEVICE .eq. 1) call this%wall_geom%to_device()
+    end if
     call this%migration%migrate_particles(this%global_interp, &
          this%periodic_bc, this%inertia, this%particles)
     call this%sync_time_controller(case%time)
@@ -269,6 +339,51 @@ contains
 
     call this%log_status()
   end subroutine lpt_init_from_json
+
+  !> Periodic image transforms of the domain for the wall geometry, as
+  !! (translation, rotation about z) columns: all non-trivial combinations
+  !! of +-1 times each translational shift, or +-1 rotational sector.
+  !! @param periodic_bc Periodic boundary description.
+  !! @param images Image transforms, (4, m).
+  subroutine lpt_wall_periodic_images(periodic_bc, images)
+    type(lpt_periodic_bc_t), intent(in) :: periodic_bc
+    real(kind=rp), allocatable, intent(out) :: images(:,:)
+    real(kind=rp) :: shifts(3, 3)
+    integer :: n, m, k, j, code, digit
+
+    if (periodic_bc%rotational_periodic_enabled) then
+       allocate(images(4, 2))
+       images = 0.0_rp
+       images(4, 1) = periodic_bc%rotational_theta_len
+       images(4, 2) = -periodic_bc%rotational_theta_len
+       return
+    end if
+
+    n = 0
+    if (periodic_bc%periodic_enabled) n = periodic_bc%n_periodic_dirs
+    shifts(:, 1) = [periodic_bc%periodic_shift_x1, &
+         periodic_bc%periodic_shift_y1, periodic_bc%periodic_shift_z1]
+    shifts(:, 2) = [periodic_bc%periodic_shift_x2, &
+         periodic_bc%periodic_shift_y2, periodic_bc%periodic_shift_z2]
+    shifts(:, 3) = [periodic_bc%periodic_shift_x3, &
+         periodic_bc%periodic_shift_y3, periodic_bc%periodic_shift_z3]
+
+    ! Base-3 digits 0, 1, 2 select -1, 0, +1 times each shift; the code
+    ! with all digits 1 is the identity and is skipped.
+    allocate(images(4, 3**n - 1))
+    images = 0.0_rp
+    m = 0
+    do code = 0, 3**n - 1
+       if (code .eq. (3**n - 1) / 2) cycle
+       m = m + 1
+       k = code
+       do j = 1, n
+          digit = mod(k, 3) - 1
+          k = k / 3
+          images(1:3, m) = images(1:3, m) + real(digit, rp) * shifts(:, j)
+       end do
+    end do
+  end subroutine lpt_wall_periodic_images
 
   !> Read particle data from JSON and initialise particles on rank 0.
   !! @param json LPT configuration containing either `coordinates` or
@@ -820,9 +935,21 @@ contains
     this%msh => null()
     this%dm_Xh => null()
     this%coef => null()
-    if (allocated(this%wall_zone_indices)) deallocate(this%wall_zone_indices)
-    if (allocated(this%wall_facet_mask)) deallocate(this%wall_facet_mask)
+    if (allocated(this%curved_wall_indices)) then
+       deallocate(this%curved_wall_indices)
+    end if
+    if (allocated(this%flat_wall_indices)) deallocate(this%flat_wall_indices)
+    if (allocated(this%curved_wall_facet_mask)) then
+       deallocate(this%curved_wall_facet_mask)
+    end if
+    if (allocated(this%flat_wall_facet_mask)) then
+       deallocate(this%flat_wall_facet_mask)
+    end if
+    call lpt_flat_wall_mask_free(this)
+    call this%wall_geom%free()
     this%elastic_wall_enabled = .false.
+    this%curved_wall_enabled = .false.
+    this%flat_wall_enabled = .false.
     this%output_enabled = .false.
     this%log = .true.
     this%start_time = -huge(0.0_rp)
@@ -858,9 +985,14 @@ contains
             this%periodic_bc%rotational_theta_len, ""
        call neko_log%message(log_buf)
     end if
-    if (this%elastic_wall_enabled) then
-       write(log_buf, '(A,I0)') "Elastic wall zones configured: ", &
-            size(this%wall_zone_indices)
+    if (this%curved_wall_enabled) then
+       write(log_buf, '(A,I0)') "Curved elastic wall zones: ", &
+            size(this%curved_wall_indices)
+       call neko_log%message(log_buf)
+    end if
+    if (this%flat_wall_enabled) then
+       write(log_buf, '(A,I0)') "Flat elastic wall zones: ", &
+            size(this%flat_wall_indices)
        call neko_log%message(log_buf)
     end if
     write(log_buf, '(A,I0)') "Local particles on rank 0 at init: ", &

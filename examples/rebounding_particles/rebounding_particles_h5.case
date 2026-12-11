@@ -19,7 +19,7 @@
       "mu": 1.0,
       "rho": 1.0,
       "freeze": true,
-      "wall_zone_indices": [2],
+      "flat_wall_indices": [2],
       "initial_condition": {
         "type": "uniform",
         "value": [0.0, 0.0, 0.0]
