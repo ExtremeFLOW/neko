@@ -57,7 +57,7 @@ module scalar_pnpn
   use math, only : col2, add2s2
   use field_math, only : field_col2, field_col3, field_glsc2
   use scratch_registry, only : neko_scratch_registry
-  use logger, only : neko_log, LOG_SIZE, NEKO_LOG_DEBUG
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE, NEKO_LOG_DEBUG
   use advection, only : advection_t, advection_factory
   use adv_oifs, only : adv_oifs_t
   use profiler, only : profiler_start_region, profiler_end_region
@@ -625,6 +625,7 @@ contains
     logical, allocatable :: marked_zones(:)
     integer, allocatable :: zone_indices(:)
     character(len=256) :: error_msg
+    character(len=LOG_MSG_SIZE) :: msg
 
     if (params%valid_path('boundary_conditions')) then
        call params%info('boundary_conditions', &
@@ -692,10 +693,9 @@ contains
        ! Check that there are no labeled zones, i.e. all are periodic.
        do i = 1, size(this%msh%labeled_zones)
           if (this%msh%labeled_zones(i)%size .gt. 0) then
-             write(error_msg, '(A, A)') &
-                  "No boundary_conditions entry in the case file for scalar ", &
-                  this%s%name
-             call neko_error(error_msg)
+             msg = "No boundary_conditions entry in the case file " // &
+                  "for scalar " // trim(this%s%name)
+             call neko_error(msg)
           end if
        end do
 

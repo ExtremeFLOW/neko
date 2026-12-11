@@ -51,7 +51,7 @@ module fluid_scheme_incompressible
   use mesh, only : mesh_t
   use math, only : glsum
   use operators, only : cfl, rotate_cyc
-  use logger, only : neko_log, LOG_SIZE, NEKO_LOG_VERBOSE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE, NEKO_LOG_VERBOSE
   use registry, only : neko_registry
   use json_utils, only : json_get, json_get_or_default, json_get_or_lookup, &
        json_get_or_lookup_or_default
@@ -161,6 +161,7 @@ contains
     logical, intent(in) :: output_boundary
     type(dirichlet_t) :: bdry_mask
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     real(kind=rp), allocatable :: real_vec(:)
     real(kind=rp) :: real_val, kappa, B, z0
     logical :: logical_val, full_stress_formulation
@@ -200,8 +201,8 @@ contains
     call neko_log%section('Fluid')
     write(log_buf, '(A, A)') 'Type       : ', trim(scheme)
     call neko_log%message(log_buf)
-    write(log_buf, '(A, A)') 'Name       : ', trim(this%name)
-    call neko_log%message(log_buf)
+    msg = 'Name       : ' // trim(this%name)
+    call neko_log%message(msg)
 
     ! Assign velocity fields
     call neko_registry%add_field(this%dm_Xh, 'u')

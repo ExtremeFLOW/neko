@@ -15,7 +15,6 @@ step is fitted to land exactly on the scheduled times and on `end_time`.
 import json
 import re
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from testlib import configure_nprocs, get_neko, get_neko_dir, run_neko
 
@@ -58,10 +57,8 @@ def test_output_schedule(launcher_script, request, tmp_path):
     log_dir = Path("logs")
     log_dir.mkdir(exist_ok=True)
 
-    # Keep the restart path short enough for Neko's fixed-size log buffer.
-    work_context = TemporaryDirectory(prefix="neko-out-", dir="/tmp")
-    request.addfinalizer(work_context.cleanup)
-    work_dir = Path(work_context.name)
+    work_dir = tmp_path / "output"
+    work_dir.mkdir()
 
     with (test_dir / "output_schedule.case").open(encoding="utf-8") as stream:
         case = json.load(stream)
@@ -209,7 +206,7 @@ def test_output_schedule(launcher_script, request, tmp_path):
         f"A step went past end_time: {times}"
     )
     assert len(times) == 16, f"Expected 16 steps, got {len(times)}: {times}"
-    steps = [b - a for a, b in zip([0.0] + times[:-1], times)]
+    steps = [b - a for a, b in zip([0.0] + times, times)]
     assert all(abs(s - 0.00625) <= 1e-12 for s in steps), (
         f"The steps are not the interval divided into eight: {steps}"
     )

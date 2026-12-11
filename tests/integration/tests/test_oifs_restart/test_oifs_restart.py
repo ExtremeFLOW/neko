@@ -3,7 +3,6 @@
 import json
 import subprocess
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import pytest
 
@@ -127,13 +126,10 @@ def test_oifs_restart(
     assert result.returncode == 0, result.stdout
     mesh = tmp_path / "box.nmsh"
 
-    # Keep the restart path short enough for Neko's fixed-size log buffer.
-    full_dir_context = TemporaryDirectory(prefix="neko-oifs-", dir="/tmp")
-    request.addfinalizer(full_dir_context.cleanup)
-    full_dir = Path(full_dir_context.name)
-    restart_dir_context = TemporaryDirectory(prefix="neko-oifs-", dir="/tmp")
-    request.addfinalizer(restart_dir_context.cleanup)
-    restart_dir = Path(restart_dir_context.name)
+    full_dir = tmp_path / "full"
+    full_dir.mkdir()
+    restart_dir = tmp_path / "restart"
+    restart_dir.mkdir()
 
     log_dir = Path("logs")
     log_dir.mkdir(exist_ok=True)

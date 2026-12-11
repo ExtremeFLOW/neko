@@ -38,7 +38,7 @@ module probes
   use num_types, only : rp, dp
   use matrix, only : matrix_t
   use host_array, only : host_array_t
-  use logger, only : neko_log, LOG_SIZE, NEKO_LOG_DEBUG
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE, NEKO_LOG_DEBUG
   use utils, only : neko_error, nonlinear_index, NEKO_VARNAME_LEN
   use field_list, only : field_list_t
   use time_state, only : time_state_t
@@ -715,6 +715,7 @@ contains
   subroutine probes_show(this)
     class(probes_t), intent(in) :: this
     character(len=LOG_SIZE) :: log_buf ! For logging status
+    character(len=LOG_MSG_SIZE) :: msg
     integer :: i
 
     ! Probes summary
@@ -732,9 +733,8 @@ contains
     write(log_buf, '(A,I6)') "Number of fields: ", this%n_fields
     call neko_log%message(log_buf)
     do i = 1, this%n_fields
-       write(log_buf, '(A,I6,A,A)') &
-            "Field: ", i, " ", trim(this%which_fields(i))
-       call neko_log%message(log_buf, lvl = NEKO_LOG_DEBUG)
+       write(msg, '(A,I6,A,A)') "Field: ", i, " ", trim(this%which_fields(i))
+       call neko_log%message(msg, lvl = NEKO_LOG_DEBUG)
     end do
     call neko_log%end_section()
     call neko_log%newline()

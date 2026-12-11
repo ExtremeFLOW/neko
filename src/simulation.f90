@@ -38,7 +38,7 @@ module simulation
   use num_types, only : rp, dp
   use time_scheme_controller, only : time_scheme_controller_t
   use file, only : file_t
-  use logger, only : LOG_SIZE, neko_log
+  use logger, only : LOG_SIZE, LOG_MSG_SIZE, neko_log
   use jobctrl, only : jobctrl_time_limit
   use profiler, only : profiler_start, profiler_stop, &
        profiler_start_region, profiler_end_region
@@ -257,6 +257,7 @@ contains
     type(case_t), intent(inout) :: C
     type(file_t) :: chkpf, previous_meshf
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     character(len=:), allocatable :: restart_file
     character(len=:), allocatable :: restart_mesh_file
     real(kind=rp) :: tol
@@ -276,8 +277,8 @@ contains
     end if
 
     call neko_log%section('Restarting from checkpoint')
-    write(log_buf, '(A,A)') 'File :   ', trim(restart_file)
-    call neko_log%message(log_buf)
+    msg = 'File :   ' // trim(restart_file)
+    call neko_log%message(msg)
 
     call chkpf%init(trim(restart_file))
     call chkpf%read(C%chkp)

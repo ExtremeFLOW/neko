@@ -48,7 +48,7 @@ module scalar_scheme
   use precon, only : pc_t, precon_factory
   use mesh, only : mesh_t
   use time_scheme_controller, only : time_scheme_controller_t
-  use logger, only : neko_log, LOG_SIZE, NEKO_LOG_VERBOSE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE, NEKO_LOG_VERBOSE
   use registry, only : neko_registry
   use json_utils, only : json_get, json_get_or_default, json_get_or_lookup, &
        json_get_or_lookup_or_default
@@ -357,6 +357,7 @@ contains
     type(json_file) :: precon_params
     type(json_file) :: json_subdict, solver_params
     logical :: nut_dependency
+    character(len=LOG_MSG_SIZE) :: msg
 
     this%u => neko_registry%get_field('u')
     this%v => neko_registry%get_field('v')
@@ -393,8 +394,8 @@ contains
 
     write(log_buf, '(A, A)') 'Type       : ', trim(scheme)
     call neko_log%message(log_buf)
-    write(log_buf, '(A, A)') 'Name       : ', trim(this%name)
-    call neko_log%message(log_buf)
+    msg = 'Name       : ' // trim(this%name)
+    call neko_log%message(msg)
     call neko_log%message('Ksp scalar : ('// trim(solver_type) // &
          ', ' // trim(solver_precon) // ')')
     write(log_buf, '(A,ES13.6)') ' `-abs tol :', solver_abstol

@@ -42,7 +42,7 @@ module boundary_flux
   use time_state, only : time_state_t
   use coefs, only : coef_t
   use neumann, only : neumann_t
-  use logger, only : neko_log, LOG_SIZE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE
   use utils, only : neko_error
   use file, only : file_t
   use vector, only : vector_t
@@ -166,6 +166,7 @@ contains
     logical, intent(in) :: log
     character(len=*), intent(in), optional :: output_filename
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     integer :: i
     integer :: n_pts
 
@@ -223,14 +224,14 @@ contains
     end if
 
     call neko_log%section("Boundary flux")
-    write(log_buf, '(A,A)') "Name: ", trim(this%name)
-    call neko_log%message(log_buf)
-    write(log_buf, '(A,A,", ",A,", ",A)') "Fields: ", &
+    msg = "Name: " // trim(this%name)
+    call neko_log%message(msg)
+    write(msg, '(A,A,", ",A,", ",A)') "Fields: ", &
          trim(this%field_names(1)), trim(this%field_names(2)), &
          trim(this%field_names(3))
-    call neko_log%message(log_buf)
-    write(log_buf, '(A,*(I0,:,", "))') "Zone indices: ", this%zone_indices
-    call neko_log%message(log_buf)
+    call neko_log%message(msg)
+    write(msg, '(A,*(I0,:,", "))') "Zone indices: ", this%zone_indices
+    call neko_log%message(msg)
     write(log_buf, '(A,I0)') "Marked boundary quadrature points: ", &
          this%bc%facet_node_msk(0)
     call neko_log%message(log_buf)

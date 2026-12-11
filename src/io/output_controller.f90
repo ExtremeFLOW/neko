@@ -36,7 +36,7 @@ module output_controller
   use fld_file, only : fld_file_t
   use comm
   use time_state, only : time_state_t
-  use logger, only : neko_log, LOG_SIZE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE
   use utils, only : neko_error
   use profiler, only : profiler_start_region, profiler_end_region
   use num_types, only : dp
@@ -359,8 +359,8 @@ contains
   subroutine output_controller_set_counter(this, time)
     class(output_controller_t), intent(inout) :: this
     type(time_state_t), intent(in) :: time
-    character(len=LOG_SIZE) :: log_buf
     character(len=1024) :: output_fname
+    character(len=LOG_MSG_SIZE) :: msg
     integer :: i, nexecutions
     logical :: file_exists
 
@@ -387,8 +387,8 @@ contains
           inquire(file = trim(output_fname), exist = file_exists)
        end if
        if (file_exists) then
-          write(log_buf, '(A,A)') 'Overwriting from: ', trim(output_fname)
-          call neko_log%warning(log_buf)
+          msg = 'Overwriting from: ' // trim(output_fname)
+          call neko_log%warning(msg)
        end if
     end do
 

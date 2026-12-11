@@ -42,7 +42,7 @@ module boundary_operation
   use time_state, only : time_state_t
   use coefs, only : coef_t
   use neumann, only : neumann_t
-  use logger, only : neko_log, LOG_SIZE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE
   use utils, only : neko_error
   use space, only : operator(.ne.)
   use file, only : file_t
@@ -175,6 +175,7 @@ contains
     character(len=*), intent(in), optional :: output_filename
     character(len=:), allocatable :: csv_header
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     integer :: i
     integer :: n_pts, glb_n_pts, ierr
 
@@ -253,17 +254,17 @@ contains
     end if
 
     call neko_log%section("Boundary operation")
-    write(log_buf, '(A,A)') "Name: ", trim(this%name)
-    call neko_log%message(log_buf)
-    write(log_buf, '(A,A)') "Field: ", trim(this%field_name)
-    call neko_log%message(log_buf)
+    msg = "Name: " // trim(this%name)
+    call neko_log%message(msg)
+    msg = "Field: " // trim(this%field_name)
+    call neko_log%message(msg)
     call neko_log%message("Operations:")
     do i = 1, size(this%operations)
        write(log_buf, '(A,A)') "  ", trim(this%operations(i))
        call neko_log%message(log_buf)
     end do
-    write(log_buf, '(A,*(I0,:,", "))') "Zone indices: ", this%zone_indices
-    call neko_log%message(log_buf)
+    write(msg, '(A,*(I0,:,", "))') "Zone indices: ", this%zone_indices
+    call neko_log%message(msg)
     write(log_buf, '(A,I0)') "Marked boundary quadrature points: ", glb_n_pts
     call neko_log%message(log_buf)
     call neko_log%end_section()
