@@ -51,7 +51,7 @@ module bc
   use math, only : relcmp, rzero
   use device_math, only : device_cfill
   use utils, only : neko_error, neko_warning, linear_index, split_string
-  use logger, only : neko_log, LOG_SIZE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE
   use, intrinsic :: iso_c_binding, only : c_ptr, C_NULL_PTR
   use json_module, only : json_file
   use time_state, only : time_state_t
@@ -523,6 +523,7 @@ contains
     integer :: facet_size, facet, el
     integer :: i, j, k, l, msk_c
     integer :: lx, ly, lz, n
+    character(len=LOG_MSG_SIZE) :: msg
     lx = this%Xh%lx
     ly = this%Xh%ly
     lz = this%Xh%lz
@@ -668,7 +669,8 @@ contains
 ! gives plenty of empty info lines during AMR restart
 !       this%name = ""
     else
-       call neko_log%message('BC assigned name :   ' // trim(this%name))
+       msg = 'BC assigned name :   ' // trim(this%name)
+       call neko_log%message(msg)
     end if
 
 ! causes trouble for AMR restart

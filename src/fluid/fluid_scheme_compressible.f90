@@ -57,7 +57,7 @@ module fluid_scheme_compressible
        compressible_ops_device_compute_max_wave_speed
   use neko_config, only : NEKO_BCKND_DEVICE
   use time_state, only : time_state_t
-  use logger, only : neko_log, LOG_SIZE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE
   use math, only : glsum, glamax
   use device_math, only : device_glamax
   use compressible_residual, only : compressible_rhs_set_physical_flux
@@ -572,13 +572,15 @@ contains
     character(len=*), intent(in) :: scheme
     integer, intent(in) :: lx
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     logical :: logical_val
     integer :: integer_val
 
     call neko_log%section('Fluid')
     write(log_buf, '(A, A)') 'Type       : ', trim(scheme)
     call neko_log%message(log_buf)
-    call neko_log%message('Name       : ' // trim(this%name))
+    msg = 'Name       : ' // trim(this%name)
+    call neko_log%message(msg)
 
     ! Polynomial order
     if (lx .lt. 10) then

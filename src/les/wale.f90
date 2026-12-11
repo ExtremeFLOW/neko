@@ -44,7 +44,7 @@ module wale
   use wale_cpu, only : wale_compute_cpu
   use wale_device, only : wale_compute_device
   use registry, only : neko_registry
-  use logger, only : LOG_SIZE, neko_log
+  use logger, only : LOG_SIZE, LOG_MSG_SIZE, neko_log
   implicit none
   private
 
@@ -78,6 +78,7 @@ contains
     character(len=:), allocatable :: delta_type
     logical :: if_ext
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
 
     call json_get_or_default(json, "nut_field", nut_name, "nut")
     call json_get_or_default(json, "delta_type", delta_type, "pointwise")
@@ -87,7 +88,8 @@ contains
     call neko_log%section('LES model')
     write(log_buf, '(A)') 'Model : Wale'
     call neko_log%message(log_buf)
-    call neko_log%message('Delta evaluation : ' // delta_type)
+    msg = 'Delta evaluation : ' // delta_type
+    call neko_log%message(msg)
     write(log_buf, '(A, E15.7)') 'c_w : ', c_w
     call neko_log%message(log_buf)
     write(log_buf, '(A, L1)') 'extrapolation : ', if_ext

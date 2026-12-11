@@ -45,7 +45,7 @@ module deardorff
   use deardorff_cpu, only : deardorff_compute_cpu
   use deardorff_device, only : deardorff_compute_device
   use registry, only : neko_registry
-  use logger, only : LOG_SIZE, neko_log
+  use logger, only : LOG_SIZE, LOG_MSG_SIZE, neko_log
   implicit none
   private
 
@@ -97,6 +97,7 @@ contains
     real(kind=rp), allocatable :: g(:)
     logical :: if_ext
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
 
     call json_get_or_default(json, "temperature_field", &
          temperature_field_name, "temperature")
@@ -125,7 +126,8 @@ contains
     call neko_log%section('LES model')
     write(log_buf, '(A)') 'Model : deardorff'
     call neko_log%message(log_buf)
-    call neko_log%message('Delta evaluation : ' // delta_type)
+    msg = 'Delta evaluation : ' // delta_type
+    call neko_log%message(msg)
     write(log_buf, '(A, E15.7)') 'c_k : ', c_k
     call neko_log%message(log_buf)
     write(log_buf, '(A, L1)') 'extrapolation : ', if_ext

@@ -38,7 +38,7 @@ module csv_file
   use generic_file, only : generic_file_t
   use utils, only : neko_error
   use num_types, only : dp
-  use logger, only : neko_log, log_size
+  use logger, only : neko_log, log_size, LOG_MSG_SIZE
   use comm
   implicit none
 
@@ -332,6 +332,7 @@ contains
     character(len=:), allocatable, intent(out) :: line
     character(len=256) :: chunk
     integer :: n_read, ierr
+    character(len=LOG_MSG_SIZE) :: msg
 
     ! Read the line in chunks until the end of the record is reached
     line = ""
@@ -348,7 +349,8 @@ contains
     ! size ends at the end of the file instead of the end of a record
     if (.not. (is_iostat_eor(ierr) .or. &
          (is_iostat_end(ierr) .and. len(line) .gt. 0))) then
-       call neko_error("Error while reading " // fname)
+       msg = "Error while reading " // fname
+       call neko_error(msg)
     end if
 
   end subroutine csv_file_read_line

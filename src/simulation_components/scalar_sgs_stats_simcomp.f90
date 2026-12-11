@@ -44,7 +44,7 @@ module scalar_sgs_stats_simcomp
   use case, only : case_t
   use coefs, only : coef_t
   use utils, only : NEKO_FNAME_LEN, filename_suffix, NEKO_VARNAME_LEN
-  use logger, only : LOG_SIZE, neko_log
+  use logger, only : LOG_SIZE, LOG_MSG_SIZE, neko_log
   use json_utils, only : json_get, json_get_or_default, &
        json_get_or_lookup_or_default, json_get_or_lookup
   use comm, only : NEKO_COMM
@@ -175,14 +175,18 @@ contains
     character(len=*), intent(in) :: fname
     character(len=NEKO_FNAME_LEN) :: stats_fname
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     character(len=5) :: prefix
 
     call neko_log%section('Scalar SGS stats')
-    call neko_log%message('Scalar field: ' // trim(sname))
-    call neko_log%message('Eddy diffusivity field: ' // trim(alphat_field))
+    msg = 'Scalar field: ' // trim(sname)
+    call neko_log%message(msg)
+    msg = 'Eddy diffusivity field: ' // trim(alphat_field)
+    call neko_log%message(msg)
     write(log_buf, '(A,E15.7)') 'Start time: ', start_time
     call neko_log%message(log_buf)
-    call neko_log%message('Averaging in direction: ' // trim(hom_dir))
+    msg = 'Averaging in direction: ' // trim(hom_dir)
+    call neko_log%message(msg)
 
     call this%stats%init(coef, sname, alphat_field)
 
@@ -231,16 +235,20 @@ contains
     character(len=*), intent(in), optional :: fname
     character(len=NEKO_FNAME_LEN) :: stats_fname
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     character(len=5) :: prefix
 
     call neko_log%section('scalar stats')
-    call neko_log%message('Scalar field: ' // trim(sname))
-    call neko_log%message('Eddy viscosity field: ' // trim(nut_field))
+    msg = 'Scalar field: ' // trim(sname)
+    call neko_log%message(msg)
+    msg = 'Eddy viscosity field: ' // trim(nut_field)
+    call neko_log%message(msg)
     write(log_buf, '(A,E15.7)') 'Turbulent Prandtl number: ', pr_turb
     call neko_log%message(log_buf)
     write(log_buf, '(A,E15.7)') 'Start time: ', start_time
     call neko_log%message(log_buf)
-    call neko_log%message('Averaging in direction: ' // trim(hom_dir))
+    msg = 'Averaging in direction: ' // trim(hom_dir)
+    call neko_log%message(msg)
 
 
     call this%stats%init(coef, sname, nut_field, pr_turb)

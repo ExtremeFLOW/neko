@@ -54,7 +54,7 @@ module boundary_data_writer_simcomp
   use csv_file, only : csv_file_t
   use hdf5_file, only : hdf5_file_t
   use ale_manager, only : neko_ale
-  use logger, only : neko_log, LOG_SIZE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE
   use utils, only : neko_error, neko_warning, NEKO_VARNAME_LEN, &
        NEKO_FNAME_LEN, filename_suffix, filename_suffix_pos
   use comm, only : NEKO_COMM, pe_rank, pe_size, MPI_REAL_PRECISION
@@ -308,7 +308,7 @@ contains
     logical, intent(in) :: append_out
     real(kind=dp), intent(in) :: start_time
     character(len=LOG_SIZE) :: log_buf
-    character(len=:), allocatable :: zone_list
+    character(len=LOG_MSG_SIZE) :: msg
     character(len=80) :: suffix
     integer :: i, col, ierr, offset, n_geom
     logical :: ale_enabled
@@ -469,17 +469,18 @@ contains
 
     ! Log
     call neko_log%section("Boundary data writer")
-    call neko_log%message("Name: " // trim(this%name))
-    ! I0 needs at most 11 characters for a default integer, plus ", ".
-    allocate(character(len=13 * size(this%zone_indices) + 1) :: zone_list)
-    write(zone_list, '(*(I0,:,", "))') this%zone_indices
-    call neko_log%message("Zone indices: " // trim(zone_list))
+    msg = "Name: " // trim(this%name)
+    call neko_log%message(msg)
+    write(msg, '(A,*(I0,:,", "))') "Zone indices: ", this%zone_indices
+    call neko_log%message(msg)
     write(log_buf, '(A,I0)') "Global number of masked points: ", this%n_global
     call neko_log%message(log_buf)
-    call neko_log%message("Output file: " // trim(output_filename))
+    msg = "Output file: " // trim(output_filename)
+    call neko_log%message(msg)
     call neko_log%message("Columns:")
     do i = 1, this%n_cols
-       call neko_log%message("  " // trim(this%col_names(i)))
+       msg = "  " // trim(this%col_names(i))
+       call neko_log%message(msg)
     end do
     write(log_buf, '(A,L1)') "Moving mesh: ", this%mesh_has_changed
     call neko_log%message(log_buf)

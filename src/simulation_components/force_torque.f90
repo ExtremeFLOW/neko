@@ -52,7 +52,7 @@ module force_torque
   use dirichlet, only : dirichlet_t
   use drag_torque, only : calc_force_array, device_calc_force_array, &
        setup_normals
-  use logger, only : LOG_SIZE, neko_log
+  use logger, only : LOG_SIZE, LOG_MSG_SIZE, neko_log
   use neko_config, only : NEKO_BCKND_DEVICE
   use math, only : masked_gather_copy_0, cadd, glsum, vcross
   use device_math, only : device_masked_gather_copy_0, device_cadd, &
@@ -281,6 +281,7 @@ contains
     integer :: n_pts, glb_n_pts, ierr
     real(kind=rp) :: avg_r(3)
     character(len=1000) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     this%name = name
     this%coef => coef
     this%zone_id = zone_id
@@ -362,14 +363,16 @@ contains
     avg_r(3) = glsum(this%r3%x, n_pts)/glb_n_pts
     ! Print some information
     call neko_log%section('Force/torque calculation')
-    write(log_buf, '(A,I4)') 'Zone ', zone_id
-    call neko_log%message(trim(log_buf) // '  ' // trim(zone_name))
+    write(msg, '(A,I4)') 'Zone ', zone_id
+    msg = trim(msg) // '  ' // trim(zone_name)
+    call neko_log%message(msg)
 
     write(log_buf, '(A,I6, I6)') 'Global number of GLL points in zone: ', &
          glb_n_pts
     call neko_log%message(log_buf)
 
-    call neko_log%message('Center Type: ' // trim(ctype_str))
+    msg = 'Center Type: ' // trim(ctype_str)
+    call neko_log%message(msg)
 
     if (trim(ctype_str) == 'pivot' .or. &
          trim(ctype_str) == 'body_attached') then
@@ -666,7 +669,7 @@ contains
     character(len=*), intent(in) :: center_type
     real(kind=rp), intent(in) :: center_in(3)
 
-    character(len=128) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     integer :: i, j, nbodies, nindices
     logical :: body_found
     logical :: ale_active
@@ -734,10 +737,10 @@ contains
 
              if (.not. body_found) then
                 call neko_log%message(' ')
-                write(log_buf, '(A,I0)') 'Warning: Zone ', zone_id
-                call neko_log%message(trim(log_buf) // ' requested "' // &
-                     trim(center_type) // &
-                     '" center, but is not registered as an ALE body.')
+                write(msg, '(A,I0,A)') 'Warning: Zone ', zone_id, &
+                     ' requested "' // trim(center_type) // &
+                     '" center, but is not registered as an ALE body.'
+                call neko_log%message(msg)
 
                 call neko_log%message('Reverting to FIXED center ' // &
                      'using JSON coordinates.')
@@ -754,9 +757,10 @@ contains
 
        call neko_log%message(' ')
 
-       write(log_buf, '(A,I0)') "Warning: Zone ", zone_id
-       call neko_log%message(trim(log_buf) // " requested '" // &
-            trim(center_type) // "' center, but ALE is not active.")
+       write(msg, '(A,I0,A)') "Warning: Zone ", zone_id, &
+            " requested '" // trim(center_type) // "' center, " // &
+            "but ALE is not active."
+       call neko_log%message(msg)
 
        call neko_log%message("pivot and body_attached work " // &
             "only for ALE simulations.")

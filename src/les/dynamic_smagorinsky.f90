@@ -42,7 +42,7 @@ module dynamic_smagorinsky
   use neko_config, only : NEKO_BCKND_DEVICE
   use elementwise_filter, only : elementwise_filter_t
   use dynamic_smagorinsky_cpu, only : dynamic_smagorinsky_compute_cpu
-  use logger, only : LOG_SIZE, neko_log
+  use logger, only : LOG_SIZE, LOG_MSG_SIZE, neko_log
   use registry, only : neko_registry
   use dynamic_smagorinsky_device, only : dynamic_smagorinsky_compute_device
   implicit none
@@ -90,6 +90,7 @@ contains
     logical :: if_ext
     character(len=:), allocatable :: filter_type
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
 
     associate(dofmap => fluid%dm_Xh, &
          coef => fluid%c_Xh)
@@ -122,9 +123,10 @@ contains
       call neko_log%section('LES model')
       write(log_buf, '(A)') 'Model : Dynamic Smagorinsky'
       call neko_log%message(log_buf)
-      call neko_log%message('Delta evaluation : ' // delta_type)
-      call neko_log%message('Test filter type : ' // &
-           this%test_filter%filter_type)
+      msg = 'Delta evaluation : ' // delta_type
+      call neko_log%message(msg)
+      msg = 'Test filter type : ' // this%test_filter%filter_type
+      call neko_log%message(msg)
       write(log_buf, '(A, L1)') 'extrapolation : ', if_ext
       call neko_log%message(log_buf)
       call neko_log%end_section()

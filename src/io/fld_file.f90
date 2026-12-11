@@ -44,7 +44,7 @@ module fld_file
   use fld_file_data, only : fld_file_data_t
   use vector, only : vector_t
   use space, only : space_t
-  use logger, only : neko_log, LOG_SIZE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE
   use mesh, only : mesh_t
   use mask, only : mask_t
   use utils, only : filename_suffix_pos, filename_chsuffix, filename_name, &
@@ -1389,6 +1389,7 @@ contains
     real(kind=sp), parameter :: test_pattern = 6.54321
     character :: rdcode(10), temp_str(4)
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
 
     select type (data)
     type is (fld_file_data_t)
@@ -1414,8 +1415,8 @@ contains
 
              write(log_buf,*) 'Reading meta file for fld series'
              call neko_log%message(log_buf)
-             call neko_log%message(' Name: ' // &
-                  trim(data%fld_series_fname))
+             msg = ' Name: ' // trim(data%fld_series_fname)
+             call neko_log%message(msg)
              write(log_buf,*) 'Start counter: ', data%meta_start_counter
              call neko_log%message(log_buf)
              write(log_buf,*) 'Nsamples: ', data%meta_nsamples

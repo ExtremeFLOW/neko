@@ -45,7 +45,7 @@ module hdf5_file
   use dofmap, only : dofmap_t
   use space, only : neko_space_t => space_t, GLL
   use interpolation, only : interpolator_t
-  use logger, only : neko_log, LOG_SIZE, NEKO_LOG_DEBUG
+  use logger, only : neko_log, LOG_MSG_SIZE, NEKO_LOG_DEBUG
   use vector, only : vector_t
   use host_array, only : host_array_t
   use matrix, only : matrix_t
@@ -1373,7 +1373,7 @@ contains
     integer :: ierr, mpi_info, mpi_comm, i, n_fields, counter
     logical :: file_exists
     character(len=1024) :: fname
-    character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
 
     call this%free()
 
@@ -1416,10 +1416,9 @@ contains
     ! Set the active group to the root of the file
     call this%set_active_group()
 
-    write (log_buf, '(I12)') counter
-    call neko_log%message(" Opened HDF5 file: " // trim(fname) // &
-         " with counter: " // trim(log_buf), &
-         lvl = NEKO_LOG_DEBUG)
+    write (msg, '(A,A,A,I12)') " Opened HDF5 file: ", trim(fname), &
+         " with counter: ", counter
+    call neko_log%message(msg, lvl = NEKO_LOG_DEBUG)
 
   end subroutine hdf5_file_open
 

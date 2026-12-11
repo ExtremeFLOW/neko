@@ -42,7 +42,7 @@ module registry
   use dofmap, only : dofmap_t
   use utils, only : neko_error
   use json_module, only : json_file
-  use logger, only : neko_log, LOG_SIZE, NEKO_LOG_DEBUG
+  use logger, only : neko_log, LOG_MSG_SIZE, NEKO_LOG_DEBUG
   implicit none
   private
 
@@ -955,14 +955,15 @@ contains
   !> Print the contents of the registry to standard output.
   subroutine registry_print(this)
     class(registry_t), intent(in) :: this
-    character(len=LOG_SIZE) :: buffer
+    character(len=LOG_MSG_SIZE) :: buffer
     integer :: i
 
     call neko_log%section("Field Registry Contents")
     do i = 1, this%n_entries()
        write(buffer, '(A,I4,A)') "- [", i, "]"
-       call neko_log%message(trim(buffer) // " " // &
-            this%entries(i)%get_type() // ": " // this%entries(i)%get_name())
+       buffer = trim(buffer) // " " // this%entries(i)%get_type() // ": " // &
+            this%entries(i)%get_name()
+       call neko_log%message(buffer)
     end do
 
     call neko_log%end_section()
@@ -1016,7 +1017,7 @@ contains
     character(len=*), intent(in) :: entity_type
     integer :: i
     logical :: found
-    character(len=LOG_SIZE) :: buffer
+    character(len=LOG_MSG_SIZE) :: buffer
 
     call neko_log%message("  "//trim(entity_type)//" entries:")
     found = .false.
@@ -1024,8 +1025,8 @@ contains
        if (this%entries(i)%get_type() .eq. entity_type) then
           found = .true.
           write(buffer, '(A,I4,A)') "    [", i, "]"
-          call neko_log%message(trim(buffer) // " " // &
-               trim(this%entries(i)%get_name()))
+          buffer = trim(buffer) // " " // trim(this%entries(i)%get_name())
+          call neko_log%message(buffer)
        end if
     end do
     if (.not. found) then

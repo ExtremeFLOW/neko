@@ -49,7 +49,7 @@ module richardson
   use richardson_device, only : richardson_compute_device
   use scratch_registry, only : neko_scratch_registry
   use utils, only : neko_error, neko_warning, nonlinear_index
-  use logger, only : LOG_SIZE, neko_log
+  use logger, only : LOG_SIZE, LOG_MSG_SIZE, neko_log
   use vector, only : vector_t
   use vector_math, only : vector_glsum, vector_glmin, vector_glmax
   use math, only: masked_gather_copy_0
@@ -174,6 +174,7 @@ contains
     type(json_file), intent(inout) :: json
     real(kind=rp), allocatable :: g_tmp(:)
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     logical :: if_time_dependent
 
     call this%partial_init_base(coef, scheme_name, json)
@@ -204,8 +205,10 @@ contains
     call neko_log%section('Wall model')
     write(log_buf, '(A, A)') 'Model : Richardson'
     call neko_log%message(log_buf)
-    call neko_log%message('scalar_name : ' // trim(this%scalar_name))
-    call neko_log%message('bc_type : ' // trim(this%bc_type))
+    msg = 'scalar_name : ' // trim(this%scalar_name)
+    call neko_log%message(msg)
+    msg = 'bc_type : ' // trim(this%bc_type)
+    call neko_log%message(msg)
     write(log_buf, '(A, E15.7)') 'bc_value : ', this%bc_value
     call neko_log%message(log_buf)
     write(log_buf, '(A, E15.7)') 'kappa : ', this%kappa
@@ -302,7 +305,7 @@ contains
     integer :: i
     real(kind=rp), intent(in) :: kappa
     real(kind=rp), intent(in) :: z0, z0h_in, bc_value, Pr
-    character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
 
     call this%free()
     call this%init_base(scheme_name, coef, msk, facet, sampler)
@@ -342,10 +345,10 @@ contains
     end do
     max_ang = max_ang * 180.0_rp / (4.0_rp * atan(1.0_rp))
     if (max_ang > 8.0_rp) then
-       write(log_buf, '(F6.2)') max_ang
-       call neko_warning("Richardson WM: Significant gravity-normal " // &
-            "misalignment (max " // trim(log_buf) // " deg). Stability " // &
-            "corrections will use projected gravity.")
+       write(msg, '(A,F6.2,A)') "Richardson WM: Significant " // &
+            "gravity-normal misalignment (max ", max_ang, " deg). " // &
+            "Stability corrections will use projected gravity."
+       call neko_warning(msg)
     end if
 
     call richardson_validate_sampling_height(this)

@@ -59,7 +59,7 @@ module overset_interface
   use json_utils, only : json_get, json_get_or_default
   use field, only : field_t
   use field_series, only : field_series_t
-  use logger, only : neko_log, LOG_SIZE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE
   use scratch_registry, only : neko_scratch_registry
   use mpi_f08, only : MPI_Allreduce, MPI_INTEGER, MPI_SUM
   use, intrinsic :: iso_c_binding, only : c_ptr
@@ -218,6 +218,7 @@ contains
     character(len=*), intent(in) :: field_name
     real(kind=rp), intent(in), optional :: tol, pad, relaxation
     logical, intent(in), optional :: log
+    character(len=LOG_MSG_SIZE) :: msg
 
     call this%init_base(coef)
     this%bc_type = BC_DIRICHLET
@@ -249,8 +250,8 @@ contains
     end if
 
     this%field_name = field_name
-    call neko_log%message("Coupling overset interface for: " // &
-         trim(this%field_name))
+    msg = "Coupling overset interface for: " // trim(this%field_name)
+    call neko_log%message(msg)
 
     call this%bc_s%init_from_components(coef, this%field_name)
     call this%field_list%init(1)
