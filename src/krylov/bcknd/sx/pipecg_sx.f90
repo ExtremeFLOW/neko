@@ -32,7 +32,7 @@
 !
 !> Defines a pipelined Conjugate Gradient methods SX-Aurora backend
 module pipecg_sx
-  use krylov, only : ksp_t, ksp_monitor_t, KSP_MAX_ITER
+  use krylov, only : ksp_t, ksp_monitor_t
   use precon, only : pc_t
   use ax_product, only : ax_t
   use num_types, only : rp

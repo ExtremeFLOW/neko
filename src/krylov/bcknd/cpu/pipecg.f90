@@ -33,7 +33,7 @@
 !> Defines a pipelined Conjugate Gradient methods
 module pipecg
   use neko_config, only : NEKO_BLK_SIZE
-  use krylov, only : ksp_t, ksp_monitor_t, KSP_MAX_ITER
+  use krylov, only : ksp_t, ksp_monitor_t
   use precon, only : pc_t
   use ax_product, only : ax_t
   use num_types, only : rp
