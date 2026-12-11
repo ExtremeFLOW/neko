@@ -35,7 +35,10 @@ go unnoticed. Other keys are accepted at the top level of the file, next to
 `case`, for instance for the settings of other tools, in `case`, `case.fluid`
 and `case.scalar`, and in user-defined components: initial conditions of type
 `user`, boundary conditions of the `user_*` types and source terms of type
-`user`, whose parameters the user file defines.
+`user`, whose parameters the user file defines, and simulation components of a
+type registered with `register_simulation_component`, which are checked only
+against the keys common to all simulation components (see
+\ref extending).
 
 ## Checking a case file {#case-file_checking}
 

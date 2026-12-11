@@ -49,7 +49,8 @@ in Neko. The list will be updated as new simcomps are added.
 - Lagrangian particle tracking \ref simcomp_lagrangian_particles
 - Computation of subgrid-scale (SGS) eddy viscosity via a SGS model \ref
   simcomp_les_model
-- User defined components \ref user-file_simcomps
+- Custom components of your own, implemented as a new type and registered
+  with `register_simulation_component`, see \ref extending
 - Fluid statistics simcomp, "fluid_stats", for more details see the
   [statistics guide](@ref statistics-guide)
 - Fluid SGS statistics simcomp, "fluid_sgs_stats", for more details see the
