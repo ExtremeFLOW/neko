@@ -53,7 +53,7 @@ module krylov
   private
 
   integer, public, parameter :: KSP_MAX_ITER = 1e3 !< Maximum number of iters.
-  real(kind=rp), public, parameter :: KSP_ABS_TOL = 1d-9 !< Absolut tolerance
+  real(kind=rp), public, parameter :: KSP_ABS_TOL = 1d-9 !< Absolute tolerance
   real(kind=rp), public, parameter :: KSP_REL_TOL = 1d-9 !< Relative tolerance
 
   !> Type for storing initial and final residuals in a Krylov solver.
@@ -302,8 +302,8 @@ contains
 
   !> Constructor for the base type.
   !! @param max_iter Maximum number of iterations.
-  !! @param rel_tol Relative tolarance for converence.
-  !! @param rel_tol Absolute tolarance for converence.
+  !! @param rel_tol Relative tolerance for convergence.
+  !! @param abs_tol Absolute tolerance for convergence.
   !! @param M The preconditioner.
   subroutine krylov_init(this, max_iter, rel_tol, abs_tol, M, monitor)
     class(ksp_t), target, intent(inout) :: this
