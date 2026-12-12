@@ -1,0 +1,192 @@
+module test_source_term_handler
+  use pfunit
+  use num_types, only : rp
+  use source_term, only : source_term_t
+  use source_term_handler, only : source_term_handler_t
+  use field_list, only : field_list_t
+  use coefs, only : coef_t
+  use user_intf, only : user_t
+  use json_module, only : json_file
+  use time_state, only : time_state_t
+  implicit none
+
+  !> Number of test source terms freed so far.
+  integer :: n_freed = 0
+
+  !> A source term that only carries an identifier.
+  type, extends(source_term_t) :: id_source_term_t
+     integer :: id = 0
+   contains
+     procedure, pass(this) :: init => id_source_term_init
+     procedure, pass(this) :: free => id_source_term_free
+     procedure, pass(this) :: compute_ => id_source_term_compute
+  end type id_source_term_t
+
+  !> A source term handler without user source terms.
+  type, extends(source_term_handler_t) :: test_handler_t
+   contains
+     procedure, nopass :: init_user_source => test_init_user_source
+  end type test_handler_t
+
+contains
+
+  subroutine id_source_term_init(this, json, fields, coef, variable_name)
+    class(id_source_term_t), intent(inout) :: this
+    type(json_file), intent(inout) :: json
+    type(field_list_t), intent(in), target :: fields
+    type(coef_t), intent(in), target :: coef
+    character(len=*), intent(in) :: variable_name
+  end subroutine id_source_term_init
+
+  subroutine id_source_term_free(this)
+    class(id_source_term_t), intent(inout) :: this
+
+    call this%free_base()
+    n_freed = n_freed + 1
+  end subroutine id_source_term_free
+
+  subroutine id_source_term_compute(this, time)
+    class(id_source_term_t), intent(inout) :: this
+    type(time_state_t), intent(in) :: time
+  end subroutine id_source_term_compute
+
+  subroutine test_init_user_source(source_term, rhs_fields, coef, user, &
+       scheme_name)
+    class(source_term_t), allocatable, intent(inout) :: source_term
+    type(field_list_t) :: rhs_fields
+    type(coef_t), intent(in) :: coef
+    type(user_t), intent(in) :: user
+    character(len=*), intent(in) :: scheme_name
+  end subroutine test_init_user_source
+
+  !> Add a term with identifier `id` to `handler`.
+  subroutine add_id(handler, id, extrapolate)
+    type(test_handler_t), intent(inout) :: handler
+    integer, intent(in) :: id
+    logical, intent(in) :: extrapolate
+    type(id_source_term_t) :: term
+
+    term%id = id
+    term%extrapolate = extrapolate
+    call handler%add(term)
+  end subroutine add_id
+
+  !> The identifier of the i-th term held by `handler`.
+  function id_of(handler, i) result(id)
+    type(test_handler_t), intent(in) :: handler
+    integer, intent(in) :: i
+    integer :: id
+
+    id = -1
+    select type (term => handler%source_terms(i)%source_term)
+    type is (id_source_term_t)
+       id = term%id
+    end select
+  end function id_of
+
+  @test
+  subroutine test_remove_middle_keeps_order_and_pointers()
+    type(test_handler_t), target :: handler
+    class(source_term_t), pointer :: first, middle, last
+
+    call add_id(handler, 1, .true.)
+    call add_id(handler, 2, .false.)
+    call add_id(handler, 3, .false.)
+    @assertEqual(2, handler%n_unextrapolated)
+
+    first => handler%source_terms(1)%source_term
+    middle => handler%source_terms(2)%source_term
+    last => handler%source_terms(3)%source_term
+
+    n_freed = 0
+    call handler%remove_source_term(middle)
+
+    @assertEqual(1, n_freed)
+    @assertEqual(2, size(handler%source_terms))
+    @assertEqual(1, id_of(handler, 1))
+    @assertEqual(3, id_of(handler, 2))
+    @assertTrue(associated(first, handler%source_terms(1)%source_term))
+    @assertTrue(associated(last, handler%source_terms(2)%source_term))
+    @assertEqual(1, handler%n_unextrapolated)
+
+    call handler%free()
+  end subroutine test_remove_middle_keeps_order_and_pointers
+
+  @test
+  subroutine test_remove_recounts_unextrapolated()
+    type(test_handler_t), target :: handler
+    class(source_term_t), pointer :: term
+
+    call add_id(handler, 1, .false.)
+    call add_id(handler, 2, .true.)
+    call add_id(handler, 3, .false.)
+    @assertEqual(2, handler%n_unextrapolated)
+
+    ! An extrapolated term leaves the count alone.
+    term => handler%source_terms(2)%source_term
+    call handler%remove_source_term(term)
+    @assertEqual(2, handler%n_unextrapolated)
+
+    term => handler%source_terms(1)%source_term
+    call handler%remove_source_term(term)
+    @assertEqual(1, handler%n_unextrapolated)
+    @assertEqual(3, id_of(handler, 1))
+
+    call handler%free()
+  end subroutine test_remove_recounts_unextrapolated
+
+  @test
+  subroutine test_remove_foreign_term_is_noop()
+    type(test_handler_t), target :: handler, other
+    class(source_term_t), pointer :: term, kept
+
+    call add_id(handler, 1, .false.)
+    call add_id(handler, 2, .true.)
+    call add_id(other, 3, .false.)
+    kept => handler%source_terms(1)%source_term
+
+    n_freed = 0
+    term => other%source_terms(1)%source_term
+    call handler%remove_source_term(term)
+
+    @assertEqual(0, n_freed)
+    @assertEqual(2, size(handler%source_terms))
+    @assertEqual(1, id_of(handler, 1))
+    @assertEqual(2, id_of(handler, 2))
+    @assertEqual(1, handler%n_unextrapolated)
+    @assertTrue(associated(kept, handler%source_terms(1)%source_term))
+    @assertTrue(associated(term, other%source_terms(1)%source_term))
+
+    ! Nor does a handler without terms remove anything.
+    call handler%free()
+    call handler%remove_source_term(term)
+    @assertFalse(allocated(handler%source_terms))
+    @assertEqual(2, n_freed)
+
+    call other%free()
+  end subroutine test_remove_foreign_term_is_noop
+
+  @test
+  subroutine test_remove_only_term_then_add()
+    type(test_handler_t), target :: handler
+    class(source_term_t), pointer :: term
+
+    call add_id(handler, 1, .false.)
+    term => handler%source_terms(1)%source_term
+
+    n_freed = 0
+    call handler%remove_source_term(term)
+
+    @assertEqual(1, n_freed)
+    @assertEqual(0, size(handler%source_terms))
+    @assertEqual(0, handler%n_unextrapolated)
+
+    call add_id(handler, 2, .false.)
+    @assertEqual(1, size(handler%source_terms))
+    @assertEqual(2, id_of(handler, 1))
+    @assertEqual(1, handler%n_unextrapolated)
+
+    call handler%free()
+  end subroutine test_remove_only_term_then_add
+
+end module test_source_term_handler
