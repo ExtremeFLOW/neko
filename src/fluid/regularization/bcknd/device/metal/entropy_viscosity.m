@@ -54,6 +54,7 @@ static id<MTLComputePipelineState> pso_ev_residual = nil;
 static id<MTLComputePipelineState> pso_ev_viscosity = nil;
 static id<MTLComputePipelineState> pso_ev_element_max = nil;
 static id<MTLComputePipelineState> pso_ev_clamp = nil;
+static id<MTLComputePipelineState> pso_ev_fraction = nil;
 
 /**
  * Create a compute pipeline state for the named kernel.
@@ -224,6 +225,36 @@ void metal_entropy_visc_clamp_to_low_order(void *reg_coeff, void *h,
   [enc setBuffer:(__bridge id<MTLBuffer>)max_wave_speed offset:0 atIndex:2];
   [enc setBytes:&c_avisc_low length:sizeof(real) atIndex:3];
   [enc setBytes:&n length:sizeof(int) atIndex:4];
+
+  entropy_visc_dispatch(cmdBuf, enc, n);
+}
+
+/**
+ * Convert the entropy viscosity into a bounded blending fraction on the
+ * Metal GPU.
+ */
+void metal_entropy_visc_fraction(void *fraction, void *reg_coeff, void *h,
+                                 void *max_wave_speed, real c_avisc_low,
+                                 int n) {
+
+  if (n <= 0)
+    return;
+
+  if (pso_ev_fraction == nil)
+    pso_ev_fraction =
+      get_entropy_visc_pipeline("entropy_visc_fraction_kernel");
+
+  id<MTLCommandBuffer> cmdBuf;
+  id<MTLComputeCommandEncoder> enc = entropy_visc_encoder(&cmdBuf);
+
+  [enc setComputePipelineState:pso_ev_fraction];
+
+  [enc setBuffer:(__bridge id<MTLBuffer>)fraction       offset:0 atIndex:0];
+  [enc setBuffer:(__bridge id<MTLBuffer>)reg_coeff      offset:0 atIndex:1];
+  [enc setBuffer:(__bridge id<MTLBuffer>)h              offset:0 atIndex:2];
+  [enc setBuffer:(__bridge id<MTLBuffer>)max_wave_speed offset:0 atIndex:3];
+  [enc setBytes:&c_avisc_low length:sizeof(real) atIndex:4];
+  [enc setBytes:&n length:sizeof(int) atIndex:5];
 
   entropy_visc_dispatch(cmdBuf, enc, n);
 }

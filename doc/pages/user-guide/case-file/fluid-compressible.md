@@ -74,6 +74,73 @@ Example configuration:
 }
 ~~~~~~~~~~~~~~~
 
+## Invariant-domain-preserving Euler scheme {#case-file_fluid-compressible-idp}
+
+For inviscid flows, the compressible solver can replace the standard
+Runge-Kutta update with an invariant-domain-preserving (IDP) scheme on the GLL
+nodes. Each Forward Euler stage first computes a low-order update with graph
+viscosity. This update keeps density and internal energy positive. A limiter
+then adds as much of the high-order correction as the local bounds allow. The
+scheme runs on the CPU, CUDA, HIP, OpenCL and Metal backends. It is enabled in
+the `euler_idp` object of the fluid configuration:
+
+~~~~~~~~~~~~~~~{.json}
+"fluid": {
+  "scheme": "compressible",
+  "euler_idp": {
+    "enabled": true
+  }
+}
+~~~~~~~~~~~~~~~
+
+| Name                              | Description                                                                                           | Admissible values            | Default value |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------- | ------------- |
+| `enabled`                         | Use the IDP scheme instead of the standard compressible update.                                       | `true` or `false`            | `false`       |
+| `low_order_only`                  | Skip the high-order correction and advance with the low-order graph-viscosity update.                 | `true` or `false`            | `false`       |
+| `limit_internal_energy`           | Limit the correction so that the internal energy stays above `internal_energy_floor`.                 | `true` or `false`            | `true`        |
+| `limit_entropy`                   | Limit the correction against a local lower bound on the specific entropy.                             | `true` or `false`            | `true`        |
+| `relax_density_bounds`            | Relax the local density bounds by a mesh-dependent amount to reduce clipping at smooth extrema.       | `true` or `false`            | `false`       |
+| `density_bound_relaxation_factor` | Scale of the density bound relaxation.                                                                | Positive real                | `1.0`         |
+| `relax_entropy_bounds`            | Relax the local entropy bounds in the same way.                                                       | `true` or `false`            | `false`       |
+| `entropy_bound_relaxation_factor` | Scale of the entropy bound relaxation.                                                                | Positive real                | `1.0`         |
+| `internal_energy_floor`           | Smallest internal energy density accepted by the limiter and by the initial-condition check.          | Positive real                | `1e-12`       |
+| `correction_tolerance`            | Tolerance of the consistency checks on the reconstructed high-order correction.                      | Positive real                | `1e-10`       |
+| `diagnostics_level`               | `off`: no checks. `safety`: abort if an invariant is violated. `full`: also collect and log per-stage limiter and timestep statistics, at extra cost. | `off`, `safety` or `full` | `safety` |
+| `diagnostics_interval`            | With `full` diagnostics, log every this many time steps.                                              | Positive integer             | `1`           |
+
+The real-valued options and `diagnostics_interval` can also name an entry of
+the case file's `constants` array instead of giving a number.
+
+The IDP scheme has the following requirements. The solver checks them at start
+up and stops with an error if one is not met:
+
+- `case.numerics.time_order` is 1 (Forward Euler) or 3 (SSPRK3).
+- `mu` and `kappa` are zero, and no user material properties are set.
+- `gamma` satisfies \f$ 1 < \gamma \leq 5/3 \f$.
+- Every exterior facet is periodic or belongs to a labeled boundary zone.
+- Dealiasing, OIFS, ALE, rotational periodicity and fluid source terms are not
+  used.
+- An `artificial_viscosity_model` simulation component with the
+  `entropy_viscosity` model runs every time step, and its field is the one set
+  in `fluid.viscous_regularization.reg_coeff_name`. The entropy viscosity sets
+  how much of the high-order correction each node may receive.
+
+With the IDP scheme, `target_cfl` refers to the graph CFL number
+\f$ \Delta t \max_i 2 \sum_{j \neq i} d_{ij} / m_i \f$, where \f$ d_{ij} \f$
+is the graph viscosity and \f$ m_i \f$ the lumped mass. The low-order update is
+invariant-domain preserving when this number is at most one. When
+`limit_internal_energy` is enabled, the internal energy floor can require a
+smaller step than the graph CFL alone. The reported CFL number therefore also
+includes the tightening seen in the previous step. With SSPRK3, the wave speeds
+can grow between stages. If a stage would still exceed either limit, the
+simulation stops with an error naming the largest admissible time step. In that
+case, lower `target_cfl`.
+
+On curved `slip` or `symmetry` walls, removing the wall-normal velocity after
+the limited update does not preserve the local entropy bound, so set
+`limit_entropy` to `false` in such cases (see the `euler_mach3_cylinder`
+example).
+
 ## Compressible boundary conditions
 
 The compressible solver supports the following boundary conditions:

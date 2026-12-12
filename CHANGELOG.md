@@ -76,6 +76,12 @@
 
 ## Develop
 
+- Added an invariant-domain-preserving (IDP) scheme for the compressible Euler
+  equations on the GLL nodes. A low-order graph-viscosity update keeps the
+  density and internal energy positive, and a limiter adds as much of the
+  high-order correction as the local bounds allow. It is enabled in
+  `case.fluid.euler_idp` and available for the CPU, CUDA, HIP, OpenCL and Metal
+  backends.
 - Fixed `patches/fujitsu_memleak.sh`, which stopped applying once new sources
   were added in front of `neko.f90` in `neko_fortran_SOURCES`. The entry for
   the workaround module is now inserted by pattern, like the rest of the

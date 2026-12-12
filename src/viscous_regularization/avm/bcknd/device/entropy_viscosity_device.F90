@@ -86,6 +86,18 @@ module entropy_viscosity_device
      end subroutine hip_entropy_visc_clamp_to_low_order
   end interface
 
+  interface
+     subroutine hip_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+          max_wave_speed_d, c_avisc_low, n) &
+          bind(c, name = 'hip_entropy_visc_fraction')
+       use, intrinsic :: iso_c_binding
+       import c_rp
+       type(c_ptr), value :: fraction_d, reg_coeff_d, h_d, max_wave_speed_d
+       real(c_rp) :: c_avisc_low
+       integer(c_int) :: n
+     end subroutine hip_entropy_visc_fraction
+  end interface
+
 #elif HAVE_CUDA
   interface
      subroutine cuda_entropy_visc_compute_residual(entropy_residual_d, &
@@ -132,6 +144,18 @@ module entropy_viscosity_device
        real(c_rp) :: c_avisc_low
        integer(c_int) :: n
      end subroutine cuda_entropy_visc_clamp_to_low_order
+  end interface
+
+  interface
+     subroutine cuda_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+          max_wave_speed_d, c_avisc_low, n) &
+          bind(c, name = 'cuda_entropy_visc_fraction')
+       use, intrinsic :: iso_c_binding
+       import c_rp
+       type(c_ptr), value :: fraction_d, reg_coeff_d, h_d, max_wave_speed_d
+       real(c_rp) :: c_avisc_low
+       integer(c_int) :: n
+     end subroutine cuda_entropy_visc_fraction
   end interface
 
 #elif HAVE_OPENCL
@@ -181,6 +205,19 @@ module entropy_viscosity_device
        integer(c_int), value :: n
      end subroutine opencl_entropy_visc_clamp_to_low_order
   end interface
+
+  interface
+     subroutine opencl_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+          max_wave_speed_d, c_avisc_low, n) &
+          bind(c, name = 'opencl_entropy_visc_fraction')
+       use, intrinsic :: iso_c_binding
+       import c_rp
+       type(c_ptr), value :: fraction_d, reg_coeff_d, h_d, max_wave_speed_d
+       real(c_rp), value :: c_avisc_low
+       integer(c_int), value :: n
+     end subroutine opencl_entropy_visc_fraction
+  end interface
+
 #elif HAVE_METAL
   interface
      subroutine metal_entropy_visc_compute_residual(entropy_residual_d, &
@@ -228,12 +265,26 @@ module entropy_viscosity_device
        integer(c_int), value :: n
      end subroutine metal_entropy_visc_clamp_to_low_order
   end interface
+
+  interface
+     subroutine metal_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+          max_wave_speed_d, c_avisc_low, n) &
+          bind(c, name = 'metal_entropy_visc_fraction')
+       use, intrinsic :: iso_c_binding
+       import c_rp
+       type(c_ptr), value :: fraction_d, reg_coeff_d, h_d, max_wave_speed_d
+       real(c_rp), value :: c_avisc_low
+       integer(c_int), value :: n
+     end subroutine metal_entropy_visc_fraction
+  end interface
+
 #endif
 
   public :: entropy_viscosity_compute_residual_device, &
        entropy_viscosity_compute_viscosity_device, &
        entropy_viscosity_apply_element_max_device, &
-       entropy_viscosity_clamp_to_low_order_device
+       entropy_viscosity_clamp_to_low_order_device, &
+       entropy_viscosity_fraction_device
 
 contains
 
@@ -354,5 +405,30 @@ contains
     call neko_error('No device backend configured')
 #endif
   end subroutine entropy_viscosity_clamp_to_low_order_device
+
+  !> Convert entropy viscosity to a bounded low-order blending fraction.
+  subroutine entropy_viscosity_fraction_device(fraction_d, reg_coeff_d, &
+       h_d, max_wave_speed_d, c_avisc_low, n)
+    type(c_ptr), intent(in) :: fraction_d, reg_coeff_d, h_d
+    type(c_ptr), intent(in) :: max_wave_speed_d
+    real(kind=rp), intent(in) :: c_avisc_low
+    integer, intent(in) :: n
+
+#if HAVE_HIP
+    call hip_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+         max_wave_speed_d, c_avisc_low, n)
+#elif HAVE_CUDA
+    call cuda_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+         max_wave_speed_d, c_avisc_low, n)
+#elif HAVE_OPENCL
+    call opencl_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+         max_wave_speed_d, c_avisc_low, n)
+#elif HAVE_METAL
+    call metal_entropy_visc_fraction(fraction_d, reg_coeff_d, h_d, &
+         max_wave_speed_d, c_avisc_low, n)
+#else
+    call neko_error('No device backend configured')
+#endif
+  end subroutine entropy_viscosity_fraction_device
 
 end module entropy_viscosity_device
