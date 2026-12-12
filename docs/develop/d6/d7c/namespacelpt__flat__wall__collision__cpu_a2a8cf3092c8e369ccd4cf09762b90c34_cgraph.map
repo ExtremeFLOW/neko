@@ -1,0 +1,5 @@
+<map id="lpt_flat_wall_collision_cpu::reflect_vector_components" name="lpt_flat_wall_collision_cpu::reflect_vector_components">
+<area shape="rect" id="Node000001" title="Reflect vector components across a plane with the supplied normal." alt="" coords="5,5,241,50"/>
+<area shape="rect" id="Node000002" href="$d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a7ddbfe85721221e545bc581b13b2ee19" title="Reflect a vector across a plane with the supplied normal." alt="" coords="289,5,450,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="241,25,276,28,270,28,241,30"/>
+</map>

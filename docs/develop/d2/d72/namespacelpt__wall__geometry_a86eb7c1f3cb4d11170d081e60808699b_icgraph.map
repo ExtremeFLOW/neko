@@ -1,0 +1,5 @@
+<map id="lpt_wall_geometry::exchange_halo" name="lpt_wall_geometry::exchange_halo">
+<area shape="rect" id="Node000001" title="Send copies of local wall facets, and of their periodic images, to every rank whose search region the..." alt="" coords="224,5,373,50"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a207dd0a5d8c326a827915865913ecb79" title="Initialise the wall geometry from the mesh." alt="" coords="5,5,176,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,28,176,30,176,25,211,27"/>
+</map>

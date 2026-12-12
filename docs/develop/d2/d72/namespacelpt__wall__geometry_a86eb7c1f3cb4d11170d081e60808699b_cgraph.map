@@ -1,0 +1,9 @@
+<map id="lpt_wall_geometry::exchange_halo" name="lpt_wall_geometry::exchange_halo">
+<area shape="rect" id="Node000001" title="Send copies of local wall facets, and of their periodic images, to every rank whose search region the..." alt="" coords="5,75,155,119"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#ac16c5f3a9d2f16433031226d3e15cb5a" title="Node centroid and largest node distance of a facet." alt="" coords="204,5,354,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,72,200,54,196,57,147,77"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#ab8093726c7a6f3eabe06bedc0f38f93d" title="Whether a sphere overlaps an axis&#45;aligned box (lo(3), hi(3))." alt="" coords="203,75,355,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,94,190,96,185,98,155,100"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#a76911fb0a8ab760fdf13604d989f358e" title="Apply a rotation about the z axis by t(4) followed by the translation t(1:3) to facet nodes." alt="" coords="204,144,354,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="146,117,201,138,196,139,146,123"/>
+</map>

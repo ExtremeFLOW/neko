@@ -1,41 +1,43 @@
 <map id="device::device_alloc" name="device::device_alloc">
-<area shape="rect" id="Node000001" title="Allocate memory on the device." alt="" coords="448,534,601,562"/>
+<area shape="rect" id="Node000001" title="Allocate memory on the device." alt="" coords="448,568,601,596"/>
 <area shape="rect" id="Node000002" href="$d2/d01/namespacedevice__array.html#adf26d8a839ac0c923d6456c51ccb19bc" title="Allocate a device array (used by init and assignment)." alt="" coords="225,40,380,85"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="522,518,518,437,512,383,502,325,487,265,465,205,436,149,398,99,381,85,380,79,402,95,440,146,470,203,492,263,508,324,518,383,523,436,527,519"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="517,553,502,452,476,316,459,248,441,185,420,134,398,99,381,84,380,79,402,95,425,131,446,183,465,246,481,315,507,451,522,554"/>
 <area shape="rect" id="Node000003" href="$d0/dbe/namespacedevice.html#ad2f98c7b11d8090b03353ff9fa9e20a2" title="Allocate device memory backing a mapped host array." alt="" coords="227,109,378,154"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="520,517,513,448,494,355,478,305,458,255,431,209,398,168,379,153,378,148,402,164,435,206,462,253,483,303,499,353,518,447,525,519"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="521,552,515,477,498,374,483,319,461,265,433,214,398,168,379,153,378,148,402,164,438,211,466,262,488,317,503,373,521,476,526,554"/>
 <area shape="rect" id="Node000008" href="$d5/d79/namespacedong__outflow.html#a18049cc2bff964c7cf8d6fd77cdc9984" title="Finalize." alt="" coords="229,179,376,223"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="517,518,506,460,485,385,469,345,450,306,426,270,398,238,377,222,376,217,402,234,431,267,455,304,474,343,490,383,512,459,522,519"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="519,552,510,489,489,404,474,359,454,315,429,274,398,238,377,222,376,216,402,234,433,271,458,313,479,357,495,403,515,488,524,554"/>
 <area shape="rect" id="Node000009" href="$d3/dbc/namespacefusedcg__cpld__device.html#a7686eabd075b75a40f7fa61d9be9ab13" title="Initialise a fused PCG solver." alt="" coords="206,248,398,293"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="514,519,499,474,476,417,442,358,422,331,398,307,384,296,383,291,402,303,426,327,447,355,481,414,504,472,519,520"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="516,553,503,501,480,435,446,367,424,335,398,307,385,296,383,291,402,303,428,332,451,364,485,433,508,500,521,554"/>
 <area shape="rect" id="Node000010" href="$da/dd9/namespacegs__device__crystal.html#adf347376b55732f0328d416cc179b8a4" title="Initialise crystal router based device communication See gs_comm.f90 for details." alt="" coords="220,317,385,362"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="508,520,465,449,435,410,398,376,382,365,381,360,402,372,439,407,470,446,513,520"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="511,553,495,515,471,467,438,418,398,376,383,365,382,360,402,372,443,415,475,464,500,513,516,554"/>
 <area shape="rect" id="Node000011" href="$da/dd9/namespacegs__device__crystal.html#a08a44b4c86bc78bafaad05f02122bcb4" title="Allocate the fused vector working and send buffers in device memory, sized for GS_VEC_NC components...." alt="" coords="205,387,400,431"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="497,523,454,485,399,446,377,434,375,429,401,441,457,481,502,523"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="503,556,460,501,431,472,399,446,380,435,378,429,401,441,434,468,464,498,509,556"/>
 <area shape="rect" id="Node000012" href="$d9/dfa/namespacegs__device__mpi.html#a1ffb2ff8429c63efe7920436e7fd21d6" title=" " alt="" coords="207,456,398,501"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="461,530,377,504,376,499,466,528"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="485,561,399,515,372,504,371,499,401,511,490,559"/>
 <area shape="rect" id="Node000013" href="$d9/dfa/namespacegs__device__mpi.html#af753bf1814fa5c7d240b6ad21d01369e" title="Allocate this buffer&#39;s fused vector slab, sized for up to GS_VEC_NC components. Deferred to the first..." alt="" coords="207,525,398,570"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="430,549,399,550,397,545,435,547"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="430,569,399,565,398,560,435,567"/>
 <area shape="rect" id="Node000014" href="$de/dcf/namespacegs__device__nccl.html#a7fd02aded867f9843400ccda5550adf1" title=" " alt="" coords="222,595,382,639"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="461,568,378,596,375,592,466,565"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="431,598,384,607,382,602,435,595"/>
 <area shape="rect" id="Node000015" href="$de/dcf/namespacegs__device__nccl.html#a9057ee599ffb51333c54378a5a0a9052" title="Allocate this buffer&#39;s fused vector slab, sized for up to GS_VEC_NC components. Deferred to the first..." alt="" coords="207,664,398,709"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="501,571,457,614,401,654,377,666,374,661,399,649,454,610,497,574"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="485,606,401,654,373,666,370,661,399,649,490,603"/>
 <area shape="rect" id="Node000016" href="$d0/d2a/namespacegs__device__shmem.html#a698a0df01a06f66177f8d7e9204edce8" title=" " alt="" coords="211,733,394,778"/>
-<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="512,573,470,649,439,689,402,723,383,735,380,730,398,719,435,685,465,646,509,577"/>
-<area shape="rect" id="Node000017" href="$d3/d17/namespacemask.html#a7d70dbc0314ea546361087022eb1f47e" title="Allocate the mask object." alt="" coords="222,802,382,830"/>
-<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="519,574,506,624,482,682,448,742,427,769,402,792,384,804,381,799,398,788,423,765,444,739,478,680,501,622,515,578"/>
-<area shape="rect" id="Node000018" href="$da/d46/namespacepipecg__device.html#a242ee086e10b42f00316da314e7fc94d" title="Initialise a pipelined PCG solver." alt="" coords="220,853,385,898"/>
-<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="521,574,510,633,488,704,453,778,429,812,402,843,385,855,383,851,398,839,425,809,448,775,483,702,505,631,518,579"/>
-<area shape="rect" id="Node000019" href="$d3/d06/namespaceprojection.html#a4f59953f23c62ff8b9bdcede183b6f00" title=" " alt="" coords="209,922,396,950"/>
-<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="524,575,518,646,499,736,483,784,462,831,435,874,402,912,385,924,383,919,398,908,431,871,458,828,478,782,494,735,513,645,521,579"/>
-<area shape="rect" id="Node000020" href="$d2/d37/namespaceschwarz.html#a811a6ece396faecfd5528196ece1d231" title=" " alt="" coords="221,974,384,1002"/>
-<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="525,575,522,654,505,757,490,813,468,867,439,918,402,963,384,976,382,971,398,959,435,915,463,865,485,811,500,756,517,653,522,579"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="508,607,464,667,434,697,401,723,381,735,378,731,399,719,431,693,460,663,504,611"/>
+<area shape="rect" id="Node000017" href="$d2/d72/namespacelpt__wall__geometry.html#a0767561fdb936340e0a73c077707e38f" title="Make sure the per&#45;particle device scratch of the OpenCL and Metal kernels holds n particles; grown by..." alt="" coords="211,803,394,847"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="515,609,500,652,475,700,443,750,402,792,384,804,381,800,398,788,438,746,471,698,495,650,512,613"/>
+<area shape="rect" id="Node000018" href="$d3/d17/namespacemask.html#a7d70dbc0314ea546361087022eb1f47e" title="Allocate the mask object." alt="" coords="222,871,382,899"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="520,609,510,665,487,733,452,802,429,834,402,862,384,873,382,868,398,858,425,831,448,799,482,731,504,664,517,614"/>
+<area shape="rect" id="Node000019" href="$da/d46/namespacepipecg__device.html#a242ee086e10b42f00316da314e7fc94d" title="Initialise a pipelined PCG solver." alt="" coords="220,923,385,967"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="522,610,513,674,492,754,476,796,456,838,432,877,402,912,386,924,383,920,398,908,427,874,452,836,471,794,487,752,508,673,519,614"/>
+<area shape="rect" id="Node000020" href="$d3/d06/namespaceprojection.html#a4f59953f23c62ff8b9bdcede183b6f00" title=" " alt="" coords="209,991,396,1019"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="525,610,521,687,504,786,488,839,466,891,438,939,402,982,386,993,384,988,398,978,434,936,462,888,483,837,498,785,516,686,522,614"/>
+<area shape="rect" id="Node000021" href="$d2/d37/namespaceschwarz.html#a811a6ece396faecfd5528196ece1d231" title=" " alt="" coords="221,1043,384,1071"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="526,610,525,694,519,748,510,807,494,868,472,927,442,983,402,1032,384,1045,382,1040,398,1028,437,980,467,925,489,866,504,806,514,748,520,694,523,614"/>
 <area shape="rect" id="Node000004" href="$da/db0/interfacedevice_1_1device__map.html#ab1886d1a491a6a865722981bb1672493" title="Map a Fortran rank 1 array to a device (allocate and associate)." alt="" coords="5,5,157,50"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="214,104,203,99,179,82,155,65,136,53,133,48,158,60,182,78,206,95,219,102"/>
 <area shape="rect" id="Node000005" href="$da/db0/interfacedevice_1_1device__map.html#aea9502d8994e14383cbaa31e5f69ba91" title="Map a Fortran rank 2 array to a device (allocate and associate)." alt="" coords="5,75,157,119"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="209,119,158,111,156,107,214,116"/>
 <area shape="rect" id="Node000006" href="$da/db0/interfacedevice_1_1device__map.html#a4cf19244e0c4488482616c7463c7d541" title="Map a Fortran rank 3 array to a device (allocate and associate)." alt="" coords="5,144,157,189"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="210,148,159,157,155,152,213,144"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="210,148,159,156,155,153,213,144"/>
 <area shape="rect" id="Node000007" href="$da/db0/interfacedevice_1_1device__map.html#aecdbf1e7dacdf791acb53309363660a6" title="Map a Fortran rank 4 array to a device (allocate and associate)." alt="" coords="5,213,157,258"/>
 <area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="215,163,206,169,182,185,158,203,137,214,132,211,155,199,179,181,203,164,218,158"/>
 </map>

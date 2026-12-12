@@ -1,0 +1,5 @@
+<map id="lpt_wall_collision_cpu::lpt_handle_elastic_wall_collisions_cpu" name="lpt_wall_collision_cpu::lpt_handle_elastic_wall_collisions_cpu">
+<area shape="rect" id="Node000001" title="Detect and resolve collisions of inertial particles with the curved high&#45;order wall facets on the CPU..." alt="" coords="5,5,183,67"/>
+<area shape="rect" id="Node000002" href="$d1/d45/namespacelpt__wall__collision__cpu.html#a8a11134f8b1a339d2b08be5d14b709da" title="Apply &#160;to vector components." alt="" coords="231,14,364,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,34,218,36,213,36,183,39"/>
+</map>

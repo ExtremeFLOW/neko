@@ -1,0 +1,5 @@
+<map id="lpt_wall_geometry::lpt_wall_geometry_t" name="lpt_wall_geometry::lpt_wall_geometry_t">
+<area shape="rect" id="Node000001" title="High&#45;order wall facets near the local mesh partition, including copies of wall facets owned by neighb..." alt="" coords="5,123,160,168"/>
+<area shape="rect" id="Node000002" href="$da/d17/structlpt__wall__geometry_1_1lpt__wall__stats__t.html" title="Counters of degraded collision handling, accumulated over the run." alt="" coords="8,5,157,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,64,85,123,80,122,80,68"/>
+</map>

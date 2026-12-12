@@ -1,7 +1,0 @@
-<map id="lpt::lpt_preprocess" name="lpt::lpt_preprocess">
-<area shape="rect" id="Node000001" title="Advance particle positions and, for inertial particles, velocities." alt="" coords="5,48,147,76"/>
-<area shape="rect" id="Node000002" href="$dc/dfc/namespaceprofiler.html#ad7a4d2965ed5d225bcd418d8587dc8b5" title="End the most recently started profiler region." alt="" coords="195,5,316,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,46,182,41,177,43,148,51"/>
-<area shape="rect" id="Node000003" href="$dc/dfc/namespaceprofiler.html#acc799d92dd19a73b36500a4ddd021101" title="Started a named (name) profiler region." alt="" coords="195,75,316,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,73,182,82,177,83,147,79"/>
-</map>

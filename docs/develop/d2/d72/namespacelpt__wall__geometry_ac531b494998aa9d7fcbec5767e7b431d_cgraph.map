@@ -1,0 +1,20 @@
+<map id="lpt_wall_geometry::newton_intersect" name="lpt_wall_geometry::newton_intersect">
+<area shape="rect" id="Node000001" title="Newton&#39;s method for &#160;. With exact = .false. the normal derivatives are left out of the Jacobian,..." alt="" coords="5,89,155,134"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a4080e238fa8a2c4c355c4a04865f6423" title="Whether a Newton iterate is held at the boundary of its search region." alt="" coords="203,29,352,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,87,190,77,186,80,156,91"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#a524e5f23b7aae5d70c18898bb67ceae4" title="Cross product." alt="" coords="400,89,549,134"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="155,109,386,109,383,114,155,114"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#a309733c22fdb2a93bfb1e5d555be4156" title="Surface point, tangents, unit normal and, optionally, the normal derivatives of facet f." alt="" coords="203,149,352,194"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="155,132,190,144,185,145,155,137"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="239,28,238,19,245,10,258,5,277,3,298,5,313,13,307,14,297,10,277,8,259,10,248,15,243,21,244,30"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="351,146,388,138,383,140,353,152"/>
+<area shape="rect" id="Node000005" href="$d2/d72/namespacelpt__wall__geometry.html#ab43ef897784d8c69c8ca5c1b852ccbf3" title="Evaluate a stored facet and its first derivatives only." alt="" coords="597,147,747,191"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="352,169,584,169,579,170,353,174"/>
+<area shape="rect" id="Node000007" href="$d2/d72/namespacelpt__wall__geometry.html#af762b10da675eb9a7a2df903dceec4a4" title="Evaluate facet f in facet&#45;local coordinates." alt="" coords="400,212,549,257"/>
+<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="350,192,390,207,385,207,350,197"/>
+<area shape="rect" id="Node000006" href="$dc/d5b/namespacefast3d.html#a8cf69d1d964e71a541204bd6c2fc41c4" title="Compute finite&#45;difference stencil weights for evaluating derivatives up to order &#160;at a point." alt="" coords="795,190,964,218"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="747,179,782,187,776,187,747,184"/>
+<area shape="rect" id="Node000008" href="$d2/d72/namespacelpt__wall__geometry.html#acacc79fcd16af0a09632d5a604525c44" title="Evaluate a tensor&#45;product GLL surface and its derivatives using the Lagrange weights of fd_weights_fu..." alt="" coords="597,216,747,261"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="550,233,585,236,579,237,550,239"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="747,223,776,221,782,220,748,228"/>
+</map>

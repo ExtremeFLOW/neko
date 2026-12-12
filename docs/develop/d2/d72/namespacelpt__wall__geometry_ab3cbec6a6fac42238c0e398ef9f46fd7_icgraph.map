@@ -1,0 +1,10 @@
+<map id="lpt_wall_geometry::facet_node_index" name="lpt_wall_geometry::facet_node_index">
+<area shape="rect" id="Node000001" title="Volume index (i, j, k) of facet node (a, b)." alt="" coords="421,40,570,85"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a80cbb60d0957be5ea0a91da196a74cbf" title="Copy the GLL nodes of one element facet. The facet parameters (s, t) follow the element&#39;s (r,..." alt="" coords="224,5,373,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="403,47,373,43,373,38,408,46"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#ac5517fce9653a6ccf7dd7d04969c38c7" title="Sign of &#160;relative to Neko&#39;s outward facet normal, accumulated over all facet nodes for robustness." alt="" coords="224,75,373,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="408,78,374,87,373,81,403,78"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#a207dd0a5d8c326a827915865913ecb79" title="Initialise the wall geometry from the mesh." alt="" coords="5,40,176,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="206,43,177,51,176,45,211,42"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="206,82,176,79,176,74,211,82"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="lpt_angle" name="lpt_angle">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,87,84"/>
+<area shape="rect" id="Node000002" href="$da/d80/lpt__wall__intersect_8h.html#a9048c4d30266946cc6645d79efcab8ec" title=" " alt="" coords="135,5,198,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,53,123,37,119,40,82,58"/>
+<area shape="rect" id="Node000004" href="$da/d80/lpt__wall__intersect_8h.html#ab5f7de39bf755a488cfa5a34ee5c6459" title=" " alt="" coords="246,81,296,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="87,72,232,88,229,93,87,77"/>
+<area shape="rect" id="Node000005" href="$da/d80/lpt__wall__intersect_8h.html#aa63cb9e73a0a309175b9dee78788171b" title=" " alt="" coords="139,107,194,134"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="81,82,127,102,122,104,80,87"/>
+<area shape="rect" id="Node000003" href="$da/d80/lpt__wall__intersect_8h.html#a02e385945e01f29d3e4eb9a2099bb794" title=" " alt="" coords="246,5,296,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="198,17,233,18,228,20,199,22"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="194,111,228,105,234,104,195,116"/>
+</map>

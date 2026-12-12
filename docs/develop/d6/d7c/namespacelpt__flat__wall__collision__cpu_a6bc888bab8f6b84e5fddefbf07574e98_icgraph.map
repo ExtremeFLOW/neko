@@ -1,0 +1,8 @@
+<map id="lpt_flat_wall_collision_cpu::signed_plane_distance" name="lpt_flat_wall_collision_cpu::signed_plane_distance">
+<area shape="rect" id="Node000001" title="Return signed distance from a point to a wall plane." alt="" coords="488,29,695,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="629,14,616,10,592,8,570,10,556,15,550,21,551,30,547,27,545,19,553,10,569,5,592,3,617,5,634,15"/>
+<area shape="rect" id="Node000002" href="$d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a7fded0afd5e772fc1b5fa20518db7dc3" title="Return true if the particle surface reaches a given wall facet." alt="" coords="272,29,440,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="470,52,440,54,440,49,475,52"/>
+<area shape="rect" id="Node000003" href="$d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a4c8474f0da1e2fc7d1acf74b9af78146" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,29,224,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="253,52,224,54,224,49,258,52"/>
+</map>

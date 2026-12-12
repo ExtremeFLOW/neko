@@ -100,18 +100,17 @@ $(function(){initNavTree('d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html','..
   <div class="headertitle"><div class="title">lpt_wall_collision_kernel.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;math.h&gt;</code><br />
-<code>#include &lt;<a class="el" href="../../d0/d39/cuda_2coef__kernel_8h_source.html">sem/bcknd/device/cuda/coef_kernel.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="../../da/d80/lpt__wall__intersect_8h_source.html">lpt/bcknd/device/lpt_wall_intersect.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for lpt_wall_collision_kernel.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d5/d53/cuda_2lpt__wall__collision__kernel_8h__incl.png" border="0" usemap="#a_2home_2runner_2work_2neko_2neko_2src_2lpt_2bcknd_2device_2cuda_2lpt__wall__collision__kernel_8h" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2neko_2neko_2src_2lpt_2bcknd_2device_2cuda_2lpt__wall__collision__kernel_8h" id="a_2home_2runner_2work_2neko_2neko_2src_2lpt_2bcknd_2device_2cuda_2lpt__wall__collision__kernel_8h">
-<area shape="rect" title=" " alt="" coords="16,5,206,84"/>
-<area shape="rect" title=" " alt="" coords="5,140,73,168"/>
-<area shape="poly" title=" " alt="" coords="87,83,58,129,54,126,83,86"/>
-<area shape="rect" href="../../d0/d39/cuda_2coef__kernel_8h.html" title=" " alt="" coords="97,132,272,177"/>
-<area shape="poly" title=" " alt="" coords="139,82,164,119,158,119,136,87"/>
+<area shape="rect" title=" " alt="" coords="5,5,196,84"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html" title=" " alt="" coords="26,132,175,177"/>
+<area shape="poly" title=" " alt="" coords="101,82,103,117,98,116,100,87"/>
+<area shape="rect" title=" " alt="" coords="67,225,134,252"/>
+<area shape="poly" title=" " alt="" coords="102,175,103,210,98,208,99,179"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -129,29 +128,12 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a2549c174550a24f6462108bf3cee0d1e" id="r_a2549c174550a24f6462108bf3cee0d1e"><td class="memItemLeft" align="right" valign="top">__device__ int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2549c174550a24f6462108bf3cee0d1e">lpt_wall_dof_idx</a> (const int <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>, const int <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ad5cebda4bfa014cb7a1f859d5afb5cc1">j</a>, const int k, const int <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a83e52139e060d0c1ba0475539f657304">e</a>, const int lx, const int ly, const int lz)</td></tr>
-<tr class="memitem:a5c4943059633b1db6d2ef661bf795a12" id="r_a5c4943059633b1db6d2ef661bf795a12"><td class="memItemLeft" align="right" valign="top">__device__ int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c4943059633b1db6d2ef661bf795a12">lpt_wall_mask_idx</a> (const int facet, const int el, const int n_facets)</td></tr>
-<tr class="memitem:a3eb5b5c70aa4b245a96bf795967ff254" id="r_a3eb5b5c70aa4b245a96bf795967ff254"><td class="memItemLeft" align="right" valign="top">__device__ int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3eb5b5c70aa4b245a96bf795967ff254">lpt_wall_imax</a> (const int a, const int b)</td></tr>
-<tr class="memitem:a89c4f2454cd3e3a8d2b05cb651b43b5a" id="r_a89c4f2454cd3e3a8d2b05cb651b43b5a"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a89c4f2454cd3e3a8d2b05cb651b43b5a template"><td class="memItemLeft" align="right" valign="top">__device__ T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89c4f2454cd3e3a8d2b05cb651b43b5a">lpt_norm3</a> (const T <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, const T y, const T z)</td></tr>
-<tr class="memitem:a645700440ac5037ec028291fc933d930" id="r_a645700440ac5037ec028291fc933d930"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a645700440ac5037ec028291fc933d930 template"><td class="memItemLeft" align="right" valign="top">__device__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a645700440ac5037ec028291fc933d930">lpt_wall_facet_center</a> (const T *__restrict__ dm_x, const T *__restrict__ dm_y, const T *__restrict__ dm_z, const int lx, const int ly, const int lz, const int el, const int facet, T &amp;wall_x, T &amp;wall_y, T &amp;wall_z)</td></tr>
-<tr class="memitem:a48041fe97248d2d02fb9e74c0e8610a1" id="r_a48041fe97248d2d02fb9e74c0e8610a1"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a48041fe97248d2d02fb9e74c0e8610a1 template"><td class="memItemLeft" align="right" valign="top">__device__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48041fe97248d2d02fb9e74c0e8610a1">lpt_wall_facet_normal</a> (const T *__restrict__ nx, const T *__restrict__ ny, const T *__restrict__ nz, const int lx, const int ly, const int lz, const int el, const int facet, T &amp;normal_x, T &amp;normal_y, T &amp;normal_z)</td></tr>
-<tr class="memitem:a28c513d5488c3d26c79ffe43e260ddbd" id="r_a28c513d5488c3d26c79ffe43e260ddbd"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a28c513d5488c3d26c79ffe43e260ddbd template"><td class="memItemLeft" align="right" valign="top">__device__ T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28c513d5488c3d26c79ffe43e260ddbd">lpt_signed_plane_distance</a> (const T <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, const T y, const T z, const T wall_x, const T wall_y, const T wall_z, const T normal_x, const T normal_y, const T normal_z)</td></tr>
-<tr class="memitem:abc79b36404908b18baa12d6198daebe4" id="r_abc79b36404908b18baa12d6198daebe4"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:abc79b36404908b18baa12d6198daebe4 template"><td class="memItemLeft" align="right" valign="top">__device__ bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc79b36404908b18baa12d6198daebe4">lpt_wall_facet_is_hit</a> (const int *__restrict__ wall_facet_mask, const T *__restrict__ dm_x, const T *__restrict__ dm_y, const T *__restrict__ dm_z, const T *__restrict__ nx, const T *__restrict__ ny, const T *__restrict__ nz, const int lx, const int ly, const int lz, const int el, const int facet, const int gdim, const T x_old, const T y_old, const T z_old, const T <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, const T y, const T z, const T radius)</td></tr>
-<tr class="memitem:a56480ee247de66c9fb9d85e888156c23" id="r_a56480ee247de66c9fb9d85e888156c23"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a56480ee247de66c9fb9d85e888156c23 template"><td class="memItemLeft" align="right" valign="top">__device__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56480ee247de66c9fb9d85e888156c23">lpt_reflect_position</a> (T &amp;<a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, T &amp;y, T &amp;z, const T wall_x, const T wall_y, const T wall_z, const T normal_x, const T normal_y, const T normal_z, const T radius)</td></tr>
-<tr class="memitem:ae9faad5732680fa5efed8d3b6341828b" id="r_ae9faad5732680fa5efed8d3b6341828b"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ae9faad5732680fa5efed8d3b6341828b template"><td class="memItemLeft" align="right" valign="top">__device__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9faad5732680fa5efed8d3b6341828b">lpt_reflect_vector_components</a> (T &amp;<a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, T &amp;y, T &amp;z, const T normal_x, const T normal_y, const T normal_z)</td></tr>
-<tr class="memitem:aef6a70471dabbe9ee1e2612e2bc05df3" id="r_aef6a70471dabbe9ee1e2612e2bc05df3"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:aef6a70471dabbe9ee1e2612e2bc05df3 template"><td class="memItemLeft" align="right" valign="top">__global__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef6a70471dabbe9ee1e2612e2bc05df3">lpt_handle_elastic_wall_collisions_kernel</a> (const int *__restrict__ wall_facet_mask, const int *__restrict__ el_list, const T *__restrict__ x_old, const T *__restrict__ y_old, const T *__restrict__ z_old, T *__restrict__ <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, T *__restrict__ y, T *__restrict__ z, const T *__restrict__ d, T *__restrict__ <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, T *__restrict__ <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, T *__restrict__ <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, T *__restrict__ u_lag, T *__restrict__ v_lag, T *__restrict__ w_lag, T *__restrict__ u_laglag, T *__restrict__ v_laglag, T *__restrict__ w_laglag, T *__restrict__ acc_xlag, T *__restrict__ acc_ylag, T *__restrict__ acc_zlag, T *__restrict__ acc_xlaglag, T *__restrict__ acc_ylaglag, T *__restrict__ acc_zlaglag, T *__restrict__ u_old, T *__restrict__ v_old, T *__restrict__ w_old, T *__restrict__ acc_x, T *__restrict__ acc_y, T *__restrict__ acc_z, const T *__restrict__ dm_x, const T *__restrict__ dm_y, const T *__restrict__ dm_z, const T *__restrict__ nx, const T *__restrict__ ny, const T *__restrict__ nz, const int n, const int gdim, const int <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a4c9c3c00b1d32304b506cfb0b293818a">nelv</a>, const int lx, const int ly, const int lz, const int lag_len)</td></tr>
+<tr class="memitem:a7b730aa07a2889bd685464c9235715b5" id="r_a7b730aa07a2889bd685464c9235715b5"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a7b730aa07a2889bd685464c9235715b5 template"><td class="memItemLeft" align="right" valign="top">__global__ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b730aa07a2889bd685464c9235715b5">lpt_wall_collide_kernel</a> (const T *__restrict__ xf, const T *__restrict__ fr, const int *__restrict__ fi, const T *__restrict__ zg, const int *__restrict__ el_ptr, const int *__restrict__ el_facets, const T *__restrict__ el_radius, const int lx, const int <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a4c9c3c00b1d32304b506cfb0b293818a">nelv</a>, const int *__restrict__ el_list, const T *__restrict__ rst, const T *__restrict__ x_old, const T *__restrict__ y_old, const T *__restrict__ z_old, T *__restrict__ <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, T *__restrict__ y, T *__restrict__ z, const T *__restrict__ d, T *__restrict__ <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, T *__restrict__ <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, T *__restrict__ <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, T *__restrict__ u_lag, T *__restrict__ v_lag, T *__restrict__ w_lag, T *__restrict__ u_laglag, T *__restrict__ v_laglag, T *__restrict__ w_laglag, T *__restrict__ acc_xlag, T *__restrict__ acc_ylag, T *__restrict__ acc_zlag, T *__restrict__ acc_xlaglag, T *__restrict__ acc_ylaglag, T *__restrict__ acc_zlaglag, T *__restrict__ u_old, T *__restrict__ v_old, T *__restrict__ w_old, T *__restrict__ acc_x, T *__restrict__ acc_y, T *__restrict__ acc_z, const int lag_len, const T e_n, const int n, unsigned int *__restrict__ <a class="el" href="../../d4/de4/namespacestats.html">stats</a>)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="aef6a70471dabbe9ee1e2612e2bc05df3" name="aef6a70471dabbe9ee1e2612e2bc05df3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aef6a70471dabbe9ee1e2612e2bc05df3">&#9670;&#160;</a></span>lpt_handle_elastic_wall_collisions_kernel()</h2>
+<a id="a7b730aa07a2889bd685464c9235715b5" name="a7b730aa07a2889bd685464c9235715b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b730aa07a2889bd685464c9235715b5">&#9670;&#160;</a></span>lpt_wall_collide_kernel()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -159,14 +141,59 @@ Functions</h2></td></tr>
 template&lt;typename T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">__global__ void lpt_handle_elastic_wall_collisions_kernel </td>
+          <td class="memname">__global__ void lpt_wall_collide_kernel </td>
           <td>(</td>
-          <td class="paramtype">const int *__restrict__</td>          <td class="paramname"><span class="paramname"><em>wall_facet_mask</em></span>, </td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>xf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>fr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *__restrict__</td>          <td class="paramname"><span class="paramname"><em>fi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>zg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *__restrict__</td>          <td class="paramname"><span class="paramname"><em>el_ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *__restrict__</td>          <td class="paramname"><span class="paramname"><em>el_facets</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>el_radius</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>nelv</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const int *__restrict__</td>          <td class="paramname"><span class="paramname"><em>el_list</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>rst</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -311,32 +338,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dm_x</em></span>, </td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lag_len</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dm_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dm_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>nx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>ny</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>nz</em></span>, </td>
+          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>e_n</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -346,1018 +353,165 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>gdim</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>nelv</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lag_len</em></span>&#160;)</td>
+          <td class="paramtype">unsigned int *__restrict__</td>          <td class="paramname"><span class="paramname"><em>stats</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00293">293</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00047">47</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_aef6a70471dabbe9ee1e2612e2bc05df3_cgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_aef6a70471dabbe9ee1e2612e2bc05df3_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_aef6a70471dabbe9ee1e2612e2bc05df3_cgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_aef6a70471dabbe9ee1e2612e2bc05df3_cgraph">
-<area shape="rect" title=" " alt="" coords="5,124,176,168"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a89c4f2454cd3e3a8d2b05cb651b43b5a" title=" " alt="" coords="714,60,801,88"/>
-<area shape="poly" title=" " alt="" coords="108,121,156,73,187,49,223,31,287,14,354,5,421,3,487,8,608,28,703,55,698,55,607,33,486,13,421,9,354,10,288,19,225,36,190,54,159,77,112,125"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a56480ee247de66c9fb9d85e888156c23" title=" " alt="" coords="228,45,374,73"/>
-<area shape="poly" title=" " alt="" coords="145,121,253,77,249,82,148,125"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#ae9faad5732680fa5efed8d3b6341828b" title=" " alt="" coords="234,114,368,159"/>
-<area shape="poly" title=" " alt="" coords="175,140,221,139,216,142,177,145"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a645700440ac5037ec028291fc933d930" title=" " alt="" coords="442,265,603,293"/>
-<area shape="poly" title=" " alt="" coords="115,166,164,206,193,225,225,241,275,257,327,268,430,280,424,281,327,273,274,262,223,246,191,230,161,210,115,171"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#abc79b36404908b18baa12d6198daebe4" title=" " alt="" coords="224,204,378,232"/>
-<area shape="poly" title=" " alt="" coords="158,166,246,197,241,200,158,172"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a48041fe97248d2d02fb9e74c0e8610a1" title=" " alt="" coords="440,317,605,345"/>
-<area shape="poly" title=" " alt="" coords="107,166,156,225,188,255,225,280,274,300,325,314,377,323,428,330,422,331,376,328,324,319,272,305,222,284,185,259,152,229,106,171"/>
-<area shape="poly" title=" " alt="" coords="373,54,426,53,523,50,620,53,701,64,696,65,619,58,523,55,426,58,374,59"/>
-<area shape="poly" title=" " alt="" coords="368,116,426,103,573,84,701,76,696,78,573,90,426,109,370,121"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a2549c174550a24f6462108bf3cee0d1e" title=" " alt="" coords="694,239,821,266"/>
-<area shape="poly" title=" " alt="" coords="603,268,681,261,676,262,604,273"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a3eb5b5c70aa4b245a96bf795967ff254" title=" " alt="" coords="701,291,814,318"/>
-<area shape="poly" title=" " alt="" coords="603,285,688,297,683,297,603,291"/>
-<area shape="poly" title=" " alt="" coords="322,201,368,174,425,147,478,130,521,121,619,103,702,87,697,88,620,109,522,126,480,135,427,152,371,179,325,206"/>
-<area shape="poly" title=" " alt="" coords="353,230,427,250,458,261,453,261,425,255,353,235"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a28c513d5488c3d26c79ffe43e260ddbd" title=" " alt="" coords="426,213,619,241"/>
-<area shape="poly" title=" " alt="" coords="378,219,413,222,407,223,379,224"/>
-<area shape="poly" title=" " alt="" coords="319,230,367,266,427,302,446,312,441,312,425,307,364,270,318,235"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a5c4943059633b1db6d2ef661bf795a12" title=" " alt="" coords="452,161,594,189"/>
-<area shape="poly" title=" " alt="" coords="376,201,439,191,434,193,377,206"/>
-<area shape="poly" title=" " alt="" coords="590,210,618,198,652,176,684,149,733,101,738,98,688,153,655,180,621,203,592,215"/>
-<area shape="poly" title=" " alt="" coords="606,319,683,313,688,312,606,325"/>
-<area shape="rect" href="../../d0/d39/cuda_2coef__kernel_8h.html#ab1704ac3b488ae29041c290c9111220b" title=" " alt="" coords="667,343,848,370"/>
-<area shape="poly" title=" " alt="" coords="606,338,654,345,649,345,606,343"/>
+<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a7b730aa07a2889bd685464c9235715b5_cgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a7b730aa07a2889bd685464c9235715b5_cgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a7b730aa07a2889bd685464c9235715b5_cgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a7b730aa07a2889bd685464c9235715b5_cgraph">
+<area shape="rect" title=" " alt="" coords="5,1334,175,1362"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a5edf68b87d9d19015e1aedcb43e65929" title=" " alt="" coords="223,1334,401,1362"/>
+<area shape="poly" title=" " alt="" coords="173,1346,209,1346,205,1350,176,1350"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a7979bc88084202cbff3847f0fe9d9b59" title=" " alt="" coords="449,1334,537,1362"/>
+<area shape="poly" title=" " alt="" coords="400,1346,436,1346,431,1350,403,1350"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a02e385945e01f29d3e4eb9a2099bb794" title=" " alt="" coords="1456,954,1506,982"/>
+<area shape="poly" title=" " alt="" coords="311,1333,326,1066,345,850,375,615,395,499,419,387,446,284,478,192,514,114,556,55,578,33,602,16,628,6,655,3,1186,3,1222,8,1257,24,1291,48,1321,78,1349,112,1373,148,1410,218,1430,282,1446,370,1459,472,1468,582,1478,793,1482,939,1477,938,1473,793,1462,583,1453,473,1441,370,1425,283,1406,220,1369,151,1345,115,1317,82,1287,52,1255,29,1221,14,1185,8,655,8,629,11,605,21,582,37,560,58,519,117,483,194,451,285,424,388,400,500,380,616,350,851,331,1066,316,1334"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a0d2a72212e4f95fa91bb7446b1630c58" title=" " alt="" coords="450,1386,536,1414"/>
+<area shape="poly" title=" " alt="" coords="362,1360,437,1382,433,1385,364,1365"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#ab5f7de39bf755a488cfa5a34ee5c6459" title=" " alt="" coords="1325,1056,1375,1083"/>
+<area shape="poly" title=" " alt="" coords="518,1360,539,1373,576,1403,606,1432,652,1486,674,1511,701,1534,734,1555,777,1574,863,1602,901,1610,937,1613,971,1609,1005,1598,1039,1578,1074,1549,1097,1519,1106,1489,1106,1459,1101,1427,1096,1395,1095,1362,1102,1329,1122,1296,1137,1282,1152,1275,1182,1271,1212,1268,1227,1262,1242,1251,1261,1226,1270,1202,1276,1175,1289,1144,1325,1098,1328,1094,1294,1147,1281,1177,1275,1204,1266,1229,1246,1255,1229,1267,1213,1273,1183,1276,1153,1280,1140,1287,1126,1299,1107,1331,1100,1363,1101,1395,1106,1427,1111,1458,1111,1490,1101,1522,1078,1553,1042,1583,1007,1603,973,1614,937,1618,900,1615,862,1607,775,1578,731,1559,698,1538,671,1515,648,1490,602,1436,573,1407,536,1377,520,1365"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#adca4ba789a282885614dd933196a48df" title=" " alt="" coords="1158,397,1210,424"/>
+<area shape="poly" title=" " alt="" coords="493,1333,517,1135,540,978,571,803,610,627,656,465,682,394,711,333,741,284,774,247,812,219,848,199,884,186,921,181,957,184,995,193,1035,209,1078,231,1098,245,1116,263,1145,303,1165,345,1178,382,1173,382,1160,347,1140,306,1112,266,1095,249,1075,236,1033,214,994,198,957,189,921,187,886,191,850,203,815,223,777,251,745,287,715,336,687,396,661,467,615,628,576,804,545,979,522,1136,499,1334"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#acf2110622465142e677cc9f096a60286" title=" " alt="" coords="1150,2170,1218,2198"/>
+<area shape="poly" title=" " alt="" coords="525,1360,540,1373,552,1401,560,1434,568,1513,566,1606,561,1705,556,1804,556,1896,565,1974,574,2005,588,2031,626,2079,664,2114,704,2139,745,2156,791,2168,841,2177,959,2199,1005,2205,1052,2204,1137,2195,1132,2196,1052,2209,1005,2210,959,2204,840,2182,789,2173,744,2161,701,2144,661,2118,622,2082,583,2033,569,2007,560,1975,550,1896,551,1804,556,1705,561,1606,562,1513,555,1434,547,1402,535,1376,526,1365"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#ac92552b5af161ea8480936bb307ec80c" title=" " alt="" coords="585,1309,728,1336"/>
+<area shape="poly" title=" " alt="" coords="536,1339,572,1334,568,1338,540,1343"/>
+<area shape="poly" title=" " alt="" coords="493,1334,501,1187,520,945,547,691,564,585,583,506,605,424,620,343,634,267,651,198,676,139,693,115,713,94,738,76,767,64,802,56,842,53,1185,53,1217,55,1244,61,1267,70,1287,82,1319,115,1342,157,1359,207,1374,262,1390,322,1411,383,1425,433,1437,499,1458,661,1481,939,1475,938,1453,662,1432,500,1419,434,1405,385,1385,323,1369,264,1354,209,1337,159,1315,118,1284,86,1265,75,1242,66,1216,61,1185,59,842,59,802,61,769,69,740,81,716,98,697,118,681,142,656,200,640,268,626,344,610,425,588,507,569,586,552,692,525,946,507,1187,498,1335"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#aa8e938cad39b0969e935d6c54fa105a3" title=" " alt="" coords="1313,1854,1387,1882"/>
+<area shape="poly" title=" " alt="" coords="525,1360,540,1373,554,1406,564,1445,571,1540,569,1650,561,1768,553,1886,552,1995,555,2044,562,2088,572,2125,588,2156,655,2243,729,2314,768,2344,808,2369,850,2390,892,2406,935,2416,979,2421,1023,2420,1067,2414,1111,2401,1155,2382,1199,2356,1242,2323,1265,2293,1284,2247,1301,2189,1314,2124,1334,1995,1345,1899,1348,1895,1339,1995,1320,2125,1306,2190,1289,2249,1269,2296,1246,2327,1202,2360,1157,2387,1113,2406,1068,2419,1023,2426,978,2426,934,2421,891,2411,848,2395,806,2374,765,2349,725,2319,651,2246,583,2159,567,2127,556,2089,550,2045,547,1995,548,1886,556,1768,563,1650,566,1540,558,1446,549,1407,535,1376,526,1365"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#aa63cb9e73a0a309175b9dee78788171b" title=" " alt="" coords="1156,904,1212,931"/>
+<area shape="poly" title=" " alt="" coords="500,1332,537,1271,598,1178,679,1074,725,1024,774,978,847,921,880,900,913,885,948,876,986,872,1028,873,1077,879,1144,902,1139,904,1076,884,1028,878,986,877,949,881,915,890,882,905,850,925,777,982,729,1028,683,1077,602,1181,541,1273,505,1335"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#abdd05f4c7a40d8745e99d8a6edc6799f" title=" " alt="" coords="979,1360,1056,1387"/>
+<area shape="poly" title=" " alt="" coords="537,1348,966,1369,962,1373,538,1353"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a19c36181061c0d5e2ce14a7a5ab22b55" title=" " alt="" coords="597,1993,716,2020"/>
+<area shape="poly" title=" " alt="" coords="525,1360,539,1373,561,1414,575,1452,584,1489,587,1525,582,1593,569,1659,556,1726,549,1795,551,1830,557,1868,569,1907,588,1948,601,1966,619,1984,614,1984,597,1970,583,1951,564,1909,552,1869,545,1831,544,1794,550,1725,564,1658,577,1592,582,1525,579,1490,570,1454,556,1416,535,1376,526,1365"/>
+<area shape="poly" title=" " alt="" coords="656,1308,665,1102,686,762,702,586,722,430,745,312,759,272,774,248,803,222,833,201,864,185,896,173,928,166,960,163,1024,170,1086,192,1145,228,1199,277,1246,339,1260,365,1273,399,1294,482,1312,582,1325,689,1343,896,1350,1041,1345,1039,1338,897,1320,690,1306,582,1289,483,1267,400,1255,367,1241,341,1195,281,1142,232,1084,196,1023,175,960,169,929,171,897,179,866,190,836,206,806,226,778,251,764,274,751,313,727,431,707,587,691,762,670,1102,661,1309"/>
+<area shape="poly" title=" " alt="" coords="656,1308,662,1215,681,1060,696,969,716,875,741,780,773,688,807,595,836,521,855,488,881,459,914,430,958,403,981,393,1005,387,1055,383,1103,387,1146,397,1141,400,1102,393,1055,388,1006,392,982,398,960,408,917,435,884,462,860,492,841,523,812,597,778,690,746,781,721,876,701,970,686,1061,668,1215,661,1309"/>
+<area shape="poly" title=" " alt="" coords="659,1335,666,1428,683,1577,698,1664,718,1755,745,1845,778,1931,813,2011,846,2073,865,2099,890,2123,921,2146,960,2170,1003,2186,1050,2193,1094,2193,1137,2192,1132,2193,1095,2199,1049,2198,1002,2191,958,2174,918,2151,886,2127,861,2103,841,2076,808,2014,773,1933,740,1846,713,1756,693,1665,678,1578,661,1428,657,1340"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#aa7cb4691e54e1006c5b19fdd43be86ba" title=" " alt="" coords="998,245,1037,272"/>
+<area shape="poly" title=" " alt="" coords="656,1308,666,1110,688,784,704,615,724,465,747,351,760,312,774,289,797,271,822,258,851,249,880,245,936,244,985,250,980,253,936,249,880,250,852,254,824,263,799,275,778,292,764,315,752,352,729,466,710,615,693,784,671,1110,661,1309"/>
+<area shape="poly" title=" " alt="" coords="661,1335,719,1850,755,2148,769,2246,778,2287,830,2337,884,2374,939,2396,996,2406,1055,2403,1116,2388,1178,2361,1242,2323,1287,2289,1319,2255,1343,2220,1359,2183,1381,2097,1405,1990,1423,1898,1438,1774,1460,1476,1472,1187,1478,1000,1481,995,1477,1187,1465,1476,1444,1774,1429,1898,1411,1991,1386,2098,1364,2185,1347,2223,1324,2259,1290,2293,1245,2328,1180,2366,1117,2393,1056,2408,996,2411,938,2402,881,2378,827,2341,773,2289,764,2247,750,2149,713,1850,658,1339"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a4c323279c2f729d14000f4e110ad1ee6" title=" " alt="" coords="1140,1905,1228,1932"/>
+<area shape="poly" title=" " alt="" coords="660,1334,674,1437,697,1592,713,1672,732,1747,753,1808,778,1850,813,1883,855,1906,900,1922,949,1931,997,1935,1044,1935,1127,1929,1122,1930,1044,1940,997,1940,948,1936,899,1927,852,1911,810,1887,774,1854,749,1810,727,1748,708,1673,692,1592,668,1438,659,1339"/>
+<area shape="poly" title=" " alt="" coords="660,1334,677,1497,706,1755,741,2006,760,2096,778,2147,825,2207,877,2257,933,2294,992,2318,1053,2327,1115,2321,1147,2312,1179,2299,1242,2259,1262,2235,1280,2196,1297,2147,1310,2093,1331,1982,1344,1899,1347,1895,1336,1983,1315,2094,1302,2149,1285,2198,1267,2238,1245,2263,1181,2304,1149,2317,1116,2326,1052,2332,990,2323,930,2299,874,2261,821,2211,773,2149,755,2098,736,2007,700,1755,672,1498,658,1340"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#ab62edd697b480d377b7487c2e910a8f1" title=" " alt="" coords="1141,1804,1227,1831"/>
+<area shape="poly" title=" " alt="" coords="662,1335,704,1463,738,1551,778,1639,864,1777,921,1860,945,1889,960,1903,991,1915,1017,1918,1043,1914,1075,1903,1100,1891,1123,1875,1159,1844,1164,1841,1126,1879,1103,1896,1077,1908,1044,1919,1017,1924,989,1921,958,1908,941,1892,917,1863,859,1780,773,1641,733,1553,699,1465,661,1340"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a1b8ff1bc15db5928bdadf0974eac6c8d" title=" " alt="" coords="976,954,1060,982"/>
+<area shape="poly" title=" " alt="" coords="663,1307,705,1234,737,1187,774,1144,825,1096,880,1052,980,988,976,992,883,1057,828,1100,778,1147,741,1191,710,1237,667,1310"/>
+<area shape="poly" title=" " alt="" coords="659,1307,688,1228,713,1171,745,1109,786,1047,835,989,892,940,924,920,958,904,1006,893,1055,891,1102,895,1144,905,1139,907,1101,901,1055,896,1007,898,960,909,926,925,895,944,838,993,790,1050,750,1112,718,1173,693,1230,664,1310"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#af1451b1144a25c464ecf3e474d86a98c" title=" " alt="" coords="797,1157,890,1184"/>
+<area shape="poly" title=" " alt="" coords="673,1307,815,1192,811,1197,677,1310"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a4072259412694905ef31b39e0ec16208" title=" " alt="" coords="776,701,911,728"/>
+<area shape="poly" title=" " alt="" coords="658,1307,695,1122,729,985,773,847,798,789,827,740,825,744,803,792,778,849,734,987,700,1123,663,1309"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a97cbe16f4ae868f0b30c46851b24f8f3" title=" " alt="" coords="810,1537,877,1564"/>
+<area shape="poly" title=" " alt="" coords="670,1334,824,1524,819,1525,669,1340"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a32bc696dec42a5c74991fc8d788fb1b6" title=" " alt="" coords="1124,1361,1244,1388"/>
+<area shape="poly" title=" " alt="" coords="660,1334,670,1384,690,1451,705,1486,724,1519,748,1549,777,1574,818,1599,856,1617,892,1629,928,1635,964,1633,999,1624,1036,1607,1075,1581,1093,1561,1102,1541,1104,1520,1102,1497,1101,1449,1107,1424,1122,1400,1125,1400,1129,1396,1126,1403,1112,1426,1106,1450,1108,1497,1109,1520,1107,1543,1097,1564,1078,1585,1039,1611,1001,1629,964,1639,928,1640,891,1635,854,1622,815,1603,774,1578,744,1553,720,1522,700,1488,685,1453,665,1386,659,1339"/>
+<area shape="poly" title=" " alt="" coords="1037,264,1078,289,1127,336,1166,384,1161,384,1123,340,1075,293,1038,270"/>
+<area shape="poly" title=" " alt="" coords="1036,258,1080,264,1135,277,1194,301,1221,318,1246,338,1278,373,1307,411,1357,493,1396,580,1426,668,1449,752,1464,828,1480,940,1475,938,1459,829,1444,754,1421,670,1391,582,1352,495,1302,414,1274,376,1242,342,1218,322,1191,306,1133,282,1079,269,1039,263"/>
+<area shape="poly" title=" " alt="" coords="1199,1902,1222,1876,1241,1842,1259,1789,1270,1741,1277,1695,1280,1652,1276,1571,1266,1495,1255,1418,1251,1336,1254,1293,1260,1247,1272,1197,1289,1144,1304,1117,1322,1096,1326,1092,1308,1119,1294,1146,1277,1199,1266,1247,1259,1293,1257,1336,1261,1417,1271,1494,1281,1571,1285,1652,1282,1696,1275,1742,1264,1791,1246,1844,1226,1879,1202,1907"/>
+<area shape="poly" title=" " alt="" coords="1228,1903,1300,1883,1295,1885,1230,1908"/>
+<area shape="poly" title=" " alt="" coords="1227,1828,1301,1852,1296,1853,1227,1833"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#addf0146e382b762f232a5bb481aa0f2c" title=" " alt="" coords="1315,1157,1385,1184"/>
+<area shape="poly" title=" " alt="" coords="1215,1801,1230,1790,1241,1776,1258,1734,1268,1678,1275,1541,1278,1403,1281,1344,1289,1297,1308,1243,1331,1200,1335,1196,1313,1245,1294,1298,1287,1344,1283,1403,1280,1542,1273,1678,1263,1735,1246,1779,1233,1794,1218,1805"/>
+<area shape="poly" title=" " alt="" coords="1060,978,1312,1056,1307,1058,1061,983"/>
+<area shape="poly" title=" " alt="" coords="1021,953,1173,442,1175,437,1026,955"/>
+<area shape="poly" title=" " alt="" coords="1059,965,1443,967,1438,969,1061,971"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a9048c4d30266946cc6645d79efcab8ec" title=" " alt="" coords="1152,701,1216,728"/>
+<area shape="poly" title=" " alt="" coords="1026,952,1164,744,1167,739,1030,955"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a9e0d43e6a93234cca72f7ba67703df98" title=" " alt="" coords="1143,1309,1225,1336"/>
+<area shape="poly" title=" " alt="" coords="1054,980,1078,998,1104,1034,1125,1074,1156,1157,1174,1234,1183,1294,1178,1293,1169,1235,1151,1158,1120,1076,1099,1037,1074,1002,1055,985"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a8ae180a4c61f8e3e810e4e52979a2ba0" title=" " alt="" coords="1143,1413,1225,1440"/>
+<area shape="poly" title=" " alt="" coords="1024,980,1051,1054,1079,1151,1086,1190,1088,1224,1087,1284,1089,1311,1094,1339,1106,1367,1126,1398,1133,1407,1128,1406,1122,1402,1101,1370,1089,1340,1083,1312,1082,1284,1083,1224,1081,1191,1074,1153,1046,1055,1024,985"/>
+<area shape="poly" title=" " alt="" coords="1059,953,1143,929,1139,932,1062,957"/>
+<area shape="poly" title=" " alt="" coords="1202,726,1454,943,1449,944,1202,732"/>
+<area shape="poly" title=" " alt="" coords="1224,1308,1267,1291,1316,1267,1364,1235,1406,1194,1436,1145,1456,1091,1469,1039,1476,999,1479,995,1474,1040,1461,1092,1441,1147,1410,1198,1368,1239,1319,1271,1269,1296,1227,1313"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a5f17966ea62f4e30fcde6bfa125e55a3" title=" " alt="" coords="1292,1309,1408,1336"/>
+<area shape="poly" title=" " alt="" coords="1224,1320,1278,1322,1274,1324,1226,1325"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#aba7fc3d62a7be697fde7bd5cd77e03fb" title=" " alt="" coords="1313,1361,1386,1388"/>
+<area shape="poly" title=" " alt="" coords="1225,1333,1301,1358,1296,1359,1226,1338"/>
+<area shape="poly" title=" " alt="" coords="1385,1362,1406,1346,1421,1319,1433,1280,1454,1181,1468,1078,1476,1000,1479,995,1473,1078,1459,1182,1439,1282,1425,1321,1410,1350,1388,1366"/>
+<area shape="poly" title=" " alt="" coords="1224,1432,1268,1436,1317,1435,1365,1424,1387,1413,1406,1398,1425,1369,1441,1325,1453,1271,1462,1211,1473,1090,1478,1000,1481,995,1478,1090,1467,1211,1458,1272,1446,1327,1430,1372,1410,1402,1390,1417,1367,1429,1317,1440,1268,1442,1226,1437"/>
+<area shape="poly" title=" " alt="" coords="1221,1410,1242,1398,1256,1385,1266,1373,1275,1361,1290,1347,1301,1343,1297,1346,1293,1351,1279,1364,1270,1376,1260,1389,1245,1402,1224,1415"/>
+<area shape="poly" title=" " alt="" coords="1224,1412,1301,1389,1296,1392,1226,1416"/>
+<area shape="poly" title=" " alt="" coords="1200,929,1325,1044,1319,1045,1200,934"/>
+<area shape="poly" title=" " alt="" coords="889,1159,1312,1075,1307,1079,891,1164"/>
+<area shape="poly" title=" " alt="" coords="844,1156,899,826,933,638,947,573,957,543,976,519,998,498,1048,463,1099,437,1146,421,1142,424,1101,442,1051,468,1001,502,980,523,961,545,952,575,938,639,904,827,849,1157"/>
+<area shape="poly" title=" " alt="" coords="848,1183,878,1323,914,1525,921,1583,923,1634,923,1720,924,1760,930,1803,941,1850,961,1904,981,1944,1004,1983,1058,2055,1112,2114,1157,2160,1152,2159,1108,2118,1054,2058,1000,1986,976,1947,957,1906,936,1852,925,1804,919,1761,917,1720,918,1634,915,1584,908,1526,873,1324,847,1188"/>
+<area shape="poly" title=" " alt="" coords="864,1182,960,1244,994,1258,1024,1265,1051,1276,1078,1300,1096,1325,1105,1349,1111,1393,1113,1440,1117,1466,1127,1495,1177,1599,1234,1697,1289,1781,1331,1842,1326,1841,1284,1784,1229,1700,1172,1601,1122,1497,1112,1467,1108,1441,1106,1394,1100,1350,1091,1327,1074,1303,1048,1280,1022,1270,993,1263,958,1249,865,1188"/>
+<area shape="poly" title=" " alt="" coords="855,1182,900,1233,929,1262,960,1288,993,1305,1023,1312,1052,1321,1065,1331,1078,1346,1096,1376,1109,1404,1116,1431,1119,1458,1117,1510,1107,1560,1098,1611,1093,1663,1101,1717,1111,1746,1127,1776,1142,1795,1137,1794,1122,1779,1106,1748,1096,1719,1088,1663,1092,1610,1102,1559,1111,1509,1114,1458,1111,1432,1104,1406,1092,1378,1074,1350,1062,1335,1049,1326,1022,1317,991,1310,958,1293,925,1266,896,1237,855,1187"/>
+<area shape="poly" title=" " alt="" coords="889,1168,1301,1169,1297,1172,891,1173"/>
+<area shape="poly" title=" " alt="" coords="854,1155,996,991,993,996,859,1158"/>
+<area shape="poly" title=" " alt="" coords="843,1156,853,1061,873,918,888,844,907,777,930,723,943,702,957,687,979,674,1002,667,1027,664,1052,666,1101,676,1144,693,1139,695,1099,681,1051,671,1027,670,1003,672,981,679,961,691,947,705,935,725,912,778,894,845,878,918,858,1061,848,1157"/>
+<area shape="poly" title=" " alt="" coords="845,1155,854,1112,875,1053,890,1022,908,991,931,964,958,940,1002,919,1052,908,1099,906,1143,910,1138,912,1099,911,1052,913,1004,924,960,945,935,967,913,994,894,1024,880,1055,860,1114,849,1157"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a7780f44200c0c4b71639b3bf9c77adf1" title=" " alt="" coords="965,1208,1070,1235"/>
+<area shape="poly" title=" " alt="" coords="889,1182,955,1202,950,1204,891,1187"/>
+<area shape="poly" title=" " alt="" coords="852,1182,894,1256,924,1299,961,1339,974,1351,969,1351,957,1343,920,1303,889,1258,851,1188"/>
+<area shape="poly" title=" " alt="" coords="854,699,896,657,925,635,958,619,1002,605,1043,597,1080,595,1115,600,1149,611,1181,629,1213,655,1246,688,1277,730,1301,777,1320,827,1333,877,1347,970,1351,1041,1346,1039,1342,971,1328,878,1315,828,1296,779,1272,733,1242,691,1210,659,1178,634,1147,616,1114,605,1080,601,1043,603,1004,610,960,624,928,640,900,661,858,702"/>
+<area shape="poly" title=" " alt="" coords="843,700,851,650,869,579,884,541,903,503,927,469,957,441,979,427,1002,416,1052,404,1101,401,1145,404,1140,407,1101,406,1053,410,1004,421,981,431,961,445,931,473,908,506,889,543,874,580,856,651,848,701"/>
+<area shape="poly" title=" " alt="" coords="843,700,853,605,873,462,888,388,907,321,930,267,943,246,957,231,987,216,1014,215,1077,231,1141,243,1196,260,1243,280,1284,306,1320,339,1352,379,1382,428,1410,487,1434,549,1452,614,1465,680,1474,744,1483,858,1483,940,1478,938,1477,858,1469,744,1460,680,1447,615,1429,551,1406,489,1377,431,1348,382,1316,343,1281,311,1241,285,1194,265,1139,249,1076,236,1013,221,988,221,961,235,947,249,935,269,912,322,894,389,878,462,858,605,848,701"/>
+<area shape="poly" title=" " alt="" coords="845,726,847,802,851,855,860,914,873,976,894,1039,923,1098,961,1150,975,1162,989,1168,1019,1171,1049,1174,1064,1181,1078,1194,1100,1227,1111,1258,1114,1288,1112,1318,1109,1380,1113,1414,1127,1451,1154,1492,1183,1519,1214,1546,1246,1587,1281,1654,1309,1725,1344,1840,1339,1838,1304,1726,1276,1657,1241,1589,1211,1550,1180,1523,1150,1496,1122,1453,1108,1415,1103,1381,1107,1318,1108,1289,1106,1259,1095,1229,1074,1198,1061,1186,1047,1180,1018,1176,987,1173,972,1166,957,1154,918,1101,889,1041,868,978,854,915,846,855,842,802,843,732"/>
+<area shape="poly" title=" " alt="" coords="842,700,847,644,864,562,878,518,898,476,924,436,957,403,995,376,1031,354,1068,339,1104,331,1139,330,1175,338,1210,356,1246,384,1256,400,1264,428,1274,508,1280,614,1282,732,1283,960,1287,1045,1294,1094,1308,1121,1327,1146,1321,1145,1304,1123,1289,1095,1281,1045,1278,960,1276,732,1274,614,1269,509,1259,429,1251,402,1242,387,1207,360,1173,343,1139,336,1104,336,1069,344,1034,359,997,381,961,407,928,440,903,478,883,520,869,564,853,644,848,701"/>
+<area shape="poly" title=" " alt="" coords="859,699,902,668,929,654,958,643,991,635,1018,632,1044,634,1077,643,1121,663,1158,690,1153,691,1118,668,1075,648,1044,640,1018,637,992,640,960,648,932,658,905,673,863,702"/>
+<area shape="poly" title=" " alt="" coords="849,727,891,840,923,917,961,992,991,1039,1017,1072,1045,1106,1079,1150,1169,1295,1164,1295,1074,1154,1041,1109,1013,1076,986,1042,957,995,919,919,886,842,849,732"/>
+<area shape="poly" title=" " alt="" coords="910,726,994,753,1037,772,1078,795,1105,817,1129,841,1168,890,1162,890,1125,845,1101,821,1075,800,1035,776,992,758,912,731"/>
+<area shape="poly" title=" " alt="" coords="847,726,884,936,917,1089,962,1246,982,1299,1004,1346,999,1345,977,1301,956,1248,912,1091,879,937,846,732"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a433a41490400b05acd55ec8495d49513" title=" " alt="" coords="977,701,1058,728"/>
+<area shape="poly" title=" " alt="" coords="910,712,964,713,959,716,913,717"/>
+<area shape="poly" title=" " alt="" coords="1043,727,1139,792,1194,838,1246,890,1275,929,1300,969,1338,1041,1333,1041,1296,972,1270,932,1242,894,1191,842,1135,796,1044,732"/>
+<area shape="poly" title=" " alt="" coords="1057,712,1139,713,1135,716,1060,717"/>
+<area shape="poly" title=" " alt="" coords="1052,726,1078,745,1096,767,1106,787,1114,808,1127,833,1166,891,1160,891,1122,836,1109,811,1101,789,1091,770,1074,749,1053,732"/>
+<area shape="poly" title=" " alt="" coords="875,1534,958,1497,993,1488,1023,1483,1049,1476,1074,1454,1094,1423,1103,1392,1104,1362,1101,1332,1097,1301,1097,1269,1104,1236,1122,1201,1154,1172,1203,1140,1313,1086,1308,1089,1206,1145,1157,1176,1126,1204,1109,1238,1102,1270,1102,1301,1106,1331,1109,1362,1108,1393,1099,1425,1078,1458,1051,1480,1024,1489,995,1493,960,1503,877,1538"/>
+<area shape="poly" title=" " alt="" coords="845,1535,874,1397,908,1196,916,1118,917,1052,912,937,912,883,917,825,931,761,957,688,981,642,1008,610,1039,581,1074,542,1163,435,1160,439,1078,546,1042,585,1012,614,985,645,961,690,936,763,923,826,917,883,917,937,922,1052,921,1119,914,1196,879,1398,850,1537"/>
+<area shape="poly" title=" " alt="" coords="848,1562,896,1847,930,2010,947,2068,961,2100,999,2132,1045,2155,1092,2169,1137,2180,1132,2180,1091,2174,1043,2160,996,2137,957,2103,942,2070,925,2012,891,1848,845,1567"/>
+<area shape="poly" title=" " alt="" coords="846,1535,874,1398,908,1196,926,1013,932,870,937,727,956,544,982,399,1008,290,1010,285,987,400,962,544,943,727,937,870,931,1013,914,1196,880,1399,850,1537"/>
+<area shape="poly" title=" " alt="" coords="846,1563,851,1627,866,1719,880,1769,900,1818,926,1864,961,1903,1017,1948,1075,1980,1133,1999,1192,2006,1249,1999,1305,1978,1357,1942,1406,1892,1416,1872,1425,1840,1440,1744,1453,1618,1462,1475,1473,1191,1478,1000,1481,995,1478,1191,1467,1475,1458,1618,1446,1745,1430,1841,1421,1874,1410,1895,1361,1946,1307,1982,1250,2004,1192,2011,1132,2005,1072,1985,1014,1952,957,1907,922,1867,895,1821,875,1771,860,1720,845,1628,844,1568"/>
+<area shape="poly" title=" " alt="" coords="846,1562,855,1682,873,1865,888,1961,907,2050,932,2122,946,2150,961,2170,994,2201,1028,2225,1062,2242,1096,2251,1132,2252,1168,2246,1204,2231,1242,2207,1260,2187,1277,2154,1306,2067,1328,1972,1342,1899,1346,1895,1333,1973,1311,2068,1282,2156,1264,2190,1245,2211,1207,2236,1169,2251,1132,2258,1096,2256,1060,2247,1025,2230,991,2205,957,2174,941,2152,927,2124,902,2051,883,1962,868,1866,849,1682,844,1567"/>
+<area shape="poly" title=" " alt="" coords="848,1562,860,1607,880,1666,913,1727,935,1755,961,1778,1000,1799,1043,1812,1086,1818,1128,1821,1123,1822,1086,1823,1042,1817,997,1804,957,1782,931,1758,909,1730,875,1668,855,1609,846,1567"/>
+<area shape="poly" title=" " alt="" coords="846,1535,1006,999,1009,995,851,1537"/>
+<area shape="poly" title=" " alt="" coords="858,1534,901,1496,958,1454,992,1438,1022,1430,1049,1420,1074,1397,1095,1366,1107,1337,1112,1310,1114,1283,1114,1224,1115,1190,1122,1151,1174,949,1176,944,1127,1153,1121,1191,1119,1224,1119,1283,1118,1311,1112,1339,1099,1368,1078,1400,1051,1425,1024,1435,994,1443,960,1458,905,1500,862,1538"/>
+<area shape="poly" title=" " alt="" coords="851,1535,893,1474,923,1437,957,1403,975,1393,971,1397,961,1407,927,1441,897,1477,855,1538"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#ae83035ff75d082667c079a83b8a61815" title=" " alt="" coords="960,1866,1076,1894"/>
+<area shape="poly" title=" " alt="" coords="847,1562,859,1615,879,1689,912,1771,934,1811,961,1846,971,1857,966,1857,957,1850,930,1814,907,1774,874,1691,854,1617,846,1567"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a80e5d18e67cc9a1ad2a593ceb74f8a30" title=" " alt="" coords="959,1714,1076,1742"/>
+<area shape="poly" title=" " alt="" coords="859,1562,995,1703,990,1703,858,1567"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#a24229fc837bf963b1a4328a7394b2ae2" title=" " alt="" coords="1136,1738,1232,1766"/>
+<area shape="poly" title=" " alt="" coords="848,1562,861,1604,882,1657,914,1710,936,1733,960,1751,999,1766,1040,1772,1082,1771,1123,1768,1118,1769,1082,1777,1040,1778,997,1772,958,1756,932,1737,910,1713,877,1659,856,1606,847,1567"/>
+<area shape="rect" href="../../da/d80/lpt__wall__intersect_8h.html#aa05d969633a8a7484b8a90661cb55515" title=" " alt="" coords="968,1512,1067,1539"/>
+<area shape="poly" title=" " alt="" coords="876,1543,955,1533,951,1536,878,1548"/>
+<area shape="poly" title=" " alt="" coords="877,1559,921,1569,973,1575,1027,1570,1052,1562,1075,1549,1091,1533,1099,1517,1101,1480,1103,1440,1109,1420,1122,1400,1126,1400,1130,1396,1126,1403,1114,1422,1108,1441,1107,1480,1104,1518,1095,1536,1078,1553,1054,1566,1028,1575,973,1580,920,1575,878,1564"/>
+<area shape="poly" title=" " alt="" coords="1075,1884,1117,1884,1162,1879,1205,1865,1242,1841,1264,1809,1283,1760,1300,1701,1313,1635,1333,1502,1345,1406,1348,1402,1338,1503,1319,1635,1305,1702,1288,1762,1269,1811,1246,1845,1207,1870,1163,1884,1117,1890,1077,1889"/>
+<area shape="poly" title=" " alt="" coords="1052,1712,1074,1694,1096,1666,1115,1634,1145,1568,1164,1505,1176,1458,1179,1453,1169,1506,1150,1570,1120,1637,1101,1669,1078,1698,1055,1716"/>
+<area shape="poly" title=" " alt="" coords="1076,1734,1123,1742,1118,1743,1077,1739"/>
+<area shape="poly" title=" " alt="" coords="1054,1509,1074,1492,1092,1460,1099,1431,1100,1402,1097,1373,1095,1345,1096,1315,1104,1284,1122,1252,1136,1236,1150,1226,1179,1215,1209,1206,1242,1187,1290,1140,1328,1098,1331,1094,1294,1144,1245,1191,1211,1211,1181,1220,1153,1231,1140,1240,1126,1255,1109,1286,1101,1316,1100,1344,1103,1373,1105,1402,1104,1431,1097,1462,1078,1495,1058,1513"/>
+<area shape="poly" title=" " alt="" coords="1025,1537,1051,1608,1079,1702,1104,1822,1127,1943,1178,2157,1173,2155,1122,1945,1099,1823,1074,1703,1046,1610,1023,1542"/>
+<area shape="poly" title=" " alt="" coords="1023,1537,1035,1582,1055,1644,1085,1712,1105,1745,1126,1776,1146,1795,1140,1794,1122,1779,1100,1748,1081,1714,1050,1646,1030,1584,1021,1542"/>
+<area shape="poly" title=" " alt="" coords="1030,1509,1052,1479,1074,1442,1096,1377,1106,1325,1111,1271,1122,1202,1175,949,1178,944,1127,1203,1116,1271,1111,1325,1101,1379,1079,1444,1057,1482,1034,1513"/>
+<area shape="poly" title=" " alt="" coords="1227,1358,1242,1346,1259,1321,1268,1297,1272,1251,1273,1202,1278,1174,1289,1144,1305,1117,1323,1097,1327,1093,1310,1120,1294,1146,1283,1176,1279,1203,1278,1251,1273,1299,1263,1323,1246,1350,1230,1362"/>
+<area shape="poly" title=" " alt="" coords="1229,1386,1246,1400,1266,1435,1284,1485,1314,1611,1336,1742,1348,1840,1343,1838,1330,1742,1309,1612,1279,1487,1261,1437,1242,1403,1229,1392"/>
+<area shape="poly" title=" " alt="" coords="1224,1358,1242,1346,1274,1311,1300,1271,1336,1201,1340,1197,1305,1273,1278,1314,1245,1350,1227,1362"/>
+<area shape="poly" title=" " alt="" coords="705,2018,782,2035,879,2044,930,2043,981,2036,1030,2021,1075,1998,1088,1987,1096,1976,1104,1952,1109,1924,1122,1892,1158,1845,1162,1842,1127,1895,1114,1926,1109,1953,1101,1979,1092,1991,1078,2002,1032,2026,982,2041,931,2048,879,2050,782,2040,706,2024"/>
 </map>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_aef6a70471dabbe9ee1e2612e2bc05df3_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_aef6a70471dabbe9ee1e2612e2bc05df3_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_aef6a70471dabbe9ee1e2612e2bc05df3_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_aef6a70471dabbe9ee1e2612e2bc05df3_icgraph">
-<area shape="rect" title=" " alt="" coords="674,66,845,110"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a89c4f2454cd3e3a8d2b05cb651b43b5a" name="a89c4f2454cd3e3a8d2b05cb651b43b5a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a89c4f2454cd3e3a8d2b05cb651b43b5a">&#9670;&#160;</a></span>lpt_norm3()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ T lpt_norm3 </td>
-          <td>(</td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>z</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00062">62</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a89c4f2454cd3e3a8d2b05cb651b43b5a_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a89c4f2454cd3e3a8d2b05cb651b43b5a_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a89c4f2454cd3e3a8d2b05cb651b43b5a_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a89c4f2454cd3e3a8d2b05cb651b43b5a_icgraph">
-<area shape="rect" title=" " alt="" coords="1336,106,1424,134"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="1350,95,1322,76,1287,58,1180,26,1136,19,1093,16,1005,22,893,41,850,52,810,68,808,62,849,47,892,36,1004,17,1093,10,1136,13,1182,21,1289,53,1325,71,1356,97"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a56480ee247de66c9fb9d85e888156c23" title=" " alt="" coords="897,50,1042,78"/>
-<area shape="poly" title=" " alt="" coords="1331,99,1288,88,1224,77,1158,70,1043,65,1042,60,1159,64,1224,71,1289,83,1337,100"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#ae9faad5732680fa5efed8d3b6341828b" title=" " alt="" coords="1124,98,1259,142"/>
-<area shape="poly" title=" " alt="" coords="1318,120,1260,122,1259,117,1324,120"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a28c513d5488c3d26c79ffe43e260ddbd" title=" " alt="" coords="1095,166,1288,194"/>
-<area shape="poly" title=" " alt="" coords="1332,139,1289,157,1252,168,1251,163,1288,152,1327,140"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#abc79b36404908b18baa12d6198daebe4" title=" " alt="" coords="893,166,1047,194"/>
-<area shape="poly" title=" " alt="" coords="1363,145,1331,181,1311,196,1289,208,1253,219,1215,225,1138,224,1068,212,1012,197,1012,192,1069,207,1139,218,1214,219,1252,214,1287,203,1308,192,1328,177,1358,147"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="656,104,622,112,621,107,662,103"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,54,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,179,51,214,52"/>
-<area shape="poly" title=" " alt="" coords="879,74,846,81,845,75,885,73"/>
-<area shape="poly" title=" " alt="" coords="1106,114,845,97,845,91,1112,114"/>
-<area shape="poly" title=" " alt="" coords="1077,180,1048,182,1048,177,1082,180"/>
-<area shape="poly" title=" " alt="" coords="920,159,812,113,813,108,925,160"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a56480ee247de66c9fb9d85e888156c23" name="a56480ee247de66c9fb9d85e888156c23"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a56480ee247de66c9fb9d85e888156c23">&#9670;&#160;</a></span>lpt_reflect_position()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ void lpt_reflect_position </td>
-          <td>(</td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>wall_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>wall_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>wall_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>normal_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>normal_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>normal_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>radius</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00237">237</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a56480ee247de66c9fb9d85e888156c23_cgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a56480ee247de66c9fb9d85e888156c23_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a56480ee247de66c9fb9d85e888156c23_cgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a56480ee247de66c9fb9d85e888156c23_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,151,33"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a89c4f2454cd3e3a8d2b05cb651b43b5a" title=" " alt="" coords="199,5,286,33"/>
-<area shape="poly" title=" " alt="" coords="151,17,186,19,180,19,151,22"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a56480ee247de66c9fb9d85e888156c23_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a56480ee247de66c9fb9d85e888156c23_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a56480ee247de66c9fb9d85e888156c23_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a56480ee247de66c9fb9d85e888156c23_icgraph">
-<area shape="rect" title=" " alt="" coords="893,74,1038,102"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="874,88,845,90,845,85,880,88"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="ae9faad5732680fa5efed8d3b6341828b" name="ae9faad5732680fa5efed8d3b6341828b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae9faad5732680fa5efed8d3b6341828b">&#9670;&#160;</a></span>lpt_reflect_vector_components()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ void lpt_reflect_vector_components </td>
-          <td>(</td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>normal_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>normal_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>normal_z</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00270">270</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_ae9faad5732680fa5efed8d3b6341828b_cgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_ae9faad5732680fa5efed8d3b6341828b_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_ae9faad5732680fa5efed8d3b6341828b_cgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_ae9faad5732680fa5efed8d3b6341828b_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,140,50"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a89c4f2454cd3e3a8d2b05cb651b43b5a" title=" " alt="" coords="188,14,275,42"/>
-<area shape="poly" title=" " alt="" coords="140,25,175,27,169,28,140,30"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_ae9faad5732680fa5efed8d3b6341828b_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_ae9faad5732680fa5efed8d3b6341828b_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_ae9faad5732680fa5efed8d3b6341828b_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_ae9faad5732680fa5efed8d3b6341828b_icgraph">
-<area shape="rect" title=" " alt="" coords="893,66,1027,110"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="874,88,845,90,845,85,880,88"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a28c513d5488c3d26c79ffe43e260ddbd" name="a28c513d5488c3d26c79ffe43e260ddbd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a28c513d5488c3d26c79ffe43e260ddbd">&#9670;&#160;</a></span>lpt_signed_plane_distance()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ T lpt_signed_plane_distance </td>
-          <td>(</td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>wall_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>wall_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>wall_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>normal_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>normal_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>normal_z</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00157">157</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a28c513d5488c3d26c79ffe43e260ddbd_cgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a28c513d5488c3d26c79ffe43e260ddbd_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a28c513d5488c3d26c79ffe43e260ddbd_cgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a28c513d5488c3d26c79ffe43e260ddbd_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,199,33"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a89c4f2454cd3e3a8d2b05cb651b43b5a" title=" " alt="" coords="247,5,334,33"/>
-<area shape="poly" title=" " alt="" coords="199,17,233,19,228,19,199,22"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a28c513d5488c3d26c79ffe43e260ddbd_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a28c513d5488c3d26c79ffe43e260ddbd_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a28c513d5488c3d26c79ffe43e260ddbd_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a28c513d5488c3d26c79ffe43e260ddbd_icgraph">
-<area shape="rect" title=" " alt="" coords="1095,74,1288,102"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#abc79b36404908b18baa12d6198daebe4" title=" " alt="" coords="893,74,1047,102"/>
-<area shape="poly" title=" " alt="" coords="1077,88,1048,90,1048,85,1082,88"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="875,88,845,90,845,85,880,88"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a2549c174550a24f6462108bf3cee0d1e" name="a2549c174550a24f6462108bf3cee0d1e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2549c174550a24f6462108bf3cee0d1e">&#9670;&#160;</a></span>lpt_wall_dof_idx()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ int lpt_wall_dof_idx </td>
-          <td>(</td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lz</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00041">41</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a2549c174550a24f6462108bf3cee0d1e_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a2549c174550a24f6462108bf3cee0d1e_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a2549c174550a24f6462108bf3cee0d1e_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a2549c174550a24f6462108bf3cee0d1e_icgraph">
-<area shape="rect" title=" " alt="" coords="1303,74,1431,102"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a645700440ac5037ec028291fc933d930" title=" " alt="" coords="1095,74,1255,102"/>
-<area shape="poly" title=" " alt="" coords="1285,88,1256,90,1256,85,1290,88"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="1077,88,845,90,845,85,1082,88"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#abc79b36404908b18baa12d6198daebe4" title=" " alt="" coords="893,99,1047,127"/>
-<area shape="poly" title=" " alt="" coords="1082,99,1048,106,1047,101,1077,100"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
-<area shape="poly" title=" " alt="" coords="875,102,845,101,845,95,880,102"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a645700440ac5037ec028291fc933d930" name="a645700440ac5037ec028291fc933d930"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a645700440ac5037ec028291fc933d930">&#9670;&#160;</a></span>lpt_wall_facet_center()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ void lpt_wall_facet_center </td>
-          <td>(</td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dm_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dm_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dm_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>el</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>facet</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>wall_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>wall_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>wall_z</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00067">67</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a645700440ac5037ec028291fc933d930_cgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a645700440ac5037ec028291fc933d930_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a645700440ac5037ec028291fc933d930_cgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a645700440ac5037ec028291fc933d930_cgraph">
-<area shape="rect" title=" " alt="" coords="5,32,166,60"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a2549c174550a24f6462108bf3cee0d1e" title=" " alt="" coords="214,5,341,33"/>
-<area shape="poly" title=" " alt="" coords="165,32,201,29,196,31,166,37"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a3eb5b5c70aa4b245a96bf795967ff254" title=" " alt="" coords="221,57,334,85"/>
-<area shape="poly" title=" " alt="" coords="166,54,209,62,203,62,166,59"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a645700440ac5037ec028291fc933d930_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a645700440ac5037ec028291fc933d930_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a645700440ac5037ec028291fc933d930_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a645700440ac5037ec028291fc933d930_icgraph">
-<area shape="rect" title=" " alt="" coords="1095,74,1255,102"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="1077,88,845,90,845,85,1082,88"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#abc79b36404908b18baa12d6198daebe4" title=" " alt="" coords="893,99,1047,127"/>
-<area shape="poly" title=" " alt="" coords="1082,99,1048,106,1047,101,1077,100"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
-<area shape="poly" title=" " alt="" coords="875,102,845,101,845,95,880,102"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="abc79b36404908b18baa12d6198daebe4" name="abc79b36404908b18baa12d6198daebe4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abc79b36404908b18baa12d6198daebe4">&#9670;&#160;</a></span>lpt_wall_facet_is_hit()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ bool lpt_wall_facet_is_hit </td>
-          <td>(</td>
-          <td class="paramtype">const int *__restrict__</td>          <td class="paramname"><span class="paramname"><em>wall_facet_mask</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dm_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dm_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>dm_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>nx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>ny</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>nz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>el</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>facet</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>gdim</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>x_old</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>y_old</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>z_old</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>radius</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00177">177</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_abc79b36404908b18baa12d6198daebe4_cgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_abc79b36404908b18baa12d6198daebe4_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_abc79b36404908b18baa12d6198daebe4_cgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_abc79b36404908b18baa12d6198daebe4_cgraph">
-<area shape="rect" title=" " alt="" coords="5,87,160,115"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a89c4f2454cd3e3a8d2b05cb651b43b5a" title=" " alt="" coords="496,10,583,37"/>
-<area shape="poly" title=" " alt="" coords="98,84,145,50,175,33,207,21,279,7,353,3,422,5,483,13,477,14,422,11,353,8,280,12,208,26,177,38,148,55,102,88"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a28c513d5488c3d26c79ffe43e260ddbd" title=" " alt="" coords="208,35,401,63"/>
-<area shape="poly" title=" " alt="" coords="144,84,229,65,225,68,146,89"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a645700440ac5037ec028291fc933d930" title=" " alt="" coords="224,87,384,115"/>
-<area shape="poly" title=" " alt="" coords="159,98,211,100,206,102,160,103"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a48041fe97248d2d02fb9e74c0e8610a1" title=" " alt="" coords="222,139,387,167"/>
-<area shape="poly" title=" " alt="" coords="145,113,230,134,225,136,145,118"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a5c4943059633b1db6d2ef661bf795a12" title=" " alt="" coords="233,191,376,219"/>
-<area shape="poly" title=" " alt="" coords="104,113,151,144,209,176,230,186,224,185,207,180,148,149,103,118"/>
-<area shape="poly" title=" " alt="" coords="401,36,482,29,477,31,402,41"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a2549c174550a24f6462108bf3cee0d1e" title=" " alt="" coords="476,62,603,89"/>
-<area shape="poly" title=" " alt="" coords="384,89,463,83,457,85,385,95"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a3eb5b5c70aa4b245a96bf795967ff254" title=" " alt="" coords="483,114,595,141"/>
-<area shape="poly" title=" " alt="" coords="385,107,470,119,464,120,385,112"/>
-<area shape="poly" title=" " alt="" coords="387,141,470,135,465,136,388,146"/>
-<area shape="rect" href="../../d0/d39/cuda_2coef__kernel_8h.html#ab1704ac3b488ae29041c290c9111220b" title=" " alt="" coords="449,166,629,193"/>
-<area shape="poly" title=" " alt="" coords="388,159,436,167,431,167,387,165"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_abc79b36404908b18baa12d6198daebe4_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_abc79b36404908b18baa12d6198daebe4_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_abc79b36404908b18baa12d6198daebe4_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_abc79b36404908b18baa12d6198daebe4_icgraph">
-<area shape="rect" title=" " alt="" coords="893,74,1047,102"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="875,88,845,90,845,85,880,88"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a48041fe97248d2d02fb9e74c0e8610a1" name="a48041fe97248d2d02fb9e74c0e8610a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48041fe97248d2d02fb9e74c0e8610a1">&#9670;&#160;</a></span>lpt_wall_facet_normal()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ void lpt_wall_facet_normal </td>
-          <td>(</td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>nx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>ny</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const T *__restrict__</td>          <td class="paramname"><span class="paramname"><em>nz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>lz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>el</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>facet</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>normal_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>normal_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;</td>          <td class="paramname"><span class="paramname"><em>normal_z</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00116">116</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a48041fe97248d2d02fb9e74c0e8610a1_cgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a48041fe97248d2d02fb9e74c0e8610a1_cgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a48041fe97248d2d02fb9e74c0e8610a1_cgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a48041fe97248d2d02fb9e74c0e8610a1_cgraph">
-<area shape="rect" title=" " alt="" coords="5,32,171,60"/>
-<area shape="rect" href="../../d0/d39/cuda_2coef__kernel_8h.html#ab1704ac3b488ae29041c290c9111220b" title=" " alt="" coords="219,5,399,33"/>
-<area shape="poly" title=" " alt="" coords="171,33,206,31,201,33,172,38"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a3eb5b5c70aa4b245a96bf795967ff254" title=" " alt="" coords="253,57,365,85"/>
-<area shape="poly" title=" " alt="" coords="171,53,240,63,235,63,171,58"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a48041fe97248d2d02fb9e74c0e8610a1_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a48041fe97248d2d02fb9e74c0e8610a1_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a48041fe97248d2d02fb9e74c0e8610a1_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a48041fe97248d2d02fb9e74c0e8610a1_icgraph">
-<area shape="rect" title=" " alt="" coords="1095,74,1260,102"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="1077,88,845,90,845,85,1082,88"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#abc79b36404908b18baa12d6198daebe4" title=" " alt="" coords="893,99,1047,127"/>
-<area shape="poly" title=" " alt="" coords="1082,100,1047,106,1047,101,1077,100"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
-<area shape="poly" title=" " alt="" coords="875,102,845,101,845,95,880,102"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a3eb5b5c70aa4b245a96bf795967ff254" name="a3eb5b5c70aa4b245a96bf795967ff254"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3eb5b5c70aa4b245a96bf795967ff254">&#9670;&#160;</a></span>lpt_wall_imax()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ int lpt_wall_imax </td>
-          <td>(</td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00057">57</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a3eb5b5c70aa4b245a96bf795967ff254_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a3eb5b5c70aa4b245a96bf795967ff254_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a3eb5b5c70aa4b245a96bf795967ff254_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a3eb5b5c70aa4b245a96bf795967ff254_icgraph">
-<area shape="rect" title=" " alt="" coords="1308,75,1421,103"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a645700440ac5037ec028291fc933d930" title=" " alt="" coords="1098,49,1258,76"/>
-<area shape="poly" title=" " alt="" coords="1290,79,1258,77,1259,71,1296,79"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#a48041fe97248d2d02fb9e74c0e8610a1" title=" " alt="" coords="1095,101,1260,128"/>
-<area shape="poly" title=" " alt="" coords="1296,99,1261,106,1261,101,1290,99"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="1079,58,990,60,893,65,846,72,845,67,892,60,990,55,1085,58"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#abc79b36404908b18baa12d6198daebe4" title=" " alt="" coords="893,74,1047,102"/>
-<area shape="poly" title=" " alt="" coords="1085,74,1048,81,1047,76,1079,74"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
-<area shape="poly" title=" " alt="" coords="875,88,845,90,845,85,880,88"/>
-<area shape="poly" title=" " alt="" coords="1077,119,989,121,892,116,845,109,845,104,893,111,989,116,1082,118"/>
-<area shape="poly" title=" " alt="" coords="1077,102,1047,100,1047,95,1082,102"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a5c4943059633b1db6d2ef661bf795a12" name="a5c4943059633b1db6d2ef661bf795a12"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c4943059633b1db6d2ef661bf795a12">&#9670;&#160;</a></span>lpt_wall_mask_idx()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">__device__ int lpt_wall_mask_idx </td>
-          <td>(</td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>facet</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>el</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>n_facets</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html#l00051">51</a> of file <a class="el" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_source.html">lpt_wall_collision_kernel.h</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a5c4943059633b1db6d2ef661bf795a12_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a5c4943059633b1db6d2ef661bf795a12_icgraph" loading="lazy" alt=""/></div>
-<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a5c4943059633b1db6d2ef661bf795a12_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a5c4943059633b1db6d2ef661bf795a12_icgraph">
-<area shape="rect" title=" " alt="" coords="1095,74,1237,102"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#abc79b36404908b18baa12d6198daebe4" title=" " alt="" coords="893,74,1047,102"/>
-<area shape="poly" title=" " alt="" coords="1077,88,1047,90,1047,85,1082,88"/>
-<area shape="rect" href="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html#aef6a70471dabbe9ee1e2612e2bc05df3" title=" " alt="" coords="674,66,845,110"/>
-<area shape="poly" title=" " alt="" coords="875,88,845,90,845,85,880,88"/>
-<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791" title=" " alt="" coords="449,31,626,76"/>
-<area shape="poly" title=" " alt="" coords="656,72,627,70,627,64,662,72"/>
-<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a605e40c27da9a9984e5be75827b34f4f" title=" " alt="" coords="454,100,621,145"/>
-<area shape="poly" title=" " alt="" coords="662,103,622,112,621,107,656,104"/>
-<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a1d60c140e5b180c339bb165b4a99d5c4" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="228,14,401,92"/>
-<area shape="poly" title=" " alt="" coords="431,53,402,56,401,51,436,53"/>
-<area shape="rect" href="../../db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html#a04b6ef1df987924841e5c9a0c514b792" title=" " alt="" coords="5,5,180,101"/>
-<area shape="poly" title=" " alt="" coords="209,54,181,56,180,51,214,52"/>
+<div class="center"><img src="../../d8/d1c/cuda_2lpt__wall__collision__kernel_8h_a7b730aa07a2889bd685464c9235715b5_icgraph.png" border="0" usemap="#ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a7b730aa07a2889bd685464c9235715b5_icgraph" loading="lazy" alt=""/></div>
+<map name="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a7b730aa07a2889bd685464c9235715b5_icgraph" id="ad8/d1c/cuda_2lpt__wall__collision__kernel_8h_a7b730aa07a2889bd685464c9235715b5_icgraph">
+<area shape="rect" title=" " alt="" coords="647,58,817,85"/>
+<area shape="rect" href="../../d8/d85/lpt__wall__collision_8cu.html#ad6b69c3ef9d5b57e2bb4d8d136d1b609" title=" " alt="" coords="439,31,599,58"/>
+<area shape="poly" title=" " alt="" coords="629,59,600,57,600,52,635,59"/>
+<area shape="rect" href="../../d2/d92/lpt__wall__collision_8hip.html#a5ca9f9579a02c4b29a96d18524e5c7ae" title=" " alt="" coords="444,83,594,110"/>
+<area shape="poly" title=" " alt="" coords="635,83,595,90,594,85,630,83"/>
+<area shape="rect" href="../../da/d7c/namespacelpt__wall__collision__device.html#a8a9bedab95e4a008ca4ae9989c15bd8c" title="Detect and resolve wall collisions of all local particles on the device. The geometry must have been ..." alt="" coords="211,14,391,76"/>
+<area shape="poly" title=" " alt="" coords="421,45,392,47,391,42,426,44"/>
+<area shape="rect" href="../../de/d1a/interfacelpt__wall__collision__device_1_1hip__lpt__wall__collide.html#ab6af0a6393e110812a1407f081478cc0" title=" " alt="" coords="5,5,163,84"/>
+<area shape="poly" title=" " alt="" coords="193,45,163,47,163,42,198,44"/>
 </map>
 </div>
 

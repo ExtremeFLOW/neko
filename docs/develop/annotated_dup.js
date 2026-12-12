@@ -1153,6 +1153,9 @@ var annotated_dup =
     [ "lpt", "dd/d2c/namespacelpt.html", [
       [ "lpt_t", "d6/d7d/structlpt_1_1lpt__t.html", "d6/d7d/structlpt_1_1lpt__t" ]
     ] ],
+    [ "lpt_flat_wall_collision_device", "db/dce/namespacelpt__flat__wall__collision__device.html", [
+      [ "hip_lpt_flat_wall_collide", "d0/dff/interfacelpt__flat__wall__collision__device_1_1hip__lpt__flat__wall__collide.html", "d0/dff/interfacelpt__flat__wall__collision__device_1_1hip__lpt__flat__wall__collide" ]
+    ] ],
     [ "lpt_migrate", "dd/d49/namespacelpt__migrate.html", [
       [ "lpt_migrate_t", "d2/d23/structlpt__migrate_1_1lpt__migrate__t.html", "d2/d23/structlpt__migrate_1_1lpt__migrate__t" ]
     ] ],
@@ -1170,7 +1173,11 @@ var annotated_dup =
       [ "lpt_simcomp_t", "d2/d3c/structlpt__simcomp_1_1lpt__simcomp__t.html", "d2/d3c/structlpt__simcomp_1_1lpt__simcomp__t" ]
     ] ],
     [ "lpt_wall_collision_device", "da/d7c/namespacelpt__wall__collision__device.html", [
-      [ "hip_lpt_handle_elastic_wall_collisions", "db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions.html", "db/de6/interfacelpt__wall__collision__device_1_1hip__lpt__handle__elastic__wall__collisions" ]
+      [ "hip_lpt_wall_collide", "de/d1a/interfacelpt__wall__collision__device_1_1hip__lpt__wall__collide.html", "de/d1a/interfacelpt__wall__collision__device_1_1hip__lpt__wall__collide" ]
+    ] ],
+    [ "lpt_wall_geometry", "d2/d72/namespacelpt__wall__geometry.html", [
+      [ "lpt_wall_stats_t", "da/d17/structlpt__wall__geometry_1_1lpt__wall__stats__t.html", "da/d17/structlpt__wall__geometry_1_1lpt__wall__stats__t" ],
+      [ "lpt_wall_geometry_t", "db/dd9/structlpt__wall__geometry_1_1lpt__wall__geometry__t.html", "db/dd9/structlpt__wall__geometry_1_1lpt__wall__geometry__t" ]
     ] ],
     [ "map", "d3/dca/namespacemap.html", [
       [ "map_t", "da/d40/structmap_1_1map__t.html", "da/d40/structmap_1_1map__t" ]
@@ -2170,6 +2177,9 @@ var annotated_dup =
     [ "hip_buffer", "d3/d16/structhip__buffer.html", "d3/d16/structhip__buffer" ],
     [ "kinematics_params_t", "df/dc7/structkinematics__params__t.html", "df/dc7/structkinematics__params__t" ],
     [ "lpt_periodic_params", "d7/dac/structlpt__periodic__params.html", "d7/dac/structlpt__periodic__params" ],
+    [ "lpt_v3", "d5/dbe/structlpt__v3.html", "d5/dbe/structlpt__v3" ],
+    [ "lpt_wall_cnt", "d9/d5c/structlpt__wall__cnt.html", "d9/d5c/structlpt__wall__cnt" ],
+    [ "lpt_wall_geom", "da/da9/structlpt__wall__geom.html", "da/da9/structlpt__wall__geom" ],
     [ "neko_tune_rej_t", "da/d24/structneko__tune__rej__t.html", "da/d24/structneko__tune__rej__t" ],
     [ "neko_tune_verify_t", "d9/d2b/structneko__tune__verify__t.html", "d9/d2b/structneko__tune__verify__t" ],
     [ "opencl_buffer", "d5/da0/structopencl__buffer.html", "d5/da0/structopencl__buffer" ],

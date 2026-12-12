@@ -419,6 +419,17 @@ var namespaces_dup =
     [ "local_interpolation", "da/d80/namespacelocal__interpolation.html", "da/d80/namespacelocal__interpolation" ],
     [ "logger", "d8/da0/namespacelogger.html", "d8/da0/namespacelogger" ],
     [ "lpt", "dd/d2c/namespacelpt.html", "dd/d2c/namespacelpt" ],
+    [ "lpt_flat_wall_collision_cpu", "d6/d7c/namespacelpt__flat__wall__collision__cpu.html", [
+      [ "lpt_flat_wall_collide_cpu", "d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a4c8474f0da1e2fc7d1acf74b9af78146", null ],
+      [ "reflect_position", "d6/d7c/namespacelpt__flat__wall__collision__cpu.html#ab6e9dddabcc438f707364f2aaa70590a", null ],
+      [ "reflect_vector", "d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a7ddbfe85721221e545bc581b13b2ee19", null ],
+      [ "reflect_vector_components", "d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a2a8cf3092c8e369ccd4cf09762b90c34", null ],
+      [ "signed_plane_distance", "d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a6bc888bab8f6b84e5fddefbf07574e98", null ],
+      [ "wall_facet_center", "d6/d7c/namespacelpt__flat__wall__collision__cpu.html#ad355b49ba4b9b694c095a08901debf95", null ],
+      [ "wall_facet_is_hit", "d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a7fded0afd5e772fc1b5fa20518db7dc3", null ],
+      [ "wall_facet_normal", "d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a40111af99d0caa05f2a1b8901eaf0dff", null ]
+    ] ],
+    [ "lpt_flat_wall_collision_device", "db/dce/namespacelpt__flat__wall__collision__device.html", "db/dce/namespacelpt__flat__wall__collision__device" ],
     [ "lpt_migrate", "dd/d49/namespacelpt__migrate.html", "dd/d49/namespacelpt__migrate" ],
     [ "lpt_output", "d2/d47/namespacelpt__output.html", "d2/d47/namespacelpt__output" ],
     [ "lpt_periodic_bc", "dd/d68/namespacelpt__periodic__bc.html", "dd/d68/namespacelpt__periodic__bc" ],
@@ -432,16 +443,11 @@ var namespaces_dup =
     [ "lpt_periodic_bc_device", "d4/dce/namespacelpt__periodic__bc__device.html", "d4/dce/namespacelpt__periodic__bc__device" ],
     [ "lpt_simcomp", "dc/d97/namespacelpt__simcomp.html", "dc/d97/namespacelpt__simcomp" ],
     [ "lpt_wall_collision_cpu", "d1/d45/namespacelpt__wall__collision__cpu.html", [
-      [ "lpt_handle_elastic_wall_collisions_cpu", "d1/d45/namespacelpt__wall__collision__cpu.html#af44cf65b2bdf1db0f589222412d531d0", null ],
-      [ "reflect_position", "d1/d45/namespacelpt__wall__collision__cpu.html#a4532450a92b070f85320eab02b917d55", null ],
-      [ "reflect_vector", "d1/d45/namespacelpt__wall__collision__cpu.html#a674086511d302f627143ed9bee16832a", null ],
-      [ "reflect_vector_components", "d1/d45/namespacelpt__wall__collision__cpu.html#ab901b4860d4c8db01f369f3486d8bafe", null ],
-      [ "signed_plane_distance", "d1/d45/namespacelpt__wall__collision__cpu.html#a61901e523581f2f99a5dda81dec9c696", null ],
-      [ "wall_facet_center", "d1/d45/namespacelpt__wall__collision__cpu.html#aa68f2d8d46e29f3bf95c59ff393ef7af", null ],
-      [ "wall_facet_is_hit", "d1/d45/namespacelpt__wall__collision__cpu.html#a1332068721fbb058db91af17c77c2c4a", null ],
-      [ "wall_facet_normal", "d1/d45/namespacelpt__wall__collision__cpu.html#ab309ec155c62ec70a546ade0e755442c", null ]
+      [ "lpt_handle_elastic_wall_collisions_cpu", "d1/d45/namespacelpt__wall__collision__cpu.html#aaaff99aa36b574f42f508995d79f6943", null ],
+      [ "reflect", "d1/d45/namespacelpt__wall__collision__cpu.html#a8a11134f8b1a339d2b08be5d14b709da", null ]
     ] ],
     [ "lpt_wall_collision_device", "da/d7c/namespacelpt__wall__collision__device.html", "da/d7c/namespacelpt__wall__collision__device" ],
+    [ "lpt_wall_geometry", "d2/d72/namespacelpt__wall__geometry.html", "d2/d72/namespacelpt__wall__geometry" ],
     [ "map", "d3/dca/namespacemap.html", "d3/dca/namespacemap" ],
     [ "map_1d", "d8/d8b/namespacemap__1d.html", "d8/d8b/namespacemap__1d" ],
     [ "map_2d", "d1/d99/namespacemap__2d.html", "d1/d99/namespacemap__2d" ],

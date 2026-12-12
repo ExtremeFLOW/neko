@@ -6,23 +6,21 @@
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="501,168,432,134,407,122,406,117,434,129,506,167"/>
 <area shape="rect" id="Node000004" href="$d0/d6f/namespacedrag__torque.html#a70a6c2b95914784b94819fb918ff8b15" title="Calculate drag and torque from array of points." alt="" coords="273,144,423,189"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="463,184,424,180,423,175,468,183"/>
-<area shape="rect" id="Node000006" href="$d5/d15/namespacewall__shear__stress__simcomp.html#a67243455c77fdf2f525efc734ced8a54" title="Compute the wall shear stress." alt="" coords="5,169,215,214"/>
-<area shape="poly" id="edge13_Node000001_Node000006" title=" " alt="" coords="463,201,433,204,263,204,216,201,214,196,263,198,433,198,468,199"/>
+<area shape="rect" id="Node000006" href="$d5/d15/namespacewall__shear__stress__simcomp.html#a67243455c77fdf2f525efc734ced8a54" title="Compute the wall shear stress." alt="" coords="5,189,215,234"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="464,202,216,211,215,206,467,198"/>
 <area shape="rect" id="Node000007" href="$d5/de6/namespacefield__math.html#aec3d5a9d2e66f8b6d1200f02d5169c35" title="Compute a dot product &#160;(3&#45;d version) assuming vector components &#160;etc." alt="" coords="263,263,433,291"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="482,227,434,247,388,265,386,260,432,243,487,224"/>
-<area shape="rect" id="Node000008" href="$d3/d0d/namespacevector__math.html#a2dda46ce20ce34f6b2cff7601e742ad6" title="Compute a dot product &#160;(3&#45;d version) assuming vector components &#160;etc." alt="" coords="272,333,424,378"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="524,228,435,304,389,335,386,331,431,300,519,231"/>
-<area shape="rect" id="Node000005" href="$d6/daa/namespaceforce__torque.html#a04fd3661b7bbe9d298cb5c3109ac9499" title="Compute the force_torque field." alt="" coords="38,100,182,145"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="255,151,183,138,182,133,259,148"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="255,178,216,183,214,178,259,174"/>
-<area shape="rect" id="Node000009" href="$df/dd1/namespaceboundary__data.html#a218d8c4c8b755c32de88bf34013b3e25" title="Keep only the wall normal part of a vector at the boundary points, in place. Each component is overwr..." alt="" coords="16,239,204,283"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="284,327,214,298,183,287,182,281,216,293,289,326"/>
-<area shape="rect" id="Node000010" href="$df/dd1/namespaceboundary__data.html#ab10ecd3241dd508c97b2f003d83e2fe3" title="Wall normal part of a vector at the boundary points, out of place. The input (vx, vy,..." alt="" coords="16,308,204,353"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="254,347,205,343,204,338,259,345"/>
-<area shape="rect" id="Node000011" href="$df/dd1/namespaceboundary__data.html#a7eacb3682528e548636100c084b0f00f" title="Keep only the wall tangential part of a vector at the boundary points, in place. Each component is ov..." alt="" coords="16,377,204,422"/>
-<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="254,374,205,385,203,380,259,371"/>
-<area shape="rect" id="Node000012" href="$df/dd1/namespaceboundary__data.html#a5af72b85cf751ef7ab444a1f01f8452b" title="Wall tangential part of a vector at the boundary points, out of place. The input (vx,..." alt="" coords="16,447,204,491"/>
-<area shape="poly" id="edge11_Node000008_Node000012" title=" " alt="" coords="303,385,216,437,187,449,185,444,214,432,298,388"/>
-<area shape="rect" id="Node000013" href="$dd/d2c/namespacelpt.html#ae31979c0367c47ba95eda57175d6b370" title="Estimate particle acceleration from local carrier&#45;fluid velocity." alt="" coords="15,515,205,543"/>
-<area shape="poly" id="edge12_Node000008_Node000013" title=" " alt="" coords="327,390,280,451,250,481,216,506,192,517,190,512,213,501,247,477,276,448,322,393"/>
+<area shape="rect" id="Node000008" href="$d3/d0d/namespacevector__math.html#a2dda46ce20ce34f6b2cff7601e742ad6" title="Compute a dot product &#160;(3&#45;d version) assuming vector components &#160;etc." alt="" coords="272,328,424,373"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="525,228,482,268,435,305,394,330,391,325,431,300,479,264,520,231"/>
+<area shape="rect" id="Node000005" href="$d6/daa/namespaceforce__torque.html#a04fd3661b7bbe9d298cb5c3109ac9499" title="Compute the force_torque field." alt="" coords="38,120,182,165"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="255,159,183,152,182,147,259,156"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="255,185,216,194,214,189,259,182"/>
+<area shape="rect" id="Node000009" href="$df/dd1/namespaceboundary__data.html#a218d8c4c8b755c32de88bf34013b3e25" title="Keep only the wall normal part of a vector at the boundary points, in place. Each component is overwr..." alt="" coords="16,259,204,303"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="255,325,190,307,189,301,259,323"/>
+<area shape="rect" id="Node000010" href="$df/dd1/namespaceboundary__data.html#ab10ecd3241dd508c97b2f003d83e2fe3" title="Wall normal part of a vector at the boundary points, out of place. The input (vx, vy,..." alt="" coords="16,328,204,373"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="254,351,205,353,204,348,259,349"/>
+<area shape="rect" id="Node000011" href="$df/dd1/namespaceboundary__data.html#a7eacb3682528e548636100c084b0f00f" title="Keep only the wall tangential part of a vector at the boundary points, in place. Each component is ov..." alt="" coords="16,397,204,442"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="255,378,190,399,188,394,259,375"/>
+<area shape="rect" id="Node000012" href="$df/dd1/namespaceboundary__data.html#a5af72b85cf751ef7ab444a1f01f8452b" title="Wall tangential part of a vector at the boundary points, out of place. The input (vx,..." alt="" coords="16,467,204,511"/>
+<area shape="poly" id="edge11_Node000008_Node000012" title=" " alt="" coords="314,382,269,422,216,457,190,469,188,464,213,452,266,418,309,384"/>
 </map>

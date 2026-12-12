@@ -1,0 +1,8 @@
+<map id="lpt_flat_wall_collision_cpu::wall_facet_center" name="lpt_flat_wall_collision_cpu::wall_facet_center">
+<area shape="rect" id="Node000001" title="Return the facet&#45;center position that matches the reflection normal." alt="" coords="488,5,662,50"/>
+<area shape="rect" id="Node000002" href="$d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a4c8474f0da1e2fc7d1acf74b9af78146" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,5,224,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,23,440,25,272,25,224,26,224,21,272,20,440,20,475,23"/>
+<area shape="rect" id="Node000003" href="$d6/d7c/namespacelpt__flat__wall__collision__cpu.html#a7fded0afd5e772fc1b5fa20518db7dc3" title="Return true if the particle surface reaches a given wall facet." alt="" coords="272,35,440,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="475,41,441,48,440,43,470,42"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="253,45,224,44,224,38,259,45"/>
+</map>

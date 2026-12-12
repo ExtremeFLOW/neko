@@ -1,0 +1,11 @@
+<map id="lpt_wall_geometry::facet_orientation" name="lpt_wall_geometry::facet_orientation">
+<area shape="rect" id="Node000001" title="Sign of &#160;relative to Neko&#39;s outward facet normal, accumulated over all facet nodes for robustness." alt="" coords="5,75,155,119"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a524e5f23b7aae5d70c18898bb67ceae4" title="Cross product." alt="" coords="203,5,352,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,72,200,54,195,57,147,77"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#acacc79fcd16af0a09632d5a604525c44" title="Evaluate a tensor&#45;product GLL surface and its derivatives using the Lagrange weights of fd_weights_fu..." alt="" coords="203,75,352,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,94,190,96,185,98,155,100"/>
+<area shape="rect" id="Node000005" href="$d2/d72/namespacelpt__wall__geometry.html#ab3cbec6a6fac42238c0e398ef9f46fd7" title="Volume index (i, j, k) of facet node (a, b)." alt="" coords="203,144,352,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="146,117,200,138,195,139,145,123"/>
+<area shape="rect" id="Node000004" href="$dc/d5b/namespacefast3d.html#a8cf69d1d964e71a541204bd6c2fc41c4" title="Compute finite&#45;difference stencil weights for evaluating derivatives up to order &#160;at a point." alt="" coords="400,83,569,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="352,94,387,97,382,97,353,100"/>
+</map>

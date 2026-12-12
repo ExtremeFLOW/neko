@@ -1,0 +1,7 @@
+<map id="lpt_wall_geometry::lpt_wall_reserve_scratch" name="lpt_wall_geometry::lpt_wall_reserve_scratch">
+<area shape="rect" id="Node000001" title="Make sure the per&#45;particle device scratch of the OpenCL and Metal kernels holds n particles; grown by..." alt="" coords="5,24,188,68"/>
+<area shape="rect" id="Node000002" href="$d0/dbe/namespacedevice.html#a87905d572ea607609a71d54effdb0ab9" title="Allocate memory on the device." alt="" coords="236,5,389,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,32,223,30,217,31,189,37"/>
+<area shape="rect" id="Node000003" href="$d0/dbe/namespacedevice.html#a79e3ce634472f542b8d135571f7a36e0" title="Deallocate memory on the device." alt="" coords="238,57,386,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,54,226,61,220,61,188,59"/>
+</map>

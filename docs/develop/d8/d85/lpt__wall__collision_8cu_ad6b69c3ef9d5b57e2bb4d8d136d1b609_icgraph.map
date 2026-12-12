@@ -1,0 +1,7 @@
+<map id="cuda_lpt_wall_collide" name="cuda_lpt_wall_collide">
+<area shape="rect" id="Node000001" title=" " alt="" coords="439,31,599,58"/>
+<area shape="rect" id="Node000002" href="$da/d7c/namespacelpt__wall__collision__device.html#a8a9bedab95e4a008ca4ae9989c15bd8c" title="Detect and resolve wall collisions of all local particles on the device. The geometry must have been ..." alt="" coords="211,14,391,76"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="421,45,392,47,391,42,426,45"/>
+<area shape="rect" id="Node000003" href="$de/d1a/interfacelpt__wall__collision__device_1_1hip__lpt__wall__collide.html#ab6af0a6393e110812a1407f081478cc0" title=" " alt="" coords="5,5,163,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="193,45,163,47,163,42,198,44"/>
+</map>

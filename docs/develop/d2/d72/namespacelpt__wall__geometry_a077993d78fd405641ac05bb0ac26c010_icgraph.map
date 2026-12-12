@@ -1,0 +1,7 @@
+<map id="lpt_wall_geometry::cell_range" name="lpt_wall_geometry::cell_range">
+<area shape="rect" id="Node000001" title="Range of grid cells overlapped by the bounding box of a sphere, empty (ilo &gt; ihi) if the box misses t..." alt="" coords="421,5,570,50"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a1c09200abb0ea424524fe0172a996504" title="Per&#45;element candidate facet lists in CSR form. A facet is a candidate of element e if its bounding sp..." alt="" coords="224,5,373,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="403,28,373,30,373,25,408,28"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#a207dd0a5d8c326a827915865913ecb79" title="Initialise the wall geometry from the mesh." alt="" coords="5,5,176,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="206,28,176,30,176,25,211,27"/>
+</map>

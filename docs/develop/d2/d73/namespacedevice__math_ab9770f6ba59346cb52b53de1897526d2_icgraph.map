@@ -1,11 +1,9 @@
 <map id="device_math::device_invcol2" name="device_math::device_invcol2">
-<area shape="rect" id="Node000001" title="Vector division ." alt="" coords="472,57,628,102"/>
-<area shape="rect" id="Node000002" href="$d5/de6/namespacefield__math.html#a12f1479ed1ea155ca55ec23c2ddc997b" title="Vector division ." alt="" coords="244,5,424,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="454,54,386,36,386,31,460,53"/>
-<area shape="rect" id="Node000003" href="$dc/d12/namespacematrix__math.html#a25887274358cd03736810a411c33ca01" title="Vector division ." alt="" coords="256,57,412,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="454,79,413,82,412,77,459,79"/>
-<area shape="rect" id="Node000004" href="$d3/d0d/namespacevector__math.html#aa413a39076c9df8760b67dfa394afec6" title="Vector division ." alt="" coords="258,126,410,171"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="466,106,407,128,405,123,461,107"/>
-<area shape="rect" id="Node000005" href="$dd/d2c/namespacelpt.html#ae31979c0367c47ba95eda57175d6b370" title="Estimate particle acceleration from local carrier&#45;fluid velocity." alt="" coords="5,135,196,162"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="240,149,196,151,196,146,245,148"/>
+<area shape="rect" id="Node000001" title="Vector division ." alt="" coords="234,57,390,102"/>
+<area shape="rect" id="Node000002" href="$d5/de6/namespacefield__math.html#a12f1479ed1ea155ca55ec23c2ddc997b" title="Vector division ." alt="" coords="5,5,186,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,55,148,36,148,31,221,52"/>
+<area shape="rect" id="Node000003" href="$dc/d12/namespacematrix__math.html#a25887274358cd03736810a411c33ca01" title="Vector division ." alt="" coords="17,57,174,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,80,175,82,174,77,221,78"/>
+<area shape="rect" id="Node000004" href="$d3/d0d/namespacevector__math.html#aa413a39076c9df8760b67dfa394afec6" title="Vector division ." alt="" coords="19,126,172,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="228,106,168,128,167,123,223,107"/>
 </map>

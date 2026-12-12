@@ -143,37 +143,63 @@ $(function(){initNavTree('d6/df3/jit_8c_source.html','../../',''); });
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6">   50</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6">opencl_kernel_jit</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *kernel, cl_program *program)</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>{</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  cl_int err;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  (*program) = clCreateProgramWithSource((cl_context) <a class="code hl_variable" href="../../d8/dc8/device__config_8h.html#a76920171bcbb392df57ccded956905f4">glb_ctx</a>, 1,</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                                           &amp;kernel, NULL, &amp;err);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <a class="code hl_define" href="../../d0/d05/opencl_2check_8h.html#abad39b8c90d964c59e364be683ff5a14">CL_CHECK</a>(err);</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  err = clBuildProgram((*program), 1, (cl_device_id *) &amp;<a class="code hl_variable" href="../../d8/dc8/device__config_8h.html#ac925dab728efafef5e3ed2893fa46534">glb_device_id</a>,</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                       NULL, NULL, NULL);</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <span class="keywordflow">if</span> (err == CL_BUILD_PROGRAM_FAILURE) {</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordtype">size_t</span> log_size;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    clGetProgramBuildInfo((*program), <a class="code hl_variable" href="../../d8/dc8/device__config_8h.html#ac925dab728efafef5e3ed2893fa46534">glb_device_id</a>,</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                          CL_PROGRAM_BUILD_LOG, 0, NULL, &amp;log_size);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">char</span> *log = (<span class="keywordtype">char</span> *) malloc(log_size);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    clGetProgramBuildInfo((*program), <a class="code hl_variable" href="../../d8/dc8/device__config_8h.html#ac925dab728efafef5e3ed2893fa46534">glb_device_id</a>,</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                          CL_PROGRAM_BUILD_LOG, log_size, log, NULL);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    fprintf(stderr, <span class="stringliteral">&quot;%s\n&quot;</span>, log);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    free(log);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>}</div>
-</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  cl_ulong local_mem;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keywordtype">char</span> options[64];</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  (*program) = clCreateProgramWithSource((cl_context) <a class="code hl_variable" href="../../d8/dc8/device__config_8h.html#a76920171bcbb392df57ccded956905f4">glb_ctx</a>, 1,</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                                           &amp;kernel, NULL, &amp;err);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <a class="code hl_define" href="../../d0/d05/opencl_2check_8h.html#abad39b8c90d964c59e364be683ff5a14">CL_CHECK</a>(err);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="comment">/* Kernels that keep a whole element in work-group local memory are</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">     left out of the build at orders where they would not fit on the</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">     device, see the instantiation lists in the kernel sources. */</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <a class="code hl_define" href="../../d0/d05/opencl_2check_8h.html#abad39b8c90d964c59e364be683ff5a14">CL_CHECK</a>(clGetDeviceInfo((cl_device_id) <a class="code hl_variable" href="../../d8/dc8/device__config_8h.html#ac925dab728efafef5e3ed2893fa46534">glb_device_id</a>,</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                           CL_DEVICE_LOCAL_MEM_SIZE, <span class="keyword">sizeof</span>(cl_ulong),</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                           &amp;local_mem, NULL));</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  snprintf(options, <span class="keyword">sizeof</span>(options), <span class="stringliteral">&quot;-D NEKO_LOCAL_MEM_REALS=%lu&quot;</span>,</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>           (<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>) (local_mem / <span class="keyword">sizeof</span>(<a class="code hl_typedef" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>)));</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  err = clBuildProgram((*program), 1, (cl_device_id *) &amp;<a class="code hl_variable" href="../../d8/dc8/device__config_8h.html#ac925dab728efafef5e3ed2893fa46534">glb_device_id</a>,</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                       options, NULL, NULL);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <span class="keywordflow">if</span> (err == CL_BUILD_PROGRAM_FAILURE) {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">size_t</span> log_size;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    clGetProgramBuildInfo((*program), <a class="code hl_variable" href="../../d8/dc8/device__config_8h.html#ac925dab728efafef5e3ed2893fa46534">glb_device_id</a>,</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                          CL_PROGRAM_BUILD_LOG, 0, NULL, &amp;log_size);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordtype">char</span> *log = (<span class="keywordtype">char</span> *) malloc(log_size);</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    clGetProgramBuildInfo((*program), <a class="code hl_variable" href="../../d8/dc8/device__config_8h.html#ac925dab728efafef5e3ed2893fa46534">glb_device_id</a>,</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                          CL_PROGRAM_BUILD_LOG, log_size, log, NULL);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    fprintf(stderr, <span class="stringliteral">&quot;%s\n&quot;</span>, log);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    free(log);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>}</div>
+</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="../../d6/df3/jit_8c.html#afbf8bc1a4dcdc8d5cd669f168520b3d0">   94</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="../../d6/df3/jit_8c.html#afbf8bc1a4dcdc8d5cd669f168520b3d0">opencl_kernel_exists</a>(cl_program program, <span class="keyword">const</span> <span class="keywordtype">char</span> *name)</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>{</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  cl_int err;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  cl_kernel kernel = clCreateKernel(program, name, &amp;err);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="keywordflow">if</span> (err == CL_INVALID_KERNEL_NAME)</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  <a class="code hl_define" href="../../d0/d05/opencl_2check_8h.html#abad39b8c90d964c59e364be683ff5a14">CL_CHECK</a>(err);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  <a class="code hl_define" href="../../d0/d05/opencl_2check_8h.html#abad39b8c90d964c59e364be683ff5a14">CL_CHECK</a>(clReleaseKernel(kernel));</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  <span class="keywordflow">return</span> 1;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
+</div>
 <div class="ttc" id="adevice__config_8h_html"><div class="ttname"><a href="../../d8/dc8/device__config_8h.html">device_config.h</a></div></div>
+<div class="ttc" id="adevice__config_8h_html_a11d147c64891830c9e79b3315b1b2e21"><div class="ttname"><a href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a></div><div class="ttdeci">double real</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dc8/device__config_8h_source.html#l00012">device_config.h:12</a></div></div>
 <div class="ttc" id="adevice__config_8h_html_a76920171bcbb392df57ccded956905f4"><div class="ttname"><a href="../../d8/dc8/device__config_8h.html#a76920171bcbb392df57ccded956905f4">glb_ctx</a></div><div class="ttdeci">void * glb_ctx</div></div>
 <div class="ttc" id="adevice__config_8h_html_ac925dab728efafef5e3ed2893fa46534"><div class="ttname"><a href="../../d8/dc8/device__config_8h.html#ac925dab728efafef5e3ed2893fa46534">glb_device_id</a></div><div class="ttdeci">void * glb_device_id</div></div>
 <div class="ttc" id="ajit_8c_html_a7f4d1566adfd93b0565147e32387abf6"><div class="ttname"><a href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6">opencl_kernel_jit</a></div><div class="ttdeci">void opencl_kernel_jit(const char *kernel, cl_program *program)</div><div class="ttdef"><b>Definition</b> <a href="#l00050">jit.c:50</a></div></div>
+<div class="ttc" id="ajit_8c_html_afbf8bc1a4dcdc8d5cd669f168520b3d0"><div class="ttname"><a href="../../d6/df3/jit_8c.html#afbf8bc1a4dcdc8d5cd669f168520b3d0">opencl_kernel_exists</a></div><div class="ttdeci">int opencl_kernel_exists(cl_program program, const char *name)</div><div class="ttdef"><b>Definition</b> <a href="#l00094">jit.c:94</a></div></div>
 <div class="ttc" id="aopencl_2check_8h_html"><div class="ttname"><a href="../../d0/d05/opencl_2check_8h.html">check.h</a></div></div>
 <div class="ttc" id="aopencl_2check_8h_html_abad39b8c90d964c59e364be683ff5a14"><div class="ttname"><a href="../../d0/d05/opencl_2check_8h.html#abad39b8c90d964c59e364be683ff5a14">CL_CHECK</a></div><div class="ttdeci">#define CL_CHECK(err)</div><div class="ttdef"><b>Definition</b> <a href="../../d0/d05/opencl_2check_8h_source.html#l00012">check.h:12</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

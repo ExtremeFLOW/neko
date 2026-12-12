@@ -1,4 +1,4 @@
 var lpt__wall__collision_8cu =
 [
-    [ "cuda_lpt_handle_elastic_wall_collisions", "d8/d85/lpt__wall__collision_8cu.html#a40b037dec28d1045e545080095ab2791", null ]
+    [ "cuda_lpt_wall_collide", "d8/d85/lpt__wall__collision_8cu.html#ad6b69c3ef9d5b57e2bb4d8d136d1b609", null ]
 ];

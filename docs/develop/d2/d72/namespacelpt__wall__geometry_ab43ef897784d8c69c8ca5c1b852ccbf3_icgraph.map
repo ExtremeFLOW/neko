@@ -1,0 +1,21 @@
+<map id="lpt_wall_geometry::eval_first" name="lpt_wall_geometry::eval_first">
+<area shape="rect" id="Node000001" title="Evaluate a stored facet and its first derivatives only." alt="" coords="624,68,774,112"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#aa2d5b57aad4c2739e891796bfdcfc755" title="Bounding sphere and normal cone of the patch box = [s0,s1] x [t0,t1] of facet f. The surface is sampl..." alt="" coords="427,33,576,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="606,75,577,71,577,66,612,74"/>
+<area shape="rect" id="Node000006" href="$d2/d72/namespacelpt__wall__geometry.html#a309733c22fdb2a93bfb1e5d555be4156" title="Surface point, tangents, unit normal and, optionally, the normal derivatives of facet f." alt="" coords="427,102,576,147"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="606,107,577,114,576,109,612,105"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#abf3ade07677ee714145cbab957a387ca" title="Bounding spheres, normal cones, scales and planarity of all facets." alt="" coords="230,37,379,82"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="409,58,380,61,379,55,414,57"/>
+<area shape="rect" id="Node000005" href="$d2/d72/namespacelpt__wall__geometry.html#a7ffb50cebf40103fb8d001286be69e9b" title="Earliest outgoing intersection, with alpha &lt; alpha_max, of the path x0 + alpha dx (alpha in [0,..." alt="" coords="5,132,182,176"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="430,28,385,17,333,9,280,11,255,17,231,27,214,41,206,57,198,76,184,96,136,133,133,129,180,92,193,73,201,55,210,38,228,23,253,12,280,6,334,4,386,12,435,27"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#a207dd0a5d8c326a827915865913ecb79" title="Initialise the wall geometry from the mesh." alt="" coords="8,37,179,82"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="212,61,180,62,178,57,216,58"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="415,97,374,85,374,80,421,97"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="410,134,183,150,182,145,413,129"/>
+<area shape="rect" id="Node000007" href="$d2/d72/namespacelpt__wall__geometry.html#ac531b494998aa9d7fcbec5767e7b431d" title="Newton&#39;s method for &#160;. With exact = .false. the normal derivatives are left out of the Jacobian,..." alt="" coords="230,157,379,202"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="409,150,380,161,379,156,415,149"/>
+<area shape="rect" id="Node000008" href="$d2/d72/namespacelpt__wall__geometry.html#adb1a8c647229fbbdf4d3bb77e1aaadcd" title="Earliest contact, with alpha &lt; alpha_max, of a sphere of radius a &gt; 0 moving on x0 + alpha dx with th..." alt="" coords="230,226,379,271"/>
+<area shape="poly" id="edge10_Node000006_Node000008" title=" " alt="" coords="463,156,380,216,358,229,356,223,378,212,458,158"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="211,169,182,167,182,162,216,168"/>
+<area shape="poly" id="edge11_Node000008_Node000005" title=" " alt="" coords="236,221,145,180,146,174,241,219"/>
+</map>

@@ -214,9 +214,14 @@ $(function(){initNavTree('dc/db5/check_8c_source.html','../../',''); });
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>  <span class="keywordflow">if</span> (err != CL_SUCCESS) {</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *err_str = <a class="code hl_function" href="../../dc/db5/check_8c.html#a97332f10ded1ce42bb3b96c22919a405">clGetError</a>(err);</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    fprintf(stderr, <span class="stringliteral">&quot;%s in %s:%d \n&quot;</span>, err_str, fname, line);</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    exit(1);</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>  }                       </div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>}</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordflow">if</span> (err == CL_INVALID_KERNEL_NAME) {</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>      fprintf(stderr, <span class="stringliteral">&quot;The kernel is not part of its program. At high &quot;</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>              <span class="stringliteral">&quot;polynomial orders a kernel is left out\nif it needs more &quot;</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>              <span class="stringliteral">&quot;work-group local memory than the device provides.\n&quot;</span>);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    }</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    exit(1);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>  }                       </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>}</div>
 </div>
 <div class="ttc" id="acheck_8c_html_a2749b37b01a6280bc0242f4961600315"><div class="ttname"><a href="../../dc/db5/check_8c.html#a2749b37b01a6280bc0242f4961600315">CL_ERR_STR</a></div><div class="ttdeci">#define CL_ERR_STR(err)</div><div class="ttdef"><b>Definition</b> <a href="#l00046">check.c:46</a></div></div>
 <div class="ttc" id="acheck_8c_html_a79061ba19cbb7e56c418630fc65933f7"><div class="ttname"><a href="../../dc/db5/check_8c.html#a79061ba19cbb7e56c418630fc65933f7">opencl_check</a></div><div class="ttdeci">void opencl_check(const char *fname, const int line, const cl_int err)</div><div class="ttdef"><b>Definition</b> <a href="#l00120">check.c:120</a></div></div>

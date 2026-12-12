@@ -1,0 +1,5 @@
+<map id="lpt_wall_geometry::rim_intersect" name="lpt_wall_geometry::rim_intersect">
+<area shape="rect" id="Node000001" title="Earliest contact, with alpha &lt; alpha_max, of a sphere of radius a &gt; 0 moving on x0 + alpha dx with th..." alt="" coords="230,5,379,50"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a7ffb50cebf40103fb8d001286be69e9b" title="Earliest outgoing intersection, with alpha &lt; alpha_max, of the path x0 + alpha dx (alpha in [0,..." alt="" coords="5,5,182,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,28,182,30,182,25,216,27"/>
+</map>

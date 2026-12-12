@@ -473,14 +473,22 @@ lagrangian_particles</h2>
 <li><span class="tt">migration_strategy</span>: controls particle ownership migration. Supported values are <span class="tt">owner</span> (default) and <span class="tt">none</span>.</li>
 <li><span class="tt">nonlinear_coefficient</span>: nonlinear drag coefficient for inertial particles. Defaults to <span class="tt">0.15</span>.</li>
 <li><span class="tt">nonlinear_exponent</span>: nonlinear drag exponent for inertial particles. Defaults to <span class="tt">0.687</span>.</li>
-<li><span class="tt">wall_zone_indices</span>: boundary zone indices that should act as elastic rebound walls. This requires <span class="tt">inertia</span> to be <span class="tt">true</span>.</li>
 <li><span class="tt"><a class="el" href="../../d9/da0/namespaceinterpolation.html" title="Routines to interpolate between different spaces.">interpolation</a></span>: sub-dictionary passed to the global interpolation setup.</li>
 <li><span class="tt">output_filename</span>: base name for the trajectory output. Defaults to the simcomp name.</li>
 <li><span class="tt">output_format</span>: trajectory output format. Supported values are <span class="tt">csv</span>, <span class="tt">h5</span>, and <span class="tt">hdf5</span>. Defaults to <span class="tt">csv</span>.</li>
 <li><span class="tt">snapshots_per_file</span>: controls how many written trajectory snapshots are stored in each file. The default value <span class="tt">all</span> keeps all snapshots in the current output sequence. A positive integer writes that many output snapshots per file.</li>
 </ul>
 <p>The <span class="tt">output_control</span> and <span class="tt">output_value</span> keywords control when trajectory snapshots are written. The initial particle state is always written during initialisation.</p>
-<p>The <span class="tt">compute_control</span> and <span class="tt">compute_value</span> keywords determine when the LPT component advances the particles. The time interval between two LPT compute executions is therefore the time step used by the particle time integration.</p>
+<p>Inertial particles (<span class="tt">inertia</span> set to <span class="tt">true</span>) can rebound elastically from walls. The wall zones are listed in the <span class="tt">fluid</span> section of the case file, in one of two keywords that select the collision method:</p><ul>
+<li><span class="tt">flat_wall_indices</span>: zone indices of walls treated as flat. Each wall facet of the element that holds the particle is taken as the plane through the facet centre with the normal there, and a particle that ends a time step overlapping that plane while moving towards it is mirrored back. This is cheap and exact for planar walls. Supported on the CPU, CUDA and HIP backends.</li>
+<li><span class="tt">curved_wall_indices</span>: zone indices of curved walls. The swept particle is intersected with the high-order wall surface along its trajectory, so contacts on curved walls, edges and corners are found where they happen. This is more expensive and is meant for walls that the flat treatment represents poorly.</li>
+</ul>
+<p>Both keywords can be used in the same case, for different zones; a zone may not appear in both. The former keyword <span class="tt">wall_zone_indices</span> is no longer accepted.</p>
+<div class="fragment"><div class="line">&quot;fluid&quot;: {</div>
+<div class="line">  &quot;flat_wall_indices&quot;: [1, 2],</div>
+<div class="line">  &quot;curved_wall_indices&quot;: [3]</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>The <span class="tt">compute_control</span> and <span class="tt">compute_value</span> keywords determine when the LPT component advances the particles. The time interval between two LPT compute executions is therefore the time step used by the particle time integration.</p>
 <p>For CSV output, the columns are:</p>
 <div class="fragment"><div class="line">tstep,time,particle_id,x,y,z,u,v,w</div>
 </div><!-- fragment --><p>For inertial particles, the particle diameter and density are appended:</p>

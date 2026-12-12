@@ -1,0 +1,13 @@
+<map id="lpt_wall_geometry::edge_point" name="lpt_wall_geometry::edge_point">
+<area shape="rect" id="Node000001" title="Point, first and second derivative of edge k of facet f at u." alt="" coords="645,40,795,85"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#aa21041bafc2e4254324e88a9fa7893d9" title="Bounding sphere of edge k of facet f, and the largest distance of the edge curve from the polyline th..." alt="" coords="448,5,597,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="627,47,598,43,598,38,633,47"/>
+<area shape="rect" id="Node000005" href="$d2/d72/namespacelpt__wall__geometry.html#adb1a8c647229fbbdf4d3bb77e1aaadcd" title="Earliest contact, with alpha &lt; alpha_max, of a sphere of radius a &gt; 0 moving on x0 + alpha dx with th..." alt="" coords="448,75,597,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="633,78,598,87,597,81,627,78"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#abf3ade07677ee714145cbab957a387ca" title="Bounding spheres, normal cones, scales and planarity of all facets." alt="" coords="237,5,386,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="430,28,387,30,387,25,435,27"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#a207dd0a5d8c326a827915865913ecb79" title="Initialise the wall geometry from the mesh." alt="" coords="5,5,176,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,28,176,30,176,25,225,27"/>
+<area shape="rect" id="Node000006" href="$d2/d72/namespacelpt__wall__geometry.html#a7ffb50cebf40103fb8d001286be69e9b" title="Earliest outgoing intersection, with alpha &lt; alpha_max, of the path x0 + alpha dx (alpha in [0,..." alt="" coords="224,75,400,119"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="429,97,400,100,400,94,435,97"/>
+</map>

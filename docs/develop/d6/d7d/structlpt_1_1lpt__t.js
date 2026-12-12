@@ -14,8 +14,16 @@ var structlpt_1_1lpt__t =
     [ "update_current_rhs", "d6/d7d/structlpt_1_1lpt__t.html#a90babb71c27a60330426445a5599f503", null ],
     [ "write_output", "d6/d7d/structlpt_1_1lpt__t.html#a4cd9a3c745e5cde9b46c69d8e7af681c", null ],
     [ "coef", "d6/d7d/structlpt_1_1lpt__t.html#a0e99f210f164cf432f146f7eb99b9b6c", null ],
+    [ "curved_wall_enabled", "d6/d7d/structlpt_1_1lpt__t.html#a58ce7abac1949a093fb5bee3e0852caa", null ],
+    [ "curved_wall_facet_mask", "d6/d7d/structlpt_1_1lpt__t.html#a3868bf0f762444021649f38712a150af", null ],
+    [ "curved_wall_indices", "d6/d7d/structlpt_1_1lpt__t.html#a5cc042928f041966e62cb0f413a12050", null ],
     [ "dm_xh", "d6/d7d/structlpt_1_1lpt__t.html#a3d9d8c52adc568bfbaea058cac0b2416", null ],
     [ "elastic_wall_enabled", "d6/d7d/structlpt_1_1lpt__t.html#aecae720f177ca6a5680cb4c06c0b48f2", null ],
+    [ "flat_wall_enabled", "d6/d7d/structlpt_1_1lpt__t.html#a0328dcdd28beb1ee433f46c7203fd6ec", null ],
+    [ "flat_wall_facet_mask", "d6/d7d/structlpt_1_1lpt__t.html#a3cb236afe6f795abcb0444e00fe203f5", null ],
+    [ "flat_wall_facet_mask_d", "d6/d7d/structlpt_1_1lpt__t.html#a4748bc8d64d75191d61904f97cfb5011", null ],
+    [ "flat_wall_facet_mask_i", "d6/d7d/structlpt_1_1lpt__t.html#a39d41bee36ae464ddcad5606d76d00b1", null ],
+    [ "flat_wall_indices", "d6/d7d/structlpt_1_1lpt__t.html#a15201e7d25a3870b5900a347000573d2", null ],
     [ "global_interp", "d6/d7d/structlpt_1_1lpt__t.html#a24b53565584ed5e397ad72cdeffd3506", null ],
     [ "history_len", "d6/d7d/structlpt_1_1lpt__t.html#a92e7f159bbb1becdf1d405837342b61b", null ],
     [ "inertia", "d6/d7d/structlpt_1_1lpt__t.html#a92ae7eb83375cf2f52f453bc42ca2df3", null ],
@@ -40,6 +48,5 @@ var structlpt_1_1lpt__t =
     [ "u_field", "d6/d7d/structlpt_1_1lpt__t.html#aa85cdb1d559395400ce42644fc27b8f1", null ],
     [ "v_field", "d6/d7d/structlpt_1_1lpt__t.html#a3ed869a086e5a6ed5a8aef19df842347", null ],
     [ "w_field", "d6/d7d/structlpt_1_1lpt__t.html#ab02e35433917c993ef4981e0e56944bb", null ],
-    [ "wall_facet_mask", "d6/d7d/structlpt_1_1lpt__t.html#a8256a46065a7fd7e123382a6ceaf8557", null ],
-    [ "wall_zone_indices", "d6/d7d/structlpt_1_1lpt__t.html#afd3003fa18589ad9e5e0f87abcc9a51e", null ]
+    [ "wall_geom", "d6/d7d/structlpt_1_1lpt__t.html#ac207424b68b9227d8a48c4589dd82fe3", null ]
 ];

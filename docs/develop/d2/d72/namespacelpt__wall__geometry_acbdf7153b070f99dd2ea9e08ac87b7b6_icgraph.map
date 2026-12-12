@@ -1,0 +1,8 @@
+<map id="lpt_wall_geometry::segment_sphere_interval" name="lpt_wall_geometry::segment_sphere_interval">
+<area shape="rect" id="Node000001" title="Parameter interval [a_in, a_out] (clipped to [0, 1]) in which the path x0 + alpha dx lies inside the ..." alt="" coords="427,5,613,50"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a7ffb50cebf40103fb8d001286be69e9b" title="Earliest outgoing intersection, with alpha &lt; alpha_max, of the path x0 + alpha dx (alpha in [0,..." alt="" coords="5,5,182,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="409,23,379,25,230,25,183,26,182,21,230,20,379,20,414,23"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#adb1a8c647229fbbdf4d3bb77e1aaadcd" title="Earliest contact, with alpha &lt; alpha_max, of a sphere of radius a &gt; 0 moving on x0 + alpha dx with th..." alt="" coords="230,35,379,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="414,42,380,49,379,44,409,43"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="212,45,182,43,182,37,217,44"/>
+</map>

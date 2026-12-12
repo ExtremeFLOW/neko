@@ -1,0 +1,28 @@
+<map id="lpt_wall_geometry::rim_intersect" name="lpt_wall_geometry::rim_intersect">
+<area shape="rect" id="Node000001" title="Earliest contact, with alpha &lt; alpha_max, of a sphere of radius a &gt; 0 moving on x0 + alpha dx with th..." alt="" coords="5,160,155,205"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a6a5b63e038270093bfb3e658822daaba" title="GLL node i of edge k of facet f." alt="" coords="221,5,370,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,158,144,113,201,67,225,55,221,59,204,71,147,117,104,161"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#a797896a14987f11b56c0d3128d7077e8" title="Point, first and second derivative of edge k of facet f at u." alt="" coords="221,125,370,170"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,168,208,161,203,164,156,173"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#a6649bbd309c5eb7634e2662363564a8e" title="Facet coordinates of edge k at parameter u." alt="" coords="437,96,586,141"/>
+<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="109,158,152,131,202,110,258,100,316,96,424,103,420,105,316,101,259,105,203,116,154,136,113,162"/>
+<area shape="rect" id="Node000008" href="$d2/d72/namespacelpt__wall__geometry.html#aa9be678255e68e3df51804d814c83ec0" title="Closest points of the segments p0 + s d0 and q0 + t d1, s, t in [0, 1], and their distance." alt="" coords="221,195,370,239"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="155,192,208,201,203,204,156,197"/>
+<area shape="rect" id="Node000009" href="$d2/d72/namespacelpt__wall__geometry.html#acbdf7153b070f99dd2ea9e08ac87b7b6" title="Parameter interval [a_in, a_out] (clipped to [0, 1]) in which the path x0 + alpha dx lies inside the ..." alt="" coords="203,264,389,309"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="118,202,204,249,218,257,213,258,201,254,117,208"/>
+<area shape="rect" id="Node000010" href="$d2/d72/namespacelpt__wall__geometry.html#a309733c22fdb2a93bfb1e5d555be4156" title="Surface point, tangents, unit normal and, optionally, the normal derivatives of facet f." alt="" coords="221,333,370,378"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="97,203,142,261,171,292,204,319,213,326,207,325,201,323,168,296,138,264,95,208"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="370,135,424,130,419,132,372,140"/>
+<area shape="rect" id="Node000005" href="$d2/d72/namespacelpt__wall__geometry.html#af762b10da675eb9a7a2df903dceec4a4" title="Evaluate facet f in facet&#45;local coordinates." alt="" coords="437,233,586,278"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="363,168,390,180,466,225,461,225,388,185,363,173"/>
+<area shape="rect" id="Node000006" href="$d2/d72/namespacelpt__wall__geometry.html#acacc79fcd16af0a09632d5a604525c44" title="Evaluate a tensor&#45;product GLL surface and its derivatives using the Lagrange weights of fd_weights_fu..." alt="" coords="634,249,784,294"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="586,259,622,264,616,265,587,264"/>
+<area shape="rect" id="Node000007" href="$dc/d5b/namespacefast3d.html#a8cf69d1d964e71a541204bd6c2fc41c4" title="Compute finite&#45;difference stencil weights for evaluating derivatives up to order &#160;at a point." alt="" coords="832,307,1001,335"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="784,287,844,303,838,303,784,292"/>
+<area shape="poly" id="edge14_Node000010_Node000005" title=" " alt="" coords="362,330,388,319,436,288,444,286,449,284,438,293,390,323,364,335"/>
+<area shape="rect" id="Node000011" href="$d2/d72/namespacelpt__wall__geometry.html#a524e5f23b7aae5d70c18898bb67ceae4" title="Cross product." alt="" coords="437,303,586,347"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="371,342,419,338,424,338,371,348"/>
+<area shape="rect" id="Node000012" href="$d2/d72/namespacelpt__wall__geometry.html#ab43ef897784d8c69c8ca5c1b852ccbf3" title="Evaluate a stored facet and its first derivatives only." alt="" coords="634,333,784,378"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="371,356,437,357,586,357,621,359,616,359,586,362,437,362,371,361"/>
+<area shape="poly" id="edge13_Node000012_Node000007" title=" " alt="" coords="784,341,813,338,819,337,785,346"/>
+</map>

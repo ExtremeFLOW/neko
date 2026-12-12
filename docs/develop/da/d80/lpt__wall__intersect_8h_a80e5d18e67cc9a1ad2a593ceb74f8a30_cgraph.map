@@ -1,0 +1,14 @@
+<map id="lpt_edge_point" name="lpt_edge_point">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,123,60"/>
+<area shape="rect" id="Node000002" href="$da/d80/lpt__wall__intersect_8h.html#a24229fc837bf963b1a4328a7394b2ae2" title=" " alt="" coords="171,5,267,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,33,157,29,153,31,124,38"/>
+<area shape="rect" id="Node000003" href="$da/d80/lpt__wall__intersect_8h.html#a8ae180a4c61f8e3e810e4e52979a2ba0" title=" " alt="" coords="178,57,260,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="123,53,165,61,160,63,124,58"/>
+<area shape="rect" id="Node000004" href="$da/d80/lpt__wall__intersect_8h.html#a5f17966ea62f4e30fcde6bfa125e55a3" title=" " alt="" coords="315,7,431,34"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="259,55,312,40,317,39,261,60"/>
+<area shape="rect" id="Node000005" href="$da/d80/lpt__wall__intersect_8h.html#a02e385945e01f29d3e4eb9a2099bb794" title=" " alt="" coords="479,83,530,110"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="260,72,466,92,461,94,260,77"/>
+<area shape="rect" id="Node000006" href="$da/d80/lpt__wall__intersect_8h.html#aba7fc3d62a7be697fde7bd5cd77e03fb" title=" " alt="" coords="336,108,410,136"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="260,82,325,105,319,105,260,87"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="410,112,462,104,467,104,411,117"/>
+</map>

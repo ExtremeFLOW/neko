@@ -1,0 +1,7 @@
+<map id="cuda_lpt_flat_wall_collide" name="cuda_lpt_flat_wall_collide">
+<area shape="rect" id="Node000001" title=" " alt="" coords="424,22,562,67"/>
+<area shape="rect" id="Node000002" href="$db/dce/namespacelpt__flat__wall__collision__device.html#aecafb81cfc8db9eacccbf9652b1d4b3e" title="Launch device kernel for elastic wall&#45;collision reflection." alt="" coords="215,14,376,76"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="406,45,377,47,376,42,411,45"/>
+<area shape="rect" id="Node000003" href="$d0/dff/interfacelpt__flat__wall__collision__device_1_1hip__lpt__flat__wall__collide.html#a1a4cfa31ffb4a2d8ecdde56654cd7953" title=" " alt="" coords="5,5,167,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="196,45,167,47,167,42,202,44"/>
+</map>

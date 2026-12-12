@@ -1,9 +1,9 @@
 <map id="/home/runner/work/neko/neko/src/sem/bcknd/device/cuda/coef_kernel.h" name="/home/runner/work/neko/neko/src/sem/bcknd/device/cuda/coef_kernel.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="110,5,311,67"/>
-<area shape="rect" id="Node000002" href="$d8/d1c/cuda_2lpt__wall__collision__kernel_8h.html" title=" " alt="" coords="6,115,196,194"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,80,139,116,135,113,173,76"/>
-<area shape="rect" id="Node000004" href="$d4/d95/coef_8cu.html" title=" " alt="" coords="220,124,422,185"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="250,76,295,123,290,123,249,81"/>
-<area shape="rect" id="Node000003" href="$d8/d85/lpt__wall__collision_8cu.html" title=" " alt="" coords="5,242,197,303"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,207,104,242,98,240,99,211"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="126,5,328,67"/>
+<area shape="rect" id="Node000002" href="$d5/d86/cuda_2lpt__flat__wall__collision__kernel_8h.html" title=" " alt="" coords="15,115,215,194"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,80,154,116,150,113,189,76"/>
+<area shape="rect" id="Node000004" href="$d4/d95/coef_8cu.html" title=" " alt="" coords="240,124,441,185"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="267,76,314,123,308,123,266,81"/>
+<area shape="rect" id="Node000003" href="$d3/d79/lpt__flat__wall__collision_8cu.html" title=" " alt="" coords="5,242,225,303"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="117,207,117,242,113,240,113,211"/>
 </map>

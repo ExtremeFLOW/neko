@@ -18,5 +18,10 @@ var searchData=
   ['lpt_5fperiodic_5fbc_5ft_15',['lpt_periodic_bc_t',['../d7/d57/structlpt__periodic__bc_1_1lpt__periodic__bc__t.html',1,'lpt_periodic_bc']]],
   ['lpt_5fperiodic_5fparams_16',['lpt_periodic_params',['../d7/dac/structlpt__periodic__params.html',1,'']]],
   ['lpt_5fsimcomp_5ft_17',['lpt_simcomp_t',['../d2/d3c/structlpt__simcomp_1_1lpt__simcomp__t.html',1,'lpt_simcomp']]],
-  ['lpt_5ft_18',['lpt_t',['../d6/d7d/structlpt_1_1lpt__t.html',1,'lpt']]]
+  ['lpt_5ft_18',['lpt_t',['../d6/d7d/structlpt_1_1lpt__t.html',1,'lpt']]],
+  ['lpt_5fv3_19',['lpt_v3',['../d5/dbe/structlpt__v3.html',1,'']]],
+  ['lpt_5fwall_5fcnt_20',['lpt_wall_cnt',['../d9/d5c/structlpt__wall__cnt.html',1,'']]],
+  ['lpt_5fwall_5fgeom_21',['lpt_wall_geom',['../da/da9/structlpt__wall__geom.html',1,'']]],
+  ['lpt_5fwall_5fgeometry_5ft_22',['lpt_wall_geometry_t',['../db/dd9/structlpt__wall__geometry_1_1lpt__wall__geometry__t.html',1,'lpt_wall_geometry']]],
+  ['lpt_5fwall_5fstats_5ft_23',['lpt_wall_stats_t',['../da/d17/structlpt__wall__geometry_1_1lpt__wall__stats__t.html',1,'lpt_wall_geometry']]]
 ];

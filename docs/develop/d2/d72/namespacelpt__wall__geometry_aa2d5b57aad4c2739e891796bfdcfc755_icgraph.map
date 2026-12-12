@@ -1,0 +1,9 @@
+<map id="lpt_wall_geometry::patch_bounds" name="lpt_wall_geometry::patch_bounds">
+<area shape="rect" id="Node000001" title="Bounding sphere and normal cone of the patch box = [s0,s1] x [t0,t1] of facet f. The surface is sampl..." alt="" coords="448,40,597,85"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#abf3ade07677ee714145cbab957a387ca" title="Bounding spheres, normal cones, scales and planarity of all facets." alt="" coords="237,5,386,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="430,48,387,43,387,37,435,47"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#a7ffb50cebf40103fb8d001286be69e9b" title="Earliest outgoing intersection, with alpha &lt; alpha_max, of the path x0 + alpha dx (alpha in [0,..." alt="" coords="224,75,400,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="435,77,401,85,400,80,430,77"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#a207dd0a5d8c326a827915865913ecb79" title="Initialise the wall geometry from the mesh." alt="" coords="5,5,176,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="220,28,176,30,176,25,225,27"/>
+</map>

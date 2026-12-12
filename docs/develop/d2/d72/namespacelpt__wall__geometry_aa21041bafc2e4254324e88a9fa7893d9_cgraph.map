@@ -1,0 +1,15 @@
+<map id="lpt_wall_geometry::edge_sphere" name="lpt_wall_geometry::edge_sphere">
+<area shape="rect" id="Node000001" title="Bounding sphere of edge k of facet f, and the largest distance of the edge curve from the polyline th..." alt="" coords="5,40,155,85"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a6a5b63e038270093bfb3e658822daaba" title="GLL node i of edge k of facet f." alt="" coords="203,5,352,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,47,190,42,185,45,156,52"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#a797896a14987f11b56c0d3128d7077e8" title="Point, first and second derivative of edge k of facet f at u." alt="" coords="203,75,352,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,73,190,81,185,82,155,78"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#a6649bbd309c5eb7634e2662363564a8e" title="Facet coordinates of edge k at parameter u." alt="" coords="400,40,549,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="352,81,387,78,382,79,353,87"/>
+<area shape="rect" id="Node000005" href="$d2/d72/namespacelpt__wall__geometry.html#af762b10da675eb9a7a2df903dceec4a4" title="Evaluate facet f in facet&#45;local coordinates." alt="" coords="400,109,549,154"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="352,107,387,116,382,116,352,113"/>
+<area shape="rect" id="Node000006" href="$d2/d72/namespacelpt__wall__geometry.html#acacc79fcd16af0a09632d5a604525c44" title="Evaluate a tensor&#45;product GLL surface and its derivatives using the Lagrange weights of fd_weights_fu..." alt="" coords="597,109,747,154"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="550,129,585,132,579,132,550,134"/>
+<area shape="rect" id="Node000007" href="$dc/d5b/namespacefast3d.html#a8cf69d1d964e71a541204bd6c2fc41c4" title="Compute finite&#45;difference stencil weights for evaluating derivatives up to order &#160;at a point." alt="" coords="795,118,964,146"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="747,129,782,132,776,132,747,134"/>
+</map>

@@ -106,26 +106,14 @@ $(function(){initNavTree('d1/d45/namespacelpt__wall__collision__cpu.html','../..
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
-<tr class="memitem:af44cf65b2bdf1db0f589222412d531d0" id="r_af44cf65b2bdf1db0f589222412d531d0"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af44cf65b2bdf1db0f589222412d531d0">lpt_handle_elastic_wall_collisions_cpu</a> (msh, dm_xh, coef, wall_facet_mask, el_list, x_old, y_old, z_old, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, d, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, u_lag, v_lag, w_lag, u_laglag, v_laglag, w_laglag, acc_xlag, acc_ylag, acc_zlag, acc_xlaglag, acc_ylaglag, acc_zlaglag, u_old, v_old, w_old, acc_x, acc_y, acc_z, lag_len, n)</td></tr>
-<tr class="memdesc:af44cf65b2bdf1db0f589222412d531d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reflect inertial particles that hit configured wall facets on the CPU.  <br /></td></tr>
-<tr class="memitem:a1332068721fbb058db91af17c77c2c4a" id="r_a1332068721fbb058db91af17c77c2c4a"><td class="memItemLeft" align="right" valign="top">logical function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1332068721fbb058db91af17c77c2c4a">wall_facet_is_hit</a> (wall_facet_mask, dm_x, dm_y, dm_z, lx, ly, lz, coef, x_old, y_old, z_old, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, radius, el, facet, gdim)</td></tr>
-<tr class="memdesc:a1332068721fbb058db91af17c77c2c4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true if the particle surface reaches a given wall facet.  <br /></td></tr>
-<tr class="memitem:ab309ec155c62ec70a546ade0e755442c" id="r_ab309ec155c62ec70a546ade0e755442c"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab309ec155c62ec70a546ade0e755442c">wall_facet_normal</a> (coef, lx, ly, lz, el, facet, normal)</td></tr>
-<tr class="memdesc:ab309ec155c62ec70a546ade0e755442c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use the face-center SEM normal as the reflection normal.  <br /></td></tr>
-<tr class="memitem:aa68f2d8d46e29f3bf95c59ff393ef7af" id="r_aa68f2d8d46e29f3bf95c59ff393ef7af"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa68f2d8d46e29f3bf95c59ff393ef7af">wall_facet_center</a> (dm_x, dm_y, dm_z, lx, ly, lz, el, facet, wall_point)</td></tr>
-<tr class="memdesc:aa68f2d8d46e29f3bf95c59ff393ef7af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the facet-center position that matches the reflection normal.  <br /></td></tr>
-<tr class="memitem:a4532450a92b070f85320eab02b917d55" id="r_a4532450a92b070f85320eab02b917d55"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4532450a92b070f85320eab02b917d55">reflect_position</a> (<a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, wall_point, normal, radius)</td></tr>
-<tr class="memdesc:a4532450a92b070f85320eab02b917d55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reflect the particle center across the contact plane located one radius inward from the wall plane.  <br /></td></tr>
-<tr class="memitem:a61901e523581f2f99a5dda81dec9c696" id="r_a61901e523581f2f99a5dda81dec9c696"><td class="memItemLeft" align="right" valign="top">pure <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61901e523581f2f99a5dda81dec9c696">signed_plane_distance</a> (<a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, wall_point, normal)</td></tr>
-<tr class="memdesc:a61901e523581f2f99a5dda81dec9c696"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return signed distance from a point to a wall plane.  <br /></td></tr>
-<tr class="memitem:a674086511d302f627143ed9bee16832a" id="r_a674086511d302f627143ed9bee16832a"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a674086511d302f627143ed9bee16832a">reflect_vector</a> (vec, normal)</td></tr>
-<tr class="memdesc:a674086511d302f627143ed9bee16832a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reflect a vector across a plane with the supplied normal.  <br /></td></tr>
-<tr class="memitem:ab901b4860d4c8db01f369f3486d8bafe" id="r_ab901b4860d4c8db01f369f3486d8bafe"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab901b4860d4c8db01f369f3486d8bafe">reflect_vector_components</a> (<a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, normal)</td></tr>
-<tr class="memdesc:ab901b4860d4c8db01f369f3486d8bafe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reflect vector components across a plane with the supplied normal.  <br /></td></tr>
+<tr class="memitem:aaaff99aa36b574f42f508995d79f6943" id="r_aaaff99aa36b574f42f508995d79f6943"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaaff99aa36b574f42f508995d79f6943">lpt_handle_elastic_wall_collisions_cpu</a> (wall_geom, el_list, rst_old, x_old, y_old, z_old, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, d, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, u_lag, v_lag, w_lag, u_laglag, v_laglag, w_laglag, acc_xlag, acc_ylag, acc_zlag, acc_xlaglag, acc_ylaglag, acc_zlaglag, u_old, v_old, w_old, acc_x, acc_y, acc_z, lag_len, n)</td></tr>
+<tr class="memdesc:aaaff99aa36b574f42f508995d79f6943"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detect and resolve collisions of inertial particles with the curved high-order wall facets on the CPU. The position is corrected by <a class="el" href="../../db/dd9/structlpt__wall__geometry_1_1lpt__wall__geometry__t.html#a765be0b630cc4a6393c80e3f5530dc79" title="Resolve all wall collisions of one particle in one step.">lpt_wall_geometry_t::collide</a>, which intersects the particle path with the offset wall surface; every contact normal is then applied to the current velocity, the velocity and acceleration used by the time integrator in this step and their histories, so that the multistep scheme continues on the reflected trajectory.  <br /></td></tr>
+<tr class="memitem:a8a11134f8b1a339d2b08be5d14b709da" id="r_a8a11134f8b1a339d2b08be5d14b709da"><td class="memItemLeft" align="right" valign="top">pure subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a11134f8b1a339d2b08be5d14b709da">reflect</a> (<a class="el" href="../../d1/dd9/cuda_2conv1__kernel_8h.html#ac706a70ba3dbb38bd00084d630cc051d">vx</a>, <a class="el" href="../../d1/dd9/cuda_2conv1__kernel_8h.html#ad76910aa489894a13e60e6c10225fae3">vy</a>, <a class="el" href="../../d1/dd9/cuda_2conv1__kernel_8h.html#aab0613c32f935cc1cc86770d44be2857">vz</a>, nrm)</td></tr>
+<tr class="memdesc:a8a11134f8b1a339d2b08be5d14b709da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply \( v^+ = v - (1 + e_n)(v \cdot n) n \) to vector components.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
-<a id="af44cf65b2bdf1db0f589222412d531d0" name="af44cf65b2bdf1db0f589222412d531d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af44cf65b2bdf1db0f589222412d531d0">&#9670;&#160;</a></span>lpt_handle_elastic_wall_collisions_cpu()</h2>
+<a id="aaaff99aa36b574f42f508995d79f6943" name="aaaff99aa36b574f42f508995d79f6943"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaaff99aa36b574f42f508995d79f6943">&#9670;&#160;</a></span>lpt_handle_elastic_wall_collisions_cpu()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -133,27 +121,17 @@ Functions/Subroutines</h2></td></tr>
         <tr>
           <td class="memname">subroutine, public lpt_wall_collision_cpu::lpt_handle_elastic_wall_collisions_cpu </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="../../d7/d28/structmesh_1_1mesh__t.html">mesh_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>msh</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">type(<a class="el" href="../../d0/df0/structdofmap_1_1dofmap__t.html">dofmap_t</a>), intent(in), target</td>          <td class="paramname"><span class="paramname"><em>dm_xh</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">type(<a class="el" href="../../d0/dea/structcoefs_1_1coef__t.html">coef_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>coef</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">logical, dimension(:, :), intent(in)</td>          <td class="paramname"><span class="paramname"><em>wall_facet_mask</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="../../db/dd9/structlpt__wall__geometry_1_1lpt__wall__geometry__t.html">lpt_wall_geometry_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>wall_geom</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">integer, dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>el_list</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(:,:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rst_old</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -309,47 +287,31 @@ Functions/Subroutines</h2></td></tr>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">msh</td><td>Mesh containing wall facets. </td></tr>
-    <tr><td class="paramname">dm_Xh</td><td>Coordinate dofmap used for facet locations. </td></tr>
-    <tr><td class="paramname">coef</td><td>Coefficients used for facet normals. </td></tr>
-    <tr><td class="paramname">wall_facet_mask</td><td>Mask of facets that behave as elastic walls. </td></tr>
-    <tr><td class="paramname">el_list</td><td>Local owner element for each particle. </td></tr>
+    <tr><td class="paramname">wall_geom</td><td>High-order wall geometry and candidate facets. </td></tr>
+    <tr><td class="paramname">el_list</td><td>Local owner element (0-based) of each particle at the start of the step. </td></tr>
+    <tr><td class="paramname">rst_old</td><td>Reference coordinates of each particle in that element at the start of the step, used as initial guesses. </td></tr>
+    <tr><td class="paramname">lag_len</td><td>Number of history levels in use. </td></tr>
     <tr><td class="paramname">n</td><td>Number of local particles. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00054">54</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00061">61</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_af44cf65b2bdf1db0f589222412d531d0_cgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_af44cf65b2bdf1db0f589222412d531d0_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_af44cf65b2bdf1db0f589222412d531d0_cgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_af44cf65b2bdf1db0f589222412d531d0_cgraph">
-<area shape="rect" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,142,183,204"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a4532450a92b070f85320eab02b917d55" title="Reflect the particle center across the contact plane located one radius inward from the wall plane." alt="" coords="235,5,394,50"/>
-<area shape="poly" title=" " alt="" coords="126,140,173,100,229,60,242,56,238,59,232,65,176,104,130,144"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#ab901b4860d4c8db01f369f3486d8bafe" title="Reflect vector components across a plane with the supplied normal." alt="" coords="241,74,389,136"/>
-<area shape="poly" title=" " alt="" coords="182,143,228,131,223,134,184,148"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#aa68f2d8d46e29f3bf95c59ff393ef7af" title="Return the facet&#45;center position that matches the reflection normal." alt="" coords="464,141,638,186"/>
-<area shape="poly" title=" " alt="" coords="182,169,449,163,446,168,183,174"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a1332068721fbb058db91af17c77c2c4a" title="Return true if the particle surface reaches a given wall facet." alt="" coords="231,227,399,271"/>
-<area shape="poly" title=" " alt="" coords="183,201,236,220,231,222,183,206"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#ab309ec155c62ec70a546ade0e755442c" title="Use the face&#45;center SEM normal as the reflection normal." alt="" coords="461,304,640,349"/>
-<area shape="poly" title=" " alt="" coords="124,202,173,245,201,265,232,281,284,300,340,312,448,327,443,327,339,318,283,305,230,286,198,269,169,249,123,207"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a674086511d302f627143ed9bee16832a" title="Reflect a vector across a plane with the supplied normal." alt="" coords="476,72,625,117"/>
-<area shape="poly" title=" " alt="" coords="389,99,463,97,458,99,390,104"/>
-<area shape="poly" title=" " alt="" coords="373,224,446,196,464,192,469,191,448,201,375,229"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a61901e523581f2f99a5dda81dec9c696" title="Return signed distance from a point to a wall plane." alt="" coords="447,235,654,279"/>
-<area shape="poly" title=" " alt="" coords="399,249,434,253,428,253,399,255"/>
-<area shape="poly" title=" " alt="" coords="386,269,469,299,463,299,385,275"/>
-<area shape="poly" title=" " alt="" coords="506,233,504,225,512,216,528,210,551,208,576,211,593,220,588,219,575,216,551,213,529,215,515,220,509,226,511,236"/>
+<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_aaaff99aa36b574f42f508995d79f6943_cgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_aaaff99aa36b574f42f508995d79f6943_cgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d45/namespacelpt__wall__collision__cpu_aaaff99aa36b574f42f508995d79f6943_cgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_aaaff99aa36b574f42f508995d79f6943_cgraph">
+<area shape="rect" title="Detect and resolve collisions of inertial particles with the curved high&#45;order wall facets on the CPU..." alt="" coords="5,5,183,67"/>
+<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a8a11134f8b1a339d2b08be5d14b709da" title="Apply &#160;to vector components." alt="" coords="231,14,364,58"/>
+<area shape="poly" title=" " alt="" coords="183,34,218,36,213,36,183,39"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a4532450a92b070f85320eab02b917d55" name="a4532450a92b070f85320eab02b917d55"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4532450a92b070f85320eab02b917d55">&#9670;&#160;</a></span>reflect_position()</h2>
+<a id="a8a11134f8b1a339d2b08be5d14b709da" name="a8a11134f8b1a339d2b08be5d14b709da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a11134f8b1a339d2b08be5d14b709da">&#9670;&#160;</a></span>reflect()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -358,34 +320,24 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">subroutine lpt_wall_collision_cpu::reflect_position </td>
+          <td class="memname">pure subroutine lpt_wall_collision_cpu::reflect </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>vx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>vy</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>vz</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>wall_point</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>normal</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>radius</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>nrm</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -396,516 +348,20 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">x</td><td>Particle x coordinate updated in place. </td></tr>
-    <tr><td class="paramname">y</td><td>Particle y coordinate updated in place. </td></tr>
-    <tr><td class="paramname">z</td><td>Particle z coordinate updated in place. </td></tr>
-    <tr><td class="paramname">wall_point</td><td>Point on the wall plane. </td></tr>
-    <tr><td class="paramname">normal</td><td>Wall normal. </td></tr>
-    <tr><td class="paramname">radius</td><td>Particle radius. </td></tr>
+    <tr><td class="paramname">nrm</td><td>Unit contact normal. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00283">283</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00118">118</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_a4532450a92b070f85320eab02b917d55_icgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_a4532450a92b070f85320eab02b917d55_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_a4532450a92b070f85320eab02b917d55_icgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_a4532450a92b070f85320eab02b917d55_icgraph">
-<area shape="rect" title="Reflect the particle center across the contact plane located one radius inward from the wall plane." alt="" coords="231,14,390,58"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#af44cf65b2bdf1db0f589222412d531d0" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,5,183,67"/>
+<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_a8a11134f8b1a339d2b08be5d14b709da_icgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_a8a11134f8b1a339d2b08be5d14b709da_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d45/namespacelpt__wall__collision__cpu_a8a11134f8b1a339d2b08be5d14b709da_icgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_a8a11134f8b1a339d2b08be5d14b709da_icgraph">
+<area shape="rect" title="Apply &#160;to vector components." alt="" coords="231,14,364,58"/>
+<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#aaaff99aa36b574f42f508995d79f6943" title="Detect and resolve collisions of inertial particles with the curved high&#45;order wall facets on the CPU..." alt="" coords="5,5,183,67"/>
 <area shape="poly" title=" " alt="" coords="212,36,183,39,183,34,218,36"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a674086511d302f627143ed9bee16832a" name="a674086511d302f627143ed9bee16832a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a674086511d302f627143ed9bee16832a">&#9670;&#160;</a></span>reflect_vector()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">pure subroutine lpt_wall_collision_cpu::reflect_vector </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>vec</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>normal</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vec</td><td>Vector updated in place. </td></tr>
-    <tr><td class="paramname">normal</td><td>Plane normal. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00327">327</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_a674086511d302f627143ed9bee16832a_icgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_a674086511d302f627143ed9bee16832a_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_a674086511d302f627143ed9bee16832a_icgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_a674086511d302f627143ed9bee16832a_icgraph">
-<area shape="rect" title="Reflect a vector across a plane with the supplied normal." alt="" coords="427,14,575,58"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#ab901b4860d4c8db01f369f3486d8bafe" title="Reflect vector components across a plane with the supplied normal." alt="" coords="231,5,379,67"/>
-<area shape="poly" title=" " alt="" coords="409,36,380,39,379,34,414,36"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#af44cf65b2bdf1db0f589222412d531d0" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,5,183,67"/>
-<area shape="poly" title=" " alt="" coords="212,36,183,39,183,34,218,36"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="ab901b4860d4c8db01f369f3486d8bafe" name="ab901b4860d4c8db01f369f3486d8bafe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab901b4860d4c8db01f369f3486d8bafe">&#9670;&#160;</a></span>reflect_vector_components()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">pure subroutine lpt_wall_collision_cpu::reflect_vector_components </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>normal</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">x</td><td>X component updated in place. </td></tr>
-    <tr><td class="paramname">y</td><td>Y component updated in place. </td></tr>
-    <tr><td class="paramname">z</td><td>Z component updated in place. </td></tr>
-    <tr><td class="paramname">normal</td><td>Plane normal. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00347">347</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_ab901b4860d4c8db01f369f3486d8bafe_cgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_ab901b4860d4c8db01f369f3486d8bafe_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_ab901b4860d4c8db01f369f3486d8bafe_cgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_ab901b4860d4c8db01f369f3486d8bafe_cgraph">
-<area shape="rect" title="Reflect vector components across a plane with the supplied normal." alt="" coords="5,5,154,67"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a674086511d302f627143ed9bee16832a" title="Reflect a vector across a plane with the supplied normal." alt="" coords="202,14,350,58"/>
-<area shape="poly" title=" " alt="" coords="154,34,189,36,184,37,154,39"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_ab901b4860d4c8db01f369f3486d8bafe_icgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_ab901b4860d4c8db01f369f3486d8bafe_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_ab901b4860d4c8db01f369f3486d8bafe_icgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_ab901b4860d4c8db01f369f3486d8bafe_icgraph">
-<area shape="rect" title="Reflect vector components across a plane with the supplied normal." alt="" coords="231,5,379,67"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#af44cf65b2bdf1db0f589222412d531d0" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,5,183,67"/>
-<area shape="poly" title=" " alt="" coords="212,36,183,39,183,34,218,36"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a61901e523581f2f99a5dda81dec9c696" name="a61901e523581f2f99a5dda81dec9c696"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a61901e523581f2f99a5dda81dec9c696">&#9670;&#160;</a></span>signed_plane_distance()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">pure <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp) function lpt_wall_collision_cpu::signed_plane_distance </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>wall_point</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>normal</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">wall_point</td><td>Point on the wall plane. </td></tr>
-    <tr><td class="paramname">normal</td><td>Wall normal. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00308">308</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_a61901e523581f2f99a5dda81dec9c696_cgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_a61901e523581f2f99a5dda81dec9c696_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_a61901e523581f2f99a5dda81dec9c696_cgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_a61901e523581f2f99a5dda81dec9c696_cgraph">
-<area shape="rect" title="Return signed distance from a point to a wall plane." alt="" coords="5,29,213,74"/>
-<area shape="poly" title=" " alt="" coords="69,28,68,19,75,10,88,5,109,3,132,5,146,14,141,14,130,10,109,8,90,10,78,15,73,21,74,30"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_a61901e523581f2f99a5dda81dec9c696_icgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_a61901e523581f2f99a5dda81dec9c696_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_a61901e523581f2f99a5dda81dec9c696_icgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_a61901e523581f2f99a5dda81dec9c696_icgraph">
-<area shape="rect" title="Return signed distance from a point to a wall plane." alt="" coords="447,29,654,74"/>
-<area shape="poly" title=" " alt="" coords="588,14,575,10,551,8,529,10,515,15,509,21,510,30,506,27,504,19,512,10,528,5,551,3,576,5,593,14"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a1332068721fbb058db91af17c77c2c4a" title="Return true if the particle surface reaches a given wall facet." alt="" coords="231,29,399,74"/>
-<area shape="poly" title=" " alt="" coords="429,52,399,54,399,49,434,52"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#af44cf65b2bdf1db0f589222412d531d0" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,21,183,82"/>
-<area shape="poly" title=" " alt="" coords="213,52,183,54,183,49,218,51"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="aa68f2d8d46e29f3bf95c59ff393ef7af" name="aa68f2d8d46e29f3bf95c59ff393ef7af"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa68f2d8d46e29f3bf95c59ff393ef7af">&#9670;&#160;</a></span>wall_facet_center()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine lpt_wall_collision_cpu::wall_facet_center </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(:,:,:,:), intent(in), pointer</td>          <td class="paramname"><span class="paramname"><em>dm_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(:,:,:,:), intent(in), pointer</td>          <td class="paramname"><span class="paramname"><em>dm_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(:,:,:,:), intent(in), pointer</td>          <td class="paramname"><span class="paramname"><em>dm_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>el</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>facet</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>wall_point</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">wall_point</td><td>Output point on the wall plane. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00233">233</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_aa68f2d8d46e29f3bf95c59ff393ef7af_icgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_aa68f2d8d46e29f3bf95c59ff393ef7af_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_aa68f2d8d46e29f3bf95c59ff393ef7af_icgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_aa68f2d8d46e29f3bf95c59ff393ef7af_icgraph">
-<area shape="rect" title="Return the facet&#45;center position that matches the reflection normal." alt="" coords="447,14,621,58"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#af44cf65b2bdf1db0f589222412d531d0" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,5,183,67"/>
-<area shape="poly" title=" " alt="" coords="429,32,399,33,231,33,183,35,183,30,231,28,399,28,434,32"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a1332068721fbb058db91af17c77c2c4a" title="Return true if the particle surface reaches a given wall facet." alt="" coords="231,43,399,88"/>
-<area shape="poly" title=" " alt="" coords="434,50,400,57,399,52,429,50"/>
-<area shape="poly" title=" " alt="" coords="213,53,183,51,183,45,218,52"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a1332068721fbb058db91af17c77c2c4a" name="a1332068721fbb058db91af17c77c2c4a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1332068721fbb058db91af17c77c2c4a">&#9670;&#160;</a></span>wall_facet_is_hit()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">logical function lpt_wall_collision_cpu::wall_facet_is_hit </td>
-          <td>(</td>
-          <td class="paramtype">logical, dimension(:, :), intent(in)</td>          <td class="paramname"><span class="paramname"><em>wall_facet_mask</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(:,:,:,:), intent(in), pointer</td>          <td class="paramname"><span class="paramname"><em>dm_x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(:,:,:,:), intent(in), pointer</td>          <td class="paramname"><span class="paramname"><em>dm_y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(:,:,:,:), intent(in), pointer</td>          <td class="paramname"><span class="paramname"><em>dm_z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">type(<a class="el" href="../../d0/dea/structcoefs_1_1coef__t.html">coef_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>coef</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>x_old</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>y_old</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>z_old</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>radius</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>el</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>facet</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>gdim</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00155">155</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_a1332068721fbb058db91af17c77c2c4a_cgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_a1332068721fbb058db91af17c77c2c4a_cgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_a1332068721fbb058db91af17c77c2c4a_cgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_a1332068721fbb058db91af17c77c2c4a_cgraph">
-<area shape="rect" title="Return true if the particle surface reaches a given wall facet." alt="" coords="5,99,174,143"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a61901e523581f2f99a5dda81dec9c696" title="Return signed distance from a point to a wall plane." alt="" coords="222,29,429,74"/>
-<area shape="poly" title=" " alt="" coords="167,96,234,78,230,80,169,101"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#aa68f2d8d46e29f3bf95c59ff393ef7af" title="Return the facet&#45;center position that matches the reflection normal." alt="" coords="238,99,412,143"/>
-<area shape="poly" title=" " alt="" coords="173,118,225,120,220,122,174,124"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#ab309ec155c62ec70a546ade0e755442c" title="Use the face&#45;center SEM normal as the reflection normal." alt="" coords="236,168,415,213"/>
-<area shape="poly" title=" " alt="" coords="168,141,235,162,230,164,168,147"/>
-<area shape="poly" title=" " alt="" coords="280,28,279,19,287,10,302,5,325,3,351,5,368,14,362,14,350,10,325,8,303,10,290,15,284,21,285,30"/>
-</map>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_a1332068721fbb058db91af17c77c2c4a_icgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_a1332068721fbb058db91af17c77c2c4a_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_a1332068721fbb058db91af17c77c2c4a_icgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_a1332068721fbb058db91af17c77c2c4a_icgraph">
-<area shape="rect" title="Return true if the particle surface reaches a given wall facet." alt="" coords="231,14,399,58"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#af44cf65b2bdf1db0f589222412d531d0" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,5,183,67"/>
-<area shape="poly" title=" " alt="" coords="213,36,183,39,183,34,218,36"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="ab309ec155c62ec70a546ade0e755442c" name="ab309ec155c62ec70a546ade0e755442c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab309ec155c62ec70a546ade0e755442c">&#9670;&#160;</a></span>wall_facet_normal()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">subroutine lpt_wall_collision_cpu::wall_facet_normal </td>
-          <td>(</td>
-          <td class="paramtype">type(<a class="el" href="../../d0/dea/structcoefs_1_1coef__t.html">coef_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>coef</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lz</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>el</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>facet</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>normal</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">normal</td><td>Output normal vector. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html#l00203">203</a> of file <a class="el" href="../../dd/d55/lpt__wall__collision__cpu_8f90_source.html">lpt_wall_collision_cpu.f90</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="../../d1/d45/namespacelpt__wall__collision__cpu_ab309ec155c62ec70a546ade0e755442c_icgraph.png" border="0" usemap="#ad1/d45/namespacelpt__wall__collision__cpu_ab309ec155c62ec70a546ade0e755442c_icgraph" loading="lazy" alt=""/></div>
-<map name="ad1/d45/namespacelpt__wall__collision__cpu_ab309ec155c62ec70a546ade0e755442c_icgraph" id="ad1/d45/namespacelpt__wall__collision__cpu_ab309ec155c62ec70a546ade0e755442c_icgraph">
-<area shape="rect" title="Use the face&#45;center SEM normal as the reflection normal." alt="" coords="447,14,626,58"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#af44cf65b2bdf1db0f589222412d531d0" title="Reflect inertial particles that hit configured wall facets on the CPU." alt="" coords="5,5,183,67"/>
-<area shape="poly" title=" " alt="" coords="429,32,399,33,231,33,183,35,183,30,231,28,399,28,434,31"/>
-<area shape="rect" href="../../d1/d45/namespacelpt__wall__collision__cpu.html#a1332068721fbb058db91af17c77c2c4a" title="Return true if the particle surface reaches a given wall facet." alt="" coords="231,43,399,88"/>
-<area shape="poly" title=" " alt="" coords="434,50,400,57,399,52,429,50"/>
-<area shape="poly" title=" " alt="" coords="213,53,183,51,183,45,218,52"/>
 </map>
 </div>
 

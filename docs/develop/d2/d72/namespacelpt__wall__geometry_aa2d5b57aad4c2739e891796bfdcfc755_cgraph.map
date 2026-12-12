@@ -1,0 +1,13 @@
+<map id="lpt_wall_geometry::patch_bounds" name="lpt_wall_geometry::patch_bounds">
+<area shape="rect" id="Node000001" title="Bounding sphere and normal cone of the patch box = [s0,s1] x [t0,t1] of facet f. The surface is sampl..." alt="" coords="5,89,155,134"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#ada3c7336b268a21979a818fa50ec99e9" title="Angle between two unit vectors." alt="" coords="203,29,352,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,87,190,78,186,80,156,91"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#a524e5f23b7aae5d70c18898bb67ceae4" title="Cross product." alt="" coords="410,60,559,105"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="155,104,395,86,394,91,155,109"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#ab43ef897784d8c69c8ca5c1b852ccbf3" title="Evaluate a stored facet and its first derivatives only." alt="" coords="203,149,352,194"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="155,132,191,144,185,145,155,137"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="239,28,238,19,245,10,258,5,277,3,298,5,313,14,307,14,297,10,277,8,259,10,248,15,243,21,244,30"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="352,60,397,69,392,69,353,65"/>
+<area shape="rect" id="Node000005" href="$dc/d5b/namespacefast3d.html#a8cf69d1d964e71a541204bd6c2fc41c4" title="Compute finite&#45;difference stencil weights for evaluating derivatives up to order &#160;at a point." alt="" coords="400,158,569,186"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="352,169,387,172,382,172,353,174"/>
+</map>

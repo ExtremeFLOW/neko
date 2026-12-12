@@ -1,0 +1,5 @@
+<map id="lpt_wall_geometry::lpt_wall_collide" name="lpt_wall_geometry::lpt_wall_collide">
+<area shape="rect" id="Node000001" title="Resolve the wall collisions of one particle in one step. The earliest outgoing intersection over all ..." alt="" coords="5,5,155,50"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#ac47cd0c2c188cdd03f09541b10e51a9b" title="Facet coordinates of a point from its reference coordinates in the element that owns the facet: the t..." alt="" coords="203,5,352,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,25,190,27,185,28,155,30"/>
+</map>

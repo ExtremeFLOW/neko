@@ -1,0 +1,7 @@
+<map id="lpt_wall_geometry::corner_st" name="lpt_wall_geometry::corner_st">
+<area shape="rect" id="Node000001" title="Facet coordinates of corner k." alt="" coords="421,5,570,50"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#abf3ade07677ee714145cbab957a387ca" title="Bounding spheres, normal cones, scales and planarity of all facets." alt="" coords="224,5,373,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="403,28,373,30,373,25,408,28"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#a207dd0a5d8c326a827915865913ecb79" title="Initialise the wall geometry from the mesh." alt="" coords="5,5,176,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="206,28,176,30,176,25,211,27"/>
+</map>

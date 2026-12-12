@@ -8,12 +8,15 @@ var searchData=
   ['local_5finterpolation_5',['local_interpolation',['../da/d80/namespacelocal__interpolation.html',1,'']]],
   ['logger_6',['logger',['../d8/da0/namespacelogger.html',1,'']]],
   ['lpt_7',['lpt',['../dd/d2c/namespacelpt.html',1,'']]],
-  ['lpt_5fmigrate_8',['lpt_migrate',['../dd/d49/namespacelpt__migrate.html',1,'']]],
-  ['lpt_5foutput_9',['lpt_output',['../d2/d47/namespacelpt__output.html',1,'']]],
-  ['lpt_5fperiodic_5fbc_10',['lpt_periodic_bc',['../dd/d68/namespacelpt__periodic__bc.html',1,'']]],
-  ['lpt_5fperiodic_5fbc_5fcpu_11',['lpt_periodic_bc_cpu',['../d7/d06/namespacelpt__periodic__bc__cpu.html',1,'']]],
-  ['lpt_5fperiodic_5fbc_5fdevice_12',['lpt_periodic_bc_device',['../d4/dce/namespacelpt__periodic__bc__device.html',1,'']]],
-  ['lpt_5fsimcomp_13',['lpt_simcomp',['../dc/d97/namespacelpt__simcomp.html',1,'']]],
-  ['lpt_5fwall_5fcollision_5fcpu_14',['lpt_wall_collision_cpu',['../d1/d45/namespacelpt__wall__collision__cpu.html',1,'']]],
-  ['lpt_5fwall_5fcollision_5fdevice_15',['lpt_wall_collision_device',['../da/d7c/namespacelpt__wall__collision__device.html',1,'']]]
+  ['lpt_5fflat_5fwall_5fcollision_5fcpu_8',['lpt_flat_wall_collision_cpu',['../d6/d7c/namespacelpt__flat__wall__collision__cpu.html',1,'']]],
+  ['lpt_5fflat_5fwall_5fcollision_5fdevice_9',['lpt_flat_wall_collision_device',['../db/dce/namespacelpt__flat__wall__collision__device.html',1,'']]],
+  ['lpt_5fmigrate_10',['lpt_migrate',['../dd/d49/namespacelpt__migrate.html',1,'']]],
+  ['lpt_5foutput_11',['lpt_output',['../d2/d47/namespacelpt__output.html',1,'']]],
+  ['lpt_5fperiodic_5fbc_12',['lpt_periodic_bc',['../dd/d68/namespacelpt__periodic__bc.html',1,'']]],
+  ['lpt_5fperiodic_5fbc_5fcpu_13',['lpt_periodic_bc_cpu',['../d7/d06/namespacelpt__periodic__bc__cpu.html',1,'']]],
+  ['lpt_5fperiodic_5fbc_5fdevice_14',['lpt_periodic_bc_device',['../d4/dce/namespacelpt__periodic__bc__device.html',1,'']]],
+  ['lpt_5fsimcomp_15',['lpt_simcomp',['../dc/d97/namespacelpt__simcomp.html',1,'']]],
+  ['lpt_5fwall_5fcollision_5fcpu_16',['lpt_wall_collision_cpu',['../d1/d45/namespacelpt__wall__collision__cpu.html',1,'']]],
+  ['lpt_5fwall_5fcollision_5fdevice_17',['lpt_wall_collision_device',['../da/d7c/namespacelpt__wall__collision__device.html',1,'']]],
+  ['lpt_5fwall_5fgeometry_18',['lpt_wall_geometry',['../d2/d72/namespacelpt__wall__geometry.html',1,'']]]
 ];

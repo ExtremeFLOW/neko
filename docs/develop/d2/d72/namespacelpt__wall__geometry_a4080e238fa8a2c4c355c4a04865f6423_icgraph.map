@@ -1,0 +1,8 @@
+<map id="lpt_wall_geometry::at_bound" name="lpt_wall_geometry::at_bound">
+<area shape="rect" id="Node000001" title="Whether a Newton iterate is held at the boundary of its search region." alt="" coords="427,29,576,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="532,13,521,10,502,8,483,10,472,15,468,21,468,30,464,27,462,19,469,10,482,5,502,3,523,5,537,14"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#ac531b494998aa9d7fcbec5767e7b431d" title="Newton&#39;s method for &#160;. With exact = .false. the normal derivatives are left out of the Jacobian,..." alt="" coords="230,29,379,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="409,52,379,54,379,49,414,52"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#a7ffb50cebf40103fb8d001286be69e9b" title="Earliest outgoing intersection, with alpha &lt; alpha_max, of the path x0 + alpha dx (alpha in [0,..." alt="" coords="5,29,182,74"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="211,52,182,54,182,49,216,51"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="lpt_wall_geometry::edge_point" name="lpt_wall_geometry::edge_point">
+<area shape="rect" id="Node000001" title="Point, first and second derivative of edge k of facet f at u." alt="" coords="5,40,155,85"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a6649bbd309c5eb7634e2662363564a8e" title="Facet coordinates of edge k at parameter u." alt="" coords="203,5,352,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,47,190,43,185,44,156,52"/>
+<area shape="rect" id="Node000003" href="$d2/d72/namespacelpt__wall__geometry.html#af762b10da675eb9a7a2df903dceec4a4" title="Evaluate facet f in facet&#45;local coordinates." alt="" coords="203,75,352,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,73,190,81,185,81,155,78"/>
+<area shape="rect" id="Node000004" href="$d2/d72/namespacelpt__wall__geometry.html#acacc79fcd16af0a09632d5a604525c44" title="Evaluate a tensor&#45;product GLL surface and its derivatives using the Lagrange weights of fd_weights_fu..." alt="" coords="400,75,549,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="352,94,387,97,382,97,352,100"/>
+<area shape="rect" id="Node000005" href="$dc/d5b/namespacefast3d.html#a8cf69d1d964e71a541204bd6c2fc41c4" title="Compute finite&#45;difference stencil weights for evaluating derivatives up to order &#160;at a point." alt="" coords="597,83,767,111"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="550,94,584,97,579,97,550,100"/>
+</map>

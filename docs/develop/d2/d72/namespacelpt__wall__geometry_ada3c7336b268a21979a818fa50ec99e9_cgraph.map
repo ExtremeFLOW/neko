@@ -1,0 +1,6 @@
+<map id="lpt_wall_geometry::angle" name="lpt_wall_geometry::angle">
+<area shape="rect" id="Node000001" title="Angle between two unit vectors." alt="" coords="5,29,155,74"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="42,28,41,19,47,10,60,5,80,3,101,5,115,13,110,14,100,10,80,8,62,10,51,15,46,21,47,29"/>
+<area shape="rect" id="Node000002" href="$d2/d72/namespacelpt__wall__geometry.html#a524e5f23b7aae5d70c18898bb67ceae4" title="Cross product." alt="" coords="203,29,352,74"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="155,49,190,51,185,52,155,54"/>
+</map>
