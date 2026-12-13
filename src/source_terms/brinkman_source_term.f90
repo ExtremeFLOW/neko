@@ -279,6 +279,13 @@ contains
           call neko_log%message('  3: Unfiltered Indicator')
        end if
 
+       if (NEKO_BCKND_DEVICE .eq. 1) then
+          do i = 1, output_fields%size()
+             call output_fields%items(i)%ptr%copy_from(DEVICE_TO_HOST, &
+                  sync = (i .eq. output_fields%size()))
+          end do
+       end if
+
        call output%write(output_fields)
 
        call output%free()
