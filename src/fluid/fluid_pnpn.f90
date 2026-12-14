@@ -893,7 +893,7 @@ contains
 
       ! The source and advection terms are per unit mass, so they are
       ! multiplied by the density.
-      call field_opcolv(f_x, f_y, f_z, rho, msh%gdim, n)
+      call field_opcolv(f_x, f_y, f_z, rho, this%msh%gdim, n)
 
       ! Add the Neumann bc contributions, which are tractions, to the RHS.
       call this%bcs_vel%apply_vector(f_x%x, f_y%x, f_z%x, n, time, &
