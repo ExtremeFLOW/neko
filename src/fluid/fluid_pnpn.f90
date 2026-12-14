@@ -80,7 +80,8 @@ module fluid_pnpn
   use mathops, only : opadd2cm, opcolv
   use zero_dirichlet, only : zero_dirichlet_t
   use utils, only : neko_error, neko_type_error, NEKO_TYPENAME_LEN
-  use field_math, only : field_add2, field_col2, field_copy
+  use field_math, only : field_add2, field_copy
+  use field_mathops, only : field_opcolv
   use bc, only : bc_t, BC_DIRICHLET
   use mixed_bc, only : mixed_bc_t
   use scalar_bc_projector, only : scalar_bc_projector_t
@@ -892,9 +893,7 @@ contains
 
       ! The source and advection terms are per unit mass, so they are
       ! multiplied by the density.
-      call field_col2(f_x, rho, n)
-      call field_col2(f_y, rho, n)
-      call field_col2(f_z, rho, n)
+      call field_opcolv(f_x, f_y, f_z, rho, msh%gdim, n)
 
       ! Add the Neumann bc contributions, which are tractions, to the RHS.
       call this%bcs_vel%apply_vector(f_x%x, f_y%x, f_z%x, n, time, &

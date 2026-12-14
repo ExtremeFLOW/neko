@@ -364,6 +364,7 @@ neko_fortran_SOURCES = \
 	device/metal_intf.F90\
 	device/device.F90\
 	math/field_math.f90\
+	math/field_mathops.f90\
 	math/bcknd/device/device_math.F90\
 	math/bcknd/device/hip/hip_math.f90\
 	math/bcknd/device/cuda/cuda_math.f90\
