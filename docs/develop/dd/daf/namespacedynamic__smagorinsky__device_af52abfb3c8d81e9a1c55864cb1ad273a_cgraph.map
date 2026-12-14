@@ -8,7 +8,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="427,54,509,36,503,38,429,59"/>
 <area shape="rect" id="Node000005" href="$de/d8a/dynamic__smagorinsky__nut_8c.html#a7ffecb341c33e72ebb34fc4a7e8eb79b" title=" " alt="" coords="508,57,655,102"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="445,77,494,79,489,80,446,82"/>
-<area shape="rect" id="Node000004" href="$d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#abf4850e218286d1d3009582e2c08108d" title=" " alt="" coords="746,5,884,33"/>
+<area shape="rect" id="Node000004" href="$d1/d4e/hip_2dynamic__smagorinsky__nut__kernel_8h.html#abf4850e218286d1d3009582e2c08108d" title=" " alt="" coords="746,5,884,33"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="670,17,733,19,727,20,670,22"/>
 <area shape="rect" id="Node000006" href="$de/d8a/dynamic__smagorinsky__nut_8c.html#a8db9d8bf3e3f93c1f2137ce048a17036" title=" " alt="" coords="721,73,909,101"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="655,79,709,83,703,84,655,84"/>
@@ -20,7 +20,7 @@
 <area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="428,169,509,191,503,190,428,174"/>
 <area shape="rect" id="Node000012" href="$de/d8a/dynamic__smagorinsky__nut_8c.html#ad52f4efe9a25bd5fbedca22548bffe45" title=" " alt="" coords="508,126,655,171"/>
 <area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="445,146,494,148,489,149,446,151"/>
-<area shape="rect" id="Node000011" href="$d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ac6568ad2541797c51186143273fe8697" title=" " alt="" coords="746,195,884,222"/>
+<area shape="rect" id="Node000011" href="$d1/d4e/hip_2dynamic__smagorinsky__nut__kernel_8h.html#ac6568ad2541797c51186143273fe8697" title=" " alt="" coords="746,195,884,222"/>
 <area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="670,206,733,208,727,209,670,211"/>
 <area shape="poly" id="edge12_Node000012_Node000006" title=" " alt="" coords="654,127,742,106,747,105,656,132"/>
 <area shape="poly" id="edge13_Node000012_Node000008" title=" " alt="" coords="655,145,704,146,699,147,655,150"/>

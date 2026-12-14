@@ -1,5 +1,5 @@
 <map id="hip_mij_nut_compute_part2" name="hip_mij_nut_compute_part2">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,5,167,50"/>
-<area shape="rect" id="Node000002" href="$d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab548c13ee3a2621a36a9902eef0be725" title=" " alt="" coords="215,14,390,42"/>
+<area shape="rect" id="Node000002" href="$d1/d4e/hip_2dynamic__smagorinsky__nut__kernel_8h.html#ab548c13ee3a2621a36a9902eef0be725" title=" " alt="" coords="215,14,390,42"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,25,202,27,196,28,167,30"/>
 </map>

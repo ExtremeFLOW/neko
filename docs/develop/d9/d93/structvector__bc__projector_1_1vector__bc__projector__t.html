@@ -124,7 +124,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a65d523543f8cd0ad95af699e55a45714"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor.  <br /></td></tr>
 <tr class="memitem:a4f35c610cb60c5fcf879c3516d32215b" id="r_a4f35c610cb60c5fcf879c3516d32215b"><td class="memItemLeft" align="right" valign="top">procedure(<a class="el" href="../../d0/d99/interfacevector__bc__projector_1_1vector__bc__projector__finalize__intrf.html">vector_bc_projector_finalize_intrf</a>), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f35c610cb60c5fcf879c3516d32215b">finalize</a> (this, rebuild_mask)</td></tr>
 <tr class="memdesc:a4f35c610cb60c5fcf879c3516d32215b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finalize the vector boundary-condition projector.  <br /></td></tr>
-<tr class="memitem:a3a8c00f592e20c2d00a1c0fa65d5b6a3" id="r_a3a8c00f592e20c2d00a1c0fa65d5b6a3"><td class="memItemLeft" align="right" valign="top">procedure(<a class="el" href="../../dc/d8b/interfacevector__bc__projector_1_1vector__bc__projector__apply__intrf.html">vector_bc_projector_apply_intrf</a>), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a8c00f592e20c2d00a1c0fa65d5b6a3">apply</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, n, strm)</td></tr>
+<tr class="memitem:a3a8c00f592e20c2d00a1c0fa65d5b6a3" id="r_a3a8c00f592e20c2d00a1c0fa65d5b6a3"><td class="memItemLeft" align="right" valign="top">procedure(<a class="el" href="../../dc/d8b/interfacevector__bc__projector_1_1vector__bc__projector__apply__intrf.html">vector_bc_projector_apply_intrf</a>), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a8c00f592e20c2d00a1c0fa65d5b6a3">apply</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, strm)</td></tr>
 <tr class="memdesc:a3a8c00f592e20c2d00a1c0fa65d5b6a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply homogeneous resolved vector boundary constraints.  <br /></td></tr>
 <tr class="memitem:ae317a3f7342e4874694eedff07ec1855" id="r_ae317a3f7342e4874694eedff07ec1855"><td class="memItemLeft" align="right" valign="top">procedure(<a class="el" href="../../d5/d8b/interfacevector__bc__projector_1_1vector__bc__projector__mark__bc__intrf.html">vector_bc_projector_mark_bc_intrf</a>), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae317a3f7342e4874694eedff07ec1855">mark_bc</a> (this, <a class="el" href="../../d0/dc0/namespacebc.html">bc</a>)</td></tr>
 <tr class="memdesc:ae317a3f7342e4874694eedff07ec1855"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark a boundary condition in the vector boundary-condition projector.  <br /></td></tr>
@@ -164,17 +164,17 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

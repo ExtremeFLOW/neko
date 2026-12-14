@@ -103,7 +103,7 @@ $(function(){initNavTree('d2/dc6/interfacerhs__maker_1_1rhs__maker__ext.html','.
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aef7dabfc07837731ce96e40844f9aeba" id="r_aef7dabfc07837731ce96e40844f9aeba"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef7dabfc07837731ce96e40844f9aeba">rhs_maker_ext</a> (fx_lag, fy_lag, fz_lag, fx_laglag, fy_laglag, fz_laglag, fx, fy, fz, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, ext_coeffs, n)</td></tr>
+<tr class="memitem:aef7dabfc07837731ce96e40844f9aeba" id="r_aef7dabfc07837731ce96e40844f9aeba"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef7dabfc07837731ce96e40844f9aeba">rhs_maker_ext</a> (fx_lag, fy_lag, fz_lag, fx_laglag, fy_laglag, fz_laglag, fx, fy, fz, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, ext_coeffs, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
@@ -151,17 +151,17 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>fx</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>fx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>fy</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>fy</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>fz</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>fz</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

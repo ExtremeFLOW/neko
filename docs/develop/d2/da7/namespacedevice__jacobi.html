@@ -119,7 +119,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:ada9cd259b7023f8d86853255cf046398"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize from the case file. The boundary conditions and the JSON dictionary are not needed by this preconditioner.  <br /></td></tr>
 <tr class="memitem:aa94e2d1677d854254663e966f01ad9f4" id="r_aa94e2d1677d854254663e966f01ad9f4"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa94e2d1677d854254663e966f01ad9f4">device_jacobi_init_from_components</a> (this, coef, dof, gs_h)</td></tr>
 <tr class="memitem:a0449982992f4fcbd66b8e69699672ab7" id="r_a0449982992f4fcbd66b8e69699672ab7"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0449982992f4fcbd66b8e69699672ab7">device_jacobi_free</a> (this)</td></tr>
-<tr class="memitem:af31a276a111dbeaf4661cfc33e996605" id="r_af31a276a111dbeaf4661cfc33e996605"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af31a276a111dbeaf4661cfc33e996605">device_jacobi_solve</a> (this, z, r, n)</td></tr>
+<tr class="memitem:af31a276a111dbeaf4661cfc33e996605" id="r_af31a276a111dbeaf4661cfc33e996605"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af31a276a111dbeaf4661cfc33e996605">device_jacobi_solve</a> (this, z, r, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memdesc:af31a276a111dbeaf4661cfc33e996605"><td class="mdescLeft">&#160;</td><td class="mdescRight">The jacobi preconditioner \( J z = r \) \( z = J^{-1}r\) where \( J^{-1} ~= 1/diag(A) \).  <br /></td></tr>
 <tr class="memitem:abcae239f5ab6ef4a8a597e7cca1d804b" id="r_abcae239f5ab6ef4a8a597e7cca1d804b"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcae239f5ab6ef4a8a597e7cca1d804b">device_jacobi_update</a> (this)</td></tr>
 </table>
@@ -278,12 +278,12 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

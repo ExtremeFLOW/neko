@@ -115,23 +115,23 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a51217460a4ec88d9d8dcb1e8e07ccc36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize from the case file. The boundary conditions and the JSON dictionary are not needed by this preconditioner.  <br /></td></tr>
 <tr class="memitem:a8e234324ce9773703f2c10d24809f4e4" id="r_a8e234324ce9773703f2c10d24809f4e4"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e234324ce9773703f2c10d24809f4e4">sx_jacobi_init_from_components</a> (this, coef, dof, gs_h)</td></tr>
 <tr class="memitem:a0384f8f95aae197615d08bf4132f938d" id="r_a0384f8f95aae197615d08bf4132f938d"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0384f8f95aae197615d08bf4132f938d">sx_jacobi_free</a> (this)</td></tr>
-<tr class="memitem:a15f2370155b0cfbc9f3ca8b66c9c9054" id="r_a15f2370155b0cfbc9f3ca8b66c9c9054"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15f2370155b0cfbc9f3ca8b66c9c9054">sx_jacobi_solve</a> (this, z, r, n)</td></tr>
+<tr class="memitem:a15f2370155b0cfbc9f3ca8b66c9c9054" id="r_a15f2370155b0cfbc9f3ca8b66c9c9054"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15f2370155b0cfbc9f3ca8b66c9c9054">sx_jacobi_solve</a> (this, z, r, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memdesc:a15f2370155b0cfbc9f3ca8b66c9c9054"><td class="mdescLeft">&#160;</td><td class="mdescRight">The jacobi preconditioner \( J z = r \) \( z = J^{-1}r\) where \( J^{-1} ~= 1/diag(A) \).  <br /></td></tr>
 <tr class="memitem:add1b1766274e20b0a12d2f36627adecb" id="r_add1b1766274e20b0a12d2f36627adecb"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add1b1766274e20b0a12d2f36627adecb">sx_jacobi_update</a> (this)</td></tr>
-<tr class="memitem:ab7089db918359c18283b9cdac485342e" id="r_ab7089db918359c18283b9cdac485342e"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7089db918359c18283b9cdac485342e">sx_update_lx</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n, lx)</td></tr>
-<tr class="memitem:aed56af6535aa65cda8fe7500443e7535" id="r_aed56af6535aa65cda8fe7500443e7535"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed56af6535aa65cda8fe7500443e7535">sx_update_lx14</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:a9207921c6134603222ad6f01172f7c9d" id="r_a9207921c6134603222ad6f01172f7c9d"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9207921c6134603222ad6f01172f7c9d">sx_update_lx13</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:a5cf58d64e06e7b31d63dd79ba7a961af" id="r_a5cf58d64e06e7b31d63dd79ba7a961af"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cf58d64e06e7b31d63dd79ba7a961af">sx_update_lx12</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:a5e47b27566a6db4c6b1b4b0ed26e53da" id="r_a5e47b27566a6db4c6b1b4b0ed26e53da"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e47b27566a6db4c6b1b4b0ed26e53da">sx_update_lx11</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:afee928d7b6e332e367896fd817d3a321" id="r_afee928d7b6e332e367896fd817d3a321"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afee928d7b6e332e367896fd817d3a321">sx_update_lx10</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:ae25c29f4e8bce6248b9cda0c0c97a70a" id="r_ae25c29f4e8bce6248b9cda0c0c97a70a"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae25c29f4e8bce6248b9cda0c0c97a70a">sx_update_lx9</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:af41057ae51f4eea7e08300e627c864ff" id="r_af41057ae51f4eea7e08300e627c864ff"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af41057ae51f4eea7e08300e627c864ff">sx_update_lx8</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:a77b203487e2e5697c079108283eea003" id="r_a77b203487e2e5697c079108283eea003"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77b203487e2e5697c079108283eea003">sx_update_lx7</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:a9e4d81fa5671c83a6209a16b3aa5ad23" id="r_a9e4d81fa5671c83a6209a16b3aa5ad23"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e4d81fa5671c83a6209a16b3aa5ad23">sx_update_lx6</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:a3e053ef060bf5cc096e9bd0151eacdd1" id="r_a3e053ef060bf5cc096e9bd0151eacdd1"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e053ef060bf5cc096e9bd0151eacdd1">sx_update_lx5</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:a95abd0586ea2ad48ba259649a699e719" id="r_a95abd0586ea2ad48ba259649a699e719"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95abd0586ea2ad48ba259649a699e719">sx_update_lx4</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:a032a51f01925867c2b7c44a3cb9ce8eb" id="r_a032a51f01925867c2b7c44a3cb9ce8eb"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a032a51f01925867c2b7c44a3cb9ce8eb">sx_update_lx3</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
-<tr class="memitem:a6a48b930880ee8078b7b5efd4ba521ab" id="r_a6a48b930880ee8078b7b5efd4ba521ab"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a48b930880ee8078b7b5efd4ba521ab">sx_update_lx2</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, n)</td></tr>
+<tr class="memitem:ab7089db918359c18283b9cdac485342e" id="r_ab7089db918359c18283b9cdac485342e"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7089db918359c18283b9cdac485342e">sx_update_lx</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, lx)</td></tr>
+<tr class="memitem:aed56af6535aa65cda8fe7500443e7535" id="r_aed56af6535aa65cda8fe7500443e7535"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed56af6535aa65cda8fe7500443e7535">sx_update_lx14</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a9207921c6134603222ad6f01172f7c9d" id="r_a9207921c6134603222ad6f01172f7c9d"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9207921c6134603222ad6f01172f7c9d">sx_update_lx13</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a5cf58d64e06e7b31d63dd79ba7a961af" id="r_a5cf58d64e06e7b31d63dd79ba7a961af"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cf58d64e06e7b31d63dd79ba7a961af">sx_update_lx12</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a5e47b27566a6db4c6b1b4b0ed26e53da" id="r_a5e47b27566a6db4c6b1b4b0ed26e53da"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e47b27566a6db4c6b1b4b0ed26e53da">sx_update_lx11</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:afee928d7b6e332e367896fd817d3a321" id="r_afee928d7b6e332e367896fd817d3a321"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afee928d7b6e332e367896fd817d3a321">sx_update_lx10</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:ae25c29f4e8bce6248b9cda0c0c97a70a" id="r_ae25c29f4e8bce6248b9cda0c0c97a70a"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae25c29f4e8bce6248b9cda0c0c97a70a">sx_update_lx9</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:af41057ae51f4eea7e08300e627c864ff" id="r_af41057ae51f4eea7e08300e627c864ff"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af41057ae51f4eea7e08300e627c864ff">sx_update_lx8</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a77b203487e2e5697c079108283eea003" id="r_a77b203487e2e5697c079108283eea003"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77b203487e2e5697c079108283eea003">sx_update_lx7</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a9e4d81fa5671c83a6209a16b3aa5ad23" id="r_a9e4d81fa5671c83a6209a16b3aa5ad23"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e4d81fa5671c83a6209a16b3aa5ad23">sx_update_lx6</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a3e053ef060bf5cc096e9bd0151eacdd1" id="r_a3e053ef060bf5cc096e9bd0151eacdd1"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e053ef060bf5cc096e9bd0151eacdd1">sx_update_lx5</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a95abd0586ea2ad48ba259649a699e719" id="r_a95abd0586ea2ad48ba259649a699e719"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95abd0586ea2ad48ba259649a699e719">sx_update_lx4</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a032a51f01925867c2b7c44a3cb9ce8eb" id="r_a032a51f01925867c2b7c44a3cb9ce8eb"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a032a51f01925867c2b7c44a3cb9ce8eb">sx_update_lx3</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a6a48b930880ee8078b7b5efd4ba521ab" id="r_a6a48b930880ee8078b7b5efd4ba521ab"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a48b930880ee8078b7b5efd4ba521ab">sx_update_lx2</a> (d, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#aef47fb330522fa439ae986e39c13d655">dxt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a12dbffb905977c90cba84790384690d4">dyt</a>, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a6515c52af831ee96da82c0bc26f8e435">dzt</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#ae8be462b7bbc2807f3edb2fda89ec0ac">g11</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a21fc69f9ffb21a8e3d0a29ad569358b9">g22</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#aae43ad7913cc5a572de75b2d504e815d">g33</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80">g12</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a400f206370967224e27905c4451cd775">g13</a>, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a103f3d0c0c3bf8e6490f5363b43b20ac">g23</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
 <a id="a0384f8f95aae197615d08bf4132f938d" name="a0384f8f95aae197615d08bf4132f938d"></a>
@@ -294,12 +294,12 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -417,7 +417,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -437,32 +437,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -510,7 +510,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx10 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -530,32 +530,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -598,7 +598,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx11 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -618,32 +618,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -686,7 +686,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx12 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -706,32 +706,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -774,7 +774,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx13 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -794,32 +794,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -862,7 +862,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx14 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -882,32 +882,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -950,7 +950,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx2 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -970,32 +970,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1038,7 +1038,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx3 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1058,32 +1058,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1114,7 +1114,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx4 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1134,32 +1134,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1202,7 +1202,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx5 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1222,32 +1222,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1290,7 +1290,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx6 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1310,32 +1310,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1378,7 +1378,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx7 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1398,32 +1398,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1466,7 +1466,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx8 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1486,32 +1486,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1554,7 +1554,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">subroutine sx_jacobi::sx_update_lx9 </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1574,32 +1574,32 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g11</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g22</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g33</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g12</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g13</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(lx, lx, lx, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g23</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

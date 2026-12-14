@@ -111,13 +111,13 @@ Data Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
-<tr class="memitem:aca0fafbb75308fa4d7cacc725d8f8323" id="r_aca0fafbb75308fa4d7cacc725d8f8323"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca0fafbb75308fa4d7cacc725d8f8323">sx_cg_init</a> (this, n, max_iter, m, rel_tol, abs_tol, monitor)</td></tr>
+<tr class="memitem:aca0fafbb75308fa4d7cacc725d8f8323" id="r_aca0fafbb75308fa4d7cacc725d8f8323"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca0fafbb75308fa4d7cacc725d8f8323">sx_cg_init</a> (this, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, max_iter, m, rel_tol, abs_tol, monitor)</td></tr>
 <tr class="memdesc:aca0fafbb75308fa4d7cacc725d8f8323"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise a standard PCG solver.  <br /></td></tr>
 <tr class="memitem:a8d73027844c9af356d3213ac393a104d" id="r_a8d73027844c9af356d3213ac393a104d"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d73027844c9af356d3213ac393a104d">sx_cg_free</a> (this)</td></tr>
 <tr class="memdesc:a8d73027844c9af356d3213ac393a104d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deallocate a standard PCG solver.  <br /></td></tr>
-<tr class="memitem:a9bf87d812df501f0b3f7f9e80a604bd1" id="r_a9bf87d812df501f0b3f7f9e80a604bd1"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d4/d33/structkrylov_1_1ksp__monitor__t.html">ksp_monitor_t</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bf87d812df501f0b3f7f9e80a604bd1">sx_cg_solve</a> (this, ax, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, f, n, coef, bc_projector, gs_h, niter)</td></tr>
+<tr class="memitem:a9bf87d812df501f0b3f7f9e80a604bd1" id="r_a9bf87d812df501f0b3f7f9e80a604bd1"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d4/d33/structkrylov_1_1ksp__monitor__t.html">ksp_monitor_t</a>) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bf87d812df501f0b3f7f9e80a604bd1">sx_cg_solve</a> (this, ax, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, f, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, coef, bc_projector, gs_h, niter)</td></tr>
 <tr class="memdesc:a9bf87d812df501f0b3f7f9e80a604bd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Standard PCG solve.  <br /></td></tr>
-<tr class="memitem:a5f108b74caf29b6bb1e547567415c889" id="r_a5f108b74caf29b6bb1e547567415c889"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d4/d33/structkrylov_1_1ksp__monitor__t.html">ksp_monitor_t</a>) function, dimension(3)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f108b74caf29b6bb1e547567415c889">sx_cg_solve_coupled</a> (this, ax, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, fx, fy, fz, n, coef, bc_projector, gs_h, niter)</td></tr>
+<tr class="memitem:a5f108b74caf29b6bb1e547567415c889" id="r_a5f108b74caf29b6bb1e547567415c889"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d4/d33/structkrylov_1_1ksp__monitor__t.html">ksp_monitor_t</a>) function, dimension(3)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f108b74caf29b6bb1e547567415c889">sx_cg_solve_coupled</a> (this, ax, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, fx, fy, fz, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, coef, bc_projector, gs_h, niter)</td></tr>
 <tr class="memdesc:a5f108b74caf29b6bb1e547567415c889"><td class="mdescLeft">&#160;</td><td class="mdescRight">Standard PCG coupled solve.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
@@ -223,7 +223,7 @@ Functions/Subroutines</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -312,17 +312,17 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>fx</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>fx</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>fy</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>fy</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>fz</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>fz</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

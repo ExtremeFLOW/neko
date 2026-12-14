@@ -145,7 +145,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:af21e0044fd639dc88ecd778950bd1222"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark a list of boundary conditions in the segregated projector.  <br /></td></tr>
 <tr class="memitem:a9bbea41ddc61ed8db6683339ca68e44c" id="r_a9bbea41ddc61ed8db6683339ca68e44c"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bbea41ddc61ed8db6683339ca68e44c">segregated_vector_bc_projector_mark_bc_list_component</a> (this, bclst, component)</td></tr>
 <tr class="memdesc:a9bbea41ddc61ed8db6683339ca68e44c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark a list of boundary conditions on one Cartesian component.  <br /></td></tr>
-<tr class="memitem:ab35ba58ab0789a3a900dd419a6b24f17" id="r_ab35ba58ab0789a3a900dd419a6b24f17"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab35ba58ab0789a3a900dd419a6b24f17">segregated_vector_bc_projector_apply</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, n, strm)</td></tr>
+<tr class="memitem:ab35ba58ab0789a3a900dd419a6b24f17" id="r_ab35ba58ab0789a3a900dd419a6b24f17"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab35ba58ab0789a3a900dd419a6b24f17">segregated_vector_bc_projector_apply</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, strm)</td></tr>
 <tr class="memdesc:ab35ba58ab0789a3a900dd419a6b24f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the segregated vector boundary constraints.  <br /></td></tr>
 <tr class="memitem:a1a142c0ba1ee042b60c2f9d1ba0c67f0" id="r_a1a142c0ba1ee042b60c2f9d1ba0c67f0"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a142c0ba1ee042b60c2f9d1ba0c67f0">vector_bc_projector_components</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z)</td></tr>
 <tr class="memdesc:a1a142c0ba1ee042b60c2f9d1ba0c67f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access the component scalar projectors from a segregated vector projector.  <br /></td></tr>
@@ -167,11 +167,11 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:ad58aa46600184054af778683a40f6a0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebuild the resolved masks and local constraint flags.  <br /></td></tr>
 <tr class="memitem:adec652caff4e320bd5faf96eaa3b1dd3" id="r_adec652caff4e320bd5faf96eaa3b1dd3"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adec652caff4e320bd5faf96eaa3b1dd3">coupled_vector_bc_projector_rebuild_basis</a> (this)</td></tr>
 <tr class="memdesc:adec652caff4e320bd5faf96eaa3b1dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebuild the local mixed-node basis.  <br /></td></tr>
-<tr class="memitem:a5453e00a463042510055e4ff55f114ae" id="r_a5453e00a463042510055e4ff55f114ae"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5453e00a463042510055e4ff55f114ae">coupled_vector_bc_projector_apply</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, n, strm)</td></tr>
+<tr class="memitem:a5453e00a463042510055e4ff55f114ae" id="r_a5453e00a463042510055e4ff55f114ae"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5453e00a463042510055e4ff55f114ae">coupled_vector_bc_projector_apply</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, strm)</td></tr>
 <tr class="memdesc:a5453e00a463042510055e4ff55f114ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply homogeneous boundary constraints in the local basis.  <br /></td></tr>
 <tr class="memitem:a52b3875526b0c387adb13abba5a33511" id="r_a52b3875526b0c387adb13abba5a33511"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a52b3875526b0c387adb13abba5a33511">coupled_vector_bc_projector_debug_output</a> (this, field_name)</td></tr>
 <tr class="memdesc:a52b3875526b0c387adb13abba5a33511"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write fields showing the coupled projector mask and basis.  <br /></td></tr>
-<tr class="memitem:a54de387e17a3143efbcb2c8a7000315e" id="r_a54de387e17a3143efbcb2c8a7000315e"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54de387e17a3143efbcb2c8a7000315e">coupled_vector_bc_projector_debug_output_normal_component</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, n, field_name)</td></tr>
+<tr class="memitem:a54de387e17a3143efbcb2c8a7000315e" id="r_a54de387e17a3143efbcb2c8a7000315e"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54de387e17a3143efbcb2c8a7000315e">coupled_vector_bc_projector_debug_output_normal_component</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, field_name)</td></tr>
 <tr class="memdesc:a54de387e17a3143efbcb2c8a7000315e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write scalar fields with the normal component <span class="tt">u.n</span> on mixed BC nodes.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
@@ -192,17 +192,17 @@ Functions/Subroutines</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -387,17 +387,17 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -648,7 +648,7 @@ Here is the call graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Using the resolved mixed-node mask and constraint metadata built by <span class="tt">rebuild_masks()</span>, this routine reconstructs consistent normals on face, edge, and corner nodes and then builds an orthonormal local basis <span class="tt">(n, t1, t2)</span> for each mixed node. It then propagates the basis data to all marked mixed boundary conditions. </p>
+<p>Using the resolved mixed-node mask and constraint metadata built by <span class="tt">rebuild_masks()</span>, this routine reconstructs consistent normals on face, edge, and corner nodes and then builds an orthonormal local basis <span class="tt">(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, t1, t2)</span> for each mixed node. It then propagates the basis data to all marked mixed boundary conditions. </p>
 
 <p class="definition">Definition at line <a class="el" href="../../d0/dd2/vector__bc__projector_8f90_source.html#l00917">917</a> of file <a class="el" href="../../d0/dd2/vector__bc__projector_8f90_source.html">vector_bc_projector.f90</a>.</p>
 <div class="dynheader">
@@ -728,17 +728,17 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

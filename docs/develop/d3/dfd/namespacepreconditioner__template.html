@@ -111,7 +111,7 @@ Data Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a8cc6e93a94e85eaa35af95860c6ce3c0" id="r_a8cc6e93a94e85eaa35af95860c6ce3c0"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cc6e93a94e85eaa35af95860c6ce3c0">preconditioner_template_init</a> (this, coef, bclst, json)</td></tr>
-<tr class="memitem:a49aa0d08643532bb496a0038f15b9155" id="r_a49aa0d08643532bb496a0038f15b9155"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49aa0d08643532bb496a0038f15b9155">preconditioner_template_solve</a> (this, z, r, n)</td></tr>
+<tr class="memitem:a49aa0d08643532bb496a0038f15b9155" id="r_a49aa0d08643532bb496a0038f15b9155"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49aa0d08643532bb496a0038f15b9155">preconditioner_template_solve</a> (this, z, r, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memitem:a060ad4a7ce9ae1daa9c86c364900a7c3" id="r_a060ad4a7ce9ae1daa9c86c364900a7c3"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a060ad4a7ce9ae1daa9c86c364900a7c3">preconditioner_template_update</a> (this)</td></tr>
 <tr class="memitem:a0041be4b595e00cd663d0dd930bf2603" id="r_a0041be4b595e00cd663d0dd930bf2603"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0041be4b595e00cd663d0dd930bf2603">preconditioner_template_free</a> (this)</td></tr>
 <tr class="memitem:aef545fcb18b3f4360e239520e4cef592" id="r_aef545fcb18b3f4360e239520e4cef592"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef545fcb18b3f4360e239520e4cef592">preconditioner_template_register_types</a> ()</td></tr>
@@ -270,12 +270,12 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

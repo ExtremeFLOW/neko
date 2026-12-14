@@ -212,12 +212,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a61da4d46d886c561e3543147ee56707a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize from the case file. The boundary conditions and the JSON dictionary are not needed by this preconditioner.  <br /></td></tr>
 <tr class="memitem:a0cf6393674bc8932e8c5984287fad668" id="r_a0cf6393674bc8932e8c5984287fad668"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cf6393674bc8932e8c5984287fad668">init_from_components</a> (this, <a class="el" href="#a08c828ea128aa4976f203564ef25f834">coef</a>, <a class="el" href="#a6b63d54825012a675f038a184dcadd12">dof</a>, <a class="el" href="#abc1afc70974c19fa70b490bd9dd9865f">gs_h</a>)</td></tr>
 <tr class="memitem:a8700bc1a7be79a9bc689eb038bb0f94d" id="r_a8700bc1a7be79a9bc689eb038bb0f94d"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8700bc1a7be79a9bc689eb038bb0f94d">free</a> (this)</td></tr>
-<tr class="memitem:ab398e795a963c0817280e1e35f17b639" id="r_ab398e795a963c0817280e1e35f17b639"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab398e795a963c0817280e1e35f17b639">solve</a> (this, z, r, n)</td></tr>
+<tr class="memitem:ab398e795a963c0817280e1e35f17b639" id="r_ab398e795a963c0817280e1e35f17b639"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab398e795a963c0817280e1e35f17b639">solve</a> (this, z, r, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memdesc:ab398e795a963c0817280e1e35f17b639"><td class="mdescLeft">&#160;</td><td class="mdescRight">The jacobi preconditioner \( J z = r \) \( z = J^{-1}r\) where \( J^{-1} ~= 1/diag(A) \).  <br /></td></tr>
 <tr class="memitem:a3434b41da9fea2458ff56854f6ea40b1" id="r_a3434b41da9fea2458ff56854f6ea40b1"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3434b41da9fea2458ff56854f6ea40b1">update</a> (this)</td></tr>
 <tr class="memdesc:a3434b41da9fea2458ff56854f6ea40b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update Jacobi preconditioner if the geometry G has changed.  <br /></td></tr>
 <tr class="memitem:a2b0aa2f350d5b46d6bdeecfa75d0f17d" id="r_a2b0aa2f350d5b46d6bdeecfa75d0f17d"><td class="memItemLeft" align="right" valign="top">procedure(pc_init), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a2b0aa2f350d5b46d6bdeecfa75d0f17d">init</a> (this, <a class="el" href="#a08c828ea128aa4976f203564ef25f834">coef</a>, bclst, json)</td></tr>
-<tr class="memitem:a265fdd4ee86cb585d2531ecf861fd32f" id="r_a265fdd4ee86cb585d2531ecf861fd32f"><td class="memItemLeft" align="right" valign="top">procedure(pc_solve), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a265fdd4ee86cb585d2531ecf861fd32f">solve</a> (this, z, r, n)</td></tr>
+<tr class="memitem:a265fdd4ee86cb585d2531ecf861fd32f" id="r_a265fdd4ee86cb585d2531ecf861fd32f"><td class="memItemLeft" align="right" valign="top">procedure(pc_solve), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a265fdd4ee86cb585d2531ecf861fd32f">solve</a> (this, z, r, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memitem:a70b83c20da370be4ac14af3ad1fcb83c" id="r_a70b83c20da370be4ac14af3ad1fcb83c"><td class="memItemLeft" align="right" valign="top">procedure(pc_update), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a70b83c20da370be4ac14af3ad1fcb83c">update</a> (this)</td></tr>
 <tr class="memitem:a902ad9709b70a6b5f53397649e17a13d" id="r_a902ad9709b70a6b5f53397649e17a13d"><td class="memItemLeft" align="right" valign="top">procedure(pc_free), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a902ad9709b70a6b5f53397649e17a13d">free</a> (this)</td></tr>
 </table><table class="memberdecls">
@@ -399,12 +399,12 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -435,12 +435,12 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

@@ -177,15 +177,15 @@ $(function(){initNavTree('de/d50/metal_2bc__utils_8h_source.html','../../',''); 
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> bc_dispatch_1d(id&lt;MTLCommandQueue&gt; queue,</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                                  id&lt;MTLComputePipelineState&gt; pso,</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>                                  <span class="keywordtype">void</span> (^encode)(id&lt;MTLComputeCommandEncoder&gt;),</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                                  NSUInteger n) {</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordflow">if</span> (n == 0) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                                  NSUInteger <a class="code hl_variable" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a> == 0) <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    @autoreleasepool {</div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        id&lt;MTLCommandBuffer&gt; cb = [queue commandBuffer];</div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        id&lt;MTLComputeCommandEncoder&gt; enc = [cb computeCommandEncoder];</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        [enc setComputePipelineState:pso];</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        encode(enc);</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        MTLSize threads = MTLSizeMake(n, 1, 1);</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        NSUInteger tpg = n &lt; METAL_BC_NTHREADS ? n : METAL_BC_NTHREADS;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        MTLSize threads = MTLSizeMake(<a class="code hl_variable" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, 1, 1);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        NSUInteger tpg = <a class="code hl_variable" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a> &lt; METAL_BC_NTHREADS ? <a class="code hl_variable" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a> : METAL_BC_NTHREADS;</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">if</span> (tpg &gt; pso.maxTotalThreadsPerThreadgroup)</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            tpg = pso.maxTotalThreadsPerThreadgroup;</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        MTLSize tg = MTLSizeMake(tpg, 1, 1);</div>
@@ -199,6 +199,7 @@ $(function(){initNavTree('de/d50/metal_2bc__utils_8h_source.html','../../',''); 
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="preprocessor">#endif </span><span class="comment">/* __APPLE__ */</span><span class="preprocessor"></span></div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="preprocessor">#endif </span><span class="comment">/* __BC_METAL_UTILS_H__ */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="acuda_2dynamic__smagorinsky__nut__kernel_8h_html_ab5601dfbb67d40420d16cc4bf72423af"><div class="ttname"><a href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a></div><div class="ttdeci">__global__ void const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const int n</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h_source.html#l00051">dynamic_smagorinsky_nut_kernel.h:51</a></div></div>
 <div class="ttc" id="adevice__config_8h_html_a470d6592467cf6e88606a04749c50d83"><div class="ttname"><a href="../../d8/dc8/device__config_8h.html#a470d6592467cf6e88606a04749c50d83">glb_cmd_queue</a></div><div class="ttdeci">void * glb_cmd_queue</div></div>
 <div class="ttc" id="ametal_2check_8h_html"><div class="ttname"><a href="../../df/d88/metal_2check_8h.html">check.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

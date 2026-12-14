@@ -126,7 +126,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a291a0f6200c268d2a3409f12e7cf415d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the constrained dofs from a scalar boundary condition.  <br /></td></tr>
 <tr class="memitem:a6d5904da942360639cf3c1a3f32d339f" id="r_a6d5904da942360639cf3c1a3f32d339f"><td class="memItemLeft" align="right" valign="top">generic&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d5904da942360639cf3c1a3f32d339f">mark</a> (this, bclst)</td></tr>
 <tr class="memdesc:a6d5904da942360639cf3c1a3f32d339f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the constrained dofs from all boundary conditions in a list.  <br /></td></tr>
-<tr class="memitem:a78a2b6b72571fc449f9147a0baa6e5f4" id="r_a78a2b6b72571fc449f9147a0baa6e5f4"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78a2b6b72571fc449f9147a0baa6e5f4">apply</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, n, strm)</td></tr>
+<tr class="memitem:a78a2b6b72571fc449f9147a0baa6e5f4" id="r_a78a2b6b72571fc449f9147a0baa6e5f4"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78a2b6b72571fc449f9147a0baa6e5f4">apply</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, strm)</td></tr>
 <tr class="memdesc:a78a2b6b72571fc449f9147a0baa6e5f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the scalar boundary constraints by zeroing constrained dofs.  <br /></td></tr>
 <tr class="memitem:af608d9178fe18b822bf9580c6de1d48f" id="r_af608d9178fe18b822bf9580c6de1d48f"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af608d9178fe18b822bf9580c6de1d48f">debug_output</a> (this, field_name)</td></tr>
 <tr class="memdesc:af608d9178fe18b822bf9580c6de1d48f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a field showing the resolved scalar BC mask.  <br /></td></tr>
@@ -155,7 +155,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

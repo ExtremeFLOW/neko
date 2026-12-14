@@ -117,11 +117,11 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a46fbc92b2fdc3cb2ac8680264aa65318"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor from components.  <br /></td></tr>
 <tr class="memitem:aeaae7331013cccf541bae427fa6cb1dd" id="r_aeaae7331013cccf541bae427fa6cb1dd"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeaae7331013cccf541bae427fa6cb1dd">field_dirichlet_vector_free</a> (this)</td></tr>
 <tr class="memdesc:aeaae7331013cccf541bae427fa6cb1dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. Currently unused as is, all <a class="el" href="../../db/d5b/namespacefield__dirichlet.html" title="Defines user dirichlet condition for a scalar field.">field_dirichlet</a> attributes are freed in <span class="tt">fluid_scheme_incompressible::free</span>.  <br /></td></tr>
-<tr class="memitem:abf9d72e0bb15e2f199c7bc4a18441510" id="r_abf9d72e0bb15e2f199c7bc4a18441510"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf9d72e0bb15e2f199c7bc4a18441510">field_dirichlet_vector_apply_scalar</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, n, time, strong)</td></tr>
+<tr class="memitem:abf9d72e0bb15e2f199c7bc4a18441510" id="r_abf9d72e0bb15e2f199c7bc4a18441510"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf9d72e0bb15e2f199c7bc4a18441510">field_dirichlet_vector_apply_scalar</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, time, strong)</td></tr>
 <tr class="memdesc:abf9d72e0bb15e2f199c7bc4a18441510"><td class="mdescLeft">&#160;</td><td class="mdescRight">No-op apply scalar.  <br /></td></tr>
 <tr class="memitem:a524fb3f8a09854ac324c5a3bb29df008" id="r_a524fb3f8a09854ac324c5a3bb29df008"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a524fb3f8a09854ac324c5a3bb29df008">field_dirichlet_vector_apply_scalar_dev</a> (this, x_d, time, strong, strm)</td></tr>
 <tr class="memdesc:a524fb3f8a09854ac324c5a3bb29df008"><td class="mdescLeft">&#160;</td><td class="mdescRight">No-op apply scalar (device).  <br /></td></tr>
-<tr class="memitem:aa5ad24b67ab62b5603c08480ebb47507" id="r_aa5ad24b67ab62b5603c08480ebb47507"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5ad24b67ab62b5603c08480ebb47507">field_dirichlet_vector_apply_vector</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, n, time, strong)</td></tr>
+<tr class="memitem:aa5ad24b67ab62b5603c08480ebb47507" id="r_aa5ad24b67ab62b5603c08480ebb47507"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5ad24b67ab62b5603c08480ebb47507">field_dirichlet_vector_apply_vector</a> (this, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>, y, z, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>, time, strong)</td></tr>
 <tr class="memdesc:aa5ad24b67ab62b5603c08480ebb47507"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the boundary condition to a vector field.  <br /></td></tr>
 <tr class="memitem:a2176a324ef45eded96e2376f38567e88" id="r_a2176a324ef45eded96e2376f38567e88"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2176a324ef45eded96e2376f38567e88">field_dirichlet_vector_apply_vector_dev</a> (this, x_d, y_d, z_d, time, strong, strm)</td></tr>
 <tr class="memdesc:a2176a324ef45eded96e2376f38567e88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the boundary condition to a vector field on the device.  <br /></td></tr>
@@ -146,7 +146,7 @@ Functions/Subroutines</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -253,17 +253,17 @@ Functions/Subroutines</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

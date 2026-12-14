@@ -103,9 +103,9 @@ $(function(){initNavTree('d6/d4c/interfacemath_1_1reord.html','../../','d5/d4e/i
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:adc134620bb486514ec6b1cdd9f5da355" id="r_adc134620bb486514ec6b1cdd9f5da355"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc134620bb486514ec6b1cdd9f5da355">reorddp</a> (b, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a313d4e3f6d08ab597bdad5c026eef999">ind</a>, n)</td></tr>
+<tr class="memitem:adc134620bb486514ec6b1cdd9f5da355" id="r_adc134620bb486514ec6b1cdd9f5da355"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc134620bb486514ec6b1cdd9f5da355">reorddp</a> (b, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a313d4e3f6d08ab597bdad5c026eef999">ind</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memdesc:adc134620bb486514ec6b1cdd9f5da355"><td class="mdescLeft">&#160;</td><td class="mdescRight">reorder double precision array - inverse of swap  <br /></td></tr>
-<tr class="memitem:ac7a56fde40b22934bf2fe9b969dca988" id="r_ac7a56fde40b22934bf2fe9b969dca988"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7a56fde40b22934bf2fe9b969dca988">reordi4</a> (b, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a313d4e3f6d08ab597bdad5c026eef999">ind</a>, n)</td></tr>
+<tr class="memitem:ac7a56fde40b22934bf2fe9b969dca988" id="r_ac7a56fde40b22934bf2fe9b969dca988"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7a56fde40b22934bf2fe9b969dca988">reordi4</a> (b, <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a313d4e3f6d08ab597bdad5c026eef999">ind</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memdesc:ac7a56fde40b22934bf2fe9b969dca988"><td class="mdescLeft">&#160;</td><td class="mdescRight">reorder single integer array - inverse of swap  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -121,12 +121,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">subroutine math::reord::reorddp </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">integer, dimension(n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ind</em></span>, </td>
+          <td class="paramtype">integer, dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ind</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -157,12 +157,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">subroutine math::reord::reordi4 </td>
           <td>(</td>
-          <td class="paramtype">integer(i4), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+          <td class="paramtype">integer(i4), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">integer, dimension(n), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ind</em></span>, </td>
+          <td class="paramtype">integer, dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ind</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

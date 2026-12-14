@@ -6,7 +6,7 @@ var searchData=
   ['c_5fcrs_3',['c_crs',['../dd/d81/structhsmg_1_1hsmg__t.html#a27d420c15daaa2866f404b5cbb868926',1,'hsmg::hsmg_t']]],
   ['c_5fd_4',['c_d',['../d8/d1e/structgmres__device_1_1gmres__device__t.html#acdde93276f84c6fa3c69be5e7af5af63',1,'gmres_device::gmres_device_t']]],
   ['c_5fdp_5',['c_dp',['../df/d48/namespacenum__types.html#a22ae68bbb46351f897bb20b4afc4775e',1,'num_types']]],
-  ['c_5fdyn_6',['c_dyn',['../d1/dcc/structdynamic__smagorinsky_1_1dynamic__smagorinsky__t.html#adc301c10d0f6627209dc3d507f4f2378',1,'dynamic_smagorinsky::dynamic_smagorinsky_t']]],
+  ['c_5fdyn_6',['c_dyn',['../d1/dcc/structdynamic__smagorinsky_1_1dynamic__smagorinsky__t.html#adc301c10d0f6627209dc3d507f4f2378',1,'dynamic_smagorinsky::dynamic_smagorinsky_t::c_dyn'],['../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ac2411c70f1b8abc44baf25106d37e029',1,'c_dyn:&#160;dynamic_smagorinsky_nut_kernel.h']]],
   ['c_5fk_7',['c_k',['../dd/dcd/structdeardorff_1_1deardorff__t.html#ae4ee1c998244c1cdd8d686778bc82f65',1,'deardorff::deardorff_t']]],
   ['c_5fmg_8',['c_mg',['../dd/d81/structhsmg_1_1hsmg__t.html#af966c0bdb63e18bf4aacfa52f4b2eb42',1,'hsmg::hsmg_t']]],
   ['c_5frp_9',['c_rp',['../df/d48/namespacenum__types.html#ad604d43a6e18e80802dcc80ed820d8b1',1,'num_types']]],

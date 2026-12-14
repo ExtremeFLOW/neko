@@ -167,10 +167,11 @@ $(function(){initNavTree('d4/d1b/extending.html','../../',''); });
 <div class="line"><span class="keyword">end interface</span></div>
 </div><!-- fragment --><p>Furthermore, the CUDA/HIP file must allow for C linkage, hence the routine <span class="tt">device_kernel</span> must be inside an <span class="tt">extern "C"</span> block.</p>
 <div class="fragment"><div class="line"><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
-<div class="line">  <span class="keywordtype">void</span> device_kernel(<span class="keywordtype">void</span> *a, <span class="keywordtype">int</span> *n) {</div>
+<div class="line">  <span class="keywordtype">void</span> device_kernel(<span class="keywordtype">void</span> *a, <span class="keywordtype">int</span> *<a class="code hl_variable" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>) {</div>
 <div class="line">    <span class="comment">/* Launch device kernel here */</span></div>
 <div class="line">  }</div>
 <div class="line">}</div>
+<div class="ttc" id="acuda_2dynamic__smagorinsky__nut__kernel_8h_html_ab5601dfbb67d40420d16cc4bf72423af"><div class="ttname"><a href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a></div><div class="ttdeci">__global__ void const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const T *__restrict__ const int n</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h_source.html#l00051">dynamic_smagorinsky_nut_kernel.h:51</a></div></div>
 </div><!-- fragment --><p>After compiling with <span class="tt">makeneko</span>, you can select your type in the JSON in the appropriate place.</p>
 <p>One might wonder whether it's necessary to use this functionality—for example, for source terms—when it's possible to simply use a corresponding user routine in the user file. However, implementing a proper custom type has several advantages:</p>
 <ul>

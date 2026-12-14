@@ -128,14 +128,14 @@ Collaboration diagram for device_identity::device_ident_t:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ad895eb853de16ae1e47da893c90f5423" id="r_ad895eb853de16ae1e47da893c90f5423"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad895eb853de16ae1e47da893c90f5423">init</a> (this, coef, bclst, json)</td></tr>
 <tr class="memdesc:ad895eb853de16ae1e47da893c90f5423"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mandatory init routine (NOP).  <br /></td></tr>
-<tr class="memitem:ae3396827350f6393758f5a8dc9e8196c" id="r_ae3396827350f6393758f5a8dc9e8196c"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3396827350f6393758f5a8dc9e8196c">solve</a> (this, z, r, n)</td></tr>
+<tr class="memitem:ae3396827350f6393758f5a8dc9e8196c" id="r_ae3396827350f6393758f5a8dc9e8196c"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3396827350f6393758f5a8dc9e8196c">solve</a> (this, z, r, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memdesc:ae3396827350f6393758f5a8dc9e8196c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The (default) naive preconditioner \( I z = r \).  <br /></td></tr>
 <tr class="memitem:a67b0d3592c85a2be4d8ae7a1e9305ec5" id="r_a67b0d3592c85a2be4d8ae7a1e9305ec5"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67b0d3592c85a2be4d8ae7a1e9305ec5">update</a> (this)</td></tr>
 <tr class="memdesc:a67b0d3592c85a2be4d8ae7a1e9305ec5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mandatory update routine (NOP).  <br /></td></tr>
 <tr class="memitem:afe2c3d44e5c29b552f68de21ddf36153" id="r_afe2c3d44e5c29b552f68de21ddf36153"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe2c3d44e5c29b552f68de21ddf36153">free</a> (this)</td></tr>
 <tr class="memdesc:afe2c3d44e5c29b552f68de21ddf36153"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mandatory free routine (NOP).  <br /></td></tr>
 <tr class="memitem:a2b0aa2f350d5b46d6bdeecfa75d0f17d" id="r_a2b0aa2f350d5b46d6bdeecfa75d0f17d"><td class="memItemLeft" align="right" valign="top">procedure(pc_init), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a2b0aa2f350d5b46d6bdeecfa75d0f17d">init</a> (this, coef, bclst, json)</td></tr>
-<tr class="memitem:a265fdd4ee86cb585d2531ecf861fd32f" id="r_a265fdd4ee86cb585d2531ecf861fd32f"><td class="memItemLeft" align="right" valign="top">procedure(pc_solve), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a265fdd4ee86cb585d2531ecf861fd32f">solve</a> (this, z, r, n)</td></tr>
+<tr class="memitem:a265fdd4ee86cb585d2531ecf861fd32f" id="r_a265fdd4ee86cb585d2531ecf861fd32f"><td class="memItemLeft" align="right" valign="top">procedure(pc_solve), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a265fdd4ee86cb585d2531ecf861fd32f">solve</a> (this, z, r, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memitem:a70b83c20da370be4ac14af3ad1fcb83c" id="r_a70b83c20da370be4ac14af3ad1fcb83c"><td class="memItemLeft" align="right" valign="top">procedure(pc_update), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a70b83c20da370be4ac14af3ad1fcb83c">update</a> (this)</td></tr>
 <tr class="memitem:a902ad9709b70a6b5f53397649e17a13d" id="r_a902ad9709b70a6b5f53397649e17a13d"><td class="memItemLeft" align="right" valign="top">procedure(pc_free), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/d3a/structprecon_1_1pc__t.html#a902ad9709b70a6b5f53397649e17a13d">free</a> (this)</td></tr>
 </table>
@@ -277,12 +277,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -313,12 +313,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>z</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(n), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(<a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
