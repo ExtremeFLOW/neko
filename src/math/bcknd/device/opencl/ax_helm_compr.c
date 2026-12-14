@@ -163,6 +163,11 @@ void opencl_ax_helm_compr(void *w, void *u, void *dx, void *dy, void *dz,
 
 #define CASE(LX)                                                                \
   case LX:                                                                      \
+      if (autotune[LX] == 0 &&                                                  \
+          !opencl_kernel_exists(ax_helm_compr_program,                          \
+                                (*h1u) ? STR(ax_helm_compr_h1s_lx##LX) :        \
+                                STR(ax_helm_compr_lx##LX)))                     \
+        autotune[LX] = 2;                                                       \
       if(autotune[LX] == 0 ) {                                                  \
         char *env_value = NULL;                                                 \
         char neko_log_buf[80];                                                  \

@@ -373,7 +373,8 @@
   `COEF_FULL` coefficient sets only. `coef_metric_condition` logs the worst
   metric condition number over the mesh, the worst for its Jacobi scaled
   form, the perturbation single precision factors would put on the element
-  operator, and whether that is within tolerance (`coef_t%metric_sp_safe`).
+  operator, and whether that is within tolerance
+  (`coef_t%metric_diagnostics%sp_safe`).
   The unscaled number bounds reduced precision *arithmetic* and grows as the
   element aspect ratio squared; the scaled one bounds *storage* and depends
   on skew alone. A single precision build warns past `NEKO_METRIC_COND_SP` or

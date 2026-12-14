@@ -1994,11 +1994,11 @@ contains
   !! 6% error on \f$ \kappa \f$ at 1e6 and lose it entirely near 1e7,
   !! exactly where the answer matters most.
   !!
-  !! @note Both call sites in coef_metric_condition() pass a matrix scaled to
-  !! unit magnitude: the geometric factors divided by their largest entry, and
-  !! the same factors Jacobi scaled to a unit diagonal. The latter is exactly
-  !! the identity for an orthogonal element, which is why the isotropic branch
-  !! above is not merely defensive.
+  !! @note Both call sites in metric_diagnostics_compute() pass a matrix scaled
+  !! to unit magnitude: the geometric factors divided by their largest entry,
+  !! and the same factors Jacobi scaled to a unit diagonal. The latter is
+  !! exactly the identity for an orthogonal element, which is why the isotropic
+  !! branch above is not merely defensive.
   !!
   !! @param a11 Diagonal entry (1,1).
   !! @param a22 Diagonal entry (2,2).
