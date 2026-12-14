@@ -125,6 +125,7 @@ module neko
   use profiler, only : profiler_start, profiler_stop, &
        profiler_start_region, profiler_end_region
   use system, only : system_cpu_name, system_cpuid
+  use procctrl, only : procctrl_init, procctrl_report
   use drag_torque, only : drag_torque_zone, drag_torque_facet, drag_torque_pt
   use registry, only : neko_registry, neko_const_registry, registry_t
   use scratch_registry, only : neko_scratch_registry, scratch_registry_t
@@ -180,6 +181,9 @@ contains
     integer :: argc, i
 
     call date_and_time(time = time, date = date)
+
+    ! Applied first, before MPI and the device layer are initialised
+    call procctrl_init()
 
     call comm_init
     call neko_mpi_types_init
@@ -412,6 +416,7 @@ contains
        write(log_buf(13:), '(a)') 'quad precision'
     end select
     call neko_log%message(log_buf, NEKO_LOG_QUIET)
+    call procctrl_report()
     call neko_log%end()
   end subroutine neko_job_info
 end module neko

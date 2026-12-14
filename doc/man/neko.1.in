@@ -115,6 +115,13 @@ If set to
 deprecated features whose configured removal version has been reached are
 treated as fatal errors. If unset, they are reported as warnings.
 .TP
+.B NEKO_THP_DISABLE
+If set to
+.BR 1 ,
+transparent huge pages are disabled for the process at start-up, whatever
+the system-wide setting is. Linux only. The outcome is reported in the job
+information of the log.
+.TP
 .B NEKO_LOG_TAB_SIZE
 Indentation width used by the logger.
 .TP
