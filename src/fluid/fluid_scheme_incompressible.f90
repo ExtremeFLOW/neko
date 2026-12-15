@@ -102,6 +102,10 @@ module fluid_scheme_incompressible
      ! The total viscosity field
      type(field_t), pointer :: mu_tot => null()
 
+     !> Whether a user routine re-evaluates the material properties every
+     !! time-step, in which case their host values have to be refreshed.
+     logical :: variable_material_properties = .false.
+
      !> Global number of GLL points for the fluid (not unique)
      integer(kind=i8) :: glb_n_points
      !> Global number of GLL points for the fluid (unique)
@@ -673,10 +677,12 @@ contains
     ! Since mu, rho is a field_t, and we use the %x(1,1,1,1)
     ! host array data to pass constant density and viscosity
     ! to some routines, we need to make sure that the host
-    ! values are also filled
-    if (NEKO_BCKND_DEVICE .eq. 1) then
-       call device_memcpy(this%rho%x, this%rho%x_d, this%rho%size(), &
-            DEVICE_TO_HOST, sync = .false.)
+    ! values are also filled. Without a user routine the properties
+    ! do not change after initialisation, where the host values were
+    ! filled, so there is nothing to copy.
+    if (NEKO_BCKND_DEVICE .eq. 1 .and. &
+         this%variable_material_properties) then
+       call this%rho%copy_from(DEVICE_TO_HOST, sync = .false.)
     end if
   end subroutine fluid_scheme_update_material_properties
 
@@ -715,12 +721,14 @@ contains
             ' file!'
        call neko_log%message(log_buf)
        this%user_material_properties => user%material_properties
+       this%variable_material_properties = .true.
 
        call user%material_properties(this%name, this%material_properties, &
             dummy_time_state)
 
     else
        this%user_material_properties => dummy_user_material_properties
+       this%variable_material_properties = .false.
        ! Incorrect user input
        if (params%valid_path('Re') .and. &
             (params%valid_path('mu') .or. &
