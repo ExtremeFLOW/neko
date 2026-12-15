@@ -1115,6 +1115,15 @@ filter of type `none` of its own, so its indicator field is not filtered.
 ]
 ~~~~~~~~~~~~~~~
 
+For codes built on Neko, such as Neko-TOP, the Brinkman source term can also
+be built from components in Fortran, with
+`brinkman_source_term_t%init_from_components`, in place of a case file. The
+calling code then gives the permeability field \f$ B \f$ and the velocity
+fields the force acts on, and may change them in place during the run. The
+term neither maps nor filters the permeability field and creates no fields in
+the registry. Optionally, the force is over-integrated on a Gauss-Legendre
+space given by the calling code. This changes nothing in the case file.
+
 ### Gradient Jump Penalty
 The optional `gradient_jump_penalty` object can be used to perform gradient jump
 penalty as an continuous interior penalty option. The penalty term is performed

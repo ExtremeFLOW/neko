@@ -15,6 +15,10 @@
 ! tests set up their own filters before the source term. Then every filter
 ! starts from the same state, the filter solves are the same, and the
 ! indicators agree to the last bit.
+!
+! The tests of the source term built from components give it a permeability
+! field and velocity fields of their own, and check the force it adds to the
+! right-hand side fields, with and without over-integration.
 module test_brinkman
   use mpi
   use pfunit
@@ -27,7 +31,7 @@ module test_brinkman
   use mesh_fixture, only : two_adjacent_unit_hex_mesh
   use error_redirection, only : redirect_errors, restore_errors
   use mesh, only : mesh_t
-  use space, only : space_t, GLL
+  use space, only : space_t, GLL, GL
   use dofmap, only : dofmap_t
   use gather_scatter, only : gs_t
   use coefs, only : coef_t
@@ -38,6 +42,13 @@ module test_brinkman
   use mappings, only : ramp_field
   use registry, only : neko_registry
   use scratch_registry, only : neko_scratch_registry
+  use scratch_registry, only : scratch_registry_t
+  use interpolation, only : interpolator_t
+  use math, only : col2, invcol2
+  use device_math, only : device_col2, device_invcol2
+  use field_math, only : field_col3, field_sub2
+  use source_term, only : source_term_t
+  use time_state, only : time_state_t
   use brinkman_source_term, only : brinkman_source_term_t
   use json_module, only : json_file
   implicit none
@@ -248,6 +259,76 @@ contains
     call f%free()
   end function permeability
 
+  !> Initialise a field and set its values.
+  !! @param f The field.
+  !! @param name The name of the field.
+  !! @param x The values of the field.
+  subroutine init_field(f, name, x)
+    type(field_t), intent(inout) :: f
+    character(len=*), intent(in) :: name
+    real(kind=rp), intent(in) :: x(:,:,:,:)
+
+    call f%init(dof, name)
+    call set_values(f, x)
+  end subroutine init_field
+
+  !> Set the values of a field, on the host and on the device.
+  !! @param f The field.
+  !! @param x The values of the field.
+  subroutine set_values(f, x)
+    type(field_t), intent(inout) :: f
+    real(kind=rp), intent(in) :: x(:,:,:,:)
+
+    f%x = x
+    call f%copy_from(HOST_TO_DEVICE, sync = .true.)
+  end subroutine set_values
+
+  !> The values of a field, copied from the device.
+  !! @param f The field.
+  !! @return The values of the field.
+  function values(f) result(x)
+    type(field_t), intent(inout) :: f
+    real(kind=rp), allocatable :: x(:,:,:,:)
+
+    call f%copy_from(DEVICE_TO_HOST, sync = .true.)
+    x = f%x
+  end function values
+
+  !> Set fu, fv and fw to values of their own, which the force is added to.
+  subroutine set_rhs()
+    call set_values(fu, 0.5_rp + dof%y%x)
+    call set_values(fv, -0.25_rp + dof%z%x)
+    call set_values(fw, 2.0_rp - dof%x%x)
+  end subroutine set_rhs
+
+  !> The largest difference between the values of fu, fv and fw and the
+  !! values they had from set_rhs minus @a chi times @a u, @a v and @a w.
+  !! @param chi The permeability values.
+  !! @param u The x-velocity values.
+  !! @param v The y-velocity values.
+  !! @param w The z-velocity values.
+  !! @return The largest absolute difference.
+  function pointwise_force_error(chi, u, v, w) result(err)
+    real(kind=rp), intent(in) :: chi(:,:,:,:)
+    real(kind=rp), intent(in) :: u(:,:,:,:), v(:,:,:,:), w(:,:,:,:)
+    real(kind=rp) :: err
+
+    err = maxval(abs(values(fu) - (0.5_rp + dof%y%x - chi * u)))
+    err = max(err, maxval(abs(values(fv) - (-0.25_rp + dof%z%x - chi * v))))
+    err = max(err, maxval(abs(values(fw) - (2.0_rp - dof%x%x - chi * w))))
+  end function pointwise_force_error
+
+  !> The tolerance of a comparison with a force computed on the host. A
+  !! device may fuse the multiplication and the subtraction, which rounds
+  !! once in place of twice, so the tolerance is a few units of round-off of
+  !! the values compared, which are below 10.
+  !! @return The tolerance.
+  function round_off() result(tol)
+    real(kind=rp) :: tol
+
+    tol = 100.0_rp * epsilon(1.0_rp)
+  end function round_off
+
   !> Verify that without any filter the indicator is the point-wise max of
   !! the objects, and that no unfiltered indicator is registered.
   @test(npes=[1])
@@ -392,5 +473,269 @@ contains
 
     call brinkman%free()
   end subroutine test_zero_penalty_is_linear
+
+  !> Verify that the source term set up from JSON subtracts the permeability
+  !! times the registry velocity from the right-hand side fields.
+  @test(npes=[1])
+  subroutine test_json_force_uses_registry_velocity(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(time_state_t) :: time
+    real(kind=rp), allocatable :: chi(:,:,:,:), u(:,:,:,:), v(:,:,:,:), &
+         w(:,:,:,:)
+    real(kind=rp) :: err
+
+    u = 1.0_rp + dof%x%x
+    v = 2.0_rp - dof%y%x
+    w = dof%z%x
+    call add_object_field('u', u)
+    call add_object_field('v', v)
+    call add_object_field('w', w)
+
+    call init_brinkman(brinkman, brinkman_json())
+    chi = permeability(max(a, b))
+    call set_rhs()
+    call brinkman%compute(time)
+
+    err = pointwise_force_error(chi, u, v, w)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+
+    call brinkman%free()
+  end subroutine test_json_force_uses_registry_velocity
+
+  !> Verify that the source term built from components subtracts the
+  !! permeability it is given times the velocity it is given, and that it
+  !! creates no fields in the registry. No velocity is registered, so a
+  !! lookup of the registry velocity is an error.
+  @test(npes=[1])
+  subroutine test_components_pointwise_force(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(field_t), target :: chi, u, v, w
+    type(time_state_t) :: time
+    real(kind=rp) :: err
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x * dof%y%x)
+    call init_field(u, 'u_test', sin(dof%x%x) + dof%z%x)
+    call init_field(v, 'v_test', cos(dof%y%x))
+    call init_field(w, 'w_test', dof%x%x * dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w)
+    call set_rhs()
+    call brinkman%compute(time)
+
+    err = pointwise_force_error(chi%x, u%x, v%x, w%x)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+    @assertFalse(neko_registry%field_exists('brinkman_indicator'))
+    @assertFalse(neko_registry%field_exists('brinkman_permeability'))
+
+    call brinkman%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+  end subroutine test_components_pointwise_force
+
+  !> Verify that the source term built from components reads the
+  !! permeability on every call, so a change made to it in place is seen,
+  !! both by the term and by a copy of it held as a source term handler holds
+  !! one.
+  @test(npes=[1])
+  subroutine test_components_permeability_updated_in_place(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    class(source_term_t), allocatable :: held
+    type(field_t), target :: chi, u, v, w
+    type(time_state_t) :: time
+    real(kind=rp) :: err
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x * dof%y%x)
+    call init_field(u, 'u_test', sin(dof%x%x) + dof%z%x)
+    call init_field(v, 'v_test', cos(dof%y%x))
+    call init_field(w, 'w_test', dof%x%x * dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w)
+    held = brinkman
+
+    call set_values(chi, 1.0_rp + dof%z%x**2)
+    call set_rhs()
+    call brinkman%compute(time)
+    err = pointwise_force_error(chi%x, u%x, v%x, w%x)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+
+    call set_values(chi, 5.0_rp - dof%y%x)
+    call set_rhs()
+    call held%compute(time)
+    err = pointwise_force_error(chi%x, u%x, v%x, w%x)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+
+    call held%free()
+    deallocate(held)
+    call brinkman%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+  end subroutine test_components_permeability_updated_in_place
+
+  !> Verify that the source term built from components acts on the velocity
+  !! it is given, here one other than the registry velocity, as for the
+  !! adjoint velocity.
+  @test(npes=[1])
+  subroutine test_components_other_velocity(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(field_t), target :: chi, u_adj, v_adj, w_adj
+    type(time_state_t) :: time
+    real(kind=rp) :: err
+
+    call add_object_field('u', 1.0_rp + dof%x%x)
+    call add_object_field('v', 2.0_rp - dof%y%x)
+    call add_object_field('w', dof%z%x)
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x * dof%y%x)
+    call init_field(u_adj, 'u_adj', -dof%y%x**2)
+    call init_field(v_adj, 'v_adj', 0.5_rp * dof%x%x)
+    call init_field(w_adj, 'w_adj', 1.0_rp - dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u_adj, v_adj, w_adj)
+    call set_rhs()
+    call brinkman%compute(time)
+
+    err = pointwise_force_error(chi%x, u_adj%x, v_adj%x, w_adj%x)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+
+    call brinkman%free()
+    call chi%free()
+    call u_adj%free()
+    call v_adj%free()
+    call w_adj%free()
+  end subroutine test_components_other_velocity
+
+  !> Verify that the source term built from components with an
+  !! over-integration space subtracts P^T (B_GL P chi P u) / B, computed here
+  !! by the same calls in the same order, so the results agree to the last
+  !! bit, and that this differs from the point-wise force.
+  @test(npes=[1])
+  subroutine test_components_over_integrated(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(space_t), target :: Xh_GL
+    type(dofmap_t), target :: dof_GL
+    type(gs_t), target :: gs_GL
+    type(coef_t), target :: coef_GL
+    type(interpolator_t), target :: GLL_to_GL
+    type(scratch_registry_t), target :: scratch_GL
+    type(field_t), target :: chi, u, v, w
+    type(field_t), target :: work, accumulate, fld_GL, chi_GL
+    type(field_list_t) :: vel
+    type(time_state_t) :: time
+    real(kind=rp), allocatable :: expected(:,:,:,:)
+    real(kind=rp) :: err
+    integer :: lxd, nel, n_GL, i
+
+    lxd = (3 * (LX + 1)) / 2
+    call Xh_GL%init(GL, lxd, lxd, lxd)
+    call dof_GL%init(msh, Xh_GL)
+    call gs_GL%init(dof_GL)
+    call coef_GL%init(gs_GL)
+    call GLL_to_GL%init(Xh_GL, Xh)
+    call scratch_GL%init(5, 2, dof_GL)
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x * dof%y%x)
+    call init_field(u, 'u_test', sin(dof%x%x) + dof%z%x)
+    call init_field(v, 'v_test', cos(dof%y%x))
+    call init_field(w, 'w_test', dof%x%x * dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w, &
+         coef_GL = coef_GL, GLL_to_GL = GLL_to_GL, scratch_GL = scratch_GL)
+    call set_rhs()
+    call brinkman%compute(time)
+
+    ! The reference, by the arithmetic of Neko-TOP's simple Brinkman term.
+    nel = msh%nelv
+    n_GL = nel * Xh_GL%lxyz
+    call work%init(dof, 'work')
+    call accumulate%init(dof_GL, 'accumulate')
+    call fld_GL%init(dof_GL, 'fld_GL')
+    call chi_GL%init(dof_GL, 'chi_GL')
+    call vel%init(3)
+    call vel%assign_to_field(1, u)
+    call vel%assign_to_field(2, v)
+    call vel%assign_to_field(3, w)
+
+    call GLL_to_GL%map(chi_GL%x, chi%x, nel, Xh_GL)
+    do i = 1, 3
+       call GLL_to_GL%map(fld_GL%x, vel%x(i), nel, Xh_GL)
+       call field_col3(accumulate, chi_GL, fld_GL)
+       if (NEKO_BCKND_DEVICE .eq. 1) then
+          call device_col2(accumulate%x_d, coef_GL%B_d, n_GL)
+          call GLL_to_GL%map(work%x, accumulate%x, nel, Xh)
+          call device_invcol2(work%x_d, coef%B_d, work%size())
+       else
+          call col2(accumulate%x, coef_GL%B, n_GL)
+          call GLL_to_GL%map(work%x, accumulate%x, nel, Xh)
+          call invcol2(work%x, coef%B, work%size())
+       end if
+       select case (i)
+       case (1)
+          expected = 0.5_rp + dof%y%x - values(work)
+          err = maxval(abs(values(fu) - expected))
+       case (2)
+          expected = -0.25_rp + dof%z%x - values(work)
+          err = max(err, maxval(abs(values(fv) - expected)))
+       case (3)
+          expected = 2.0_rp - dof%x%x - values(work)
+          err = max(err, maxval(abs(values(fw) - expected)))
+       end select
+    end do
+    @assertEqual(0.0_rp, err)
+
+    ! Over-integration makes a difference for these fields.
+    err = pointwise_force_error(chi%x, u%x, v%x, w%x)
+    @assertGreaterThan(err, 1.0e-4_rp)
+
+    call brinkman%free()
+    call vel%free()
+    call work%free()
+    call accumulate%free()
+    call fld_GL%free()
+    call chi_GL%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+    call scratch_GL%free()
+    call GLL_to_GL%free()
+    call coef_GL%free()
+    call gs_GL%free()
+    call dof_GL%free()
+    call Xh_GL%free()
+  end subroutine test_components_over_integrated
+
+  !> Verify that the over-integration arguments are given together or not
+  !! at all.
+  @test(npes=[1])
+  subroutine test_components_partial_over_integration_raises(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(interpolator_t), target :: GLL_to_GL
+    type(field_t), target :: chi, u, v, w
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x)
+    call init_field(u, 'u_test', dof%x%x)
+    call init_field(v, 'v_test', dof%y%x)
+    call init_field(w, 'w_test', dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w, &
+         GLL_to_GL = GLL_to_GL)
+    @assertExceptionRaised()
+
+    call brinkman%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+  end subroutine test_components_partial_over_integration_raises
 
 end module test_brinkman

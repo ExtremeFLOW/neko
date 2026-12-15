@@ -37,11 +37,12 @@ module brinkman_source_term
   use device, only : device_memcpy, HOST_TO_DEVICE, DEVICE_TO_HOST
   use field, only : field_t
   use field_list, only : field_list_t
-  use math, only : cfill_mask, copy
-  use device_math, only : device_cfill_mask
-  use field_math, only : field_pwmax2, field_subcol3, field_copy
+  use math, only : cfill_mask, copy, col2, invcol2
+  use device_math, only : device_cfill_mask, device_col2, device_invcol2
+  use field_math, only : field_pwmax2, field_subcol3, field_copy, &
+       field_col3, field_sub2
   use registry, only : neko_registry
-  use scratch_registry, only : neko_scratch_registry
+  use scratch_registry, only : neko_scratch_registry, scratch_registry_t
   use mappings, only : smooth_step_field, step_function_field, ramp_field
   use file, only : file_t
   use json_module, only : json_file, json_core, json_value
@@ -65,9 +66,9 @@ module brinkman_source_term
   use fld_file, only : fld_file_t
   use time_state, only : time_state_t
 
-  use global_interpolation, only: global_interpolation_t
-  use interpolation, only: interpolator_t
-  use space, only: space_t, GLL
+  use global_interpolation, only : global_interpolation_t
+  use interpolation, only : interpolator_t
+  use space, only : space_t, GLL
   implicit none
   private
 
@@ -82,6 +83,15 @@ module brinkman_source_term
   !! brinkman limits to the source term. The indicator, 0 in the fluid and 1
   !! in the solid, is mapped to the permeability by the RAMP interpolation
   !! between the limits, with the penalty as its parameter.
+  !!
+  !! The term can also be built from components with
+  !! `init_from_components`, for codes such as Neko-TOP that compute the
+  !! permeability themselves. The term then uses the permeability field and
+  !! the velocity fields given to it, and owns none of them: it reads them on
+  !! every call to `compute`, so a change the caller makes to them in place is
+  !! seen, also by a copy of the term held by a source term handler. It
+  !! creates no fields in the registry. Over-integration is optional and uses
+  !! a Gauss-Legendre space given by the caller.
   type, public, extends(source_term_t) :: brinkman_source_term_t
      private
 
@@ -96,10 +106,31 @@ module brinkman_source_term
      !> The filters of the objects that have a filter of their own, by object.
      type(filter_wrapper_t), allocatable :: object_filters(:)
 
+     ! The following components are only associated by
+     ! `init_from_components`. They point to data owned by the caller.
+
+     !> The x-velocity the force acts on, the registry `u` if not associated.
+     type(field_t), pointer :: u => null()
+     !> The y-velocity the force acts on, the registry `v` if not associated.
+     type(field_t), pointer :: v => null()
+     !> The z-velocity the force acts on, the registry `w` if not associated.
+     type(field_t), pointer :: w => null()
+     !> SEM coefficients on the Gauss-Legendre space, associated if the
+     !! force is over-integrated.
+     type(coef_t), pointer :: coef_GL => null()
+     !> Interpolator between the Gauss-Lobatto-Legendre space of `coef` and
+     !! the Gauss-Legendre space of `coef_GL`.
+     type(interpolator_t), pointer :: GLL_to_GL => null()
+     !> Scratch registry of fields on the Gauss-Legendre space.
+     type(scratch_registry_t), pointer :: scratch_GL => null()
+
    contains
      !> The common constructor using a JSON object.
      procedure, public, pass(this) :: init => &
           brinkman_source_term_init_from_json
+     !> The constructor from an external permeability field.
+     procedure, public, pass(this) :: init_from_components => &
+          brinkman_source_term_init_from_components
      !> Destructor.
      procedure, public, pass(this) :: free => brinkman_source_term_free
      !> Computes the source term and adds the result to `fields`.
@@ -325,6 +356,70 @@ contains
     call neko_log%end_section()
   end subroutine brinkman_source_term_init_from_json
 
+  !> The constructor from an external permeability field.
+  !! @details The force is \f$ f_i = -\chi u_i \f$ for the permeability
+  !! field \f$ \chi \f$ and the velocity fields \f$ u_i \f$ given here. The
+  !! term keeps pointers to them, owns none of them, and neither maps nor
+  !! filters @a chi. If @a coef_GL, @a GLL_to_GL and @a scratch_GL are given,
+  !! the force is over-integrated: it is computed as
+  !! \f$ P^T (B_{GL} \, P\chi \, P u_i) / B \f$, where \f$ P \f$ interpolates
+  !! to the Gauss-Legendre space and \f$ B \f$ is the mass matrix of @a coef,
+  !! by which the source term handler multiplies the result.
+  !! @param fields The list of fields the force is added to.
+  !! @param coef The SEM coefficients.
+  !! @param chi The permeability field.
+  !! @param u The x-velocity the force acts on.
+  !! @param v The y-velocity the force acts on.
+  !! @param w The z-velocity the force acts on.
+  !! @param start_time When to start adding the force, 0 if absent.
+  !! @param end_time When to stop adding the force, `huge(0.0_rp)` if absent.
+  !! @param coef_GL The SEM coefficients on the Gauss-Legendre space.
+  !! @param GLL_to_GL Interpolator between the spaces of @a coef and
+  !! @a coef_GL.
+  !! @param scratch_GL Scratch registry of fields on the space of @a coef_GL,
+  !! with room for three fields.
+  !! @note The three over-integration arguments are given together or not
+  !! at all.
+  subroutine brinkman_source_term_init_from_components(this, fields, coef, &
+       chi, u, v, w, start_time, end_time, coef_GL, GLL_to_GL, scratch_GL)
+    class(brinkman_source_term_t), intent(inout) :: this
+    type(field_list_t), intent(in), target :: fields
+    type(coef_t), intent(in), target :: coef
+    type(field_t), intent(in), target :: chi
+    type(field_t), intent(in), target :: u, v, w
+    real(kind=rp), intent(in), optional :: start_time, end_time
+    type(coef_t), intent(in), target, optional :: coef_GL
+    type(interpolator_t), intent(in), target, optional :: GLL_to_GL
+    type(scratch_registry_t), intent(in), target, optional :: scratch_GL
+    real(kind=rp) :: t_start, t_end
+    integer :: n_GL
+
+    n_GL = count([present(coef_GL), present(GLL_to_GL), present(scratch_GL)])
+    if (n_GL .ne. 0 .and. n_GL .ne. 3) then
+       call neko_error('Brinkman: give coef_GL, GLL_to_GL, scratch_GL or none')
+    end if
+
+    t_start = 0.0_rp
+    if (present(start_time)) t_start = start_time
+    t_end = huge(0.0_rp)
+    if (present(end_time)) t_end = end_time
+
+    call this%free()
+    call this%init_base(fields, coef, t_start, t_end)
+
+    this%brinkman => chi
+    this%u => u
+    this%v => v
+    this%w => w
+
+    if (n_GL .eq. 3) then
+       this%coef_GL => coef_GL
+       this%GLL_to_GL => GLL_to_GL
+       this%scratch_GL => scratch_GL
+    end if
+
+  end subroutine brinkman_source_term_init_from_components
+
   !> Destructor.
   subroutine brinkman_source_term_free(this)
     class(brinkman_source_term_t), intent(inout) :: this
@@ -333,6 +428,8 @@ contains
     if (associated(this%indicator)) nullify(this%indicator)
     if (associated(this%unfiltered)) nullify(this%unfiltered)
     if (associated(this%brinkman)) nullify(this%brinkman)
+    nullify(this%u, this%v, this%w)
+    nullify(this%coef_GL, this%GLL_to_GL, this%scratch_GL)
 
     if (allocated(this%filter)) then
        call this%filter%free()
@@ -362,17 +459,27 @@ contains
 
     n = this%fields%item_size(1)
 
-    u => neko_registry%get_field('u')
-    v => neko_registry%get_field('v')
-    w => neko_registry%get_field('w')
+    if (associated(this%u)) then
+       u => this%u
+       v => this%v
+       w => this%w
+    else
+       u => neko_registry%get_field('u')
+       v => neko_registry%get_field('v')
+       w => neko_registry%get_field('w')
+    end if
 
     fu => this%fields%get(1)
     fv => this%fields%get(2)
     fw => this%fields%get(3)
 
-    call field_subcol3(fu, u, this%brinkman, n)
-    call field_subcol3(fv, v, this%brinkman, n)
-    call field_subcol3(fw, w, this%brinkman, n)
+    if (associated(this%coef_GL)) then
+       call compute_over_integrated(this, fu, fv, fw, u, v, w)
+    else
+       call field_subcol3(fu, u, this%brinkman, n)
+       call field_subcol3(fv, v, this%brinkman, n)
+       call field_subcol3(fw, w, this%brinkman, n)
+    end if
 
     nullify(u, v, w, fu, fv, fw)
 
@@ -380,6 +487,76 @@ contains
 
   ! ========================================================================== !
   ! Private methods
+
+  !> Subtracts the over-integrated force from the fields @a fu, @a fv and
+  !! @a fw, divided by the mass matrix, which the source term handler
+  !! multiplies the result by.
+  !! @param this The source term, built with the over-integration arguments.
+  !! @param fu The field the x-component of the force is added to.
+  !! @param fv The field the y-component of the force is added to.
+  !! @param fw The field the z-component of the force is added to.
+  !! @param u The x-velocity.
+  !! @param v The y-velocity.
+  !! @param w The z-velocity.
+  subroutine compute_over_integrated(this, fu, fv, fw, u, v, w)
+    class(brinkman_source_term_t), intent(inout) :: this
+    type(field_t), intent(inout) :: fu, fv, fw
+    type(field_t), intent(in) :: u, v, w
+    type(field_t), pointer :: chi_GL
+    integer :: chi_idx, nel
+
+    nel = this%coef%msh%nelv
+    call this%scratch_GL%request_field(chi_GL, chi_idx, .false.)
+    call this%GLL_to_GL%map(chi_GL%x, this%brinkman%x, nel, this%coef_GL%Xh)
+
+    call subtract_over_integrated(this, fu, u, chi_GL)
+    call subtract_over_integrated(this, fv, v, chi_GL)
+    call subtract_over_integrated(this, fw, w, chi_GL)
+
+    call this%scratch_GL%relinquish_field(chi_idx)
+    nullify(chi_GL)
+
+  end subroutine compute_over_integrated
+
+  !> Subtracts one component of the over-integrated force,
+  !! \f$ P^T (B_{GL} \, P\chi \, P u) / B \f$, from @a f.
+  !! @param this The source term, built with the over-integration arguments.
+  !! @param f The field the force component is added to.
+  !! @param vel The velocity component.
+  !! @param chi_GL The permeability on the Gauss-Legendre space.
+  subroutine subtract_over_integrated(this, f, vel, chi_GL)
+    class(brinkman_source_term_t), intent(inout) :: this
+    type(field_t), intent(inout) :: f
+    type(field_t), intent(in) :: vel
+    type(field_t), intent(in) :: chi_GL
+    type(field_t), pointer :: work, acc_GL, vel_GL
+    integer :: work_idx, idx_GL(2), nel, n_GL
+
+    nel = this%coef%msh%nelv
+    n_GL = nel * this%coef_GL%Xh%lxyz
+
+    call neko_scratch_registry%request_field(work, work_idx, .false.)
+    call this%scratch_GL%request_field(acc_GL, idx_GL(1), .false.)
+    call this%scratch_GL%request_field(vel_GL, idx_GL(2), .false.)
+
+    call this%GLL_to_GL%map(vel_GL%x, vel%x, nel, this%coef_GL%Xh)
+    call field_col3(acc_GL, chi_GL, vel_GL)
+    if (NEKO_BCKND_DEVICE .eq. 1) then
+       call device_col2(acc_GL%x_d, this%coef_GL%B_d, n_GL)
+       call this%GLL_to_GL%map(work%x, acc_GL%x, nel, this%coef%Xh)
+       call device_invcol2(work%x_d, this%coef%B_d, work%size())
+    else
+       call col2(acc_GL%x, this%coef_GL%B, n_GL)
+       call this%GLL_to_GL%map(work%x, acc_GL%x, nel, this%coef%Xh)
+       call invcol2(work%x, this%coef%B, work%size())
+    end if
+    call field_sub2(f, work)
+
+    call this%scratch_GL%relinquish_field(idx_GL)
+    call neko_scratch_registry%relinquish_field(work_idx)
+    nullify(work, acc_GL, vel_GL)
+
+  end subroutine subtract_over_integrated
 
   !> Sets up the filter given by the `filter` object of a JSON object.
   !! @param filter The filter, left unallocated for the filter type `none`.
