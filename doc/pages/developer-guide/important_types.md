@@ -30,6 +30,9 @@ implemented as subroutines.
 - `math.f90`: Basic math operations on raw arrays.
 - `device_math.F90`: Basic math operations on device arrays.
 - `field_math.f90`: Basic math operations on [field_t](#field::field_t).
+- `mathops.f90`, `device_mathops.F90` and `field_mathops.f90`: Fused
+  operations on the components of vector quantities, for raw arrays, device
+  arrays and [field_t](#field::field_t), respectively.
 - `vector_math.f90` and `matrix_math.f90`: Basic math operations on
   [vector_t](#vector::vector_t) and [matrix_t](#matrix::matrix_t).
 - `operators.f90`: Various explicit operators, including derivatives, etc.

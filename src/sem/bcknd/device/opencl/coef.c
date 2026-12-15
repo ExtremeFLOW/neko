@@ -246,7 +246,8 @@ void opencl_coef_generate_mass(void *B, void *Binv, void *jac,
   if (coef_program == NULL)
     opencl_kernel_jit(coef_kernel, (cl_program *) &coef_program);
   
-  const size_t global_item_size = 256 * (*nel);
+  const int nb = (((*lxyz) * (*nel)) + 256 - 1) / 256;
+  const size_t global_item_size = 256 * nb;
   const size_t local_item_size = 256;
 
   cl_kernel kernel = clCreateKernel(coef_program,
