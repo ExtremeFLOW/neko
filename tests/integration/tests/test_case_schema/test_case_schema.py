@@ -226,6 +226,40 @@ def test_allows_custom_keys_in_user_components(
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+def validate_tgv_simcomp(tmp_path, simcomp):
+    with (EXAMPLES_DIR / "tgv" / "tgv.case").open(encoding="utf-8") as handle:
+        data = json5.load(handle)
+    data["case"]["simulation_components"].append(simcomp)
+
+    case_file = tmp_path / "simcomp.case"
+    case_file.write_text(json.dumps(data), encoding="utf-8")
+    return subprocess.run(
+        [sys.executable, str(VALIDATOR), str(case_file)],
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_allows_injected_simcomp_type(tmp_path):
+    """A simcomp type registered with register_simulation_component takes
+    the parameters its own module defines."""
+    result = validate_tgv_simcomp(
+        tmp_path,
+        {"type": "my_simcomp", "compute_control": "tsteps",
+         "compute_value": 1, "custom_parameter": 2.0},
+    )
+
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_rejects_invalid_base_keys_in_injected_simcomp(tmp_path):
+    result = validate_tgv_simcomp(
+        tmp_path, {"type": "my_simcomp", "compute_control": "sometimes"}
+    )
+
+    assert result.returncode != 0
+
+
 def test_rejects_custom_keys_in_builtin_initial_condition(tmp_path):
     with (EXAMPLES_DIR / "cylinder" / "cylinder.case").open(
         encoding="utf-8"
@@ -398,8 +432,17 @@ def test_all_builtin_simcomps_have_schemas():
         schema = json.load(handle)
     refs = json.dumps(schema["$defs"]["simulationComponent"])
     schema_types = set(re.findall(r"urn:neko:schema:simcomps:([^#]+)#", refs))
+    custom_schemas = [
+        branch
+        for branch in schema["$defs"]["simulationComponent"]["oneOf"]
+        if "not" in branch
+    ]
+    assert len(custom_schemas) == 1
+    excluded_custom_types = set(
+        custom_schemas[0]["not"]["properties"]["type"]["enum"]
+    )
 
-    assert schema_types == runtime_types
+    assert schema_types == runtime_types == excluded_custom_types
 
 
 def test_all_builtin_scalar_pnpn_bc_types_have_schemas():
