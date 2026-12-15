@@ -1728,7 +1728,7 @@ contains
     integer :: mpi_info, mpi_comm, pct_pos, nsteps, layout
     integer :: lx_f, cell_type, ndims
     integer(hsize_t), dimension(2) :: dims, maxdims
-    logical :: same_order, layout_ok, selected
+    logical :: same_order, layout_ok, selected, read_ok
     type(space_t), target :: file_Xh
     type(interpolator_t) :: space_interp
     character(len=256) :: error_message
@@ -1997,6 +1997,7 @@ contains
        allocate(read_buf(lx_f**3 * fld%msh%nelv))
     end if
 
+    read_ok = .false.
     if (trim(dset_name) .eq. 'Velocity' .and. component .ge. 0) then
        ! Velocity is stored as (3, n_points), read one component
        dcount2 = [1_hsize_t, int(local_points, hsize_t)]
@@ -2015,13 +2016,10 @@ contains
           call h5dread_f(dset_id, H5T_NEKO_REAL, vec_component, dcount2, &
                ierr, file_space_id = filespace, mem_space_id = memspace, &
                xfer_prp = xf_id)
-          if (ierr .ne. 0) then
-             call neko_error('VTKHDF: Cannot read PointData field: ' // &
-                  trim(dset_name))
-          end if
-          if (same_order) then
+          read_ok = ierr .eq. 0
+          if (read_ok .and. same_order) then
              fld%x = reshape(vec_component, shape(fld%x))
-          else
+          else if (read_ok) then
              read_buf(1:local_points) = vec_component(1, :)
           end if
           deallocate(vec_component)
@@ -2047,10 +2045,7 @@ contains
                ierr, file_space_id = filespace, mem_space_id = memspace, &
                xfer_prp = xf_id)
        end if
-       if (selected .and. ierr .ne. 0) then
-          call neko_error('VTKHDF: Cannot read PointData field: ' // &
-               trim(dset_name))
-       end if
+       read_ok = selected .and. ierr .eq. 0
     end if
 
     call h5sclose_f(memspace, ierr)
@@ -2070,6 +2065,15 @@ contains
        if (allocated(read_buf)) deallocate(read_buf)
        call neko_error('VTKHDF: Cannot select the values to read of ' // &
             'PointData field: ' // trim(dset_name))
+       return
+    end if
+
+    ! A failed read leaves nothing to interpolate. Nothing after this point
+    ! is collective, so a rank whose read failed can stop on its own.
+    if (.not. read_ok) then
+       if (allocated(read_buf)) deallocate(read_buf)
+       call neko_error('VTKHDF: Cannot read PointData field: ' // &
+            trim(dset_name))
        return
     end if
 

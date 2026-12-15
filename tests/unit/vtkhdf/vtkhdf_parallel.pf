@@ -14,7 +14,7 @@ module vtkhdf_parallel
   use num_types, only : rp, dp
   use device, only : device_init, device_finalize, HOST_TO_DEVICE
   use dofmap, only : dofmap_t
-  use comm, only : NEKO_COMM, pe_rank, pe_size
+  use comm, only : NEKO_COMM, pe_rank, pe_size, MPI_REAL_PRECISION
   use pfunit_comm_utils, only : comm_init_test, comm_free_test
   use neko_config, only : NEKO_BCKND_DEVICE
   use hdf5, only : h5open_f, h5close_f, h5fopen_f, h5fclose_f, &
@@ -22,7 +22,8 @@ module vtkhdf_parallel
        h5dopen_f, h5dclose_f, h5dget_space_f, h5dread_f, &
        h5dcreate_f, h5dwrite_f, h5screate_simple_f, h5ldelete_f, &
        h5sget_simple_extent_dims_f, h5sget_simple_extent_ndims_f, &
-       h5sclose_f, h5lexists_f, h5kind_to_type, &
+       h5sclose_f, h5lexists_f, h5kind_to_type, h5screate_f, &
+       h5acreate_f, h5aexists_by_name_f, H5S_SCALAR_F, &
        hid_t, hsize_t, H5F_ACC_RDONLY_F, H5F_ACC_RDWR_F, &
        H5_INTEGER_KIND, H5_REAL_KIND, H5T_NATIVE_INTEGER, H5T_NATIVE_DOUBLE
   implicit none
@@ -2062,6 +2063,21 @@ contains
 
   end subroutine test_vtkhdf_remove
 
+  !> Largest value of @a x over all ranks. A test asserts it rather than a
+  !! value of its own rank, so that a failed assertion returns from the test
+  !! on every rank, instead of on one while the others wait in the next
+  !! collective call.
+  !! @param x Value on this rank.
+  function test_vtkhdf_max(x) result(x_max)
+    real(kind=rp), intent(in) :: x
+    real(kind=rp) :: x_max
+    integer :: ierr
+
+    call MPI_Allreduce(x, x_max, 1, MPI_REAL_PRECISION%mpi_val, MPI_MAX, &
+         NEKO_COMM%mpi_val, ierr)
+
+  end function test_vtkhdf_max
+
   !> Fill @a f with the cubic x**3 - 2xyz + z**2 + 1, plus @a shift. On the
   !! affine elements of test_vtkhdf_gen_msh it is a polynomial of degree 3
   !! in each direction, so GLL interpolation between lx = 4 and lx = 6
@@ -2141,7 +2157,7 @@ contains
     call file%free()
 
     call test_vtkhdf_fill_cubic(s, 0.0_rp)
-    mag = maxval(abs(s%x))
+    mag = test_vtkhdf_max(maxval(abs(s%x)))
     message = "Expected field magnitude must be non-trivial"
     @assertGreaterThan(mag, 0.0_rp, message = message)
 
@@ -2150,7 +2166,7 @@ contains
     call file%read(s2)
     call file%free()
 
-    err = maxval(abs(s2%x - s%x))
+    err = test_vtkhdf_max(maxval(abs(s2%x - s%x)))
     message = "An lx = 6 file must be interpolated onto an lx = 4 field"
     @assertLessThanOrEqual(err, 100.0_rp * NEKO_EPS * mag, message = message)
 
@@ -2207,7 +2223,7 @@ contains
     call fl%free()
 
     call test_vtkhdf_fill_cubic(u, 10.0_rp)
-    mag = maxval(abs(u%x))
+    mag = test_vtkhdf_max(maxval(abs(u%x)))
     message = "Expected step-1 field magnitude must be non-trivial"
     @assertGreaterThan(mag, 0.0_rp, message = message)
 
@@ -2217,7 +2233,7 @@ contains
     call file%read(u2)
     call file%free()
 
-    err = maxval(abs(u2%x - u%x))
+    err = test_vtkhdf_max(maxval(abs(u2%x - u%x)))
     message = "An lx = 4 Velocity file must be interpolated onto lx = 6"
     @assertLessThanOrEqual(err, 100.0_rp * NEKO_EPS * mag, message = message)
 
@@ -2272,7 +2288,7 @@ contains
     call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
 
     call test_vtkhdf_fill_cubic(s, 10.0_rp)
-    mag = maxval(abs(s%x))
+    mag = test_vtkhdf_max(maxval(abs(s%x)))
     message = "Expected step-1 field magnitude must be non-trivial"
     @assertGreaterThan(mag, 0.0_rp, message = message)
 
@@ -2282,7 +2298,7 @@ contains
     call file%read(s2)
     call file%free()
 
-    err = maxval(abs(s2%x - s%x))
+    err = test_vtkhdf_max(maxval(abs(s2%x - s%x)))
     message = "Step 1 of an inline lx = 6 file must be interpolated to lx = 4"
     @assertLessThanOrEqual(err, 100.0_rp * NEKO_EPS * mag, message = message)
 
@@ -2305,6 +2321,7 @@ contains
     type(file_t) :: file
     character(len=80) :: rfname
     character(len=:), allocatable :: message
+    real(kind=rp) :: err
 
     rfname = "test_read_em_0.vtkhdf"
     call test_vtkhdf_remove(rfname)
@@ -2328,7 +2345,8 @@ contains
     call file%read(s2)
     call file%free()
     message = "The file must read back into the mesh it was written on"
-    @assertEqual(0.0_rp, maxval(abs(s2%x - s_f%x)), message = message)
+    err = test_vtkhdf_max(maxval(abs(s2%x - s_f%x)))
+    @assertEqual(0.0_rp, err, message = message)
 
     call file%init(rfname)
     call file%read(s)
@@ -2355,6 +2373,7 @@ contains
     type(file_t) :: file
     character(len=80) :: rfname
     character(len=:), allocatable :: message
+    real(kind=rp) :: err
 
     rfname = "test_read_rewrite_0.vtkhdf"
     call test_vtkhdf_remove(rfname)
@@ -2377,7 +2396,8 @@ contains
     call file%free()
 
     message = "A rewritten file without time steps must hold the last write"
-    @assertEqual(0.0_rp, maxval(abs(s%x - s_f%x)), message = message)
+    err = test_vtkhdf_max(maxval(abs(s%x - s_f%x)))
+    @assertEqual(0.0_rp, err, message = message)
 
     call s_f%free(); call s%free()
     call msh%free()
@@ -2390,11 +2410,15 @@ contains
   ! extent. The writer used to reuse the datasets of the first write, so a
   ! larger write ran into the storage of the next dataset and a smaller one
   ! left stale values behind its own, and the points kept their first
-  ! coordinates.
+  ! coordinates. A write at the order of the one before it must overwrite
+  ! the datasets in place, which keeps an attribute set on them.
   @test(npes=[2])
   subroutine test_vtkhdf_rewrite_nontemporal_order(this)
     class (test_vtkhdf), intent(inout) :: this
-    integer, parameter :: LX_WRITE(3) = [4, 6, 4]
+    integer, parameter :: LX_WRITE(4) = [4, 6, 6, 4]
+    character(len=*), parameter :: DSETS(3) = [character(len=25) :: &
+         "VTKHDF/PointData/s", "VTKHDF/PointData/Velocity", "VTKHDF/Points"]
+    character(len=*), parameter :: MARKER = "test_marker"
     type(space_t) :: Xh
     type(mesh_t) :: msh
     type(field_t) :: s_f, u_f, v_f, w_f, s, w
@@ -2402,11 +2426,14 @@ contains
     type(file_t) :: file
     character(len=80) :: rfname
     character(len=:), allocatable :: message
-    integer :: k, lx, npts, local_points, point_offset, ierr, hdferr
-    integer(hid_t) :: file_id, dset_id, filespace
+    integer :: i, k, lx, npts, local_points, point_offset, ierr, hdferr
+    integer :: extent(3)
+    integer(hid_t) :: file_id, dset_id, filespace, space_id, attr_id
     integer(hsize_t), dimension(2) :: h5dims, h5maxdims
     real(kind=dp), allocatable :: coords(:,:)
     real(kind=dp) :: err
+    real(kind=rp) :: err_s, err_w
+    logical :: kept(3), keep
 
     rfname = "test_write_order_0.vtkhdf"
     call test_vtkhdf_remove(rfname)
@@ -2442,55 +2469,75 @@ contains
        call fl%free()
        call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
 
-       ! The extents and the points of this write, checked by every rank,
-       ! so that a failed assertion returns on all of them
+       ! The extents, the markers and the points of this write. Every rank
+       ! reads them from the same file, and the file is closed before any
+       ! assertion.
        call MPI_Exscan(local_points, point_offset, 1, MPI_INTEGER, MPI_SUM, &
             NEKO_COMM%mpi_val, ierr)
        if (pe_rank .eq. 0) point_offset = 0
        call h5open_f(hdferr)
        call h5fopen_f(trim(rfname), H5F_ACC_RDONLY_F, file_id, hdferr)
-
-       call h5dopen_f(file_id, "VTKHDF/PointData/s", dset_id, hdferr)
-       call h5dget_space_f(dset_id, filespace, hdferr)
-       call h5sget_simple_extent_dims_f(filespace, h5dims(1:1), &
-            h5maxdims(1:1), hdferr)
-       call h5sclose_f(filespace, hdferr)
-       call h5dclose_f(dset_id, hdferr)
-       message = "PointData/s must hold the points of the last write"
-       @assertEqual(npts, int(h5dims(1)), message = message)
-
-       call h5dopen_f(file_id, "VTKHDF/PointData/Velocity", dset_id, hdferr)
-       call h5dget_space_f(dset_id, filespace, hdferr)
-       call h5sget_simple_extent_dims_f(filespace, h5dims, h5maxdims, hdferr)
-       call h5sclose_f(filespace, hdferr)
-       call h5dclose_f(dset_id, hdferr)
-       message = "PointData/Velocity must hold the points of the last write"
-       @assertEqual(npts, int(h5dims(2)), message = message)
-
-       call h5dopen_f(file_id, "VTKHDF/Points", dset_id, hdferr)
-       call h5dget_space_f(dset_id, filespace, hdferr)
-       call h5sget_simple_extent_dims_f(filespace, h5dims, h5maxdims, hdferr)
-       call h5sclose_f(filespace, hdferr)
-       message = "Points must hold the points of the last write"
-       @assertEqual(npts, int(h5dims(2)), message = message)
-       allocate(coords(3, h5dims(2)))
-       call h5dread_f(dset_id, H5T_NATIVE_DOUBLE, coords, h5dims, hdferr)
-       call h5dclose_f(dset_id, hdferr)
-       associate(c => coords(:, point_offset + 1:point_offset + local_points))
-         err = max( &
-              maxval(abs(c(1, :) - &
-              real(reshape(s_f%dof%x%x, [local_points]), dp))), &
-              maxval(abs(c(2, :) - &
-              real(reshape(s_f%dof%y%x, [local_points]), dp))), &
-              maxval(abs(c(3, :) - &
-              real(reshape(s_f%dof%z%x, [local_points]), dp))))
-       end associate
-       deallocate(coords)
-       message = "Points must hold the coordinates of the last write"
-       @assertEqual(0.0_dp, err, message = message)
-
+       h5dims = 0_hsize_t
+       do i = 1, size(DSETS)
+          call h5dopen_f(file_id, trim(DSETS(i)), dset_id, hdferr)
+          call h5dget_space_f(dset_id, filespace, hdferr)
+          if (i .eq. 1) then
+             call h5sget_simple_extent_dims_f(filespace, h5dims(1:1), &
+                  h5maxdims(1:1), hdferr)
+             extent(i) = int(h5dims(1))
+          else
+             call h5sget_simple_extent_dims_f(filespace, h5dims, h5maxdims, &
+                  hdferr)
+             extent(i) = int(h5dims(2))
+          end if
+          call h5sclose_f(filespace, hdferr)
+          call h5aexists_by_name_f(file_id, trim(DSETS(i)), MARKER, &
+               kept(i), hdferr)
+          if (i .eq. 3) then
+             allocate(coords(3, h5dims(2)))
+             call h5dread_f(dset_id, H5T_NATIVE_DOUBLE, coords, h5dims, &
+                  hdferr)
+          end if
+          call h5dclose_f(dset_id, hdferr)
+       end do
        call h5fclose_f(file_id, hdferr)
        call h5close_f(hdferr)
+
+       err = huge(1.0_dp)
+       if (extent(3) .eq. npts) then
+          associate(c => coords(:, point_offset + 1: &
+               point_offset + local_points))
+            err = max( &
+                 maxval(abs(c(1, :) - &
+                 real(reshape(s_f%dof%x%x, [local_points]), dp))), &
+                 maxval(abs(c(2, :) - &
+                 real(reshape(s_f%dof%y%x, [local_points]), dp))), &
+                 maxval(abs(c(3, :) - &
+                 real(reshape(s_f%dof%z%x, [local_points]), dp))))
+          end associate
+       end if
+       deallocate(coords)
+       call MPI_Allreduce(MPI_IN_PLACE, err, 1, MPI_DOUBLE_PRECISION, &
+            MPI_MAX, NEKO_COMM%mpi_val, ierr)
+
+       do i = 1, size(DSETS)
+          message = trim(DSETS(i)) // " must hold the points of the last write"
+          @assertEqual(npts, extent(i), message = message)
+       end do
+       message = "Points must hold the coordinates of the last write"
+       @assertEqual(0.0_dp, err, message = message)
+       if (k .gt. 1) then
+          keep = lx .eq. LX_WRITE(k - 1)
+          do i = 1, size(DSETS)
+             if (keep) then
+                message = trim(DSETS(i)) // " must be kept at the same order"
+             else
+                message = trim(DSETS(i)) // &
+                     " must be created again at another order"
+             end if
+             @assertTrue(kept(i) .eqv. keep, message = message)
+          end do
+       end if
 
        ! The fields read back at the order they were written in
        s%x = -999.0_rp
@@ -2502,10 +2549,31 @@ contains
          call rfile%read(w)
          call rfile%free()
        end block
+       err_s = test_vtkhdf_max(maxval(abs(s%x - s_f%x)))
+       err_w = test_vtkhdf_max(maxval(abs(w%x - w_f%x)))
        message = "A rewritten file without time steps must hold the last s"
-       @assertEqual(0.0_rp, maxval(abs(s%x - s_f%x)), message = message)
+       @assertEqual(0.0_rp, err_s, message = message)
        message = "A rewritten file without time steps must hold the last w"
-       @assertEqual(0.0_rp, maxval(abs(w%x - w_f%x)), message = message)
+       @assertEqual(0.0_rp, err_w, message = message)
+
+       ! Mark the datasets of this write, to tell whether the next write
+       ! keeps them
+       if (pe_rank .eq. 0) then
+          call h5open_f(hdferr)
+          call h5fopen_f(trim(rfname), H5F_ACC_RDWR_F, file_id, hdferr)
+          call h5screate_f(H5S_SCALAR_F, space_id, hdferr)
+          do i = 1, size(DSETS)
+             call h5dopen_f(file_id, trim(DSETS(i)), dset_id, hdferr)
+             call h5acreate_f(dset_id, MARKER, H5T_NATIVE_INTEGER, space_id, &
+                  attr_id, hdferr)
+             call h5aclose_f(attr_id, hdferr)
+             call h5dclose_f(dset_id, hdferr)
+          end do
+          call h5sclose_f(space_id, hdferr)
+          call h5fclose_f(file_id, hdferr)
+          call h5close_f(hdferr)
+       end if
+       call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
 
        call s_f%free(); call u_f%free(); call v_f%free(); call w_f%free()
        call s%free(); call w%free()
@@ -2530,6 +2598,7 @@ contains
     type(file_t) :: file
     character(len=80) :: rfname
     character(len=:), allocatable :: message
+    real(kind=rp) :: err
 
     rfname = "test_read_ntc_0.vtkhdf"
     call test_vtkhdf_remove(rfname)
@@ -2551,7 +2620,8 @@ contains
     call file%read(s)
     call file%free()
     message = "Step 0 of a file without time steps must read"
-    @assertEqual(0.0_rp, maxval(abs(s%x - s_f%x)), message = message)
+    err = test_vtkhdf_max(maxval(abs(s%x - s_f%x)))
+    @assertEqual(0.0_rp, err, message = message)
 
     ! Step 1 does not exist
     call file%init(rfname)
