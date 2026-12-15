@@ -15,8 +15,10 @@ the Brinkman output of a first run, which holds it as the first passive scalar.
 A Brinkman file object asking for a field that its fld file does not contain
 must stop with a clear error.
 
-Finally, the file index and the keys of the PDE filter may name a case
-constant.
+The file index and the keys of the PDE filter may name a case constant.
+
+Finally, a VTKHDF file written at another polynomial order than the case must
+be interpolated to the case's order, as an fld file is.
 """
 
 import json
@@ -239,6 +241,14 @@ def test_brinkman_file_missing_field(launcher_script, log_file, tmp_path):
         ), "Importing a missing field did not raise the expected error"
 
 
+def _hdf5_enabled():
+    """Return whether the configured Neko build includes HDF5 support."""
+    makefile = Path(get_neko_dir()).resolve() / "Makefile"
+    if not makefile.exists():
+        return False
+    return "-DHAVE_HDF5=1" in makefile.read_text(encoding="utf-8")
+
+
 def test_brinkman_file_constant_index(launcher_script, log_file, tmp_path):
     """Give the file index of a Brinkman file object as a case constant."""
     nprocs = configure_nprocs(NPROCS)
@@ -322,3 +332,48 @@ def test_brinkman_filter_constants(launcher_script, log_file, tmp_path):
     assert literal.max() > 0.5 > literal.min()
     assert np.abs(constant - literal).max() <= TOLERANCE[conftest.RP]
 
+
+@pytest.mark.skipif(not _hdf5_enabled(), reason="Neko built without HDF5")
+def test_brinkman_file_vtkhdf_other_order(launcher_script, log_file, tmp_path):
+    """Read an order-5 indicator from VTKHDF and fld into an order-3 case."""
+    nprocs = configure_nprocs(NPROCS)
+    mesh = _generate_mesh(tmp_path)
+    cache = tmp_path / "cache_"
+
+    def run(name, config):
+        run_dir = tmp_path / name
+        result = _run(launcher_script, nprocs, config, run_dir,
+                      log_file.replace(".log", f"_{name}.log"))
+        assert (
+            result.returncode == 0
+        ), f"Run {name} failed with exit code {result.returncode}"
+        return run_dir
+
+    fld_dir = run("write_fld", _case(mesh, cache, tmp_path / "write_fld"))
+    config = _case(mesh, cache, tmp_path / "write_vtkhdf")
+    config["case"]["fluid"]["source_terms"][0]["output"]["format"] = "vtkhdf"
+    vtkhdf_dir = run("write_vtkhdf", config)
+    assert (vtkhdf_dir / "brinkman_0.vtkhdf").is_file()
+
+    def read_case(name, file_name):
+        config = _case(mesh, cache, tmp_path / name)
+        config["case"]["numerics"]["polynomial_order"] = 3
+        config["case"]["fluid"]["source_terms"][0]["objects"] = [
+            {"type": "file", "file_name": str(file_name)}
+        ]
+        return config
+
+    from_fld = run(
+        "read_fld", read_case("read_fld", fld_dir / "brinkman0.fld")
+    )
+    from_vtkhdf = run(
+        "read_vtkhdf",
+        read_case("read_vtkhdf", vtkhdf_dir / "brinkman_0.vtkhdf"),
+    )
+
+    computed = _read_indicator(fld_dir / "brinkman0.f00000")
+    reference = _read_indicator(from_fld / "brinkman0.f00000")
+    imported = _read_indicator(from_vtkhdf / "brinkman0.f00000")
+    assert computed.max() > 0.5 > computed.min()
+    assert reference.shape == imported.shape == (computed.shape[0], 4**3)
+    assert np.abs(imported - reference).max() <= TOLERANCE[conftest.RP]

@@ -2043,4 +2043,291 @@ contains
 
   end subroutine test_vtkhdf_read_inline_velocity
 
+  !> Remove a VTKHDF file and its external per-step data directory, if
+  !! present, from rank 0, and wait for every rank.
+  !! @param rfname On-disk main file name (the "_0"-suffixed one).
+  subroutine test_vtkhdf_remove(rfname)
+    character(len=*), intent(in) :: rfname
+    integer :: unit, ierr, dot
+    logical :: exists
+
+    inquire(file=trim(rfname), exist=exists)
+    if (exists .and. pe_rank .eq. 0) then
+       open(newunit=unit, file=trim(rfname))
+       close(unit, status='delete')
+       dot = index(rfname, '.vtkhdf')
+       call execute_command_line('rm -rf ' // rfname(1:dot-1) // '.data')
+    end if
+    call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
+
+  end subroutine test_vtkhdf_remove
+
+  !> Fill @a f with the cubic x**3 - 2xyz + z**2 + 1, plus @a shift. On the
+  !! affine elements of test_vtkhdf_gen_msh it is a polynomial of degree 3
+  !! in each direction, so GLL interpolation between lx = 4 and lx = 6
+  !! reproduces it to round-off.
+  !! @param f Field to fill, on the host and on the device.
+  !! @param shift Constant added to the cubic.
+  subroutine test_vtkhdf_fill_cubic(f, shift)
+    type(field_t), intent(inout) :: f
+    real(kind=rp), intent(in) :: shift
+
+    associate(x => f%dof%x%x, y => f%dof%y%x, z => f%dof%z%x)
+      f%x = x**3 - 2.0_rp * x * y * z + z**2 + 1.0_rp + shift
+    end associate
+    call f%copy_from(HOST_TO_DEVICE, sync = .true.)
+
+  end subroutine test_vtkhdf_fill_cubic
+
+  !> Mesh of test_vtkhdf_gen_msh with only its first element, so a file
+  !! written on that mesh holds twice as many elements as this one.
+  !! @param msh Mesh to create.
+  subroutine test_vtkhdf_gen_msh_single(msh)
+    type(mesh_t), intent(inout) :: msh
+    type(point_t) :: p(8)
+
+    call p(1)%init(0.0_dp, 0.0_dp, 0.0_dp)
+    call p(1)%set_id(1)
+    call p(2)%init(1.0_dp, 0.0_dp, 0.0_dp)
+    call p(2)%set_id(2)
+    call p(3)%init(0.0_dp, 1.0_dp, 0.0_dp)
+    call p(3)%set_id(4)
+    call p(4)%init(1.0_dp, 1.0_dp, 0.0_dp)
+    call p(4)%set_id(3)
+    call p(5)%init(0.0_dp, 0.0_dp, 1.0_dp)
+    call p(5)%set_id(7)
+    call p(6)%init(1.0_dp, 0.0_dp, 1.0_dp)
+    call p(6)%set_id(8)
+    call p(7)%init(1.0_dp, 1.0_dp, 1.0_dp)
+    call p(7)%set_id(9)
+    call p(8)%init(0.0_dp, 1.0_dp, 1.0_dp)
+    call p(8)%set_id(10)
+
+    call msh%init(3, 1)
+    call msh%add_element(1, 1, p(1), p(2), p(4), p(3), &
+         p(5), p(6), p(7), p(8))
+    call msh%generate_conn()
+
+  end subroutine test_vtkhdf_gen_msh_single
+
+  ! A non-temporal file written at lx = 6 and read into an lx = 4 field
+  ! must be interpolated element by element, as for fld files. The reader
+  ! used to read the first lx = 4 sized block of values, so almost every
+  ! value came from another node or element.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_lower_order(this)
+    class (test_vtkhdf), intent(inout) :: this
+    type(space_t) :: Xh_f, Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, s, s2
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+    real(kind=rp) :: mag, err
+
+    rfname = "test_read_lo_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh_f%init(GLL, 6, 6, 6)
+    call Xh%init(GLL, 4, 4, 4)
+    call s_f%init(msh, Xh_f, 's')
+    call s%init(msh, Xh, 's')
+    call s2%init(msh, Xh, 's')
+
+    call test_vtkhdf_fill_cubic(s_f, 0.0_rp)
+    call file%init("test_read_lo.vtkhdf")
+    call file%write(s_f)
+    call file%free()
+
+    call test_vtkhdf_fill_cubic(s, 0.0_rp)
+    mag = maxval(abs(s%x))
+    message = "Expected field magnitude must be non-trivial"
+    @assertGreaterThan(mag, 0.0_rp, message = message)
+
+    s2%x = -999.0_rp
+    call file%init(rfname)
+    call file%read(s2)
+    call file%free()
+
+    err = maxval(abs(s2%x - s%x))
+    message = "An lx = 6 file must be interpolated onto an lx = 4 field"
+    @assertLessThanOrEqual(err, 100.0_rp * NEKO_EPS * mag, message = message)
+
+    call s_f%free(); call s%free(); call s2%free()
+    call msh%free()
+    call Xh_f%free(); call Xh%free()
+
+  end subroutine test_vtkhdf_read_lower_order
+
+  ! A temporal (VDS) file written at lx = 4 and read into an lx = 6 field,
+  ! for the u component of the grouped Velocity dataset at step 1. The
+  ! reader used to ask for more values than the step holds, and stopped
+  ! with an HDF5 read error.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_higher_order(this)
+    class (test_vtkhdf), intent(inout) :: this
+    type(space_t) :: Xh_f, Xh
+    type(mesh_t) :: msh
+    type(field_t) :: u_f, v_f, w_f, u, u2
+    type(field_list_t) :: fl
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+    integer :: step
+    real(kind=rp) :: mag, err
+
+    rfname = "test_read_hi_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh_f%init(GLL, 4, 4, 4)
+    call Xh%init(GLL, 6, 6, 6)
+    call u_f%init(msh, Xh_f, 'u')
+    call v_f%init(msh, Xh_f, 'v')
+    call w_f%init(msh, Xh_f, 'w')
+    call u%init(msh, Xh, 'u')
+    call u2%init(msh, Xh, 'u')
+
+    call fl%init(3)
+    call fl%assign_to_field(1, u_f)
+    call fl%assign_to_field(2, v_f)
+    call fl%assign_to_field(3, w_f)
+
+    call file%init("test_read_hi.vtkhdf")
+    do step = 0, 1
+       call test_vtkhdf_fill_cubic(u_f, 10.0_rp * real(step, rp))
+       v_f%x = 10.0_rp * u_f%x
+       w_f%x = 100.0_rp * u_f%x
+       call v_f%copy_from(HOST_TO_DEVICE, sync = .false.)
+       call w_f%copy_from(HOST_TO_DEVICE, sync = .true.)
+       call file%write(fl, real(step, dp))
+    end do
+    call file%free()
+    call fl%free()
+
+    call test_vtkhdf_fill_cubic(u, 10.0_rp)
+    mag = maxval(abs(u%x))
+    message = "Expected step-1 field magnitude must be non-trivial"
+    @assertGreaterThan(mag, 0.0_rp, message = message)
+
+    u2%x = -999.0_rp
+    call file%init(rfname)
+    call file%set_counter(1)
+    call file%read(u2)
+    call file%free()
+
+    err = maxval(abs(u2%x - u%x))
+    message = "An lx = 4 Velocity file must be interpolated onto lx = 6"
+    @assertLessThanOrEqual(err, 100.0_rp * NEKO_EPS * mag, message = message)
+
+    call u_f%free(); call v_f%free(); call w_f%free()
+    call u%free(); call u2%free()
+    call msh%free()
+    call Xh_f%free(); call Xh%free()
+
+  end subroutine test_vtkhdf_read_higher_order
+
+  ! An inline temporal file (all steps in one PointData dataset) written
+  ! at lx = 6 and read at step 1 into an lx = 4 field. The rows of the
+  ! step start at an offset sized by the file's order, not the case's.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_inline_other_order(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: NSTEPS = 3
+    type(space_t) :: Xh_f, Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, s, s2
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=16) :: field_names(1)
+    character(len=:), allocatable :: message
+    integer :: step, npts, ierr
+    real(kind=rp) :: mag, err
+
+    rfname = "test_read_io_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh_f%init(GLL, 6, 6, 6)
+    call Xh%init(GLL, 4, 4, 4)
+    call s_f%init(msh, Xh_f, 's')
+    call s%init(msh, Xh, 's')
+    call s2%init(msh, Xh, 's')
+    npts = s_f%dof%global_size()
+
+    call file%init("test_read_io.vtkhdf")
+    do step = 0, NSTEPS - 1
+       call test_vtkhdf_fill_cubic(s_f, 10.0_rp * real(step, rp))
+       call file%write(s_f, real(step, dp))
+    end do
+    call file%free()
+
+    call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
+    if (pe_rank .eq. 0) then
+       field_names(1) = "s"
+       call test_vtkhdf_inline_temporal(rfname, "test_read_io_0.data", &
+            field_names, NSTEPS, npts)
+    end if
+    call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
+
+    call test_vtkhdf_fill_cubic(s, 10.0_rp)
+    mag = maxval(abs(s%x))
+    message = "Expected step-1 field magnitude must be non-trivial"
+    @assertGreaterThan(mag, 0.0_rp, message = message)
+
+    s2%x = -999.0_rp
+    call file%init(rfname)
+    call file%set_counter(1)
+    call file%read(s2)
+    call file%free()
+
+    err = maxval(abs(s2%x - s%x))
+    message = "Step 1 of an inline lx = 6 file must be interpolated to lx = 4"
+    @assertLessThanOrEqual(err, 100.0_rp * NEKO_EPS * mag, message = message)
+
+    call s_f%free(); call s%free(); call s2%free()
+    call msh%free()
+    call Xh_f%free(); call Xh%free()
+
+  end subroutine test_vtkhdf_read_inline_other_order
+
+  ! A file written on a mesh with twice as many elements must not be read
+  ! into a smaller mesh. The reader used to read the first part of the
+  ! file without any error.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_element_mismatch(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: LX = 4
+    type(space_t) :: Xh
+    type(mesh_t) :: msh, msh_single
+    type(field_t) :: s_f, s
+    type(file_t) :: file
+    character(len=80) :: rfname
+
+    rfname = "test_read_em_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call test_vtkhdf_gen_msh_single(msh_single)
+    call Xh%init(GLL, LX, LX, LX)
+    call s_f%init(msh, Xh, 's')
+    call s%init(msh_single, Xh, 's')
+
+    call test_vtkhdf_fill_cubic(s_f, 0.0_rp)
+    call file%init("test_read_em.vtkhdf")
+    call file%write(s_f)
+    call file%free()
+
+    call file%init(rfname)
+    call file%read(s)
+    @assertExceptionRaised()
+    call file%free()
+
+    call s_f%free(); call s%free()
+    call msh%free(); call msh_single%free()
+    call Xh%free()
+
+  end subroutine test_vtkhdf_read_element_mismatch
+
 end module vtkhdf_parallel

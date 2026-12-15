@@ -222,5 +222,11 @@ https://support.hdfgroup.org/documentation/hdf5/latest/_v_d_s_t_n.html
 - High order Lagrange cells are not supported by all visualisation tools. If you
   encounter issues visualising the output, try enabling subdivision into linear
   sub-cells as described above.
-- Reading `.vtkhdf` files back into Neko is not currently supported.
+- Neko reads back `.vtkhdf` files written by Neko on the mesh of the case, for
+  example in a Brinkman `file` object. The file may have another polynomial
+  order than the case: in 3D it is interpolated to the order of the case,
+  element by element, as an `fld` file is; in 2D the orders must match. A file
+  whose element count or dimension differs from the case stops with an error.
+  The elements must also be numbered as in the case, which is not checked, so
+  a file from a load-balanced run must be read with its load-balanced mesh.
 - Adaptive mesh refinement (AMR) output is not yet implemented.

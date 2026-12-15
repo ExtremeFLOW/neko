@@ -42,6 +42,8 @@ module vtkhdf_file
   use field_list, only : field_list_t
   use field_series, only : field_series_t, field_series_ptr_t
   use dofmap, only : dofmap_t
+  use space, only : space_t, GLL
+  use interpolation, only : interpolator_t
   use logger, only : neko_log
   use comm, only : pe_rank, pe_size, NEKO_COMM
   use device, only : DEVICE_TO_HOST, HOST_TO_DEVICE
@@ -63,6 +65,7 @@ module vtkhdf_file
        h5tcopy_f, h5tclose_f, h5tset_strpad_f, h5tset_size_f, &
        h5screate_f, h5screate_simple_f, h5sclose_f, &
        h5sselect_hyperslab_f, h5sselect_all_f, h5sget_simple_extent_dims_f, &
+       h5sget_simple_extent_ndims_f, &
        h5dget_space_f, h5dset_extent_f, &
        h5pcreate_f, h5pclose_f, h5pset_fapl_mpio_f, h5pset_dxpl_mpio_f, &
        h5pget_virtual_count_f, h5pget_virtual_filename_f, h5pget_layout_f, &
@@ -1610,6 +1613,16 @@ contains
   !! Steps/PointDataOffsets/<dataset>(@a counter). As in the VTKHDF
   !! specification, a dataset without such offsets starts at the geometry
   !! offset of the step, Steps/PointOffsets(@a counter).
+  !!
+  !! The file must hold the elements of the field's mesh, in the same order.
+  !! The element count and the polynomial order of the file are found from
+  !! the point and cell counts of the step. A file of another polynomial
+  !! order is interpolated to the field's order element by element, as for
+  !! fld files; this needs a 3D mesh.
+  !! @param vtkhdf_grp HDF5 group ID for the VTKHDF root group
+  !! @param fname Name of the VTKHDF file, for messages and VDS sources
+  !! @param counter Step to read (0-based)
+  !! @param fld Field to read into, on the host
   subroutine vtkhdf_read_field(vtkhdf_grp, fname, counter, fld)
     integer(hid_t), intent(in) :: vtkhdf_grp
     character(len=*), intent(in) :: fname
@@ -1618,7 +1631,7 @@ contains
 
     character(len=:), allocatable :: field_name
     integer :: ierr, local_points, component
-    integer(kind=i8) :: point_offset
+    integer(kind=i8) :: point_offset, npts_f, ncells_f
     integer(hid_t) :: pointdata_grp, dset_id, filespace, memspace, xf_id
     integer(hid_t) :: dcpl_id, ext_file_id, ext_plist_id, attr_id
     integer(hid_t) :: offsets_id, offsets_space, step_space
@@ -1631,8 +1644,13 @@ contains
     character(len=128) :: dset_name
     character(len=1024) :: vds_src_file, ext_fname, main_path, main_name, main_suffix
     logical :: exists, is_vds, is_temporal
-    real(kind=rp), allocatable :: vec_component(:,:)
+    real(kind=rp), allocatable :: vec_component(:,:), read_buf(:)
     integer :: mpi_info, mpi_comm, pct_pos, nsteps, layout
+    integer :: lx_f, cell_type, ndims
+    integer(hsize_t), dimension(2) :: dims, maxdims
+    logical :: same_order, layout_ok
+    type(space_t) :: file_Xh
+    type(interpolator_t) :: space_interp
     character(len=256) :: error_message
 
     field_name = trim(fld%name)
@@ -1648,13 +1666,37 @@ contains
           write(error_message, '(A,I0,A,I0)') &
                'VTKHDF read: counter ', counter, ' >= NSteps ', nsteps
           call neko_error(trim(error_message))
+          return
        end if
+    end if
+
+    ! Find the element count and order of the file from the layout of the
+    ! step. Every rank reads the same metadata, so all of them agree on any
+    ! error and return together.
+    call vtkhdf_step_layout(vtkhdf_grp, counter, is_temporal, npts_f, &
+         ncells_f, cell_type, layout_ok)
+    if (.not. layout_ok) then
+       write(error_message, '(A,I0)') 'VTKHDF: No mesh layout for step ', &
+            counter
+       call neko_error(trim(error_message) // ' in ' // trim(fname))
+       return
+    end if
+    lx_f = vtkhdf_file_lx(fld%msh, npts_f, ncells_f, cell_type, fname)
+    if (lx_f .lt. 0) return
+
+    same_order = lx_f .eq. fld%Xh%lx
+    if (.not. same_order .and. fld%msh%gdim .ne. 3) then
+       error_message = 'VTKHDF: A 2D file must have the order of the case:'
+       call neko_error(trim(error_message) // ' ' // trim(fname))
+       return
     end if
 
     mpi_info = MPI_INFO_NULL%mpi_val
     mpi_comm = NEKO_COMM%mpi_val
 
-    local_points = fld%dof%size()
+    ! Points of the local elements in the file, which has lx_f points in
+    ! each direction of an element
+    local_points = fld%msh%nelv * lx_f**fld%msh%gdim
     point_offset = vtkhdf_rank_offset(local_points)
 
     H5T_NEKO_REAL = h5kind_to_type(rp, H5_REAL_KIND)
@@ -1836,6 +1878,40 @@ contains
     call h5pset_dxpl_mpio_f(xf_id, H5FD_MPIO_COLLECTIVE_F, ierr)
     call h5dget_space_f(dset_id, filespace, ierr)
 
+    ! The points are the last dimension of the dataset, and the step must
+    ! fit inside it
+    call h5sget_simple_extent_ndims_f(filespace, ndims, ierr)
+    dims = 0_hsize_t
+    if (ndims .ge. 1 .and. ndims .le. 2) then
+       call h5sget_simple_extent_dims_f(filespace, dims(1:ndims), &
+            maxdims(1:ndims), ierr)
+    end if
+    if (ndims .lt. 1 .or. ndims .gt. 2) then
+       layout_ok = .false.
+    else
+       layout_ok = int(dims(ndims), i8) .ge. step_offset + npts_f
+    end if
+    if (.not. layout_ok) then
+       call h5sclose_f(filespace, ierr)
+       call h5dclose_f(dset_id, ierr)
+       call h5pclose_f(xf_id, ierr)
+       if (is_vds) then
+          call h5fclose_f(ext_file_id, ierr)
+       else
+          call h5gclose_f(pointdata_grp, ierr)
+       end if
+       write(error_message, '(A,I0)') 'VTKHDF: Too few values for step ', &
+            counter
+       error_message = trim(error_message) // ' of ' // trim(dset_name)
+       call neko_error(trim(error_message) // ' in ' // trim(fname))
+       return
+    end if
+
+    if (.not. same_order) then
+       ! The interpolator reads its source as an array of the field's size
+       allocate(read_buf(max(lx_f**3, fld%Xh%lxyz) * fld%msh%nelv))
+    end if
+
     if (trim(dset_name) .eq. 'Velocity' .and. component .ge. 0) then
        ! Velocity is stored as (3, n_points), read one component
        dcount2 = [1_hsize_t, int(local_points, hsize_t)]
@@ -1845,6 +1921,10 @@ contains
        call h5screate_simple_f(2, dcount2, memspace, ierr)
        call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
             doffset2, dcount2, ierr)
+       if (ierr .ne. 0) then
+          call neko_error('VTKHDF: Cannot select the values to read of ' // &
+               'PointData field: ' // trim(dset_name))
+       end if
 
        allocate(vec_component(1, local_points))
        call h5dread_f(dset_id, H5T_NEKO_REAL, vec_component, dcount2, ierr, &
@@ -1854,7 +1934,11 @@ contains
           call neko_error('VTKHDF: Cannot read PointData field: ' // &
                trim(dset_name))
        end if
-       fld%x = reshape(vec_component, shape(fld%x))
+       if (same_order) then
+          fld%x = reshape(vec_component, shape(fld%x))
+       else
+          read_buf(1:local_points) = vec_component(1, :)
+       end if
        deallocate(vec_component)
     else
        ! Scalar field: 1D array
@@ -1864,10 +1948,20 @@ contains
        call h5screate_simple_f(1, dcount1, memspace, ierr)
        call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
             doffset1, dcount1, ierr)
+       if (ierr .ne. 0) then
+          call neko_error('VTKHDF: Cannot select the values to read of ' // &
+               'PointData field: ' // trim(dset_name))
+       end if
 
-       call h5dread_f(dset_id, H5T_NEKO_REAL, fld%x(1,1,1,1), dcount1, ierr, &
-            file_space_id = filespace, mem_space_id = memspace, &
-            xfer_prp = xf_id)
+       if (same_order) then
+          call h5dread_f(dset_id, H5T_NEKO_REAL, fld%x(1,1,1,1), dcount1, &
+               ierr, file_space_id = filespace, mem_space_id = memspace, &
+               xfer_prp = xf_id)
+       else
+          call h5dread_f(dset_id, H5T_NEKO_REAL, read_buf, dcount1, &
+               ierr, file_space_id = filespace, mem_space_id = memspace, &
+               xfer_prp = xf_id)
+       end if
        if (ierr .ne. 0) then
           call neko_error('VTKHDF: Cannot read PointData field: ' // &
                trim(dset_name))
@@ -1885,7 +1979,237 @@ contains
        call h5gclose_f(pointdata_grp, ierr)
     end if
 
+    ! Interpolate a file of another order to the field's order, element by
+    ! element, as for fld files and checkpoints
+    if (.not. same_order) then
+       call file_Xh%init(GLL, lx_f, lx_f, lx_f)
+       call space_interp%init(fld%Xh, file_Xh)
+       call space_interp%map_host(fld%x, read_buf, fld%msh%nelv, fld%Xh)
+       call space_interp%free()
+       call file_Xh%free()
+       deallocate(read_buf)
+    end if
+
   end subroutine vtkhdf_read_field
+
+  !> Read the mesh layout of a step of a VTKHDF file: its point and cell
+  !! counts, summed over the parts of the step, and the VTK type of its
+  !! first cell.
+  !! @details A temporal file lists the parts of step @a step in
+  !! Steps/NumberOfParts and Steps/PartOffsets, and the offset of its cells
+  !! in Steps/CellOffsets. A non-temporal file holds one step, made of all
+  !! the parts listed in NumberOfPoints.
+  !! @param grp HDF5 group ID for the VTKHDF root group
+  !! @param step Step to read (0-based)
+  !! @param temporal Whether the file holds a Steps group
+  !! @param npts Number of points of the step
+  !! @param ncells Number of cells of the step
+  !! @param ctype VTK type of the first cell of the step
+  !! @param ok Whether every dataset needed could be read
+  subroutine vtkhdf_step_layout(grp, step, temporal, npts, ncells, ctype, ok)
+    integer(hid_t), intent(in) :: grp
+    integer, intent(in) :: step
+    logical, intent(in) :: temporal
+    integer(kind=i8), intent(out) :: npts, ncells
+    integer, intent(out) :: ctype
+    logical, intent(out) :: ok
+    integer(kind=i8), allocatable :: values(:)
+    integer(kind=i8) :: nparts, part_offset, cell_offset
+
+    npts = 0_i8
+    ncells = 0_i8
+    ctype = -1
+
+    if (temporal) then
+       call vtkhdf_read_i8_range(grp, "Steps/NumberOfParts", &
+            int(step, i8), 1_i8, values, ok)
+       if (.not. ok) return
+       nparts = values(1)
+       call vtkhdf_read_i8_range(grp, "Steps/PartOffsets", &
+            int(step, i8), 1_i8, values, ok)
+       if (.not. ok) return
+       part_offset = values(1)
+       call vtkhdf_read_i8_range(grp, "Steps/CellOffsets", &
+            int(step, i8), 1_i8, values, ok)
+       if (.not. ok) return
+       cell_offset = values(1)
+
+       call vtkhdf_read_i8_range(grp, "NumberOfPoints", part_offset, &
+            nparts, values, ok)
+       if (.not. ok) return
+    else
+       part_offset = 0_i8
+       cell_offset = 0_i8
+       call vtkhdf_read_i8_range(grp, "NumberOfPoints", 0_i8, -1_i8, &
+            values, ok)
+       if (.not. ok) return
+       nparts = size(values, kind=i8)
+    end if
+    npts = sum(values)
+
+    call vtkhdf_read_i8_range(grp, "NumberOfCells", part_offset, nparts, &
+         values, ok)
+    if (.not. ok) return
+    ncells = sum(values)
+
+    call vtkhdf_read_i8_range(grp, "Types", cell_offset, 1_i8, values, ok)
+    if (.not. ok) return
+    ctype = int(values(1))
+
+  end subroutine vtkhdf_step_layout
+
+  !> Read consecutive entries of a one-dimensional integer dataset.
+  !! @details Every rank reads the same entries, independently.
+  !! @param grp HDF5 group holding the dataset
+  !! @param name Path of the dataset relative to @a grp
+  !! @param offset Index of the first entry to read (0-based)
+  !! @param n Number of entries to read, or a negative value to read every
+  !! entry from @a offset on
+  !! @param values The entries read
+  !! @param ok Whether the dataset exists and holds the requested entries
+  subroutine vtkhdf_read_i8_range(grp, name, offset, n, values, ok)
+    integer(hid_t), intent(in) :: grp
+    character(len=*), intent(in) :: name
+    integer(kind=i8), intent(in) :: offset, n
+    integer(kind=i8), allocatable, intent(inout) :: values(:)
+    logical, intent(out) :: ok
+    integer(hid_t) :: dset_id, filespace, memspace
+    integer(hsize_t), dimension(1) :: dims, maxdims, dcount
+    integer(kind=i8) :: count, extent
+    integer :: ierr, ndims
+    logical :: exists
+
+    ok = .false.
+    if (allocated(values)) deallocate(values)
+
+    call h5lexists_f(grp, name, exists, ierr)
+    if (ierr .ne. 0 .or. .not. exists) return
+    call h5dopen_f(grp, name, dset_id, ierr)
+    if (ierr .ne. 0) return
+    call h5dget_space_f(dset_id, filespace, ierr)
+
+    call h5sget_simple_extent_ndims_f(filespace, ndims, ierr)
+    if (ndims .eq. 1) then
+       call h5sget_simple_extent_dims_f(filespace, dims, maxdims, ierr)
+       extent = int(dims(1), i8)
+       count = n
+       if (count .lt. 0_i8) count = extent - offset
+       if (offset .ge. 0_i8 .and. count .ge. 1_i8 .and. &
+            offset + count .le. extent) then
+          dcount = int(count, hsize_t)
+          call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
+               [int(offset, hsize_t)], dcount, ierr)
+          if (ierr .eq. 0) then
+             allocate(values(count))
+             call h5screate_simple_f(1, dcount, memspace, ierr)
+             call h5dread_f(dset_id, h5kind_to_type(i8, H5_INTEGER_KIND), &
+                  values, dcount, ierr, file_space_id = filespace, &
+                  mem_space_id = memspace)
+             ok = ierr .eq. 0
+             call h5sclose_f(memspace, ierr)
+          end if
+       end if
+    end if
+
+    call h5sclose_f(filespace, ierr)
+    call h5dclose_f(dset_id, ierr)
+
+  end subroutine vtkhdf_read_i8_range
+
+  !> Find the number of points in each direction of the elements of a
+  !! VTKHDF step, and check that the step holds the elements of a mesh.
+  !! @details In 3D an element has lx**3 points and is written as one
+  !! Lagrange hexahedron (VTK type 72) or as (lx-1)**3 linear hexahedra
+  !! (type 12); in 2D, lx**2 points and one Lagrange quadrilateral (type 70)
+  !! or (lx-1)**2 quadrilaterals (type 9). The point and cell counts of the
+  !! step thus give its element count and lx. On a mismatch with @a msh,
+  !! this raises an error and returns -1.
+  !! @param msh Mesh of the field to read into
+  !! @param npts Number of points of the step
+  !! @param ncells Number of cells of the step
+  !! @param cell_type VTK type of the cells of the step
+  !! @param fname Name of the file, for messages
+  function vtkhdf_file_lx(msh, npts, ncells, cell_type, fname) result(lx_f)
+    type(mesh_t), intent(in) :: msh
+    integer(kind=i8), intent(in) :: npts, ncells
+    integer, intent(in) :: cell_type
+    character(len=*), intent(in) :: fname
+    integer :: lx_f
+    integer(kind=i8) :: nel_f, lx, nodes
+    logical :: lagrange
+    character(len=256) :: error_message
+    character(len=64) :: detail
+
+    lx_f = -1
+
+    select case (cell_type)
+    case (72, 12)
+       lagrange = cell_type .eq. 72
+       if (msh%gdim .ne. 3) then
+          call neko_error('VTKHDF: The file holds 3D cells, the case is ' // &
+               '2D: ' // trim(fname))
+          return
+       end if
+    case (70, 9)
+       lagrange = cell_type .eq. 70
+       if (msh%gdim .ne. 2) then
+          call neko_error('VTKHDF: The file holds 2D cells, the case is ' // &
+               '3D: ' // trim(fname))
+          return
+       end if
+    case default
+       write(error_message, '(A,I0)') 'VTKHDF: Unsupported VTK cell type ', &
+            cell_type
+       call neko_error(trim(error_message) // ' in ' // trim(fname))
+       return
+    end select
+
+    ! Find the element count, and the points in each direction
+    nel_f = 0_i8
+    lx = 0_i8
+    if (lagrange) then
+       if (ncells .gt. 0_i8) then
+          if (mod(npts, ncells) .eq. 0_i8) then
+             nodes = npts / ncells
+             lx = nint(real(nodes, dp)**(1.0_dp / real(msh%gdim, dp)), i8)
+             if (lx**msh%gdim .eq. nodes) nel_f = ncells
+          end if
+       end if
+    else
+       lx = 2_i8
+       do while (lx**msh%gdim .le. npts)
+          nodes = lx**msh%gdim
+          if (mod(npts, nodes) .eq. 0_i8) then
+             if (ncells .eq. (npts / nodes) * (lx - 1_i8)**msh%gdim) then
+                nel_f = npts / nodes
+                exit
+             end if
+          end if
+          lx = lx + 1_i8
+       end do
+    end if
+
+    if (nel_f .le. 0_i8 .or. lx .lt. 2_i8) then
+       write(detail, '(2(I0,A))') npts, ' points and ', ncells, ' cells'
+       error_message = 'VTKHDF: The ' // trim(detail) // ' of the step'
+       error_message = trim(error_message) // ' are not spectral elements in'
+       call neko_error(trim(error_message) // ' ' // trim(fname))
+       return
+    end if
+
+    if (nel_f .ne. int(msh%glb_nelv, i8)) then
+       write(detail, '(I0,A,I0)') nel_f, ' elements of order ', lx - 1_i8
+       error_message = 'VTKHDF: The file holds ' // trim(detail)
+       write(detail, '(I0,A)') msh%glb_nelv, ' elements'
+       error_message = trim(error_message) // ', the case ' // trim(detail)
+       error_message = trim(error_message) // '; use a file of the same mesh:'
+       call neko_error(trim(error_message) // ' ' // trim(fname))
+       return
+    end if
+
+    lx_f = int(lx)
+
+  end function vtkhdf_file_lx
 
 #else
   ! -------------------------------------------------------------------------- !
