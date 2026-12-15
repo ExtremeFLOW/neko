@@ -426,15 +426,19 @@ contains
     ! These datasets must accumulate nPieces entries per timestep,
     ! giving a total size of nSteps * nPieces. VTK's reader computes
     ! numberOfPieces = dims[0] / nSteps, so missing entries cause
-    ! garbage reads.
+    ! garbage reads. A file without time steps holds a single step, which
+    ! a later write without a time overwrites.
     block
       integer(hsize_t), dimension(1) :: nof_dims, nof_maxdims
       integer(hsize_t), dimension(1) :: nof_count, nof_offset, nof_chunk
       integer(hid_t) :: nof_filespace, nof_memspace, nof_dcpl
       integer(kind=i8) :: nof_values(3)
+      integer :: nof_step
 
+      nof_step = 0
+      if (present(t)) nof_step = counter
       nof_count(1) = 1_hsize_t
-      nof_offset(1) = int(counter, hsize_t) * int(pe_size, hsize_t) &
+      nof_offset(1) = int(nof_step, hsize_t) * int(pe_size, hsize_t) &
            + int(pe_rank, hsize_t)
       nof_chunk(1) = max(1_hsize_t, int(pe_size, hsize_t))
       nof_values = [int(local_points, kind=i8), int(local_cells, kind=i8), &
@@ -445,13 +449,13 @@ contains
 
       call vtkhdf_write_numberof(vtkhdf_grp, "NumberOfPoints", &
            nof_values(1), nof_offset, nof_count, nof_dcpl, &
-           counter, xf_id, ierr)
+           nof_step, xf_id, ierr)
       call vtkhdf_write_numberof(vtkhdf_grp, "NumberOfCells", &
            nof_values(2), nof_offset, nof_count, nof_dcpl, &
-           counter, xf_id, ierr)
+           nof_step, xf_id, ierr)
       call vtkhdf_write_numberof(vtkhdf_grp, "NumberOfConnectivityIds", &
            nof_values(3), nof_offset, nof_count, nof_dcpl, &
-           counter, xf_id, ierr)
+           nof_step, xf_id, ierr)
 
       call h5pclose_f(nof_dcpl, ierr)
     end block
@@ -1139,7 +1143,7 @@ contains
   !! @param grp        Parent HDF5 group (VTKHDF root)
   !! @param dset_name  Dataset name, e.g. "NumberOfPoints"
   !! @param value      The integer value to write for this rank
-  !! @param offset     1-element array: counter*pe_size + pe_rank
+  !! @param offset     1-element array: index*pe_size + pe_rank
   !! @param cnt        1-element array, always [1]
   !! @param dcpl       Dataset creation property list (chunked)
   !! @param index      Current timestep index (0-based)
@@ -1278,6 +1282,7 @@ contains
     integer(hsize_t), dimension(1) :: dims, dcount, doffset
     integer(hid_t) :: xf_id, dset_id, filespace, memspace, precision_hdf
     integer :: i, ierr, precision_local
+    logical :: exists
 
     ! Setup data sizes, offsets and precision
     dcount = int(n_local, hsize_t)
@@ -1312,8 +1317,14 @@ contains
     call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
          doffset, dcount, ierr)
 
-    call h5dcreate_f(hdf_root, trim(name), precision_hdf, &
-         filespace, dset_id, ierr)
+    ! A file without time steps is rewritten in place
+    call h5lexists_f(hdf_root, trim(name), exists, ierr)
+    if (exists) then
+       call h5dopen_f(hdf_root, trim(name), dset_id, ierr)
+    else
+       call h5dcreate_f(hdf_root, trim(name), precision_hdf, &
+            filespace, dset_id, ierr)
+    end if
 
     if (precision_local .eq. rp) then
        call h5dwrite_f(dset_id, precision_hdf, x, dcount, ierr, &
@@ -1400,6 +1411,7 @@ contains
     integer(hsize_t), dimension(2) :: dims, dcount, doffset
     integer(hid_t) :: xf_id, dset_id, filespace, memspace, precision_hdf
     integer :: i, ierr, precision_local
+    logical :: exists
 
     ! Setup data sizes, offsets and precision
     dcount = [3_hsize_t, int(n_local, hsize_t)]
@@ -1434,8 +1446,14 @@ contains
     call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
          doffset, dcount, ierr)
 
-    call h5dcreate_f(hdf_root, trim(name), precision_hdf, filespace, dset_id, &
-         ierr)
+    ! A file without time steps is rewritten in place
+    call h5lexists_f(hdf_root, trim(name), exists, ierr)
+    if (exists) then
+       call h5dopen_f(hdf_root, trim(name), dset_id, ierr)
+    else
+       call h5dcreate_f(hdf_root, trim(name), precision_hdf, filespace, &
+            dset_id, ierr)
+    end if
 
     if (precision_local .eq. rp) then
        ! Perform direct write for each component separately to avoid extra
@@ -1649,7 +1667,7 @@ contains
     integer :: lx_f, cell_type, ndims
     integer(hsize_t), dimension(2) :: dims, maxdims
     logical :: same_order, layout_ok
-    type(space_t) :: file_Xh
+    type(space_t), target :: file_Xh
     type(interpolator_t) :: space_interp
     character(len=256) :: error_message
 
@@ -1668,11 +1686,17 @@ contains
           call neko_error(trim(error_message))
           return
        end if
+    else if (counter .gt. 0) then
+       ! A file without time steps holds step 0 only
+       write(error_message, '(A,I0,A)') 'VTKHDF read: counter ', counter, &
+            ' > 0, but the file holds one step only:'
+       call neko_error(trim(error_message) // ' ' // trim(fname))
+       return
     end if
 
     ! Find the element count and order of the file from the layout of the
-    ! step. Every rank reads the same metadata, so all of them agree on any
-    ! error and return together.
+    ! step. Rank 0 reads the layout and broadcasts it, so all ranks agree on
+    ! any error and return together.
     call vtkhdf_step_layout(vtkhdf_grp, counter, is_temporal, npts_f, &
          ncells_f, cell_type, layout_ok)
     if (.not. layout_ok) then
@@ -1908,8 +1932,7 @@ contains
     end if
 
     if (.not. same_order) then
-       ! The interpolator reads its source as an array of the field's size
-       allocate(read_buf(max(lx_f**3, fld%Xh%lxyz) * fld%msh%nelv))
+       allocate(read_buf(lx_f**3 * fld%msh%nelv))
     end if
 
     if (trim(dset_name) .eq. 'Velocity' .and. component .ge. 0) then
@@ -2059,7 +2082,8 @@ contains
   end subroutine vtkhdf_step_layout
 
   !> Read consecutive entries of a one-dimensional integer dataset.
-  !! @details Every rank reads the same entries, independently.
+  !! @details Every rank opens the dataset, rank 0 reads the entries and
+  !! broadcasts them, so all ranks return the same entries and @a ok.
   !! @param grp HDF5 group holding the dataset
   !! @param name Path of the dataset relative to @a grp
   !! @param offset Index of the first entry to read (0-based)
@@ -2075,44 +2099,56 @@ contains
     logical, intent(out) :: ok
     integer(hid_t) :: dset_id, filespace, memspace
     integer(hsize_t), dimension(1) :: dims, maxdims, dcount
-    integer(kind=i8) :: count, extent
+    integer(kind=i8) :: count, extent, nread
     integer :: ierr, ndims
     logical :: exists
 
-    ok = .false.
     if (allocated(values)) deallocate(values)
 
+    ! Number of entries read on rank 0, or -1 if they cannot be read
+    nread = -1_i8
     call h5lexists_f(grp, name, exists, ierr)
-    if (ierr .ne. 0 .or. .not. exists) return
-    call h5dopen_f(grp, name, dset_id, ierr)
-    if (ierr .ne. 0) return
-    call h5dget_space_f(dset_id, filespace, ierr)
-
-    call h5sget_simple_extent_ndims_f(filespace, ndims, ierr)
-    if (ndims .eq. 1) then
-       call h5sget_simple_extent_dims_f(filespace, dims, maxdims, ierr)
-       extent = int(dims(1), i8)
-       count = n
-       if (count .lt. 0_i8) count = extent - offset
-       if (offset .ge. 0_i8 .and. count .ge. 1_i8 .and. &
-            offset + count .le. extent) then
-          dcount = int(count, hsize_t)
-          call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
-               [int(offset, hsize_t)], dcount, ierr)
-          if (ierr .eq. 0) then
-             allocate(values(count))
-             call h5screate_simple_f(1, dcount, memspace, ierr)
-             call h5dread_f(dset_id, h5kind_to_type(i8, H5_INTEGER_KIND), &
-                  values, dcount, ierr, file_space_id = filespace, &
-                  mem_space_id = memspace)
-             ok = ierr .eq. 0
-             call h5sclose_f(memspace, ierr)
+    if (ierr .ne. 0) exists = .false.
+    if (exists) then
+       call h5dopen_f(grp, name, dset_id, ierr)
+       exists = ierr .eq. 0
+    end if
+    if (exists) then
+       call h5dget_space_f(dset_id, filespace, ierr)
+       call h5sget_simple_extent_ndims_f(filespace, ndims, ierr)
+       if (ndims .eq. 1 .and. pe_rank .eq. 0) then
+          call h5sget_simple_extent_dims_f(filespace, dims, maxdims, ierr)
+          extent = int(dims(1), i8)
+          count = n
+          if (count .lt. 0_i8) count = extent - offset
+          if (offset .ge. 0_i8 .and. count .ge. 1_i8 .and. &
+               offset + count .le. extent) then
+             dcount = int(count, hsize_t)
+             call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
+                  [int(offset, hsize_t)], dcount, ierr)
+             if (ierr .eq. 0) then
+                allocate(values(count))
+                call h5screate_simple_f(1, dcount, memspace, ierr)
+                call h5dread_f(dset_id, h5kind_to_type(i8, H5_INTEGER_KIND), &
+                     values, dcount, ierr, file_space_id = filespace, &
+                     mem_space_id = memspace)
+                if (ierr .eq. 0) nread = count
+                call h5sclose_f(memspace, ierr)
+             end if
           end if
        end if
+       call h5sclose_f(filespace, ierr)
+       call h5dclose_f(dset_id, ierr)
     end if
 
-    call h5sclose_f(filespace, ierr)
-    call h5dclose_f(dset_id, ierr)
+    call MPI_Bcast(nread, 1, MPI_INTEGER8, 0, NEKO_COMM, ierr)
+    ok = nread .ge. 1_i8
+    if (.not. ok) then
+       if (allocated(values)) deallocate(values)
+       return
+    end if
+    if (pe_rank .ne. 0) allocate(values(nread))
+    call MPI_Bcast(values, int(nread), MPI_INTEGER8, 0, NEKO_COMM, ierr)
 
   end subroutine vtkhdf_read_i8_range
 

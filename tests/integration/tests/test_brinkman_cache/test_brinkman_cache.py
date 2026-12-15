@@ -304,22 +304,26 @@ def test_brinkman_filter_constants(launcher_script, log_file, tmp_path):
     """Give the keys of the Brinkman PDE filter as case constants."""
     nprocs = configure_nprocs(NPROCS)
     mesh = _generate_mesh(tmp_path)
-    filter_values = {"radius": 0.05, "tolerance": 1.0e-9, "max_iter": 150}
+    # max_iter stops the filter solve before it converges, so its value
+    # shows in the indicator
+    filter_values = {"radius": 0.05, "tolerance": 1.0e-9, "max_iter": 2}
 
-    def filter_case(name, use_constants):
+    def filter_case(name, use_constants, keys=tuple(filter_values)):
         run_dir = tmp_path / name
         config = _case(mesh, tmp_path / f"cache_{name}_", run_dir)
         brinkman = config["case"]["fluid"]["source_terms"][0]
         brinkman["filter"] = {"type": "PDE"}
         if use_constants:
             config["case"]["constants"] = [
-                {"name": f"filter_{key}", "value": value}
-                for key, value in filter_values.items()
+                {"name": f"filter_{key}", "value": filter_values[key]}
+                for key in keys
             ]
-            for key in filter_values:
+            for key in keys:
                 brinkman["filter"][key] = f"filter_{key}"
         else:
-            brinkman["filter"].update(filter_values)
+            brinkman["filter"].update(
+                {key: filter_values[key] for key in keys}
+            )
         result = _run(launcher_script, nprocs, config, run_dir,
                       log_file.replace(".log", f"_{name}.log"))
         assert (
@@ -329,7 +333,9 @@ def test_brinkman_filter_constants(launcher_script, log_file, tmp_path):
 
     literal = filter_case("literal", False)
     constant = filter_case("constant", True)
+    default_iter = filter_case("default_iter", False, ("radius", "tolerance"))
     assert literal.max() > 0.5 > literal.min()
+    assert np.abs(default_iter - literal).max() > 100 * TOLERANCE[conftest.RP]
     assert np.abs(constant - literal).max() <= TOLERANCE[conftest.RP]
 
 

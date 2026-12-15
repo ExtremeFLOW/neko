@@ -229,4 +229,6 @@ https://support.hdfgroup.org/documentation/hdf5/latest/_v_d_s_t_n.html
   whose element count or dimension differs from the case stops with an error.
   The elements must also be numbered as in the case, which is not checked, so
   a file from a load-balanced run must be read with its load-balanced mesh.
+  A file written without a time holds one step, so only its step 0 can be
+  read.
 - Adaptive mesh refinement (AMR) output is not yet implemented.

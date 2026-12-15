@@ -2301,9 +2301,10 @@ contains
     integer, parameter :: LX = 4
     type(space_t) :: Xh
     type(mesh_t) :: msh, msh_single
-    type(field_t) :: s_f, s
+    type(field_t) :: s_f, s, s2
     type(file_t) :: file
     character(len=80) :: rfname
+    character(len=:), allocatable :: message
 
     rfname = "test_read_em_0.vtkhdf"
     call test_vtkhdf_remove(rfname)
@@ -2312,6 +2313,7 @@ contains
     call test_vtkhdf_gen_msh_single(msh_single)
     call Xh%init(GLL, LX, LX, LX)
     call s_f%init(msh, Xh, 's')
+    call s2%init(msh, Xh, 's')
     call s%init(msh_single, Xh, 's')
 
     call test_vtkhdf_fill_cubic(s_f, 0.0_rp)
@@ -2319,15 +2321,117 @@ contains
     call file%write(s_f)
     call file%free()
 
+    ! The file itself is valid: it reads into the mesh it was written on.
+    ! The mesh is then the only cause of the error below.
+    s2%x = -999.0_rp
+    call file%init(rfname)
+    call file%read(s2)
+    call file%free()
+    message = "The file must read back into the mesh it was written on"
+    @assertEqual(0.0_rp, maxval(abs(s2%x - s_f%x)), message = message)
+
     call file%init(rfname)
     call file%read(s)
     @assertExceptionRaised()
     call file%free()
 
-    call s_f%free(); call s%free()
+    call s_f%free(); call s%free(); call s2%free()
     call msh%free(); call msh_single%free()
     call Xh%free()
 
   end subroutine test_vtkhdf_read_element_mismatch
+
+  ! A file without time steps that one file object writes twice holds one
+  ! step, the last one written. The writer used to keep the field values of
+  ! the first write, and to append the point and cell counts of every
+  ! write, so the file seemed to hold twice the elements of its mesh.
+  @test(npes=[2])
+  subroutine test_vtkhdf_rewrite_nontemporal(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: LX = 4
+    type(space_t) :: Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, s
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+
+    rfname = "test_read_rewrite_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh%init(GLL, LX, LX, LX)
+    call s_f%init(msh, Xh, 's')
+    call s%init(msh, Xh, 's')
+
+    call file%init("test_read_rewrite.vtkhdf")
+    call test_vtkhdf_fill_cubic(s_f, 0.0_rp)
+    call file%write(s_f)
+    call test_vtkhdf_fill_cubic(s_f, 10.0_rp)
+    call file%write(s_f)
+    call file%free()
+
+    s%x = -999.0_rp
+    call file%init(rfname)
+    call file%read(s)
+    call file%free()
+
+    message = "A rewritten file without time steps must hold the last write"
+    @assertEqual(0.0_rp, maxval(abs(s%x - s_f%x)), message = message)
+
+    call s_f%free(); call s%free()
+    call msh%free()
+    call Xh%free()
+
+  end subroutine test_vtkhdf_rewrite_nontemporal
+
+  ! A file without time steps holds step 0 only, so reading a later step
+  ! must stop with an error, as it does for fld files and temporal VTKHDF
+  ! files. The reader used to return step 0 instead.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_nontemporal_counter(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: LX = 4
+    type(space_t) :: Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, s
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+
+    rfname = "test_read_ntc_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh%init(GLL, LX, LX, LX)
+    call s_f%init(msh, Xh, 's')
+    call s%init(msh, Xh, 's')
+
+    call test_vtkhdf_fill_cubic(s_f, 0.0_rp)
+    call file%init("test_read_ntc.vtkhdf")
+    call file%write(s_f)
+    call file%free()
+
+    ! Step 0 reads
+    s%x = -999.0_rp
+    call file%init(rfname)
+    call file%set_counter(0)
+    call file%read(s)
+    call file%free()
+    message = "Step 0 of a file without time steps must read"
+    @assertEqual(0.0_rp, maxval(abs(s%x - s_f%x)), message = message)
+
+    ! Step 1 does not exist
+    call file%init(rfname)
+    call file%set_counter(1)
+    call file%read(s)
+    @assertExceptionRaised()
+    call file%free()
+
+    call s_f%free(); call s%free()
+    call msh%free()
+    call Xh%free()
+
+  end subroutine test_vtkhdf_read_nontemporal_counter
 
 end module vtkhdf_parallel
