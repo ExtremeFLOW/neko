@@ -206,7 +206,7 @@ contains
       end if
 
       if (NEKO_BCKND_DEVICE .eq. 1) then
-         call device_cfill(c_Xh%h1_d, 1.0_rp/rho, n)
+         call c_Xh%set_h1(1.0_rp/rho)
          call device_rzero(c_Xh%h2_d, n)
       else
          !OCL NORECURRENCE, NOVREC, NOALIAS
@@ -219,6 +219,7 @@ contains
             c_Xh%h2(i,1,1,1) = 0.0_rp
          end do
          !$omp end parallel do
+         call c_Xh%set_h1(1.0_rp / rho, fill = .false.)
       end if
       c_Xh%ifh2 = .false.
 
@@ -287,6 +288,7 @@ contains
          c_Xh%h2 = rho * (bd / dt)
       end if
       c_Xh%ifh2 = .true.
+      c_Xh%h1_uniform = .false.
 
       call rotate_cyc(u_res, v_res, w_res, 1, c_Xh)
       call gs_Xh%op(u_res%x, v_res%x, w_res%x, n, GS_OP_ADD)

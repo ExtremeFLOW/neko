@@ -77,6 +77,7 @@ contains
     end do
     !$omp end parallel do
     c_Xh%ifh2 = .false.
+    call c_Xh%set_h1(rho_inv, fill = .false.)
 
     call curl(ta1, ta2, ta3, u_e, v_e, w_e, work1, work2, c_Xh)
     call curl(wa1, wa2, wa3, ta1, ta2, ta3, work1, work2, c_Xh)
@@ -179,6 +180,7 @@ contains
     end do
     !$omp end parallel do
     c_Xh%ifh2 = .true.
+    call c_Xh%set_h1(mu_val, fill = .false.)
 
     ! One fused pass: streams the geometric factors and h1/h2 once instead
     ! of three times, and opens one parallel region instead of three.

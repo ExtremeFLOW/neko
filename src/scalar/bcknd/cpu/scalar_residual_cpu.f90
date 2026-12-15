@@ -64,6 +64,7 @@ contains
     !$omp end parallel do
 
     c_Xh%ifh2 = .true.
+    c_Xh%h1_uniform = .false.
 
     call Ax%compute(s_res%x, s%x, c_Xh, msh, Xh)
 

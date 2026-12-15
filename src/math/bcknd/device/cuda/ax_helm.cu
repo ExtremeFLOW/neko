@@ -44,45 +44,67 @@ extern "C" {
   #include <common/neko_log.h>
 }
 
-template < const int>
+template < const int, const bool >
 int tune(void *w, void *u, void *dx, void *dy, void *dz,
-         void *dxt, void *dyt, void *dzt, void *h1,
+         void *dxt, void *dyt, void *dzt, void *h1, real h1s,
          void *g11, void *g22, void *g33, void *g12,
          void *g13, void *g23, int *nelv, int *lx,
          int *eb_sel, int *ch_sel, int *nw_sel, int *tw_sel);
 
-template < const int>
+template < const int, const bool >
 int tune_padded(void *w, void *u, void *dx, void *dy, void *dz,
-                void *dxt, void *dyt, void *dzt, void *h1,
+                void *dxt, void *dyt, void *dzt, void *h1, real h1s,
                 void *g11, void *g22, void *g33, void *g12,
                 void *g13, void *g23, int *nelv, int *lx,
                 int *eb_sel, int *ch_sel, int *nw_sel, int *tw_sel);
 
-template < const int>
+template < const int, const bool >
+int tune_large(void *w, void *u, void *dx, void *dy, void *dz,
+               void *h1, real h1s,
+               void *g11, void *g22, void *g33, void *g12,
+               void *g13, void *g23,
+               int *nelv, int *lx, int *eb_sel);
+
+template < const int, const bool >
+int tune_large_padded(void *w, void *u, void *dx, void *dy, void *dz,
+                      void *h1, real h1s,
+                      void *g11, void *g22, void *g33, void *g12,
+                      void *g13, void *g23,
+                      int *nelv, int *lx, int *eb_sel);
+
+template < const int, const bool >
 int tune_vector(void *au, void *av, void *aw, void *u, void *v, void *w,
-                void *dx, void *dy, void *dz, void *h1,
+                void *dx, void *dy, void *dz, void *h1, real h1s,
                 void *g11, void *g22, void *g33, void *g12,
                 void *g13, void *g23, int *nelv, int *lx,
                 int *eb_sel, int *nw_sel, int *tw_sel,
                 int *bw_sel);
 
-template < const int>
+template < const int, const bool >
 int tune_vector_padded(void *au, void *av, void *aw, void *u, void *v, void *w,
-                       void *dx, void *dy, void *dz, void *h1,
+                       void *dx, void *dy, void *dz, void *h1, real h1s,
                        void *g11, void *g22, void *g33, void *g12,
                        void *g13, void *g23, int *nelv, int *lx,
                 int *eb_sel, int *nw_sel, int *tw_sel,
                 int *bw_sel);
 
-extern "C" {
+/*
+ * The operators come in two specialisations: H1U for a uniform h1, which the
+ * kernels then take as the scalar h1s rather than read from its array, and
+ * the other for an h1 that varies from point to point. The array is valid in
+ * both. Everything below, the tuner state included, is per specialisation,
+ * so the two are tuned and dispatched independently.
+ */
+namespace {
 
   /**
-   * Fortran wrapper for device CUDA Ax
+   * Device CUDA Ax
    */
-  void cuda_ax_helm(void *w, void *u, void *dx, void *dy, void *dz,
-                    void *dxt, void *dyt, void *dzt, void *h1,
-                    void *g11, void *g22, void *g33, void *g12,
-                    void *g13, void *g23, int *nelv, int *lx) {
+  template< const bool H1U >
+  void ax_helm_run(void *w, void *u, void *dx, void *dy, void *dz,
+                   void *dxt, void *dyt, void *dzt, void *h1, real h1s,
+                   void *g11, void *g22, void *g33, void *g12,
+                   void *g13, void *g23, int *nelv, int *lx) {
 
     static int autotune[17] = { 0 };
     /* Elements per block candidate chosen by the autotuner, see
@@ -99,11 +121,12 @@ extern "C" {
     const cudaStream_t stream = (cudaStream_t) glb_cmd_queue;
 
 #define CASE_1D(LX, C)                                                          \
-    ax_helm_kernel_1d<real, LX, NEKO_CHUNKS(LX, C)>                             \
+    ax_helm_kernel_1d<real, LX, NEKO_CHUNKS(LX, C), H1U>                        \
       <<<nblcks_1d, NEKO_CHUNKS_NTHRDS(LX, C), 0, stream>>>                     \
                          ((real *) w, (real *) u,                               \
                           (real *) dx, (real *) dy, (real *) dz,                \
-                          (real *) dxt, (real *) dyt, (real *) dzt, (real *) h1,\
+                          (real *) dxt, (real *) dyt, (real *) dzt,             \
+                          (real *) h1, h1s,                                     \
                           (real *) g11, (real *) g22, (real *) g33,             \
                           (real *) g12, (real *) g13, (real *) g23);            \
       CUDA_CHECK(cudaGetLastError());
@@ -118,19 +141,21 @@ extern "C" {
     }
 
 #define CASE_KSTEP(LX, C)                                                       \
-    ax_helm_kernel_kstep<real, LX, NEKO_EB(LX, C)>                              \
+    ax_helm_kernel_kstep<real, LX, NEKO_EB(LX, C), H1U>                         \
       <<<NEKO_EB_NBLCKS(*nelv, LX, C), NEKO_EB_NTHRDS(LX, C), 0, stream>>>      \
                           ((real *) w, (real *) u,                              \
-                           (real *) dx, (real *) dy, (real *) dz, (real *) h1,  \
+                           (real *) dx, (real *) dy, (real *) dz,               \
+                           (real *) h1, h1s,                                    \
                            (real *) g11, (real *) g22, (real *) g33,            \
                            (real *) g12, (real *) g13, (real *) g23, *nelv);    \
       CUDA_CHECK(cudaGetLastError());
 
 #define CASE_KSTEP_PADDED(LX, C)                                                \
-    ax_helm_kernel_kstep_padded<real, LX, NEKO_EB(LX, C)>                       \
+    ax_helm_kernel_kstep_padded<real, LX, NEKO_EB(LX, C), H1U>                  \
       <<<NEKO_EB_NBLCKS(*nelv, LX, C), NEKO_EB_NTHRDS(LX, C), 0, stream>>>      \
                           ((real *) w, (real *) u,                              \
-                           (real *) dx, (real *) dy, (real *) dz, (real *) h1,  \
+                           (real *) dx, (real *) dy, (real *) dz,               \
+                           (real *) h1, h1s,                                    \
                            (real *) g11, (real *) g22, (real *) g33,            \
                            (real *) g12, (real *) g13, (real *) g23, *nelv);    \
       CUDA_CHECK(cudaGetLastError());
@@ -151,10 +176,11 @@ extern "C" {
     }
 
 #define CASE_DMMA(LX, C)                                                        \
-    ax_helm_kernel_dmma<real, LX, NEKO_DMMA_NW(C)>                              \
+    ax_helm_kernel_dmma<real, LX, NEKO_DMMA_NW(C), H1U>                         \
       <<<NEKO_DMMA_NBLCKS(*nelv, LX), NEKO_DMMA_NTHRDS(C), 0, stream>>>         \
                           ((real *) w, (real *) u,                              \
-                           (real *) dx, (real *) dy, (real *) dz, (real *) h1,  \
+                           (real *) dx, (real *) dy, (real *) dz,               \
+                           (real *) h1, h1s,                                    \
                            (real *) g11, (real *) g22, (real *) g33,            \
                            (real *) g12, (real *) g13, (real *) g23, *nelv);    \
       CUDA_CHECK(cudaGetLastError());
@@ -174,10 +200,11 @@ extern "C" {
  * to clamp when a block is exactly an element. See dmma_tma_kernel.h.
  */
 #define CASE_DMMA_TMA(LX, C)                                                    \
-    ax_helm_kernel_dmma_tma<real, LX, NEKO_DMMA_NW(C)>                          \
+    ax_helm_kernel_dmma_tma<real, LX, NEKO_DMMA_NW(C), H1U>                     \
       <<<NEKO_DMMA_NBLCKS(*nelv, LX), NEKO_DMMA_NTHRDS(C), 0, stream>>>         \
                           ((real *) w, (real *) u,                              \
-                           (real *) dx, (real *) dy, (real *) dz, (real *) h1,  \
+                           (real *) dx, (real *) dy, (real *) dz,               \
+                           (real *) h1, h1s,                                    \
                            (real *) g11, (real *) g22, (real *) g33,            \
                            (real *) g12, (real *) g13, (real *) g23);           \
       CUDA_CHECK(cudaGetLastError());
@@ -193,9 +220,9 @@ extern "C" {
 #define CASE(LX)                                                                \
     case LX:                                                                    \
       if(autotune[LX] == 0 ) {                                                  \
-        autotune[LX]=tune<LX>( w,  u,                                           \
+        autotune[LX]=tune<LX, H1U>( w,  u,                                      \
                                dx,  dy, dz,                                     \
-                               dxt, dyt, dzt,h1,                                \
+                               dxt, dyt, dzt, h1, h1s,                          \
                                g11, g22, g33,                                   \
                                g12, g13, g23, nelv, lx,                         \
                                &autotune_eb[LX], &autotune_ch[LX],              \
@@ -214,9 +241,9 @@ extern "C" {
 #define CASE_PADDED(LX)                                                         \
     case LX:                                                                    \
       if(autotune[LX] == 0 ) {                                                  \
-        autotune[LX]=tune_padded<LX>(w,  u,                                     \
+        autotune[LX]=tune_padded<LX, H1U>(w,  u,                                \
                                      dx,  dy, dz,                               \
-                                     dxt, dyt, dzt,h1,                          \
+                                     dxt, dyt, dzt, h1, h1s,                    \
                                      g11, g22, g33,                             \
                                      g12, g13, g23,nelv,lx,                     \
                                      &autotune_eb[LX], &autotune_ch[LX],        \
@@ -234,17 +261,29 @@ extern "C" {
 
 /*
  * High order cases have no 1d variant to compare against (its shared memory
- * footprint grows as LX^3), so they are not tuned and keep one element per
- * block, i.e. candidate 0
+ * footprint grows as LX^3), which leaves kstep as the only formulation and
+ * its elements per block as the only thing to tune, see tune_large()
  */
 #define CASE_LARGE(LX)                                                          \
     case LX:                                                                    \
-      CASE_KSTEP(LX, 0);                                                        \
+      if(autotune[LX] == 0 ) {                                                  \
+        autotune[LX]=tune_large<LX, H1U>(w, u, dx, dy, dz, h1, h1s,             \
+                                         g11, g22, g33, g12, g13, g23,          \
+                                         nelv, lx, &autotune_eb[LX]);           \
+      } else {                                                                  \
+        CASE_KSTEP_SEL(LX, autotune_eb[LX]);                                    \
+      }                                                                         \
       break
 
 #define CASE_LARGE_PADDED(LX)                                                   \
     case LX:                                                                    \
-      CASE_KSTEP_PADDED(LX, 0);                                                 \
+      if(autotune[LX] == 0 ) {                                                  \
+        autotune[LX]=tune_large_padded<LX, H1U>(w, u, dx, dy, dz, h1, h1s,      \
+                                                g11, g22, g33, g12, g13, g23,   \
+                                                nelv, lx, &autotune_eb[LX]);    \
+      } else {                                                                  \
+        CASE_KSTEP_PADDED_SEL(LX, autotune_eb[LX]);                             \
+      }                                                                         \
       break
 
     if ((*lx) < 12) {
@@ -283,15 +322,16 @@ extern "C" {
   }
 
   /**
-   * Fortran wrapper for device CUDA Ax vector version
+   * Device CUDA Ax vector version
    */
-  void cuda_ax_helm_vector(void *au, void *av, void *aw,
-                           void *u, void *v, void *w,
-                           void *dx, void *dy, void *dz,
-                           void *dxt, void *dyt, void *dzt,
-                           void *h1, void *g11, void *g22,
-                           void *g33, void *g12, void *g13,
-                           void *g23, int *nelv, int *lx) {
+  template< const bool H1U >
+  void ax_helm_vector_run(void *au, void *av, void *aw,
+                          void *u, void *v, void *w,
+                          void *dx, void *dy, void *dz,
+                          void *dxt, void *dyt, void *dzt,
+                          void *h1, real h1s, void *g11, void *g22,
+                          void *g33, void *g12, void *g13,
+                          void *g23, int *nelv, int *lx) {
 
     /* Strategy chosen by the autotuner: 2 kstep, 3 dmma */
     static int autotune_vec[17] = { 0 };
@@ -320,23 +360,25 @@ extern "C" {
  * the shared memory budget at every lx.
  */
 #define CASE_VECTOR_KSTEP(LX, C)                                               \
-    ax_helm_kernel_vector_kstep<real, LX, NEKO_EB(LX, C)>                      \
+    ax_helm_kernel_vector_kstep<real, LX, NEKO_EB(LX, C), H1U>                 \
     <<<NEKO_EB_NBLCKS(*nelv, LX, C), NEKO_EB_NTHRDS(LX, C), 0, stream>>>       \
                                     ((real *) au, (real *) av, (real *) aw,    \
                                      (real *) u, (real *) v, (real *) w,       \
                                      (real *) dx, (real *) dy, (real *) dz,    \
-                                     (real *) h1, (real *) g11, (real *) g22,  \
+                                     (real *) h1, h1s,                         \
+                                     (real *) g11, (real *) g22,               \
                                      (real *) g33, (real *) g12, (real *) g13, \
                                      (real *) g23, *nelv);                     \
     CUDA_CHECK(cudaGetLastError());
 
 #define CASE_VECTOR_KSTEP_PADDED(LX, C)                                        \
-    ax_helm_kernel_vector_kstep_padded<real, LX, NEKO_EB(LX, C)>               \
+    ax_helm_kernel_vector_kstep_padded<real, LX, NEKO_EB(LX, C), H1U>          \
     <<<NEKO_EB_NBLCKS(*nelv, LX, C), NEKO_EB_NTHRDS(LX, C), 0, stream>>>       \
                                     ((real *) au, (real *) av, (real *) aw,    \
                                      (real *) u, (real *) v, (real *) w,       \
                                      (real *) dx, (real *) dy, (real *) dz,    \
-                                     (real *) h1, (real *) g11, (real *) g22,  \
+                                     (real *) h1, h1s,                         \
+                                     (real *) g11, (real *) g22,               \
                                      (real *) g33, (real *) g12, (real *) g13, \
                                      (real *) g23, *nelv);                     \
     CUDA_CHECK(cudaGetLastError());
@@ -357,12 +399,13 @@ extern "C" {
     }
 
 #define CASE_VECTOR_DMMA(LX, C)                                                \
-    ax_helm_kernel_dmma_vector<real, LX, NEKO_DMMA_NW(C)>                      \
+    ax_helm_kernel_dmma_vector<real, LX, NEKO_DMMA_NW(C), H1U>                 \
     <<<nblcks_dmma, NEKO_DMMA_NTHRDS(C), 0, stream>>>                          \
                                     ((real *) au, (real *) av, (real *) aw,    \
                                      (real *) u, (real *) v, (real *) w,       \
                                      (real *) dx, (real *) dy, (real *) dz,    \
-                                     (real *) h1, (real *) g11, (real *) g22,  \
+                                     (real *) h1, h1s,                         \
+                                     (real *) g11, (real *) g22,               \
                                      (real *) g33, (real *) g12, (real *) g13, \
                                      (real *) g23);                            \
     CUDA_CHECK(cudaGetLastError());
@@ -378,12 +421,13 @@ extern "C" {
 /* The TMA staged vector variant, same grid and candidates as
    CASE_VECTOR_DMMA; see dmma_tma_kernel.h */
 #define CASE_VECTOR_DMMA_TMA(LX, C)                                            \
-    ax_helm_kernel_dmma_tma_vector<real, LX, NEKO_DMMA_NW(C)>                  \
+    ax_helm_kernel_dmma_tma_vector<real, LX, NEKO_DMMA_NW(C), H1U>             \
     <<<nblcks_dmma, NEKO_DMMA_NTHRDS(C), 0, stream>>>                          \
                                     ((real *) au, (real *) av, (real *) aw,    \
                                      (real *) u, (real *) v, (real *) w,       \
                                      (real *) dx, (real *) dy, (real *) dz,    \
-                                     (real *) h1, (real *) g11, (real *) g22,  \
+                                     (real *) h1, h1s,                         \
+                                     (real *) g11, (real *) g22,               \
                                      (real *) g33, (real *) g12, (real *) g13, \
                                      (real *) g23);                            \
     CUDA_CHECK(cudaGetLastError());
@@ -403,14 +447,15 @@ extern "C" {
  * ax_helm_dmma_tma_batch_optin(), which is a predictable branch after that.
  */
 #define CASE_VECTOR_DMMA_TMA_BATCH(LX, C)                                      \
-    (void) ax_helm_dmma_tma_batch_optin<real, LX, NEKO_DMMA_NW(C)>();          \
-    ax_helm_kernel_dmma_tma_batch<real, LX, NEKO_DMMA_NW(C)>                   \
+    (void) ax_helm_dmma_tma_batch_optin<real, LX, NEKO_DMMA_NW(C), H1U>();     \
+    ax_helm_kernel_dmma_tma_batch<real, LX, NEKO_DMMA_NW(C), H1U>              \
     <<<nblcks_dmma, NEKO_DMMA_NTHRDS(C),                                       \
        NEKO_DMMA_TMA_BATCH_SMEM, stream>>>                                     \
                                     ((real *) au, (real *) av, (real *) aw,    \
                                      (real *) u, (real *) v, (real *) w,       \
                                      (real *) dx, (real *) dy, (real *) dz,    \
-                                     (real *) h1, (real *) g11, (real *) g22,  \
+                                     (real *) h1, h1s,                         \
+                                     (real *) g11, (real *) g22,               \
                                      (real *) g33, (real *) g12, (real *) g13, \
                                      (real *) g23);                            \
     CUDA_CHECK(cudaGetLastError());
@@ -426,8 +471,8 @@ extern "C" {
 #define CASE_VECTOR(LX)                                                        \
     case LX:                                                                   \
       if (autotune_vec[LX] == 0 ) {                                            \
-        autotune_vec[LX] = tune_vector<LX>(au, av, aw, u, v, w,                \
-                                           dx, dy, dz, h1,                     \
+        autotune_vec[LX] = tune_vector<LX, H1U>(au, av, aw, u, v, w,           \
+                                           dx, dy, dz, h1, h1s,                \
                                            g11, g22, g33, g12, g13, g23,       \
                                            nelv, lx, &autotune_vec_eb[LX],     \
                                            &autotune_vec_nw[LX],               \
@@ -447,8 +492,8 @@ extern "C" {
 #define CASE_VECTOR_PADDED(LX)                                                 \
     case LX:                                                                   \
       if (autotune_vec[LX] == 0 ) {                                            \
-        autotune_vec[LX] = tune_vector_padded<LX>(au, av, aw, u, v, w,         \
-                                                  dx, dy, dz, h1,              \
+        autotune_vec[LX] = tune_vector_padded<LX, H1U>(au, av, aw, u, v, w,    \
+                                                  dx, dy, dz, h1, h1s,         \
                                                   g11, g22, g33,               \
                                                   g12, g13, g23,               \
                                                   nelv, lx,                    \
@@ -491,6 +536,55 @@ extern "C" {
       }
   }
 
+}
+
+extern "C" {
+
+  /**
+   * Fortran wrapper for device CUDA Ax
+   *
+   * h1u is non-zero if h1 holds the single value h1s at every point
+   */
+  void cuda_ax_helm(void *w, void *u, void *dx, void *dy, void *dz,
+                    void *dxt, void *dyt, void *dzt, void *h1,
+                    real *h1s, int *h1u,
+                    void *g11, void *g22, void *g33, void *g12,
+                    void *g13, void *g23, int *nelv, int *lx) {
+
+    if (*h1u) {
+      ax_helm_run<true>(w, u, dx, dy, dz, dxt, dyt, dzt, h1, *h1s,
+                        g11, g22, g33, g12, g13, g23, nelv, lx);
+    } else {
+      ax_helm_run<false>(w, u, dx, dy, dz, dxt, dyt, dzt, h1, *h1s,
+                         g11, g22, g33, g12, g13, g23, nelv, lx);
+    }
+  }
+
+  /**
+   * Fortran wrapper for device CUDA Ax vector version
+   *
+   * h1u is non-zero if h1 holds the single value h1s at every point
+   */
+  void cuda_ax_helm_vector(void *au, void *av, void *aw,
+                           void *u, void *v, void *w,
+                           void *dx, void *dy, void *dz,
+                           void *dxt, void *dyt, void *dzt,
+                           void *h1, real *h1s, int *h1u,
+                           void *g11, void *g22,
+                           void *g33, void *g12, void *g13,
+                           void *g23, int *nelv, int *lx) {
+
+    if (*h1u) {
+      ax_helm_vector_run<true>(au, av, aw, u, v, w, dx, dy, dz,
+                               dxt, dyt, dzt, h1, *h1s,
+                               g11, g22, g33, g12, g13, g23, nelv, lx);
+    } else {
+      ax_helm_vector_run<false>(au, av, aw, u, v, w, dx, dy, dz,
+                                dxt, dyt, dzt, h1, *h1s,
+                                g11, g22, g33, g12, g13, g23, nelv, lx);
+    }
+  }
+
   /**
    * Fortran wrapper for device CUDA Ax vector version part2
    */
@@ -509,9 +603,9 @@ extern "C" {
   }
 }
 
-template < const int LX >
+template < const int LX, const bool H1U >
 int tune(void *w, void *u, void *dx, void *dy, void *dz,
-         void *dxt, void *dyt, void *dzt, void *h1,
+         void *dxt, void *dyt, void *dzt, void *h1, real h1s,
          void *g11, void *g22, void *g33, void *g12,
          void *g13, void *g23, int *nelv, int *lx,
          int *eb_sel, int *ch_sel, int *nw_sel, int *tw_sel) {
@@ -755,9 +849,9 @@ int tune(void *w, void *u, void *dx, void *dy, void *dz,
   return retval;
 }
 
-template < const int LX >
+template < const int LX, const bool H1U >
 int tune_padded(void *w, void *u, void *dx, void *dy, void *dz,
-                void *dxt, void *dyt, void *dzt, void *h1,
+                void *dxt, void *dyt, void *dzt, void *h1, real h1s,
                 void *g11, void *g22, void *g33, void *g12,
                 void *g13, void *g23, int *nelv, int *lx,
                 int *eb_sel, int *ch_sel, int *nw_sel, int *tw_sel) {
@@ -991,6 +1085,212 @@ int tune_padded(void *w, void *u, void *dx, void *dy, void *dz,
   return retval;
 }
 
+/*
+ * The tuner of the high order cases, see CASE_LARGE. kstep is the only
+ * formulation up here, so NEKO_AUTOTUNE has nothing to choose between and
+ * is not consulted: what is measured is the elements per block candidates
+ * of elem_block.h, under the same NEKO_EB_TUNE, NEKO_EB, NEKO_TUNE_ROUNDS
+ * and NEKO_TUNE_ITERS as in tune(). Returns the kstep identifier, 2.
+ *
+ * The block size limit folds some candidates onto the same shape at these
+ * orders, so repeats are skipped rather than timed and reported twice. With
+ * fewer than two shapes left, as when the sweep is off, the kernel is
+ * launched one element per block as it always was, with nothing timed and
+ * nothing logged.
+ */
+template < const int LX, const bool H1U >
+int tune_large(void *w, void *u, void *dx, void *dy, void *dz,
+               void *h1, real h1s,
+               void *g11, void *g22, void *g33, void *g12,
+               void *g13, void *g23,
+               int *nelv, int *lx, int *eb_sel) {
+  cudaEvent_t start, stop;
+  float time2[NEKO_EB_CANDIDATES];
+  bool skip[NEKO_EB_CANDIDATES];
+  int ncand = 0;
+  int best = 0;
+  const int rounds = neko_tune_rounds();
+  const int iters = neko_tune_iters();
+  /* Candidates of the sweep, one -- the unblocked shape -- when it is off */
+  const int eb_cand = neko_eb_sweep() ? NEKO_EB_CANDIDATES : 1;
+  const int eb_pin = neko_eb_pin();
+  const cudaStream_t stream = (cudaStream_t) glb_cmd_queue;
+  char neko_log_buf[80];
+
+  for (int c = 0; c < NEKO_EB_CANDIDATES; c++) {
+    time2[c] = NEKO_TUNE_INIT;
+    skip[c] = (c >= eb_cand);
+    for (int p = 0; p < c && !skip[c]; p++) {
+      skip[c] = (NEKO_EB_SEL(LX, p) == NEKO_EB_SEL(LX, c));
+    }
+    if (!skip[c]) {
+      ncand++;
+    }
+  }
+
+  *eb_sel = 0;
+
+  if (eb_pin < 0 && ncand < 2) {
+    CASE_KSTEP_SEL(LX, 0);
+    return 2;
+  }
+
+  sprintf(neko_log_buf, "Autotune Ax helm (lx: %d)", *lx);
+  log_section(neko_log_buf);
+
+  /* Pinned, which leaves nothing to measure: launched once and reported */
+  if (eb_pin >= 0) {
+    *eb_sel = eb_pin;
+    CASE_KSTEP_SEL(LX, eb_pin);
+    sprintf(neko_log_buf, "Set by env   : 2 (KSTEP, %d elem/block)",
+            NEKO_EB_SEL(LX, eb_pin));
+    log_message(neko_log_buf);
+    log_end_section();
+    return 2;
+  }
+
+  cudaEventCreate(&start);
+  cudaEventCreate(&stop);
+
+  /* Warm every candidate before timing anything, see tune() */
+  for (int i = 0; i < NEKO_TUNE_WARMUP; i++) {
+    for (int c = 0; c < NEKO_EB_CANDIDATES; c++) {
+      if (!skip[c]) {
+        CASE_KSTEP_SEL(LX, c);
+      }
+    }
+  }
+
+  /* Interleaved rounds, best time per candidate, see tune() */
+  for (int r = 0; r < rounds; r++) {
+    for (int c = 0; c < NEKO_EB_CANDIDATES; c++) {
+      if (!skip[c]) {
+        NEKO_TUNE_TIME(time2, CASE_KSTEP_SEL, LX, c, iters);
+      }
+    }
+  }
+
+  for (int c = 0; c < NEKO_EB_CANDIDATES; c++) {
+    if (time2[c] >= NEKO_TUNE_INIT) { continue; }
+    sprintf(neko_log_buf, "KSTEP eb=%-4d: %9.2f us/call",
+            NEKO_EB_SEL(LX, c), NEKO_TUNE_US(time2[c], iters));
+    log_message(neko_log_buf);
+  }
+
+  NEKO_TUNE_BEST(time2, best, NEKO_EB_CANDIDATES);
+  *eb_sel = best;
+
+  cudaEventDestroy(start);
+  cudaEventDestroy(stop);
+
+  /* The tuner stands in for a real Ax evaluation, so leave the output of
+     the chosen kernel in w */
+  CASE_KSTEP_SEL(LX, best);
+
+  sprintf(neko_log_buf, "Chose        : 2 (KSTEP, %d elem/block)",
+          NEKO_EB_SEL(LX, best));
+  log_message(neko_log_buf);
+  log_end_section();
+  return 2;
+}
+
+/* tune_large() on the padded kstep kernel, see CASE_LARGE_PADDED */
+template < const int LX, const bool H1U >
+int tune_large_padded(void *w, void *u, void *dx, void *dy, void *dz,
+                      void *h1, real h1s,
+                      void *g11, void *g22, void *g33, void *g12,
+                      void *g13, void *g23,
+                      int *nelv, int *lx, int *eb_sel) {
+  cudaEvent_t start, stop;
+  float time2[NEKO_EB_CANDIDATES];
+  bool skip[NEKO_EB_CANDIDATES];
+  int ncand = 0;
+  int best = 0;
+  const int rounds = neko_tune_rounds();
+  const int iters = neko_tune_iters();
+  /* Candidates of the sweep, one -- the unblocked shape -- when it is off */
+  const int eb_cand = neko_eb_sweep() ? NEKO_EB_CANDIDATES : 1;
+  const int eb_pin = neko_eb_pin();
+  const cudaStream_t stream = (cudaStream_t) glb_cmd_queue;
+  char neko_log_buf[80];
+
+  for (int c = 0; c < NEKO_EB_CANDIDATES; c++) {
+    time2[c] = NEKO_TUNE_INIT;
+    skip[c] = (c >= eb_cand);
+    for (int p = 0; p < c && !skip[c]; p++) {
+      skip[c] = (NEKO_EB_SEL(LX, p) == NEKO_EB_SEL(LX, c));
+    }
+    if (!skip[c]) {
+      ncand++;
+    }
+  }
+
+  *eb_sel = 0;
+
+  if (eb_pin < 0 && ncand < 2) {
+    CASE_KSTEP_PADDED_SEL(LX, 0);
+    return 2;
+  }
+
+  sprintf(neko_log_buf, "Autotune Ax helm (lx: %d)", *lx);
+  log_section(neko_log_buf);
+
+  /* Pinned, which leaves nothing to measure: launched once and reported */
+  if (eb_pin >= 0) {
+    *eb_sel = eb_pin;
+    CASE_KSTEP_PADDED_SEL(LX, eb_pin);
+    sprintf(neko_log_buf, "Set by env   : 2 (KSTEP, %d elem/block)",
+            NEKO_EB_SEL(LX, eb_pin));
+    log_message(neko_log_buf);
+    log_end_section();
+    return 2;
+  }
+
+  cudaEventCreate(&start);
+  cudaEventCreate(&stop);
+
+  /* Warm every candidate before timing anything, see tune() */
+  for (int i = 0; i < NEKO_TUNE_WARMUP; i++) {
+    for (int c = 0; c < NEKO_EB_CANDIDATES; c++) {
+      if (!skip[c]) {
+        CASE_KSTEP_PADDED_SEL(LX, c);
+      }
+    }
+  }
+
+  /* Interleaved rounds, best time per candidate, see tune() */
+  for (int r = 0; r < rounds; r++) {
+    for (int c = 0; c < NEKO_EB_CANDIDATES; c++) {
+      if (!skip[c]) {
+        NEKO_TUNE_TIME(time2, CASE_KSTEP_PADDED_SEL, LX, c, iters);
+      }
+    }
+  }
+
+  for (int c = 0; c < NEKO_EB_CANDIDATES; c++) {
+    if (time2[c] >= NEKO_TUNE_INIT) { continue; }
+    sprintf(neko_log_buf, "KSTEP eb=%-4d: %9.2f us/call",
+            NEKO_EB_SEL(LX, c), NEKO_TUNE_US(time2[c], iters));
+    log_message(neko_log_buf);
+  }
+
+  NEKO_TUNE_BEST(time2, best, NEKO_EB_CANDIDATES);
+  *eb_sel = best;
+
+  cudaEventDestroy(start);
+  cudaEventDestroy(stop);
+
+  /* The tuner stands in for a real Ax evaluation, so leave the output of
+     the chosen kernel in w */
+  CASE_KSTEP_PADDED_SEL(LX, best);
+
+  sprintf(neko_log_buf, "Chose        : 2 (KSTEP, %d elem/block)",
+          NEKO_EB_SEL(LX, best));
+  log_message(neko_log_buf);
+  log_end_section();
+  return 2;
+}
+
 
 /*
  * Autotuner for the vector Ax
@@ -1007,9 +1307,9 @@ int tune_padded(void *w, void *u, void *dx, void *dy, void *dz,
  * log_section(), which truncates rather than wraps -- hence "Ax vector"
  * rather than the "Ax helm vector" it reads as.
  */
-template < const int LX >
+template < const int LX, const bool H1U >
 int tune_vector(void *au, void *av, void *aw, void *u, void *v, void *w,
-                void *dx, void *dy, void *dz, void *h1,
+                void *dx, void *dy, void *dz, void *h1, real h1s,
                 void *g11, void *g22, void *g33, void *g12,
                 void *g13, void *g23, int *nelv, int *lx,
                 int *eb_sel, int *nw_sel, int *tw_sel,
@@ -1245,9 +1545,9 @@ int tune_vector(void *au, void *av, void *aw, void *u, void *v, void *w,
 }
 
 /* Padded variant of tune_vector(), see the note on bank conflicts above */
-template < const int LX >
+template < const int LX, const bool H1U >
 int tune_vector_padded(void *au, void *av, void *aw, void *u, void *v, void *w,
-                       void *dx, void *dy, void *dz, void *h1,
+                       void *dx, void *dy, void *dz, void *h1, real h1s,
                        void *g11, void *g22, void *g33, void *g12,
                        void *g13, void *g23, int *nelv, int *lx,
                 int *eb_sel, int *nw_sel, int *tw_sel,

@@ -2,7 +2,7 @@
 #define __MATH_AX_HELM_COMPR_KERNEL_H__
 
 /*
- Copyright (c) 2021-2024, The Neko Authors
+ Copyright (c) 2021-2026, The Neko Authors
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without
@@ -52,7 +52,7 @@
  * own copy.
  */
 
-template< typename T, const int LX, const int CHUNKS >
+template< typename T, const int LX, const int CHUNKS, const bool H1U >
 __global__ void ax_helm_compr_kernel_1d(T * __restrict__ w,
                                         const T * __restrict__ u,
                                         const T * __restrict__ dx,
@@ -62,6 +62,7 @@ __global__ void ax_helm_compr_kernel_1d(T * __restrict__ w,
                                         const T * __restrict__ dyt,
                                         const T * __restrict__ dzt,
                                         const T * __restrict__ h1,
+                                        const T h1s,
                                         const T * __restrict__ g11,
                                         const T * __restrict__ g22,
                                         const T * __restrict__ g33,
@@ -124,7 +125,7 @@ __global__ void ax_helm_compr_kernel_1d(T * __restrict__ w,
       const T G01 = g12[ijk+ec*LX*LX*LX];
       const T G02 = g13[ijk+ec*LX*LX*LX];
       const T G12 = g23[ijk+ec*LX*LX*LX];
-      const T H1 = h1[ijk+e*LX*LX*LX];
+      const T H1 = H1U ? h1s : h1[ijk+e*LX*LX*LX];
       T rtmp = 0.0;
       T stmp = 0.0;
       T ttmp = 0.0;
@@ -162,7 +163,7 @@ __global__ void ax_helm_compr_kernel_1d(T * __restrict__ w,
   }
 }
 
-template< typename T, const int LX, const int EB >
+template< typename T, const int LX, const int EB, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(LX*LX*EB)
 ax_helm_compr_kernel_kstep(T * __restrict__ w,
                            const T * __restrict__ u,
@@ -170,6 +171,7 @@ ax_helm_compr_kernel_kstep(T * __restrict__ w,
                            const T * __restrict__ dy,
                            const T * __restrict__ dz,
                            const T * __restrict__ h1,
+                           const T h1s,
                            const T * __restrict__ g11,
                            const T * __restrict__ g22,
                            const T * __restrict__ g33,
@@ -242,7 +244,7 @@ ax_helm_compr_kernel_kstep(T * __restrict__ w,
     const T G01 = g12[ijk+gele];
     const T G02 = g13[ijk+gele];
     const T G12 = g23[ijk+gele];
-    const T H1  = h1[ijk+ele];
+    const T H1  = H1U ? h1s : h1[ijk+ele];
     T ttmp = 0.0;
     shu[sh + ij] = ru[k];
 #pragma unroll
@@ -295,7 +297,7 @@ ax_helm_compr_kernel_kstep(T * __restrict__ w,
  * remove bank conflicts when LX is a power of 2
  */
 
-template< typename T, const int LX, const int EB >
+template< typename T, const int LX, const int EB, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(LX*LX*EB)
 ax_helm_compr_kernel_kstep_padded(T * __restrict__ w,
                                   const T * __restrict__ u,
@@ -303,6 +305,7 @@ ax_helm_compr_kernel_kstep_padded(T * __restrict__ w,
                                   const T * __restrict__ dy,
                                   const T * __restrict__ dz,
                                   const T * __restrict__ h1,
+                                  const T h1s,
                                   const T * __restrict__ g11,
                                   const T * __restrict__ g22,
                                   const T * __restrict__ g33,
@@ -374,7 +377,7 @@ ax_helm_compr_kernel_kstep_padded(T * __restrict__ w,
     const T G01 = g12[ijk+gele];
     const T G02 = g13[ijk+gele];
     const T G12 = g23[ijk+gele];
-    const T H1  = h1[ijk+ele];
+    const T H1  = H1U ? h1s : h1[ijk+ele];
     T ttmp = 0.0;
     shu[sh_p + ij_p] = ru[k];
 #pragma unroll
@@ -485,6 +488,8 @@ __device__ void ax_helm_compr_mfma_elem(T * __restrict__ w,
                                         const T * __restrict__ dy,
                                         const T * __restrict__ dz,
                                         const T * __restrict__ h1,
+                                        const T h1s,
+                                        const bool h1u,
                                         const T * __restrict__ g11,
                                         const T * __restrict__ g22,
                                         const T * __restrict__ g33,
@@ -618,7 +623,7 @@ __device__ void ax_helm_compr_mfma_elem(T * __restrict__ w,
       rG01[q] = g12[gq];
       rG02[q] = g13[gq];
       rG12[q] = g23[gq];
-      rH1[q]  = h1[gp];
+      rH1[q]  = h1u ? h1s : h1[gp];
     }
   }
 
@@ -654,7 +659,7 @@ __device__ void ax_helm_compr_mfma_elem(T * __restrict__ w,
         const int gq = goff[q] + gele;
         G00 = g11[gq]; G11 = g22[gq]; G22 = g33[gq];
         G01 = g12[gq]; G02 = g13[gq]; G12 = g23[gq];
-        H1  = h1[gp];
+        H1  = h1u ? h1s : h1[gp];
       }
       const T rr = shr[sl], ss = shs[sl], tt = sht[sl];
       shr[sl] = H1 * (G00 * rr + G01 * ss + G02 * tt);
@@ -707,7 +712,8 @@ __device__ void ax_helm_compr_mfma_elem(T * __restrict__ w,
 template< typename T, const int LX, const int NWF, const int TILE >
 struct ax_helm_compr_mfma_dispatch {
   __device__ static void run(T *, const T *, const T *, const T *, const T *,
-                             const T *, const T *, const T *, const T *,
+                             const T *, const T, const bool,
+                             const T *, const T *, const T *,
                              const T *, const T *, const T *,
                              const int *, const int) {}
 };
@@ -721,11 +727,13 @@ struct ax_helm_compr_mfma_dispatch {
     __device__ static void run(TYPE *w, const TYPE *u,                         \
                                const TYPE *dx, const TYPE *dy,                 \
                                const TYPE *dz, const TYPE *h1,                 \
+                               const TYPE h1s, const bool h1u,                 \
                                const TYPE *g11, const TYPE *g22,               \
                                const TYPE *g33, const TYPE *g12,               \
                                const TYPE *g13, const TYPE *g23,               \
                                const int *ind, const int nelv) {               \
-      ax_helm_compr_mfma_elem< TYPE, LXV, NWF, TILE >(w, u, dx, dy, dz, h1,    \
+      ax_helm_compr_mfma_elem< TYPE, LXV, NWF, TILE >(w, u, dx, dy, dz,        \
+                                          h1, h1s, h1u,                        \
                                           g11, g22, g33, g12, g13, g23,        \
                                           ind, nelv);                          \
     }                                                                          \
@@ -760,7 +768,8 @@ NEKO_AX_HELM_COMPR_MFMA_DISPATCH(float, 12);
  * gfx90a/gfx942 without that constraint. Keep it byte-identical to the
  * configuration that was confirmed on hardware.
  */
-template< typename T, const int LX, const int NWF, const int TILE >
+template< typename T, const int LX, const int NWF, const int TILE,
+          const bool H1U >
 __global__ void __launch_bounds__(64 * NWF)
 ax_helm_compr_kernel_mfma(T * __restrict__ w,
                           const T * __restrict__ u,
@@ -768,6 +777,7 @@ ax_helm_compr_kernel_mfma(T * __restrict__ w,
                           const T * __restrict__ dy,
                           const T * __restrict__ dz,
                           const T * __restrict__ h1,
+                          const T h1s,
                           const T * __restrict__ g11,
                           const T * __restrict__ g22,
                           const T * __restrict__ g33,
@@ -777,7 +787,8 @@ ax_helm_compr_kernel_mfma(T * __restrict__ w,
                           const int * __restrict__ ind,
                           const int nelv) {
 
-  ax_helm_compr_mfma_dispatch< T, LX, NWF, TILE >::run(w, u, dx, dy, dz, h1,
+  ax_helm_compr_mfma_dispatch< T, LX, NWF, TILE >::run(w, u, dx, dy, dz,
+                                                       h1, h1s, H1U,
                                                        g11, g22, g33,
                                                        g12, g13, g23,
                                                        ind, nelv);
@@ -787,7 +798,7 @@ ax_helm_compr_kernel_mfma(T * __restrict__ w,
  * Vector versions
  */
 
-template< typename T, const int LX, const int EB >
+template< typename T, const int LX, const int EB, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(LX*LX*EB)
 ax_helm_compr_kernel_vector_kstep(T * __restrict__ au,
                                   T * __restrict__ av,
@@ -799,6 +810,7 @@ ax_helm_compr_kernel_vector_kstep(T * __restrict__ au,
                                   const T * __restrict__ dy,
                                   const T * __restrict__ dz,
                                   const T * __restrict__ h1,
+                                  const T h1s,
                                   const T * __restrict__ g11,
                                   const T * __restrict__ g22,
                                   const T * __restrict__ g33,
@@ -896,7 +908,7 @@ ax_helm_compr_kernel_vector_kstep(T * __restrict__ au,
     const T G01 = g12[ijk+gele];
     const T G02 = g13[ijk+gele];
     const T G12 = g23[ijk+gele];
-    const T H1  = h1[ijk+ele];
+    const T H1  = H1U ? h1s : h1[ijk+ele];
     T uttmp = 0.0;
     T vttmp = 0.0;
     T wttmp = 0.0;
@@ -1003,7 +1015,7 @@ ax_helm_compr_kernel_vector_kstep(T * __restrict__ au,
   }
 }
 
-template< typename T, const int LX, const int EB >
+template< typename T, const int LX, const int EB, const bool H1U >
 __global__ void NEKO_EB_BOUNDS(LX*LX*EB)
 ax_helm_compr_kernel_vector_kstep_padded(T * __restrict__ au,
                                          T * __restrict__ av,
@@ -1015,6 +1027,7 @@ ax_helm_compr_kernel_vector_kstep_padded(T * __restrict__ au,
                                          const T * __restrict__ dy,
                                          const T * __restrict__ dz,
                                          const T * __restrict__ h1,
+                                         const T h1s,
                                          const T * __restrict__ g11,
                                          const T * __restrict__ g22,
                                          const T * __restrict__ g33,
@@ -1114,7 +1127,7 @@ ax_helm_compr_kernel_vector_kstep_padded(T * __restrict__ au,
     const T G01 = g12[ijk+gele];
     const T G02 = g13[ijk+gele];
     const T G12 = g23[ijk+gele];
-    const T H1  = h1[ijk+ele];
+    const T H1  = H1U ? h1s : h1[ijk+ele];
     T uttmp = 0.0;
     T vttmp = 0.0;
     T wttmp = 0.0;
@@ -1268,6 +1281,8 @@ __device__ void ax_helm_compr_mfma_vector_elem(T * __restrict__ au,
                                                const T * __restrict__ dy,
                                                const T * __restrict__ dz,
                                                const T * __restrict__ h1,
+                                               const T h1s,
+                                               const bool h1u,
                                                const T * __restrict__ g11,
                                                const T * __restrict__ g22,
                                                const T * __restrict__ g33,
@@ -1374,7 +1389,7 @@ __device__ void ax_helm_compr_mfma_vector_elem(T * __restrict__ au,
       rG01[q] = g12[gq];
       rG02[q] = g13[gq];
       rG12[q] = g23[gq];
-      rH1[q]  = h1[gp];
+      rH1[q]  = h1u ? h1s : h1[gp];
     }
   }
 
@@ -1431,7 +1446,7 @@ __device__ void ax_helm_compr_mfma_vector_elem(T * __restrict__ au,
           const int gq = goff[q] + gele;
           G00 = g11[gq]; G11 = g22[gq]; G22 = g33[gq];
           G01 = g12[gq]; G02 = g13[gq]; G12 = g23[gq];
-          H1  = h1[gp];
+          H1  = h1u ? h1s : h1[gp];
         }
         const T rr = shr[sl], ss = shs[sl], tt = sht[sl];
         shr[sl] = H1 * (G00 * rr + G01 * ss + G02 * tt);
@@ -1493,6 +1508,7 @@ struct ax_helm_compr_mfma_vector_dispatch {
   __device__ static void run(T *, T *, T *,
                              const T *, const T *, const T *,
                              const T *, const T *, const T *, const T *,
+                             const T, const bool,
                              const T *, const T *, const T *,
                              const T *, const T *, const T *,
                              const int *, const int) {}
@@ -1508,12 +1524,14 @@ struct ax_helm_compr_mfma_vector_dispatch {
                                const TYPE *u, const TYPE *v, const TYPE *w,    \
                                const TYPE *dx, const TYPE *dy,                 \
                                const TYPE *dz, const TYPE *h1,                 \
+                               const TYPE h1s, const bool h1u,                 \
                                const TYPE *g11, const TYPE *g22,               \
                                const TYPE *g33, const TYPE *g12,               \
                                const TYPE *g13, const TYPE *g23,               \
                                const int *ind, const int nelv) {               \
       ax_helm_compr_mfma_vector_elem< TYPE, LXV, NWF, TILE >(au, av, aw,       \
-                                                 u, v, w, dx, dy, dz, h1,      \
+                                                 u, v, w, dx, dy, dz,          \
+                                                 h1, h1s, h1u,                 \
                                                  g11, g22, g33,                \
                                                  g12, g13, g23, ind, nelv);    \
     }                                                                          \
@@ -1550,7 +1568,8 @@ NEKO_AX_HELM_COMPR_MFMA_VECTOR_DISPATCH(float, 12);
    ax_helm_compr_kernel_mfma: the three waves per SIMD the kstep kernels ask for
    would tighten the register budget of a kernel whose occupancy is already
    set by its LDS footprint */
-template< typename T, const int LX, const int NWF, const int TILE >
+template< typename T, const int LX, const int NWF, const int TILE,
+          const bool H1U >
 __global__ void __launch_bounds__(64 * NWF)
 ax_helm_compr_kernel_mfma_vector(T * __restrict__ au,
                                  T * __restrict__ av,
@@ -1562,6 +1581,7 @@ ax_helm_compr_kernel_mfma_vector(T * __restrict__ au,
                                  const T * __restrict__ dy,
                                  const T * __restrict__ dz,
                                  const T * __restrict__ h1,
+                                 const T h1s,
                                  const T * __restrict__ g11,
                                  const T * __restrict__ g22,
                                  const T * __restrict__ g33,
@@ -1573,7 +1593,8 @@ ax_helm_compr_kernel_mfma_vector(T * __restrict__ au,
 
   ax_helm_compr_mfma_vector_dispatch< T, LX, NWF, TILE >::run(au, av, aw,
                                                               u, v, w,
-                                                              dx, dy, dz, h1,
+                                                              dx, dy, dz,
+                                                              h1, h1s, H1U,
                                                               g11, g22, g33,
                                                               g12, g13, g23,
                                                               ind, nelv);

@@ -70,6 +70,7 @@ contains
        c_Xh%h2(i,1,1,1) = 0.0_rp
     end do
     c_Xh%ifh2 = .false.
+    call c_Xh%set_h1(1.0_rp / rho_val, fill = .false.)
 
     call curl(ta1, ta2, ta3, u_e, v_e, w_e, work1, work2, c_Xh)
     call curl(wa1, wa2, wa3, ta1, ta2, ta3, work1, work2, c_Xh)
@@ -162,6 +163,7 @@ contains
     end do
 
     c_Xh%ifh2 = .true.
+    call c_Xh%set_h1(mu_val, fill = .false.)
 
     call Ax%compute(u_res%x, u%x, c_Xh, msh, Xh)
     call Ax%compute(v_res%x, v%x, c_Xh, msh, Xh)

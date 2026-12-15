@@ -309,6 +309,7 @@ contains
     call device_invcol1(c_Xh%h1_d, n)
     call device_rzero(c_Xh%h2_d, n)
     c_Xh%ifh2 = .false.
+    c_Xh%h1_uniform = .false.
 
     ! mu times the double curl of the velocity
     call curl(ta1, ta2, ta3, u_e, v_e, w_e, work1, work2, c_Xh, event)
@@ -442,6 +443,7 @@ contains
     call device_cmult(c_Xh%h2_d, bddt, n)
 
     c_Xh%ifh2 = .true.
+    c_Xh%h1_uniform = .false.
 
     ! Viscous stresses
     call Ax%compute_vector(u_res%x, v_res%x, w_res%x, u%x, v%x, w%x, c_Xh,&

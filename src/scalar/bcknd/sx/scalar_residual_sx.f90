@@ -43,6 +43,7 @@ contains
        c_Xh%h2(i,1,1,1) = rho_cp%x(i,1,1,1) * bd / dt
     end do
     c_Xh%ifh2 = .true.
+    c_Xh%h1_uniform = .false.
 
     call Ax%compute(s_res%x, s%x, c_Xh, msh, Xh)
 

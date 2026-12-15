@@ -32,7 +32,7 @@
 !
 module ax_helm_device
   use ax_helm, only : ax_helm_t
-  use num_types, only : rp
+  use num_types, only : rp, c_rp
   use coefs, only : coef_t
   use space, only : space_t
   use mesh, only : mesh_t
@@ -53,13 +53,17 @@ module ax_helm_device
   interface
      subroutine hip_ax_helm(w_d, u_d, &
           dx_d, dy_d, dz_d, dxt_d, dyt_d, dzt_d, &
-          h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, nelv, lx) &
+          h1_d, h1s, h1u, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, &
+          nelv, lx) &
           bind(c, name='hip_ax_helm')
        use, intrinsic :: iso_c_binding
+       import c_rp
        type(c_ptr), value :: w_d, u_d
        type(c_ptr), value :: dx_d, dy_d, dz_d
        type(c_ptr), value :: dxt_d, dyt_d, dzt_d
        type(c_ptr), value :: h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d
+       real(c_rp) :: h1s
+       integer(c_int) :: h1u
        integer(c_int) :: nelv, lx
      end subroutine hip_ax_helm
   end interface
@@ -67,14 +71,18 @@ module ax_helm_device
   interface
      subroutine hip_ax_helm_vector(au_d, av_d, aw_d, u_d, v_d, w_d, &
           dx_d, dy_d, dz_d, dxt_d, dyt_d, dzt_d,&
-          h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, nelv, lx) &
+          h1_d, h1s, h1u, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, &
+          nelv, lx) &
           bind(c, name='hip_ax_helm_vector')
        use, intrinsic :: iso_c_binding
+       import c_rp
        type(c_ptr), value :: au_d, av_d, aw_d
        type(c_ptr), value :: u_d, v_d, w_d
        type(c_ptr), value :: dx_d, dy_d, dz_d
        type(c_ptr), value :: dxt_d, dyt_d, dzt_d
        type(c_ptr), value :: h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d
+       real(c_rp) :: h1s
+       integer(c_int) :: h1u
        integer(c_int) :: nelv, lx
      end subroutine hip_ax_helm_vector
   end interface
@@ -93,13 +101,17 @@ module ax_helm_device
   interface
      subroutine cuda_ax_helm(w_d, u_d, &
           dx_d, dy_d, dz_d, dxt_d, dyt_d, dzt_d,&
-          h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, nelv, lx) &
+          h1_d, h1s, h1u, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, &
+          nelv, lx) &
           bind(c, name='cuda_ax_helm')
        use, intrinsic :: iso_c_binding
+       import c_rp
        type(c_ptr), value :: w_d, u_d
        type(c_ptr), value :: dx_d, dy_d, dz_d
        type(c_ptr), value :: dxt_d, dyt_d, dzt_d
        type(c_ptr), value :: h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d
+       real(c_rp) :: h1s
+       integer(c_int) :: h1u
        integer(c_int) :: nelv, lx
      end subroutine cuda_ax_helm
   end interface
@@ -107,14 +119,18 @@ module ax_helm_device
   interface
      subroutine cuda_ax_helm_vector(au_d, av_d, aw_d, u_d, v_d, w_d, &
           dx_d, dy_d, dz_d, dxt_d, dyt_d, dzt_d,&
-          h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, nelv, lx) &
+          h1_d, h1s, h1u, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, &
+          nelv, lx) &
           bind(c, name='cuda_ax_helm_vector')
        use, intrinsic :: iso_c_binding
+       import c_rp
        type(c_ptr), value :: au_d, av_d, aw_d
        type(c_ptr), value :: u_d, v_d, w_d
        type(c_ptr), value :: dx_d, dy_d, dz_d
        type(c_ptr), value :: dxt_d, dyt_d, dzt_d
        type(c_ptr), value :: h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d
+       real(c_rp) :: h1s
+       integer(c_int) :: h1u
        integer(c_int) :: nelv, lx
      end subroutine cuda_ax_helm_vector
   end interface
@@ -133,13 +149,17 @@ module ax_helm_device
   interface
      subroutine opencl_ax_helm(w_d, u_d, &
           dx_d, dy_d, dz_d, dxt_d, dyt_d, dzt_d, &
-          h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, nelv, lx) &
+          h1_d, h1s, h1u, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, &
+          nelv, lx) &
           bind(c, name='opencl_ax_helm')
        use, intrinsic :: iso_c_binding
+       import c_rp
        type(c_ptr), value :: w_d, u_d
        type(c_ptr), value :: dx_d, dy_d, dz_d
        type(c_ptr), value :: dxt_d, dyt_d, dzt_d
        type(c_ptr), value :: h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d
+       real(c_rp) :: h1s
+       integer(c_int) :: h1u
        integer(c_int) :: nelv, lx
      end subroutine opencl_ax_helm
   end interface
@@ -147,14 +167,18 @@ module ax_helm_device
   interface
      subroutine opencl_ax_helm_vector(au_d, av_d, aw_d, u_d, v_d, w_d, &
           dx_d, dy_d, dz_d, dxt_d, dyt_d, dzt_d,&
-          h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, nelv, lx) &
+          h1_d, h1s, h1u, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, &
+          nelv, lx) &
           bind(c, name='opencl_ax_helm_vector')
        use, intrinsic :: iso_c_binding
+       import c_rp
        type(c_ptr), value :: au_d, av_d, aw_d
        type(c_ptr), value :: u_d, v_d, w_d
        type(c_ptr), value :: dx_d, dy_d, dz_d
        type(c_ptr), value :: dxt_d, dyt_d, dzt_d
        type(c_ptr), value :: h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d
+       real(c_rp) :: h1s
+       integer(c_int) :: h1u
        integer(c_int) :: nelv, lx
      end subroutine opencl_ax_helm_vector
   end interface
@@ -173,13 +197,17 @@ module ax_helm_device
   interface
      subroutine metal_ax_helm(w_d, u_d, &
           dx_d, dy_d, dz_d, dxt_d, dyt_d, dzt_d, &
-          h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, nelv, lx) &
+          h1_d, h1s, h1u, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, &
+          nelv, lx) &
           bind(c, name='metal_ax_helm')
        use, intrinsic :: iso_c_binding
+       import c_rp
        type(c_ptr), value :: w_d, u_d
        type(c_ptr), value :: dx_d, dy_d, dz_d
        type(c_ptr), value :: dxt_d, dyt_d, dzt_d
        type(c_ptr), value :: h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d
+       real(c_rp) :: h1s
+       integer(c_int) :: h1u
        integer(c_int) :: nelv, lx
      end subroutine metal_ax_helm
   end interface
@@ -187,14 +215,18 @@ module ax_helm_device
   interface
      subroutine metal_ax_helm_vector(au_d, av_d, aw_d, u_d, v_d, w_d, &
           dx_d, dy_d, dz_d, dxt_d, dyt_d, dzt_d,&
-          h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, nelv, lx) &
+          h1_d, h1s, h1u, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d, &
+          nelv, lx) &
           bind(c, name='metal_ax_helm_vector')
        use, intrinsic :: iso_c_binding
+       import c_rp
        type(c_ptr), value :: au_d, av_d, aw_d
        type(c_ptr), value :: u_d, v_d, w_d
        type(c_ptr), value :: dx_d, dy_d, dz_d
        type(c_ptr), value :: dxt_d, dyt_d, dzt_d
        type(c_ptr), value :: h1_d, g11_d, g22_d, g33_d, g12_d, g13_d, g23_d
+       real(c_rp) :: h1s
+       integer(c_int) :: h1u
        integer(c_int) :: nelv, lx
      end subroutine metal_ax_helm_vector
   end interface
@@ -221,31 +253,39 @@ contains
     real(kind=rp), intent(inout) :: w(Xh%lx, Xh%ly, Xh%lz, msh%nelv)
     real(kind=rp), intent(in) :: u(Xh%lx, Xh%ly, Xh%lz, msh%nelv)
     type(c_ptr) :: u_d, w_d
+    integer(c_int) :: h1u
 
     u_d = device_get_ptr(u)
     w_d = device_get_ptr(w)
 
+    ! A uniform h1 goes to the kernels as a scalar
+    h1u = merge(1, 0, coef%h1_uniform)
+
 #ifdef HAVE_HIP
     call hip_ax_helm(w_d, u_d, Xh%dx_d, Xh%dy_d, Xh%dz_d, &
          Xh%dxt_d, Xh%dyt_d, Xh%dzt_d, coef%h1_d, &
+         coef%h1_val, h1u, &
          coef%G11_d, coef%G22_d, coef%G33_d, &
          coef%G12_d, coef%G13_d, coef%G23_d, &
          msh%nelv, Xh%lx)
 #elif HAVE_CUDA
     call cuda_ax_helm(w_d, u_d, Xh%dx_d, Xh%dy_d, Xh%dz_d, &
          Xh%dxt_d, Xh%dyt_d, Xh%dzt_d, coef%h1_d, &
+         coef%h1_val, h1u, &
          coef%G11_d, coef%G22_d, coef%G33_d, &
          coef%G12_d, coef%G13_d, coef%G23_d, &
          msh%nelv, Xh%lx)
 #elif HAVE_OPENCL
     call opencl_ax_helm(w_d, u_d, Xh%dx_d, Xh%dy_d, Xh%dz_d, &
          Xh%dxt_d, Xh%dyt_d, Xh%dzt_d, coef%h1_d, &
+         coef%h1_val, h1u, &
          coef%G11_d, coef%G22_d, coef%G33_d, &
          coef%G12_d, coef%G13_d, coef%G23_d, &
          msh%nelv, Xh%lx)
 #elif HAVE_METAL
     call metal_ax_helm(w_d, u_d, Xh%dx_d, Xh%dy_d, Xh%dz_d, &
          Xh%dxt_d, Xh%dyt_d, Xh%dzt_d, coef%h1_d, &
+         coef%h1_val, h1u, &
          coef%G11_d, coef%G22_d, coef%G33_d, &
          coef%G12_d, coef%G13_d, coef%G23_d, &
          msh%nelv, Xh%lx)
@@ -271,6 +311,7 @@ contains
     real(kind=rp), intent(in) :: w(Xh%lx, Xh%ly, Xh%lz, msh%nelv)
     type(c_ptr) :: u_d, v_d, w_d
     type(c_ptr) :: au_d, av_d, aw_d
+    integer(c_int) :: h1u
 
     u_d = device_get_ptr(u)
     v_d = device_get_ptr(v)
@@ -280,27 +321,34 @@ contains
     av_d = device_get_ptr(av)
     aw_d = device_get_ptr(aw)
 
+    ! A uniform h1 goes to the kernels as a scalar
+    h1u = merge(1, 0, coef%h1_uniform)
+
 #ifdef HAVE_HIP
     call hip_ax_helm_vector(au_d, av_d, aw_d, u_d, v_d, w_d, &
          Xh%dx_d, Xh%dy_d, Xh%dz_d, Xh%dxt_d, Xh%dyt_d, Xh%dzt_d, coef%h1_d, &
+         coef%h1_val, h1u, &
          coef%G11_d, coef%G22_d, coef%G33_d, &
          coef%G12_d, coef%G13_d, coef%G23_d, &
          msh%nelv, Xh%lx)
 #elif HAVE_CUDA
     call cuda_ax_helm_vector(au_d, av_d, aw_d, u_d, v_d, w_d, &
          Xh%dx_d, Xh%dy_d, Xh%dz_d, Xh%dxt_d, Xh%dyt_d, Xh%dzt_d, coef%h1_d, &
+         coef%h1_val, h1u, &
          coef%G11_d, coef%G22_d, coef%G33_d, &
          coef%G12_d, coef%G13_d, coef%G23_d, &
          msh%nelv, Xh%lx)
 #elif HAVE_OPENCL
     call opencl_ax_helm_vector(au_d, av_d, aw_d, u_d, v_d, w_d, &
          Xh%dx_d, Xh%dy_d, Xh%dz_d, Xh%dxt_d, Xh%dyt_d, Xh%dzt_d, coef%h1_d, &
+         coef%h1_val, h1u, &
          coef%G11_d, coef%G22_d, coef%G33_d, &
          coef%G12_d, coef%G13_d, coef%G23_d, &
          msh%nelv, Xh%lx)
 #elif HAVE_METAL
     call metal_ax_helm_vector(au_d, av_d, aw_d, u_d, v_d, w_d, &
          Xh%dx_d, Xh%dy_d, Xh%dz_d, Xh%dxt_d, Xh%dyt_d, Xh%dzt_d, coef%h1_d, &
+         coef%h1_val, h1u, &
          coef%G11_d, coef%G22_d, coef%G33_d, &
          coef%G12_d, coef%G13_d, coef%G23_d, &
          msh%nelv, Xh%lx)

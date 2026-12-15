@@ -1,4 +1,4 @@
-! Copyright (c) 2022-2024, The Neko Authors
+! Copyright (c) 2022-2026, The Neko Authors
 ! All rights reserved.
 !
 ! Redistribution and use in source and binary forms, with or without
@@ -119,6 +119,7 @@ contains
     call device_copy(c_Xh%h2_d, rho_cp%x_d, n)
     call device_cmult(c_Xh%h2_d, bd / dt, n)
     c_Xh%ifh2 = .true.
+    c_Xh%h1_uniform = .false.
 
     call Ax%compute(s_res%x, s%x, c_Xh, msh, Xh)
 
