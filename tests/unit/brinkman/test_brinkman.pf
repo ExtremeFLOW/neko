@@ -22,6 +22,8 @@
 module test_brinkman
   use mpi
   use pfunit
+  use, intrinsic :: ieee_arithmetic, only : ieee_is_nan, ieee_value, &
+       ieee_quiet_nan
   use num_types, only : rp
   use pfunit_comm_utils, only : comm_init_test, comm_free_test
   use device, only : device_init, device_finalize, HOST_TO_DEVICE, &
@@ -302,31 +304,87 @@ contains
   end subroutine set_rhs
 
   !> The largest difference between the values of fu, fv and fw and the
-  !! values they had from set_rhs minus @a chi times @a u, @a v and @a w.
+  !! values they had from set_rhs minus @a chi times @a u, @a v and @a w,
+  !! relative to the size of the terms at each point unless @a absolute.
   !! @param chi The permeability values.
   !! @param u The x-velocity values.
   !! @param v The y-velocity values.
   !! @param w The z-velocity values.
-  !! @return The largest absolute difference.
-  function pointwise_force_error(chi, u, v, w) result(err)
+  !! @param absolute Whether the difference is absolute, false if absent.
+  !! @return The largest difference.
+  function pointwise_force_error(chi, u, v, w, absolute) result(err)
     real(kind=rp), intent(in) :: chi(:,:,:,:)
     real(kind=rp), intent(in) :: u(:,:,:,:), v(:,:,:,:), w(:,:,:,:)
+    logical, intent(in), optional :: absolute
     real(kind=rp) :: err
 
-    err = maxval(abs(values(fu) - (0.5_rp + dof%y%x - chi * u)))
-    err = max(err, maxval(abs(values(fv) - (-0.25_rp + dof%z%x - chi * v))))
-    err = max(err, maxval(abs(values(fw) - (2.0_rp - dof%x%x - chi * w))))
+    err = nan_max([ &
+         force_error(values(fu), 0.5_rp + dof%y%x, chi * u, absolute), &
+         force_error(values(fv), -0.25_rp + dof%z%x, chi * v, absolute), &
+         force_error(values(fw), 2.0_rp - dof%x%x, chi * w, absolute)])
   end function pointwise_force_error
 
-  !> The tolerance of a comparison with a force computed on the host. A
-  !! device may fuse the multiplication and the subtraction, which rounds
-  !! once in place of twice, so the tolerance is a few units of round-off of
-  !! the values compared, which are below 10.
+  !> The largest difference between @a f and @a r minus @a p, relative to
+  !! the size of @a r and @a p at each point unless @a absolute, or NaN if
+  !! any difference is NaN. Where both are zero, @a r minus @a p is zero,
+  !! and so is @a f if it is right.
+  !! @param f The values computed by the source term.
+  !! @param r The right-hand side values before the force is added.
+  !! @param p The force values subtracted from @a r.
+  !! @param absolute Whether the difference is absolute, false if absent.
+  !! @return The largest difference.
+  function force_error(f, r, p, absolute) result(err)
+    real(kind=rp), intent(in) :: f(:,:,:,:), r(:,:,:,:), p(:,:,:,:)
+    logical, intent(in), optional :: absolute
+    real(kind=rp) :: err
+    real(kind=rp), allocatable :: scale(:,:,:,:)
+
+    scale = max(abs(r) + abs(p), tiny(1.0_rp))
+    if (present(absolute)) then
+       if (absolute) scale = 1.0_rp
+    end if
+    err = nan_max(pack(abs(f - (r - p)) / scale, .true.))
+  end function force_error
+
+  !> The largest of the values @a x, or NaN if any of them is NaN. Both
+  !! maxval and max skip a NaN, so a term that writes NaN would pass a
+  !! comparison of their result with a tolerance.
+  !! @param x The values.
+  !! @return The largest value, or NaN.
+  function nan_max(x) result(m)
+    real(kind=rp), intent(in) :: x(:)
+    real(kind=rp) :: m
+
+    if (any(ieee_is_nan(x))) then
+       m = ieee_value(m, ieee_quiet_nan)
+    else
+       m = maxval(x)
+    end if
+  end function nan_max
+
+  !> The tolerance of pointwise_force_error, for a force computed on the
+  !! host from the same permeability, velocity and right-hand side values as
+  !! the source term uses. Both compute \f$ r - p \f$ with
+  !! \f$ p = \chi u \f$, either with a rounded product and a rounded
+  !! subtraction or, as a device may, with one fused operation. In the same
+  !! order the same inputs give the same result to the last bit. Otherwise,
+  !! with \f$ |\delta_i| \le \epsilon/2 \f$, the fused result is
+  !! \f$ (r - p)(1 + \delta_1) \f$ and the other is
+  !! \f$ (r - p)(1 + \delta_3) - p \delta_2 (1 + \delta_3) \f$, so the two
+  !! differ by at most \f$ \epsilon |r - p| + (\epsilon/2) |p| \f$ plus a
+  !! term of order \f$ \epsilon^2 \f$, and
+  !! \f$ \epsilon |r - p| + (\epsilon/2) |p| \le 1.5 \epsilon (|r| + |p|) \f$.
+  !! The tolerance of \f$ 2 \epsilon \f$ leaves \f$ 0.5 \epsilon \f$ for
+  !! the second-order term and the rounding of the relative difference
+  !! itself. The bound is relative because \f$ |\chi u| \f$ reaches several
+  !! hundred where the permeability is at its upper limit, and a fused
+  !! operation there differs from the host by one unit in the last place of
+  !! that size.
   !! @return The tolerance.
   function round_off() result(tol)
     real(kind=rp) :: tol
 
-    tol = 100.0_rp * epsilon(1.0_rp)
+    tol = 2.0_rp * epsilon(1.0_rp)
   end function round_off
 
   !> Verify that without any filter the indicator is the point-wise max of
@@ -493,6 +551,8 @@ contains
     call add_object_field('w', w)
 
     call init_brinkman(brinkman, brinkman_json())
+    ! The same ramp_field call as in the source term, on the same indicator,
+    ! so chi agrees with the permeability of the source term to the last bit.
     chi = permeability(max(a, b))
     call set_rhs()
     call brinkman%compute(time)
@@ -630,8 +690,7 @@ contains
     type(field_t), target :: work, accumulate, fld_GL, chi_GL
     type(field_list_t) :: vel
     type(time_state_t) :: time
-    real(kind=rp), allocatable :: expected(:,:,:,:)
-    real(kind=rp) :: err
+    real(kind=rp) :: err, errs(3)
     integer :: lxd, nel, n_GL, i
 
     lxd = (3 * (LX + 1)) / 2
@@ -679,20 +738,21 @@ contains
        end if
        select case (i)
        case (1)
-          expected = 0.5_rp + dof%y%x - values(work)
-          err = maxval(abs(values(fu) - expected))
+          errs(i) = force_error(values(fu), 0.5_rp + dof%y%x, values(work), &
+               absolute = .true.)
        case (2)
-          expected = -0.25_rp + dof%z%x - values(work)
-          err = max(err, maxval(abs(values(fv) - expected)))
+          errs(i) = force_error(values(fv), -0.25_rp + dof%z%x, &
+               values(work), absolute = .true.)
        case (3)
-          expected = 2.0_rp - dof%x%x - values(work)
-          err = max(err, maxval(abs(values(fw) - expected)))
+          errs(i) = force_error(values(fw), 2.0_rp - dof%x%x, values(work), &
+               absolute = .true.)
        end select
     end do
+    err = nan_max(errs)
     @assertEqual(0.0_rp, err)
 
     ! Over-integration makes a difference for these fields.
-    err = pointwise_force_error(chi%x, u%x, v%x, w%x)
+    err = pointwise_force_error(chi%x, u%x, v%x, w%x, absolute = .true.)
     @assertGreaterThan(err, 1.0e-4_rp)
 
     call brinkman%free()
