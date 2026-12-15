@@ -663,8 +663,7 @@ contains
     ! filled, so there is nothing to copy.
     if (NEKO_BCKND_DEVICE .eq. 1 .and. &
          this%variable_material_properties) then
-       call device_memcpy(this%rho%x, this%rho%x_d, this%rho%size(), &
-            DEVICE_TO_HOST, sync = .false.)
+       call this%rho%copy_from(DEVICE_TO_HOST, sync = .false.)
     end if
   end subroutine fluid_scheme_update_material_properties
 

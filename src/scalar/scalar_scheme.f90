@@ -701,8 +701,7 @@ contains
     ! filled, so there is nothing to copy.
     if (NEKO_BCKND_DEVICE .eq. 1 .and. &
          this%variable_material_properties) then
-       call device_memcpy(this%cp%x, this%cp%x_d, this%cp%size(), &
-            DEVICE_TO_HOST, sync = .false.)
+       call this%cp%copy_from(DEVICE_TO_HOST, sync = .false.)
     end if
 
   end subroutine scalar_scheme_update_material_properties
