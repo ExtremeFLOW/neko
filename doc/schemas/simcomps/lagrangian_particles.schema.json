@@ -24,7 +24,8 @@
             "inertia"
           ],
           "properties": {
-            "wall_zone_indices": false,
+            "flat_wall_indices": false,
+            "curved_wall_indices": false,
             "type": {
               "const": "lagrangian_particles"
             },
