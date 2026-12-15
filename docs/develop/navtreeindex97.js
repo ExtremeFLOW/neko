@@ -1,5 +1,10 @@
 var NAVTREEINDEX97 =
 {
+"db/d98/structcg_1_1cg__t.html#afe74e3f6e4c72677a93f98939a225aa5":[2,0,65,0,12],
+"db/d99/interfaceopencl__intf_1_1clwaitforevents.html":[1,0,318,14],
+"db/d99/interfaceopencl__intf_1_1clwaitforevents.html":[2,0,275,14],
+"db/d99/interfaceopencl__intf_1_1clwaitforevents.html#aabd4ba98d541a6b00c58b7671c84a634":[1,0,318,14,0],
+"db/d99/interfaceopencl__intf_1_1clwaitforevents.html#aabd4ba98d541a6b00c58b7671c84a634":[2,0,275,14,0],
 "db/d9a/cuda_2rough__log__law__kernel_8h.html":[3,0,3,30,0,1,0,9],
 "db/d9a/cuda_2rough__log__law__kernel_8h.html#ae2ba0942fef2dde042358d8c3c12c439":[3,0,3,30,0,1,0,9,0],
 "db/d9a/cuda_2rough__log__law__kernel_8h_source.html":[3,0,3,30,0,1,0,9],
@@ -244,10 +249,5 @@ var NAVTREEINDEX97 =
 "db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html":[2,0,23,0],
 "db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html#a07e33ca15574db15848547365f4844e3":[1,0,24,0,2],
 "db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html#a07e33ca15574db15848547365f4844e3":[2,0,23,0,2],
-"db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html#a3849b95f30178b73a6ea4c25370a295a":[1,0,24,0,1],
-"db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html#a3849b95f30178b73a6ea4c25370a295a":[2,0,23,0,1],
-"db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html#a69fca4e0adb811821249e10fe2b15fbf":[1,0,24,0,4],
-"db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html#a69fca4e0adb811821249e10fe2b15fbf":[2,0,23,0,4],
-"db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html#abaac9ebc7264e92a2900c0431f99e62b":[1,0,24,0,3],
-"db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html#abaac9ebc7264e92a2900c0431f99e62b":[2,0,23,0,3]
+"db/db0/structax__helm__full__cpu_1_1ax__helm__full__cpu__t.html#a3849b95f30178b73a6ea4c25370a295a":[1,0,24,0,1]
 };

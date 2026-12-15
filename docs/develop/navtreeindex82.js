@@ -1,5 +1,7 @@
 var NAVTREEINDEX82 =
 {
+"da/d1b/interfaceentropy__viscosity__device_1_1hip__entropy__visc__compute__viscosity.html#a18723632dee4d1b7896d8f8888354fcc":[2,0,138,1,0],
+"da/d1b/namespaceax__helm__svv__one__sided__cpu.html":[1,0,32],
 "da/d1b/namespaceax__helm__svv__one__sided__cpu.html#a4b38d711c8f5555f052cfd79b63a8f5f":[1,0,32,1],
 "da/d1b/namespaceax__helm__svv__one__sided__cpu.html#ab1a30d995050c91be750197bcef4e804":[1,0,32,2],
 "da/d1d/gmres__aux_8hip.html":[3,0,3,15,0,1,1,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX82 =
 "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#aeea32e76791c074f28f787a943bd07b8":[2,0,168,0,23],
 "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#aef4ec0f2436746d14fa42e6c7ae0d9a7":[1,0,194,0,61],
 "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#aef4ec0f2436746d14fa42e6c7ae0d9a7":[2,0,168,0,61],
-"da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#af00196136ae2b02408145e4c523fe99b":[1,0,194,0,100],
-"da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#af00196136ae2b02408145e4c523fe99b":[2,0,168,0,100],
-"da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#af0a44febfd05048ee3a85e2a047bd722":[1,0,194,0,97]
+"da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#af00196136ae2b02408145e4c523fe99b":[1,0,194,0,100]
 };

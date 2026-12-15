@@ -1,5 +1,7 @@
 var NAVTREEINDEX73 =
 {
+"d9/d30/namespacestack.html#aef36ffc42c439c291e4f95c8413a3a0c":[1,0,433,40],
+"d9/d30/namespacestack.html#af3407cd35ae661a1e4db8b6e975fc459":[1,0,433,34],
 "d9/d30/namespacestack.html#afceb38b1781340567fefd65126974528":[1,0,433,32],
 "d9/d31/structpreconditioner__template_1_1preconditioner__template__t.html":[1,0,352,0],
 "d9/d31/structpreconditioner__template_1_1preconditioner__template__t.html":[2,0,305,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX73 =
 "d9/d4b/structax__helm__mfma__dispatch.html":[2,0,438],
 "d9/d4b/structax__helm__mfma__dispatch.html#adaa1da0111c2dcc9da9f5afa13f84724":[2,0,438,0],
 "d9/d4c/structfluid__sgs__stats_1_1fluid__sgs__stats__t.html":[1,0,201,0],
-"d9/d4c/structfluid__sgs__stats_1_1fluid__sgs__stats__t.html":[2,0,175,0],
-"d9/d4c/structfluid__sgs__stats_1_1fluid__sgs__stats__t.html#a015eb44dea87e8ee4c2c042c1c1a4481":[1,0,201,0,15],
-"d9/d4c/structfluid__sgs__stats_1_1fluid__sgs__stats__t.html#a015eb44dea87e8ee4c2c042c1c1a4481":[2,0,175,0,15]
+"d9/d4c/structfluid__sgs__stats_1_1fluid__sgs__stats__t.html":[2,0,175,0]
 };

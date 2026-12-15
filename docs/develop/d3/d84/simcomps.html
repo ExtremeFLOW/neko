@@ -131,7 +131,7 @@ List of simulation components</h1>
 <li>Sampling of fields on labelled boundary zones to CSV or HDF5 <a class="el" href="#simcomp_boundary_data_writer">boundary_data_writer</a></li>
 <li>Lagrangian particle tracking <a class="el" href="#simcomp_lagrangian_particles">lagrangian_particles</a></li>
 <li>Computation of subgrid-scale (SGS) eddy viscosity via a SGS model <a class="el" href="#simcomp_les_model">les_model</a></li>
-<li>User defined components user-file_simcomps</li>
+<li>Custom components of your own, implemented as a new type and registered with <span class="tt">register_simulation_component</span>, see <a class="el" href="../../d4/d1b/extending.html">Extending neko</a></li>
 <li>Fluid statistics simcomp, "fluid_stats", for more details see the <a class="el" href="../../df/d8f/statistics-guide.html">statistics guide</a></li>
 <li>Fluid SGS statistics simcomp, "fluid_sgs_stats", for more details see the <a class="el" href="../../df/d8f/statistics-guide.html">statistics guide</a></li>
 <li>Scalar statistics simcomp, "scalar_stats", for more details see the <a class="el" href="../../df/d8f/statistics-guide.html">statistics guide</a>. If a <span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span> is specified in the case file without <span class="tt">name</span> being specified, the field name is appended to the default simcomp name as <span class="tt">scalar_stats_{<a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a>}</span>.</li>

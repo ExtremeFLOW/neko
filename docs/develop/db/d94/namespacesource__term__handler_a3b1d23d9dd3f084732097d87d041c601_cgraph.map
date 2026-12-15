@@ -1,0 +1,5 @@
+<map id="source_term_handler::source_term_handler_remove_source_term" name="source_term_handler::source_term_handler_remove_source_term">
+<area shape="rect" id="Node000001" title="Remove a source term from the list. The term is freed, and the others are kept in their order...." alt="" coords="5,5,172,67"/>
+<area shape="rect" id="Node000002" href="$db/d94/namespacesource__term__handler.html#ad8ef12c196f30f0b2a63ed534376de57" title="Count the source terms that are not extrapolated in time." alt="" coords="220,5,390,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,34,207,36,201,36,172,39"/>
+</map>

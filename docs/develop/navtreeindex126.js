@@ -1,5 +1,12 @@
 var NAVTREEINDEX126 =
 {
+"de/dd3/local__interpolation_8hip.html#abfc020605295052eec2c79f3ef4e6527":[3,0,3,25,0,0,1,2,1],
+"de/dd3/local__interpolation_8hip_source.html":[3,0,3,25,0,0,1,2],
+"de/dd5/gradient__jump__penalty_8c.html":[3,0,3,27,0,1,2,0],
+"de/dd5/gradient__jump__penalty_8c.html#a216e68c0b17a57a8ec6edde1a91eebb1":[3,0,3,27,0,1,2,0,1],
+"de/dd5/gradient__jump__penalty_8c.html#a567d53452f24af453b29427ec02e9528":[3,0,3,27,0,1,2,0,2],
+"de/dd5/gradient__jump__penalty_8c.html#ad584b976184ed37948d8fb2a888e2011":[3,0,3,27,0,1,2,0,0],
+"de/dd5/gradient__jump__penalty_8c_source.html":[3,0,3,27,0,1,2,0],
 "de/dd5/interfaceopencl__intf_1_1clcreatebuffer.html":[1,0,318,4],
 "de/dd5/interfaceopencl__intf_1_1clcreatebuffer.html":[2,0,275,4],
 "de/dd5/interfaceopencl__intf_1_1clcreatebuffer.html#ae98946c6f70e3b237b74afd57521c845":[1,0,318,4,0],
@@ -242,12 +249,5 @@ var NAVTREEINDEX126 =
 "df/d07/interfacedevice__coef_1_1hip__coef__generate__area__and__normal.html":[1,0,117,3],
 "df/d07/interfacedevice__coef_1_1hip__coef__generate__area__and__normal.html":[2,0,101,3],
 "df/d07/interfacedevice__coef_1_1hip__coef__generate__area__and__normal.html#adef5de342c6face7c5e5d95eab5f3943":[1,0,117,3,0],
-"df/d07/interfacedevice__coef_1_1hip__coef__generate__area__and__normal.html#adef5de342c6face7c5e5d95eab5f3943":[2,0,101,3,0],
-"df/d07/namespaceax__helm__full__cpu.html":[1,0,24],
-"df/d07/namespaceax__helm__full__cpu.html#a055ffb72422b055e6bb9b2705f59f3e5":[1,0,24,1],
-"df/d07/namespaceax__helm__full__cpu.html#a0e0e9c8322b9bcf1ad7e29e2e4f73fb4":[1,0,24,3],
-"df/d07/namespaceax__helm__full__cpu.html#a131e92d4ad3b347902a971ed11a72252":[1,0,24,10],
-"df/d07/namespaceax__helm__full__cpu.html#a1e90b43e9fdeec0f707360b98111910e":[1,0,24,4],
-"df/d07/namespaceax__helm__full__cpu.html#a21940dfce87953fdb16ce75d8bd45656":[1,0,24,11],
-"df/d07/namespaceax__helm__full__cpu.html#a22bdef40c09f9eca81df5b3c767d2e8e":[1,0,24,8]
+"df/d07/interfacedevice__coef_1_1hip__coef__generate__area__and__normal.html#adef5de342c6face7c5e5d95eab5f3943":[2,0,101,3,0]
 };

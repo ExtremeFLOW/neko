@@ -1,5 +1,7 @@
 var NAVTREEINDEX66 =
 {
+"d8/d32/interfaceopencl__math_1_1opencl__glmin.html":[1,0,320,52],
+"d8/d32/interfaceopencl__math_1_1opencl__glmin.html":[2,0,277,52],
 "d8/d32/interfaceopencl__math_1_1opencl__glmin.html#ac33aceae278e75765736582e106acda0":[1,0,320,52,0],
 "d8/d32/interfaceopencl__math_1_1opencl__glmin.html#ac33aceae278e75765736582e106acda0":[2,0,277,52,0],
 "d8/d33/nmsh__file_8f90.html":[3,0,3,14,21],
@@ -247,7 +249,5 @@ var NAVTREEINDEX66 =
 "d8/d43/structscratch__registry_1_1scratch__registry__t.html#a9023a3b1be76605eb5700411294d028a":[2,0,349,0,45],
 "d8/d43/structscratch__registry_1_1scratch__registry__t.html#a92e1ab2d419b6f0f07a40dfcb5de8f6f":[1,0,402,0,30],
 "d8/d43/structscratch__registry_1_1scratch__registry__t.html#a92e1ab2d419b6f0f07a40dfcb5de8f6f":[2,0,349,0,30],
-"d8/d43/structscratch__registry_1_1scratch__registry__t.html#a9599fa556f094ccb2279e0a1f60b6764":[1,0,402,0,1],
-"d8/d43/structscratch__registry_1_1scratch__registry__t.html#a9599fa556f094ccb2279e0a1f60b6764":[2,0,349,0,1],
-"d8/d43/structscratch__registry_1_1scratch__registry__t.html#a9cc0496188564c32dea9b28e0a1eda0e":[1,0,402,0,5]
+"d8/d43/structscratch__registry_1_1scratch__registry__t.html#a9599fa556f094ccb2279e0a1f60b6764":[1,0,402,0,1]
 };

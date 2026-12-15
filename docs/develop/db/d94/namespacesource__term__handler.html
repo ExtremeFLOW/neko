@@ -124,6 +124,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:ad34a0fc0bc6529303009b5492bf9fb87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read from the json file and initialize the source terms.  <br /></td></tr>
 <tr class="memitem:ae377433d10ad5c802bb3888db110ff68" id="r_ae377433d10ad5c802bb3888db110ff68"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae377433d10ad5c802bb3888db110ff68">source_term_handler_add_source_term</a> (this, <a class="el" href="../../de/de7/namespacesource__term.html">source_term</a>)</td></tr>
 <tr class="memdesc:ae377433d10ad5c802bb3888db110ff68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add new source term to the list.  <br /></td></tr>
+<tr class="memitem:a3b1d23d9dd3f084732097d87d041c601" id="r_a3b1d23d9dd3f084732097d87d041c601"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b1d23d9dd3f084732097d87d041c601">source_term_handler_remove_source_term</a> (this, <a class="el" href="../../de/de7/namespacesource__term.html">source_term</a>)</td></tr>
+<tr class="memdesc:a3b1d23d9dd3f084732097d87d041c601"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a source term from the list. The term is freed, and the others are kept in their order. Pointers to the kept terms stay associated with them only if the caller's handler is a target, or is reached through a pointer. The caller must nullify its own pointer to the removed term, as the argument is intent(in) and cannot be nullified here.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
 <a id="ad34a0fc0bc6529303009b5492bf9fb87" name="ad34a0fc0bc6529303009b5492bf9fb87"></a>
@@ -158,7 +160,7 @@ Functions/Subroutines</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00252">252</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00255">255</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -205,7 +207,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00312">312</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00315">315</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -264,7 +266,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00168">168</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00171">171</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -325,17 +327,19 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00236">236</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00239">239</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../db/d94/namespacesource__term__handler_ad8ef12c196f30f0b2a63ed534376de57_icgraph.png" border="0" usemap="#adb/d94/namespacesource__term__handler_ad8ef12c196f30f0b2a63ed534376de57_icgraph" loading="lazy" alt=""/></div>
 <map name="adb/d94/namespacesource__term__handler_ad8ef12c196f30f0b2a63ed534376de57_icgraph" id="adb/d94/namespacesource__term__handler_ad8ef12c196f30f0b2a63ed534376de57_icgraph">
-<area shape="rect" title="Count the source terms that are not extrapolated in time." alt="" coords="235,48,405,110"/>
+<area shape="rect" title="Count the source terms that are not extrapolated in time." alt="" coords="235,91,405,152"/>
 <area shape="rect" href="../../db/d94/namespacesource__term__handler.html#ad34a0fc0bc6529303009b5492bf9fb87" title="Read from the json file and initialize the source terms." alt="" coords="5,5,187,67"/>
-<area shape="poly" title=" " alt="" coords="217,60,187,56,187,51,222,59"/>
+<area shape="poly" title=" " alt="" coords="221,86,179,70,179,65,226,84"/>
 <area shape="rect" href="../../db/d94/namespacesource__term__handler.html#ae377433d10ad5c802bb3888db110ff68" title="Add new source term to the list." alt="" coords="13,91,179,152"/>
-<area shape="poly" title=" " alt="" coords="217,99,180,108,179,103,222,97"/>
+<area shape="poly" title=" " alt="" coords="216,122,180,124,179,119,221,121"/>
+<area shape="rect" href="../../db/d94/namespacesource__term__handler.html#a3b1d23d9dd3f084732097d87d041c601" title="Remove a source term from the list. The term is freed, and the others are kept in their order...." alt="" coords="13,176,179,238"/>
+<area shape="poly" title=" " alt="" coords="226,157,180,178,178,173,221,159"/>
 </map>
 </div>
 
@@ -364,7 +368,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00134">134</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00137">137</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
 
 </div>
 </div>
@@ -410,7 +414,55 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00114">114</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00117">117</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
+
+</div>
+</div>
+<a id="a3b1d23d9dd3f084732097d87d041c601" name="a3b1d23d9dd3f084732097d87d041c601"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b1d23d9dd3f084732097d87d041c601">&#9670;&#160;</a></span>source_term_handler_remove_source_term()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine source_term_handler::source_term_handler_remove_source_term </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="../../dc/d80/structsource__term__handler_1_1source__term__handler__t.html">source_term_handler_t</a>), intent(inout), target</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">class(<a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html">source_term_t</a>), intent(in), pointer</td>          <td class="paramname"><span class="paramname"><em>source_term</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">this</td><td>The source term handler. </td></tr>
+    <tr><td class="paramname"><a class="el" href="../../de/de7/namespacesource__term.html" title="Implements the source_term_t type and a wrapper source_term_wrapper_t.">source_term</a></td><td>The term to remove, as held by the handler. Nothing is removed if the handler holds no such term. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html#l00353">353</a> of file <a class="el" href="../../d2/dc4/source__term__handler_8f90_source.html">source_term_handler.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../db/d94/namespacesource__term__handler_a3b1d23d9dd3f084732097d87d041c601_cgraph.png" border="0" usemap="#adb/d94/namespacesource__term__handler_a3b1d23d9dd3f084732097d87d041c601_cgraph" loading="lazy" alt=""/></div>
+<map name="adb/d94/namespacesource__term__handler_a3b1d23d9dd3f084732097d87d041c601_cgraph" id="adb/d94/namespacesource__term__handler_a3b1d23d9dd3f084732097d87d041c601_cgraph">
+<area shape="rect" title="Remove a source term from the list. The term is freed, and the others are kept in their order...." alt="" coords="5,5,172,67"/>
+<area shape="rect" href="../../db/d94/namespacesource__term__handler.html#ad8ef12c196f30f0b2a63ed534376de57" title="Count the source terms that are not extrapolated in time." alt="" coords="220,5,390,67"/>
+<area shape="poly" title=" " alt="" coords="172,34,207,36,201,36,172,39"/>
+</map>
+</div>
 
 </div>
 </div>

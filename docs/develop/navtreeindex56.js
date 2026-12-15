@@ -1,5 +1,7 @@
 var NAVTREEINDEX56 =
 {
+"d7/d1d/namespacerea.html":[1,0,361],
+"d7/d1d/namespacerea.html#a018ed1e7f3e68aa933a552b30b16b2c0":[1,0,361,1],
 "d7/d1e/nvtx__wrapper_8cu.html":[3,0,3,8,0,5],
 "d7/d1e/nvtx__wrapper_8cu_source.html":[3,0,3,8,0,5],
 "d7/d21/interfacemetal__math_1_1metal__glsc2.html":[1,0,297,44],
@@ -247,7 +249,5 @@ var NAVTREEINDEX56 =
 "d7/d35/mfma__kernel_8h.html#aabe54c7b9f09c67de00a86971a760f06":[3,0,3,18,0,1,1,29,12],
 "d7/d35/mfma__kernel_8h.html#aad7845f972949ade4023daf56dca66b9":[3,0,3,18,0,1,1,29,15],
 "d7/d35/mfma__kernel_8h.html#ab0774fcbbcd6fd5434e09ecc51978f8b":[3,0,3,18,0,1,1,29,11],
-"d7/d35/mfma__kernel_8h.html#ab0e4c27779bfa845a8201024b50c0f32":[3,0,3,18,0,1,1,29,3],
-"d7/d35/mfma__kernel_8h.html#ab67fa3091a49fb62099a8c875da9a4cf":[3,0,3,18,0,1,1,29,8],
-"d7/d35/mfma__kernel_8h.html#abb8c1d68efe6b294f1f647b450f2dc41":[3,0,3,18,0,1,1,29,9]
+"d7/d35/mfma__kernel_8h.html#ab0e4c27779bfa845a8201024b50c0f32":[3,0,3,18,0,1,1,29,3]
 };

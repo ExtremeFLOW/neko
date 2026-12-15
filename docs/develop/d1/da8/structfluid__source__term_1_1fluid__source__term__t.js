@@ -9,6 +9,7 @@ var structfluid__source__term_1_1fluid__source__term__t =
     [ "init", "d1/da8/structfluid__source__term_1_1fluid__source__term__t.html#a787a82117624cdccd70eea152e7b9db5", null ],
     [ "init_base", "d1/da8/structfluid__source__term_1_1fluid__source__term__t.html#a820c60eb6628b6d3c8dc51f77f77febf", null ],
     [ "init_user_source", "d1/da8/structfluid__source__term_1_1fluid__source__term__t.html#aeb9c22b45db823f04d2a18e8993c1cd0", null ],
+    [ "remove_source_term", "d1/da8/structfluid__source__term_1_1fluid__source__term__t.html#a0f85b3d9470ae6dfc55c9ee14aac13cf", null ],
     [ "coef", "d1/da8/structfluid__source__term_1_1fluid__source__term__t.html#a95caa0dbde3e9dee256231591cbca0c5", null ],
     [ "n_unextrapolated", "d1/da8/structfluid__source__term_1_1fluid__source__term__t.html#a02f3d0339d1672d61d8ae9e16d8efccb", null ],
     [ "rhs_fields", "d1/da8/structfluid__source__term_1_1fluid__source__term__t.html#a9c8962b833874a39a1a7907bbc5f8a50", null ],

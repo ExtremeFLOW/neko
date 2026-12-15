@@ -1,5 +1,7 @@
 var NAVTREEINDEX36 =
 {
+"d4/d88/namespacesigma__device.html":[1,0,407],
+"d4/d88/namespacesigma__device.html#a81c865394c4dff48cad4ebb1d6cbd5ff":[1,0,407,0],
 "d4/d8d/neko__log_8h.html":[3,0,3,5,14],
 "d4/d8d/neko__log_8h.html#a2eb7fca59244516787b0701a7011b1a3":[3,0,3,5,14,1],
 "d4/d8d/neko__log_8h.html#a347ebadee5cc010bd2a7205296e939a1":[3,0,3,5,14,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX36 =
 "d4/db4/structpipecg_1_1pipecg__t.html#abb80ac5c49770e8e5c57268241806881":[2,0,290,0,1],
 "d4/db4/structpipecg_1_1pipecg__t.html#ac87e2bf27e47e7b909d4104b64aeaaba":[1,0,337,0,3],
 "d4/db4/structpipecg_1_1pipecg__t.html#ac87e2bf27e47e7b909d4104b64aeaaba":[2,0,290,0,3],
-"d4/db4/structpipecg_1_1pipecg__t.html#adea2049c166a1a7c55696bbf7df67242":[1,0,337,0,25],
-"d4/db4/structpipecg_1_1pipecg__t.html#adea2049c166a1a7c55696bbf7df67242":[2,0,290,0,25],
-"d4/db4/structpipecg_1_1pipecg__t.html#ae70acb7dff5620fe8d722e2ad6982a19":[1,0,337,0,23]
+"d4/db4/structpipecg_1_1pipecg__t.html#adea2049c166a1a7c55696bbf7df67242":[1,0,337,0,25]
 };

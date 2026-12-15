@@ -1,5 +1,7 @@
 var NAVTREEINDEX41 =
 {
+"d5/d4d/interfacehip__math_1_1hip__glmin.html#a6d1214b3d0be7f50cdbead7726b9f898":[2,0,216,52,0],
+"d5/d50/cuda_2mathops__kernel_8h.html":[3,0,3,18,0,1,0,30],
 "d5/d50/cuda_2mathops__kernel_8h.html#a17e47067a9fcdf942c2960dde15b2331":[3,0,3,18,0,1,0,30,4],
 "d5/d50/cuda_2mathops__kernel_8h.html#a5e7b5637890d741b679252f1bd59be88":[3,0,3,18,0,1,0,30,2],
 "d5/d50/cuda_2mathops__kernel_8h.html#aa64f1c10c316e13ecacb73db1dc420fb":[3,0,3,18,0,1,0,30,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX41 =
 "d5/d6c/zero__dirichlet_8cu.html#aef75f39220a0b96c3cb1aeb9dce36246":[3,0,3,3,0,0,0,19,1],
 "d5/d6c/zero__dirichlet_8cu_source.html":[3,0,3,3,0,0,0,19],
 "d5/d72/interfacedevice__zero__dirichlet_1_1hip__zero__dirichlet__apply__scalar.html":[1,0,142,0],
-"d5/d72/interfacedevice__zero__dirichlet_1_1hip__zero__dirichlet__apply__scalar.html":[2,0,126,0],
-"d5/d72/interfacedevice__zero__dirichlet_1_1hip__zero__dirichlet__apply__scalar.html#aba8e16361ddaad5461a09bf46d7cb122":[1,0,142,0,0],
-"d5/d72/interfacedevice__zero__dirichlet_1_1hip__zero__dirichlet__apply__scalar.html#aba8e16361ddaad5461a09bf46d7cb122":[2,0,126,0,0]
+"d5/d72/interfacedevice__zero__dirichlet_1_1hip__zero__dirichlet__apply__scalar.html":[2,0,126,0]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX33 =
 {
+"d4/d02/interfaceuser__intf_1_1user__initialize__intf.html":[1,0,469,2],
+"d4/d02/interfaceuser__intf_1_1user__initialize__intf.html":[2,0,402,2],
 "d4/d02/interfaceuser__intf_1_1user__initialize__intf.html#a6a01d81a5638cecf503186da1dc5aa2f":[1,0,469,2,0],
 "d4/d02/interfaceuser__intf_1_1user__initialize__intf.html#a6a01d81a5638cecf503186da1dc5aa2f":[2,0,402,2,0],
 "d4/d05/namespaceentropy__viscosity__cpu.html":[1,0,157],
@@ -247,7 +249,5 @@ var NAVTREEINDEX33 =
 "d4/d3c/ax__helm__svv__one__sided__full_8hip.html":[3,0,3,18,0,1,1,11],
 "d4/d3c/ax__helm__svv__one__sided__full_8hip.html#a2866935c460d99727321a9f4a0c91949":[3,0,3,18,0,1,1,11,0],
 "d4/d3c/ax__helm__svv__one__sided__full_8hip.html#af0b279391f91130371977a3f57e4f155":[3,0,3,18,0,1,1,11,1],
-"d4/d3c/ax__helm__svv__one__sided__full_8hip_source.html":[3,0,3,18,0,1,1,11],
-"d4/d3d/structoutput__controller_1_1output__controller__t.html":[1,0,328,0],
-"d4/d3d/structoutput__controller_1_1output__controller__t.html":[2,0,281,0]
+"d4/d3c/ax__helm__svv__one__sided__full_8hip_source.html":[3,0,3,18,0,1,1,11]
 };

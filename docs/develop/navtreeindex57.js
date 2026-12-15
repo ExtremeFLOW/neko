@@ -1,5 +1,7 @@
 var NAVTREEINDEX57 =
 {
+"d7/d35/mfma__kernel_8h.html#ab67fa3091a49fb62099a8c875da9a4cf":[3,0,3,18,0,1,1,29,8],
+"d7/d35/mfma__kernel_8h.html#abb8c1d68efe6b294f1f647b450f2dc41":[3,0,3,18,0,1,1,29,9],
 "d7/d35/mfma__kernel_8h.html#ac1ae5fa71ccddbeb1dfba2f6b0bcf424":[3,0,3,18,0,1,1,29,23],
 "d7/d35/mfma__kernel_8h.html#ac51cd08e9a945fba854981a43e8b40b6":[3,0,3,18,0,1,1,29,26],
 "d7/d35/mfma__kernel_8h.html#ac796f2929fcd7023e932f50428ada6d1":[3,0,3,18,0,1,1,29,21],
@@ -247,7 +249,5 @@ var NAVTREEINDEX57 =
 "d7/d53/structdevice__array_1_1device__array__t.html#afb18d32648d069da85d5ee0d8d72cfa6":[2,0,100,0,7],
 "d7/d54/boussinesq__source__term_8f90.html":[3,0,3,27,1],
 "d7/d54/boussinesq__source__term_8f90_source.html":[3,0,3,27,1],
-"d7/d55/hdf5__file_8F90.html":[3,0,3,14,16],
-"d7/d55/hdf5__file_8F90_source.html":[3,0,3,14,16],
-"d7/d57/interfacehip__math_1_1hip__masked__scatter__copy.html":[1,0,244,6]
+"d7/d55/hdf5__file_8F90.html":[3,0,3,14,16]
 };

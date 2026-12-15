@@ -1,5 +1,12 @@
 var NAVTREEINDEX127 =
 {
+"df/d07/namespaceax__helm__full__cpu.html":[1,0,24],
+"df/d07/namespaceax__helm__full__cpu.html#a055ffb72422b055e6bb9b2705f59f3e5":[1,0,24,1],
+"df/d07/namespaceax__helm__full__cpu.html#a0e0e9c8322b9bcf1ad7e29e2e4f73fb4":[1,0,24,3],
+"df/d07/namespaceax__helm__full__cpu.html#a131e92d4ad3b347902a971ed11a72252":[1,0,24,10],
+"df/d07/namespaceax__helm__full__cpu.html#a1e90b43e9fdeec0f707360b98111910e":[1,0,24,4],
+"df/d07/namespaceax__helm__full__cpu.html#a21940dfce87953fdb16ce75d8bd45656":[1,0,24,11],
+"df/d07/namespaceax__helm__full__cpu.html#a22bdef40c09f9eca81df5b3c767d2e8e":[1,0,24,8],
 "df/d07/namespaceax__helm__full__cpu.html#a3b4b0de4314bc821994b0565a10ddbf3":[1,0,24,13],
 "df/d07/namespaceax__helm__full__cpu.html#a62f80e6cdb784d0fc5f3ab24129f0259":[1,0,24,2],
 "df/d07/namespaceax__helm__full__cpu.html#a9e9080ccdd8c9ffe5e608984788d893e":[1,0,24,12],
@@ -242,12 +249,5 @@ var NAVTREEINDEX127 =
 "df/d1b/hip_2ax__helm__full__kernel_8h.html#ae575ddaa85f1f26b2fafd8f3306b741b":[3,0,3,18,0,1,1,4,13],
 "df/d1b/hip_2ax__helm__full__kernel_8h.html#ae687dbe50139c5805369b59554bddc67":[3,0,3,18,0,1,1,4,1],
 "df/d1b/hip_2ax__helm__full__kernel_8h.html#ae98ed7e25e0a1b7676768a657128c6b5":[3,0,3,18,0,1,1,4,48],
-"df/d1b/hip_2ax__helm__full__kernel_8h_source.html":[3,0,3,18,0,1,1,4],
-"df/d1c/structrhs__maker__sx_1_1rhs__maker__oifs__sx__t.html":[1,0,372,3],
-"df/d1c/structrhs__maker__sx_1_1rhs__maker__oifs__sx__t.html":[2,0,322,3],
-"df/d1c/structrhs__maker__sx_1_1rhs__maker__oifs__sx__t.html#a0cbf3db0f738dc4879b94343b6d8d61f":[1,0,372,3,1],
-"df/d1c/structrhs__maker__sx_1_1rhs__maker__oifs__sx__t.html#a0cbf3db0f738dc4879b94343b6d8d61f":[2,0,322,3,1],
-"df/d1c/structrhs__maker__sx_1_1rhs__maker__oifs__sx__t.html#a5824114dbe28aef50cfd69a79511e051":[1,0,372,3,0],
-"df/d1c/structrhs__maker__sx_1_1rhs__maker__oifs__sx__t.html#a5824114dbe28aef50cfd69a79511e051":[2,0,322,3,0],
-"df/d1c/structstack_1_1stack__i4t4__t.html":[1,0,433,5]
+"df/d1b/hip_2ax__helm__full__kernel_8h_source.html":[3,0,3,18,0,1,1,4]
 };

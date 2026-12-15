@@ -8,6 +8,7 @@ var structsource__term__handler_1_1source__term__handler__t =
     [ "free", "dc/d80/structsource__term__handler_1_1source__term__handler__t.html#aea8778c6306313b5facce512e8820e3a", null ],
     [ "init_base", "dc/d80/structsource__term__handler_1_1source__term__handler__t.html#a820c60eb6628b6d3c8dc51f77f77febf", null ],
     [ "init_user_source", "dc/d80/structsource__term__handler_1_1source__term__handler__t.html#aee58aaa7e594b866f9fe598e1efc1350", null ],
+    [ "remove_source_term", "dc/d80/structsource__term__handler_1_1source__term__handler__t.html#a0f85b3d9470ae6dfc55c9ee14aac13cf", null ],
     [ "coef", "dc/d80/structsource__term__handler_1_1source__term__handler__t.html#a95caa0dbde3e9dee256231591cbca0c5", null ],
     [ "n_unextrapolated", "dc/d80/structsource__term__handler_1_1source__term__handler__t.html#a02f3d0339d1672d61d8ae9e16d8efccb", null ],
     [ "rhs_fields", "dc/d80/structsource__term__handler_1_1source__term__handler__t.html#a9c8962b833874a39a1a7907bbc5f8a50", null ],

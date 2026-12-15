@@ -1,5 +1,7 @@
 var NAVTREEINDEX44 =
 {
+"d5/da0/structopencl__buffer.html#aa50be5522f3d69843f7661ff7ed79c2d":[2,0,463,0],
+"d5/da0/structopencl__buffer.html#abe569ff3cab7392bd05ff3f08fd4d8f9":[2,0,463,2],
 "d5/dab/interfacehip__math_1_1hip__cfill.html":[1,0,244,19],
 "d5/dab/interfacehip__math_1_1hip__cfill.html":[2,0,216,19],
 "d5/dab/interfacehip__math_1_1hip__cfill.html#a6e2423fde02524d67e9a2ac66dafde9b":[1,0,244,19,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX44 =
 "d5/dc8/ax__helm__vector__cpu_8f90_source.html":[3,0,3,18,0,0,8],
 "d5/dc8/namespaceopencl__mappings.html":[1,0,319],
 "d5/dcb/hip__intf_8F90.html":[3,0,3,8,7],
-"d5/dcb/hip__intf_8F90_source.html":[3,0,3,8,7],
-"d5/dcd/interfacemetal__math_1_1metal__add2s1.html":[1,0,297,20],
-"d5/dcd/interfacemetal__math_1_1metal__add2s1.html":[2,0,260,20]
+"d5/dcb/hip__intf_8F90_source.html":[3,0,3,8,7]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX32 =
 {
+"d3/dc1/field_8f90_source.html":[3,0,3,9,0],
+"d3/dc7/average__fields__in__time_8f90.html":[3,0,0,1,0],
 "d3/dc7/average__fields__in__time_8f90.html#a445f6a93d62ab45a7aa1aecbcc1dacc7":[3,0,0,1,0,5],
 "d3/dc7/average__fields__in__time_8f90.html#a698568af9bf1506c51b991eeefddacd8":[3,0,0,1,0,2],
 "d3/dc7/average__fields__in__time_8f90.html#a8afbeb5a2858224b55793333c2a3e770":[3,0,0,1,0,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX32 =
 "d3/dff/interfacemetal__mappings_1_1metal__permeability.html":[1,0,296,2],
 "d3/dff/interfacemetal__mappings_1_1metal__permeability.html":[2,0,259,2],
 "d3/dff/interfacemetal__mappings_1_1metal__permeability.html#a7a4c38a58172fca1b03e342cd483e254":[1,0,296,2,0],
-"d3/dff/interfacemetal__mappings_1_1metal__permeability.html#a7a4c38a58172fca1b03e342cd483e254":[2,0,259,2,0],
-"d4/d02/interfaceuser__intf_1_1user__initialize__intf.html":[1,0,469,2],
-"d4/d02/interfaceuser__intf_1_1user__initialize__intf.html":[2,0,402,2]
+"d3/dff/interfacemetal__mappings_1_1metal__permeability.html#a7a4c38a58172fca1b03e342cd483e254":[2,0,259,2,0]
 };

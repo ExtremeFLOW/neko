@@ -9,6 +9,7 @@ var structscalar__source__term_1_1scalar__source__term__t =
     [ "init", "db/d55/structscalar__source__term_1_1scalar__source__term__t.html#a06e5b2de84970055639d3766fd3811c4", null ],
     [ "init_base", "db/d55/structscalar__source__term_1_1scalar__source__term__t.html#a820c60eb6628b6d3c8dc51f77f77febf", null ],
     [ "init_user_source", "db/d55/structscalar__source__term_1_1scalar__source__term__t.html#aa2dfd12194a99ad47866281cfc1bb813", null ],
+    [ "remove_source_term", "db/d55/structscalar__source__term_1_1scalar__source__term__t.html#a0f85b3d9470ae6dfc55c9ee14aac13cf", null ],
     [ "coef", "db/d55/structscalar__source__term_1_1scalar__source__term__t.html#a95caa0dbde3e9dee256231591cbca0c5", null ],
     [ "n_unextrapolated", "db/d55/structscalar__source__term_1_1scalar__source__term__t.html#a02f3d0339d1672d61d8ae9e16d8efccb", null ],
     [ "rhs_fields", "db/d55/structscalar__source__term_1_1scalar__source__term__t.html#a9c8962b833874a39a1a7907bbc5f8a50", null ],

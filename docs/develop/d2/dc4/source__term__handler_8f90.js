@@ -7,5 +7,6 @@ var source__term__handler_8f90 =
     [ "source_term_handler::source_term_handler_compute", "db/d94/namespacesource__term__handler.html#ac5a8a3a923ddcf827c238f3be8642749", null ],
     [ "source_term_handler::source_term_handler_count_unextrapolated", "db/d94/namespacesource__term__handler.html#ad8ef12c196f30f0b2a63ed534376de57", null ],
     [ "source_term_handler::source_term_handler_free", "db/d94/namespacesource__term__handler.html#a8a171c65016067449377785c26e7b7a2", null ],
-    [ "source_term_handler::source_term_handler_init_base", "db/d94/namespacesource__term__handler.html#a9465cb2c8f755f1616495c019c77055e", null ]
+    [ "source_term_handler::source_term_handler_init_base", "db/d94/namespacesource__term__handler.html#a9465cb2c8f755f1616495c019c77055e", null ],
+    [ "source_term_handler::source_term_handler_remove_source_term", "db/d94/namespacesource__term__handler.html#a3b1d23d9dd3f084732097d87d041c601", null ]
 ];

@@ -1,5 +1,7 @@
 var NAVTREEINDEX20 =
 {
+"d2/d18/structcylinder__point__zone_1_1cylinder__point__zone__t.html#a3b3e2210b38d6577561a7ff877a43325":[2,0,93,0,20],
+"d2/d18/structcylinder__point__zone_1_1cylinder__point__zone__t.html#a43cdf137fb9e4b41018e4cbcfb1c767d":[1,0,107,0,8],
 "d2/d18/structcylinder__point__zone_1_1cylinder__point__zone__t.html#a43cdf137fb9e4b41018e4cbcfb1c767d":[2,0,93,0,8],
 "d2/d18/structcylinder__point__zone_1_1cylinder__point__zone__t.html#a4a648d9b6d2c23e6149567b974dc306a":[1,0,107,0,19],
 "d2/d18/structcylinder__point__zone_1_1cylinder__point__zone__t.html#a4a648d9b6d2c23e6149567b974dc306a":[2,0,93,0,19],
@@ -247,7 +249,5 @@ var NAVTREEINDEX20 =
 "d2/d32/interfaceopencl__intf_1_1clenqueuebarrier.html#a00c73a40d51628fe482e0a4c7a2c9ef3":[2,0,275,12,0],
 "d2/d32/structquad_1_1quad__t.html":[1,0,358,0],
 "d2/d32/structquad_1_1quad__t.html":[2,0,310,0],
-"d2/d32/structquad_1_1quad__t.html#a2006b9f29e44dd00f93ed66cfb12a243":[1,0,358,0,7],
-"d2/d32/structquad_1_1quad__t.html#a2006b9f29e44dd00f93ed66cfb12a243":[2,0,310,0,7],
-"d2/d32/structquad_1_1quad__t.html#a2afbbfe41951ef922fd82835885c7de1":[1,0,358,0,10]
+"d2/d32/structquad_1_1quad__t.html#a2006b9f29e44dd00f93ed66cfb12a243":[1,0,358,0,7]
 };
