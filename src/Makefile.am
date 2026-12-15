@@ -34,6 +34,7 @@ neko_fortran_SOURCES = \
 	common/mask.f90\
 	common/expression.f90\
 	common/system.f90\
+	common/procctrl.f90\
 	common/runtime_statistics.f90\
 	common/user_access_singleton.f90\
 	data_types/host_array.f90\
@@ -532,6 +533,7 @@ neko_c_SOURCES = \
 	comm/comm_nccl.c\
 	common/sighdl.c\
 	common/cpuid.c\
+	common/prctl.c\
 	gs/bcknd/device/device_mpi.c\
 	gs/bcknd/device/device_nccl.c\
 	math/bcknd/device/device_mpi_reduce.c\

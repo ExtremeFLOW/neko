@@ -550,6 +550,28 @@ the interconnect; it is therefore advisable to invest time in
 establishing a performance baseline the first time a new machine is
 used.
 
+### Process control {#performance-process-control}
+
+Neko can change a few operating system settings of its own process at
+start-up. Each setting is requested through an environment variable,
+is applied before MPI is initialised, and its outcome is reported in
+the job information of the log. A setting that the system does not
+support, or refuses, gives a warning and the run continues.
+
+| Variable           | Setting                                                  |
+| ------------------ | -------------------------------------------------------- |
+| `NEKO_THP_DISABLE` | Disable transparent huge pages for the process (Linux)   |
+
+With `NEKO_THP_DISABLE=1`, the memory of the process is no longer
+backed by transparent huge pages, and the kernel no longer collapses
+it into huge pages in the background, whatever the system-wide setting
+is. On systems with large huge pages (e.g. 512 MiB on kernels with
+64 KiB base pages), such collapses have been observed to coincide with
+occasional time-steps that are 100 ms or more slower than the rest.
+Huge pages reduce the cost of address translation, so the setting is
+mainly of interest for accelerator backends, where the host memory is
+rarely touched during time-stepping.
+
 ### Gather-scatter communication backends
 
 The dominant communication pattern in spectral element methods is the
