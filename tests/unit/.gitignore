@@ -103,3 +103,4 @@ crystal_router/crystal_router_suite
 geo_compression/geo_compression_suite
 filter/filter_suite
 reichardt/reichardt_test
+source_term_handler/source_term_handler_test

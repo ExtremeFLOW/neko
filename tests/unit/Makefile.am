@@ -58,6 +58,7 @@ SUBDIRS = tuple\
 	  crystal_router\
 	  filter\
 	  reichardt\
+	  source_term_handler\
 	  templates/serial
 
 TESTS = device/device_test\
@@ -120,6 +121,7 @@ TESTS = device/device_test\
 	crystal_router/crystal_router_test\
 	filter/filter_test\
 	reichardt/reichardt_test\
+	source_term_handler/source_term_handler_test\
 	templates/serial/serial_test
 
 # Note we need to list .pf and runner scripts manually
@@ -242,6 +244,7 @@ EXTRA_DIST = \
 	crystal_router/crystal_router_test\
 	fixtures/mesh_fixture.f90\
 	reichardt/test_reichardt.pf\
+	source_term_handler/test_source_term_handler.pf\
 	templates/serial/test_serial.pf
 
 if ENABLE_HDF5

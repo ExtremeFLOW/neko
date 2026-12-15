@@ -138,6 +138,14 @@ __kernel void cfl_kernel_lx##LX(const real_xp dt,                              \
   }                                                                            \
 }
 
+/*
+ * Reals of work-group local memory the kernel needs at a given size,
+ * the 256 extended precision entries counted as two each.
+ * A size beyond the 32 KB every device must provide, in double
+ * precision, is built only where it fits, see opencl_kernel_jit.
+ */
+#define CFL_LOCAL_MEM(LX) (4 * LX * LX * LX + 3 * LX + 512)
+
 DEFINE_CFL_KERNEL(2, 256)
 DEFINE_CFL_KERNEL(3, 256)
 DEFINE_CFL_KERNEL(4, 256)
@@ -146,9 +154,15 @@ DEFINE_CFL_KERNEL(6, 256)
 DEFINE_CFL_KERNEL(7, 256)
 DEFINE_CFL_KERNEL(8, 256)
 DEFINE_CFL_KERNEL(9, 256)
+#if CFL_LOCAL_MEM(10) <= NEKO_LOCAL_MEM_REALS
 DEFINE_CFL_KERNEL(10, 256)
+#endif
+#if CFL_LOCAL_MEM(11) <= NEKO_LOCAL_MEM_REALS
 DEFINE_CFL_KERNEL(11, 256)
+#endif
+#if CFL_LOCAL_MEM(12) <= NEKO_LOCAL_MEM_REALS
 DEFINE_CFL_KERNEL(12, 256)
+#endif
 
 
 #endif // __MATH_CFL_KERNEL_CL__
