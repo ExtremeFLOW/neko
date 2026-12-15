@@ -77,8 +77,6 @@ extern "C" {
     /* warps per block candidate chosen for the tma staged dmma variant */
     static int autotune_tw[17] = { 0 };
 
-    const dim3 nthrds_1d(1024, 1, 1);
-    const dim3 nthrds_kstep((*lx), (*lx), 1);
     const dim3 nblcks((*nel), 1, 1);
     const cudaStream_t stream = (cudaStream_t) glb_cmd_queue;
 
@@ -292,8 +290,6 @@ int tune_conv1(void *du, void *u,
     time4[c] = NEKO_TUNE_INIT;
   }
 
-  const dim3 nthrds_1d(1024, 1, 1);
-  const dim3 nthrds_kstep((*lx), (*lx), 1);
   const dim3 nblcks((*nel), 1, 1);
   const cudaStream_t stream = (cudaStream_t) glb_cmd_queue;
 

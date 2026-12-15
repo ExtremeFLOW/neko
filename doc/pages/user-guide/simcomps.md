@@ -49,7 +49,8 @@ in Neko. The list will be updated as new simcomps are added.
 - Lagrangian particle tracking \ref simcomp_lagrangian_particles
 - Computation of subgrid-scale (SGS) eddy viscosity via a SGS model \ref
   simcomp_les_model
-- User defined components \ref user-file_simcomps
+- Custom components of your own, implemented as a new type and registered
+  with `register_simulation_component`, see \ref extending
 - Fluid statistics simcomp, "fluid_stats", for more details see the
   [statistics guide](@ref statistics-guide)
 - Fluid SGS statistics simcomp, "fluid_sgs_stats", for more details see the
@@ -622,8 +623,6 @@ Optional fields for this simcomp are:
   Defaults to `0.15`.
 - `nonlinear_exponent`: nonlinear drag exponent for inertial particles.
   Defaults to `0.687`.
-- `wall_zone_indices`: boundary zone indices that should act as elastic rebound
-  walls. This requires `inertia` to be `true`.
 - `interpolation`: sub-dictionary passed to the global interpolation setup.
 - `output_filename`: base name for the trajectory output. Defaults to the
   simcomp name.
@@ -637,6 +636,32 @@ Optional fields for this simcomp are:
 The `output_control` and `output_value` keywords control when trajectory
 snapshots are written. The initial particle state is always written during
 initialisation.
+
+Inertial particles (`inertia` set to `true`) can rebound elastically from
+walls. The wall zones are listed in the `fluid` section of the case file, in
+one of two keywords that select the collision method:
+- `flat_wall_indices`: zone indices of walls treated as flat. Each wall facet of
+  the element that holds the particle is taken as the plane through the facet
+  centre with the normal there, and a particle that ends a time step
+  overlapping that plane while moving towards it is mirrored back. This is
+  cheap and exact for planar walls. Supported on the CPU, CUDA and HIP
+  backends.
+- `curved_wall_indices`: zone indices of curved walls. The swept particle is
+  intersected with the high-order wall surface along its trajectory, so
+  contacts on curved walls, edges and corners are found where they happen.
+  This is more expensive and is meant for walls that the flat treatment
+  represents poorly.
+
+Both keywords can be used in the same case, for different zones; a zone may
+not appear in both. The former keyword `wall_zone_indices` is no longer
+accepted.
+
+```json
+"fluid": {
+  "flat_wall_indices": [1, 2],
+  "curved_wall_indices": [3]
+}
+```
 
 The `compute_control` and `compute_value` keywords determine when the LPT
 component advances the particles. The time interval between two LPT compute
