@@ -358,7 +358,8 @@ contains
 
   !> The constructor from an external permeability field.
   !! @details The force is \f$ f_i = -\chi u_i \f$ for the permeability
-  !! field \f$ \chi \f$ and the velocity fields \f$ u_i \f$ given here. The
+  !! field \f$ \chi \f$ and the velocity fields \f$ u_i \f$ given here;
+  !! \f$ \chi \f$ is the field the user guide calls \f$ B \f$. The
   !! term keeps pointers to them, owns none of them, and neither maps nor
   !! filters @a chi. If @a coef_GL, @a GLL_to_GL and @a scratch_GL are given,
   !! the force is over-integrated: it is computed as
@@ -376,10 +377,10 @@ contains
   !! @param coef_GL The SEM coefficients on the Gauss-Legendre space.
   !! @param GLL_to_GL Interpolator between the spaces of @a coef and
   !! @a coef_GL.
-  !! @param scratch_GL Scratch registry of fields on the space of @a coef_GL,
-  !! with room for three fields.
+  !! @param scratch_GL Scratch registry of fields on the space of @a coef_GL;
+  !! the term takes up to three fields from it at a time.
   !! @note The three over-integration arguments are given together or not
-  !! at all.
+  !! at all, and @a coef_GL must be on the mesh of @a coef.
   subroutine brinkman_source_term_init_from_components(this, fields, coef, &
        chi, u, v, w, start_time, end_time, coef_GL, GLL_to_GL, scratch_GL)
     class(brinkman_source_term_t), intent(inout) :: this
@@ -397,6 +398,11 @@ contains
     n_GL = count([present(coef_GL), present(GLL_to_GL), present(scratch_GL)])
     if (n_GL .ne. 0 .and. n_GL .ne. 3) then
        call neko_error('Brinkman: give coef_GL, GLL_to_GL, scratch_GL or none')
+    end if
+    if (n_GL .eq. 3) then
+       if (coef_GL%msh%nelv .ne. coef%msh%nelv) then
+          call neko_error('Brinkman: coef_GL and coef are on different meshes')
+       end if
     end if
 
     t_start = 0.0_rp

@@ -28,7 +28,7 @@ module test_brinkman
        DEVICE_TO_HOST
   use neko_config, only : NEKO_BCKND_DEVICE
   use neko_mpi_types, only : neko_mpi_types_init, neko_mpi_types_free
-  use mesh_fixture, only : two_adjacent_unit_hex_mesh
+  use mesh_fixture, only : two_adjacent_unit_hex_mesh, single_unit_hex_mesh
   use error_redirection, only : redirect_errors, restore_errors
   use mesh, only : mesh_t
   use space, only : space_t, GLL, GL
@@ -737,5 +737,53 @@ contains
     call v%free()
     call w%free()
   end subroutine test_components_partial_over_integration_raises
+
+  !> Verify that an over-integration space on a mesh with a different number
+  !! of elements from that of the SEM coefficients raises an error.
+  @test(npes=[1])
+  subroutine test_components_over_integration_other_mesh_raises(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(mesh_t), target :: msh_GL
+    type(space_t), target :: Xh_GL
+    type(dofmap_t), target :: dof_GL
+    type(gs_t), target :: gs_GL
+    type(coef_t), target :: coef_GL
+    type(interpolator_t), target :: GLL_to_GL
+    type(scratch_registry_t), target :: scratch_GL
+    type(field_t), target :: chi, u, v, w
+    integer :: lxd
+
+    lxd = (3 * (LX + 1)) / 2
+    call single_unit_hex_mesh(msh_GL)
+    call Xh_GL%init(GL, lxd, lxd, lxd)
+    call dof_GL%init(msh_GL, Xh_GL)
+    call gs_GL%init(dof_GL)
+    call coef_GL%init(gs_GL)
+    call GLL_to_GL%init(Xh_GL, Xh)
+    call scratch_GL%init(5, 2, dof_GL)
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x)
+    call init_field(u, 'u_test', dof%x%x)
+    call init_field(v, 'v_test', dof%y%x)
+    call init_field(w, 'w_test', dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w, &
+         coef_GL = coef_GL, GLL_to_GL = GLL_to_GL, scratch_GL = scratch_GL)
+    @assertExceptionRaised()
+
+    call brinkman%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+    call scratch_GL%free()
+    call GLL_to_GL%free()
+    call coef_GL%free()
+    call gs_GL%free()
+    call dof_GL%free()
+    call Xh_GL%free()
+    call msh_GL%free()
+  end subroutine test_components_over_integration_other_mesh_raises
 
 end module test_brinkman

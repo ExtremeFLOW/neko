@@ -1116,8 +1116,10 @@ filter of type `none` of its own, so its indicator field is not filtered.
 ~~~~~~~~~~~~~~~
 
 For codes built on Neko, such as Neko-TOP, the Brinkman source term can also
-be built from components in Fortran, with
-`brinkman_source_term_t%init_from_components`, in place of a case file. The
+be built from components in Fortran, with the `init_from_components`
+constructor of
+[brinkman_source_term_t](#brinkman_source_term::brinkman_source_term_t), in
+place of a case file. The
 calling code then gives the permeability field \f$ B \f$ and the velocity
 fields the force acts on, and may change them in place during the run. The
 term neither maps nor filters the permeability field and creates no fields in
