@@ -104,7 +104,6 @@ extern "C" {
     /* wavefronts per block candidate chosen for the mfma variant */
     static int autotune_nwf[13] = { 0 };
 
-    const dim3 nthrds_1d(1024, 1, 1);
     const dim3 nblcks_1d((*nelv), 1, 1);
 
 #define CASE_1D(LX, C)                                                          \
@@ -499,7 +498,6 @@ int tune_compr(void *w, void *u, void *dx, void *dy, void *dz,
     time3[c] = NEKO_TUNE_INIT;
   }
 
-  const dim3 nthrds_1d(1024, 1, 1);
   const dim3 nblcks_1d((*nelv), 1, 1);
   const hipStream_t stream = (hipStream_t) glb_cmd_queue;
 
@@ -746,7 +744,6 @@ int tune_compr_padded(void *w, void *u, void *dx, void *dy, void *dz,
     time3[c] = NEKO_TUNE_INIT;
   }
 
-  const dim3 nthrds_1d(1024, 1, 1);
   const dim3 nblcks_1d((*nelv), 1, 1);
   const hipStream_t stream = (hipStream_t) glb_cmd_queue;
 

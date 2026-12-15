@@ -49,7 +49,8 @@ in Neko. The list will be updated as new simcomps are added.
 - Lagrangian particle tracking \ref simcomp_lagrangian_particles
 - Computation of subgrid-scale (SGS) eddy viscosity via a SGS model \ref
   simcomp_les_model
-- User defined components \ref user-file_simcomps
+- Custom components of your own, implemented as a new type and registered
+  with `register_simulation_component`, see \ref extending
 - Fluid statistics simcomp, "fluid_stats", for more details see the
   [statistics guide](@ref statistics-guide)
 - Fluid SGS statistics simcomp, "fluid_sgs_stats", for more details see the
@@ -622,8 +623,6 @@ Optional fields for this simcomp are:
   Defaults to `0.15`.
 - `nonlinear_exponent`: nonlinear drag exponent for inertial particles.
   Defaults to `0.687`.
-- `wall_zone_indices`: boundary zone indices that should act as elastic rebound
-  walls. This requires `inertia` to be `true`.
 - `interpolation`: sub-dictionary passed to the global interpolation setup.
 - `output_filename`: base name for the trajectory output. Defaults to the
   simcomp name.
@@ -637,6 +636,32 @@ Optional fields for this simcomp are:
 The `output_control` and `output_value` keywords control when trajectory
 snapshots are written. The initial particle state is always written during
 initialisation.
+
+Inertial particles (`inertia` set to `true`) can rebound elastically from
+walls. The wall zones are listed in the `fluid` section of the case file, in
+one of two keywords that select the collision method:
+- `flat_wall_indices`: zone indices of walls treated as flat. Each wall facet of
+  the element that holds the particle is taken as the plane through the facet
+  centre with the normal there, and a particle that ends a time step
+  overlapping that plane while moving towards it is mirrored back. This is
+  cheap and exact for planar walls. Supported on the CPU, CUDA and HIP
+  backends.
+- `curved_wall_indices`: zone indices of curved walls. The swept particle is
+  intersected with the high-order wall surface along its trajectory, so
+  contacts on curved walls, edges and corners are found where they happen.
+  This is more expensive and is meant for walls that the flat treatment
+  represents poorly.
+
+Both keywords can be used in the same case, for different zones; a zone may
+not appear in both. The former keyword `wall_zone_indices` is no longer
+accepted.
+
+```json
+"fluid": {
+  "flat_wall_indices": [1, 2],
+  "curved_wall_indices": [3]
+}
+```
 
 The `compute_control` and `compute_value` keywords determine when the LPT
 component advances the particles. The time interval between two LPT compute
@@ -780,19 +805,29 @@ keywords:
   - `dynamic_smagorinsky`: The dynamic Smagorinsky model.
     - `test_filter`: The test filter for the dynamic Smagorinsky model
   - `vreman`: The Vreman model. Configured by the following additional keywords:
-    - `c`: The model constant, defaults to 0.07.
-    - `buoyancy_correction`: Whether or not to apply a correction to the eddy
-      viscosity field based on the local Richardson number as described by Moeng
-      and Sullivan 2015 (http://dx.doi.org/10.1016/B978-0-12-382225-3.00201-2).
-      Defaults to `false`.
+    - `c`: The model constant, defaults to 0.07, which corresponds to the
+      Smagorinsky constant 0.17 through `c = 2.5 c_s^2` (Vreman 2004).
+    - `buoyancy_correction`: Whether or not to apply the buoyancy correction
+      of Lilly (1962) to the eddy viscosity, `nut * sqrt(1 - Ri / Ri_c)` for
+      `Ri <= Ri_c` and zero above, with the local Richardson number
+      `Ri = N^2 / |S|^2`. Here `N^2` is the squared Brunt-Vaisala frequency and
+      `|S|^2 = 2 S_ij S_ij` the squared magnitude of the resolved strain rate,
+      both averaged over the elements sharing a node. Defaults to `false`.
       - `true`: Add a buoyancy correction according to the following parameters:
         - `scalar_field`: Name of the scalar field based on which the buoyancy
           effect is computed.
         - `Ri_c`: The critical Richardson number.
         - `reference_temperature`: The reference temperature for computation of
           the Richardson number.
-        - `g`: The gravity vector.
+        - `g`: The gravity vector, pointing in the direction of gravity, e.g.
+          `[0, 0, -9.81]`.
       - `false`: Compute the standard Vreman eddy viscosity.
+    - With `buoyancy_correction`, the scalar eddy diffusivity then follows from the (corrected) eddy viscosity
+      through a constant turbulent Prandtl number, i.e. `"alphat":
+      {"nut_dependency": true, "nut_field": <nut_field>, "Pr_t": Pr_t}` in the
+      scalar. In Lilly's derivation the critical Richardson number equals the
+      turbulent Prandtl number, so a consistent choice is `Ri_c = Pr_t`
+      (e.g. 1/3).
   - `sigma`: The Sigma model. Configured by the following additional keyword:
     - `c`: The model constant, defaults to 1.35.
   - `wale`: The WALE model. Configured by the following additional keyword:
@@ -802,7 +837,8 @@ keywords:
     Configured by the following additional keyword:
     - `c_k`: The model constant, defaults to 0.1.
     - `T0`: The reference temperature.
-    - `g`: The gravity vector.
+    - `g`: The gravity vector, pointing in the direction of gravity, e.g.
+      `[0, 0, -9.81]`.
     - `temperature_field`: The field name of the temperature field,
       defaults to `temperature`.
     - `TKE_field`: The field name of the turbulent kinetic energy (TKE) field,
