@@ -95,12 +95,13 @@ static float tau_convective(const float magu, const float Ri_b, const float h,
 
 static float heat_flux_convective(const float ti, const float ts, const float Ri_b,
                                  const float h, const float magu, const float z0h,
-                                 const float kappa) {
+                                 const float kappa,
+                                 const float Pr) {
   const float a = kappa / log(h / z0h);
   const float b = (float) 2.0;
   const float c = (float) 5.3 * (a * a) * b * sqrt(h / z0h);
 
-  return -(a * a) / (float) 0.74 * magu * (ti - ts)
+  return -(a * a) / Pr * magu * (ti - ts)
     * f_theta_convective(Ri_b, c);
 }
 
@@ -204,7 +205,7 @@ static void richardson_body(device const float *u_d,
       q = bc_value;
     } else {                    /* Dirichlet */
       ts = bc_value;
-      q = kappa * utau * (ts - ti) / log(hi / z0h);
+      q = kappa * utau * (ts - ti) / (Pr * log(hi / z0h));
     }
 
     float Ri_b;
@@ -230,7 +231,7 @@ static void richardson_body(device const float *u_d,
       tau_mag = tau_convective(magu, Ri_b, hi, z0, kappa);
       utau = sqrt(tau_mag);
       if (bc_type == 1) {
-        q = heat_flux_convective(ti, ts, Ri_b, hi, magu, z0h, kappa);
+        q = heat_flux_convective(ti, ts, Ri_b, hi, magu, z0h, kappa, Pr);
       }
     } else {                            /* Neutral */
       tau_mag = tau_neutral(magu, hi, z0, kappa);
