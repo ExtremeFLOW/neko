@@ -12,8 +12,11 @@ the cache is also re-read after relabelling it to that layout.
 A Brinkman file object without a field name must read the indicator back from
 the Brinkman output of a first run, which holds it as the first passive scalar.
 
-Finally, a Brinkman file object asking for a field that its fld file does not
-contain must stop with a clear error.
+A Brinkman file object asking for a field that its fld file does not contain
+must stop with a clear error.
+
+Finally, the file index and the keys of the PDE filter may name a case
+constant.
 """
 
 import json
@@ -234,3 +237,88 @@ def test_brinkman_file_missing_field(launcher_script, log_file, tmp_path):
         assert (
             "requested for import is not in the fld file" in f.read()
         ), "Importing a missing field did not raise the expected error"
+
+
+def test_brinkman_file_constant_index(launcher_script, log_file, tmp_path):
+    """Give the file index of a Brinkman file object as a case constant."""
+    nprocs = configure_nprocs(NPROCS)
+    mesh = _generate_mesh(tmp_path)
+    cache = tmp_path / "cache_"
+    write_dir = tmp_path / "write"
+    output = write_dir / "brinkman0.f00000"
+
+    result = _run(launcher_script, nprocs, _case(mesh, cache, write_dir),
+                  write_dir, log_file.replace(".log", "_write.log"))
+    assert (
+        result.returncode == 0
+    ), f"Indicator-writing run failed with exit code {result.returncode}"
+
+    def read_case(index, run_dir):
+        config = _case(mesh, cache, run_dir)
+        config["case"]["constants"] = [{"name": "idx", "value": index}]
+        config["case"]["fluid"]["source_terms"][0]["objects"] = [
+            {
+                "type": "file",
+                "file_name": str(write_dir / "brinkman0.fld"),
+                "file_index": "idx",
+            }
+        ]
+        return config
+
+    read_dir = tmp_path / "read"
+    read_log = log_file.replace(".log", "_read.log")
+    result = _run(launcher_script, nprocs, read_case(0, read_dir), read_dir,
+                  read_log)
+    assert (
+        result.returncode == 0
+    ), f"File-reading run failed with exit code {result.returncode}"
+    computed = _read_indicator(output)
+    imported = _read_indicator(read_dir / "brinkman0.f00000")
+    assert computed.max() > 0.5 > computed.min()
+    assert np.abs(imported - computed).max() <= TOLERANCE[conftest.RP]
+
+    # The series holds index 0 only, so index 1 must fail: the constant must
+    # have been resolved, not replaced by the default index 0
+    missing_dir = tmp_path / "missing"
+    missing_log = log_file.replace(".log", "_missing.log")
+    result = _run(launcher_script, nprocs, read_case(1, missing_dir),
+                  missing_dir, missing_log)
+    assert result.returncode != 0, "Reading a missing file index did not fail"
+    with open(missing_log, "r", errors="replace") as f:
+        assert (
+            "Trying to read more fld files than exist" in f.read()
+        ), "Reading a missing file index did not raise the expected error"
+
+
+def test_brinkman_filter_constants(launcher_script, log_file, tmp_path):
+    """Give the keys of the Brinkman PDE filter as case constants."""
+    nprocs = configure_nprocs(NPROCS)
+    mesh = _generate_mesh(tmp_path)
+    filter_values = {"radius": 0.05, "tolerance": 1.0e-9, "max_iter": 150}
+
+    def filter_case(name, use_constants):
+        run_dir = tmp_path / name
+        config = _case(mesh, tmp_path / f"cache_{name}_", run_dir)
+        brinkman = config["case"]["fluid"]["source_terms"][0]
+        brinkman["filter"] = {"type": "PDE"}
+        if use_constants:
+            config["case"]["constants"] = [
+                {"name": f"filter_{key}", "value": value}
+                for key, value in filter_values.items()
+            ]
+            for key in filter_values:
+                brinkman["filter"][key] = f"filter_{key}"
+        else:
+            brinkman["filter"].update(filter_values)
+        result = _run(launcher_script, nprocs, config, run_dir,
+                      log_file.replace(".log", f"_{name}.log"))
+        assert (
+            result.returncode == 0
+        ), f"Run {name} failed with exit code {result.returncode}"
+        return _read_indicator(run_dir / "brinkman0.f00000")
+
+    literal = filter_case("literal", False)
+    constant = filter_case("constant", True)
+    assert literal.max() > 0.5 > literal.min()
+    assert np.abs(constant - literal).max() <= TOLERANCE[conftest.RP]
+
