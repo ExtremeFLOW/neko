@@ -49,7 +49,7 @@ module vtkhdf_file
   use device, only : DEVICE_TO_HOST, HOST_TO_DEVICE
   use mpi_f08, only : MPI_INFO_NULL, MPI_Allreduce, MPI_Allgather, &
        MPI_IN_PLACE, MPI_INTEGER8, MPI_SUM, MPI_MAX, MPI_Comm_size, &
-       MPI_Exscan, MPI_Barrier, MPI_Bcast, MPI_LOGICAL
+       MPI_Exscan, MPI_Barrier, MPI_Bcast, MPI_LOGICAL, MPI_LAND
   use vtk, only : vtk_ordering
   use hdf5_session, only : hdf5_session_init, hdf5_session_finalize
 #ifdef HAVE_HDF5
@@ -61,7 +61,7 @@ module vtkhdf_file
        h5acreate_f, h5aopen_f, h5awrite_f, h5aread_f, h5aclose_f, h5aexists_f, &
        h5aopen_by_name_f, &
        h5dcreate_f, h5dopen_f, h5dwrite_f, h5dread_f, h5dclose_f, &
-       h5dget_create_plist_f, &
+       h5dget_create_plist_f, h5dget_type_f, h5tequal_f, &
        h5tcopy_f, h5tclose_f, h5tset_strpad_f, h5tset_size_f, &
        h5screate_f, h5screate_simple_f, h5sclose_f, &
        h5sselect_hyperslab_f, h5sselect_all_f, h5sget_simple_extent_dims_f, &
@@ -354,7 +354,7 @@ contains
     integer(hsize_t), dimension(1) :: dcount, vdims, maxdims, doffset, chunkdims
     integer(hsize_t), dimension(2) :: dcount2, vdims2, maxdims2, doffset2
     integer(kind=i8) :: i8_value
-    logical :: exists
+    logical :: exists, write_points
     integer(kind=i8), dimension(3) :: component_sizes
     integer(kind=i8), dimension(3) :: component_offsets
     integer(kind=i8), dimension(3) :: component_max_sizes
@@ -461,24 +461,39 @@ contains
     end block
 
     ! --- Points dataset (global coordinates) ---
-    call h5lexists_f(vtkhdf_grp, "Points", exists, ierr)
-    if (.not. exists) then
+    ! A temporal file keeps the points of its first step. A file without
+    ! time steps is rewritten, and its points with it, in place if their
+    ! number is unchanged.
+    vdims2 = [3_hsize_t, int(total_points, hsize_t)]
+    H5T_NEKO_DOUBLE = h5kind_to_type(dp, H5_REAL_KIND)
+    if (present(t)) then
+       call h5lexists_f(vtkhdf_grp, "Points", exists, ierr)
+       write_points = .not. exists
+    else
+       call vtkhdf_prepare_rewrite(vtkhdf_grp, "Points", vdims2, &
+            H5T_NEKO_DOUBLE, exists)
+       write_points = .true.
+    end if
 
-       vdims2 = [3_hsize_t, int(total_points, hsize_t)]
+    if (write_points) then
+
        maxdims2 = [3_hsize_t, H5S_UNLIMITED_F]
        chunkdims(1) = vtkhdf_chunk_extent(max_local_points, total_points, &
             3 * storage_size(1.0_dp) / 8)
        dcount2 = [3_hsize_t, int(local_points, hsize_t)]
        doffset2 = [0_hsize_t, int(point_offset, hsize_t)]
-       H5T_NEKO_DOUBLE = h5kind_to_type(dp, H5_REAL_KIND)
 
        call h5pcreate_f(H5P_DATASET_CREATE_F, dcpl_id, ierr)
        call h5screate_simple_f(2, dcount2, memspace, ierr)
        call h5screate_simple_f(2, vdims2, filespace, ierr, maxdims2)
 
-       call h5pset_chunk_f(dcpl_id, 2, [3_hsize_t, chunkdims(1)], ierr)
-       call h5dcreate_f(vtkhdf_grp, "Points", H5T_NEKO_DOUBLE, &
-            filespace, dset_id, ierr, dcpl_id = dcpl_id)
+       if (exists) then
+          call h5dopen_f(vtkhdf_grp, "Points", dset_id, ierr)
+       else
+          call h5pset_chunk_f(dcpl_id, 2, [3_hsize_t, chunkdims(1)], ierr)
+          call h5dcreate_f(vtkhdf_grp, "Points", H5T_NEKO_DOUBLE, &
+               filespace, dset_id, ierr, dcpl_id = dcpl_id)
+       end if
        call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
             doffset2, dcount2, ierr)
 
@@ -1086,6 +1101,51 @@ contains
          max_chunk_bytes / int(entry_bytes, i8))), hsize_t)
   end function vtkhdf_chunk_extent
 
+  !> Prepare an existing dataset of a file without time steps for a rewrite.
+  !! @details The dataset is kept only if it has the extent and type of the
+  !! data about to be written, so that the data can overwrite it in place.
+  !! Otherwise it is deleted, since a write selected on the new extent would
+  !! run past the end of the old one, into the storage of the next dataset,
+  !! or leave stale values behind it. Collective, like the HDF5 calls in it.
+  !! @param grp Group holding the dataset
+  !! @param name Dataset name
+  !! @param dims Extent of the data about to be written
+  !! @param dtype HDF5 type of the data about to be written
+  !! @param reuse True if the dataset is left to be opened and overwritten,
+  !! false if it must be created
+  subroutine vtkhdf_prepare_rewrite(grp, name, dims, dtype, reuse)
+    integer(hid_t), intent(in) :: grp
+    character(len=*), intent(in) :: name
+    integer(hsize_t), intent(in) :: dims(:)
+    integer(hid_t), intent(in) :: dtype
+    logical, intent(out) :: reuse
+    integer(hsize_t) :: old_dims(size(dims)), old_maxdims(size(dims))
+    integer(hid_t) :: dset_id, space_id, type_id
+    integer :: ndims, ierr
+    logical :: exists
+
+    reuse = .false.
+    call h5lexists_f(grp, name, exists, ierr)
+    if (.not. exists) return
+
+    call h5dopen_f(grp, name, dset_id, ierr)
+    call h5dget_space_f(dset_id, space_id, ierr)
+    call h5sget_simple_extent_ndims_f(space_id, ndims, ierr)
+    if (ndims .eq. size(dims)) then
+       call h5sget_simple_extent_dims_f(space_id, old_dims, old_maxdims, ierr)
+       reuse = all(old_dims .eq. dims)
+    end if
+    call h5sclose_f(space_id, ierr)
+    if (reuse) then
+       call h5dget_type_f(dset_id, type_id, ierr)
+       call h5tequal_f(type_id, dtype, reuse, ierr)
+       call h5tclose_f(type_id, ierr)
+    end if
+    call h5dclose_f(dset_id, ierr)
+
+    if (.not. reuse) call h5ldelete_f(grp, name, ierr)
+  end subroutine vtkhdf_prepare_rewrite
+
   !> Build local connectivity for VTK cells from a spectral element
   !! tensor-product grid. For linear types (12, 9) subdivides each spectral
   !! element into linear sub-cells. For Lagrange types (72, 70) writes one
@@ -1318,7 +1378,8 @@ contains
          doffset, dcount, ierr)
 
     ! A file without time steps is rewritten in place
-    call h5lexists_f(hdf_root, trim(name), exists, ierr)
+    call vtkhdf_prepare_rewrite(hdf_root, trim(name), dims, precision_hdf, &
+         exists)
     if (exists) then
        call h5dopen_f(hdf_root, trim(name), dset_id, ierr)
     else
@@ -1447,7 +1508,8 @@ contains
          doffset, dcount, ierr)
 
     ! A file without time steps is rewritten in place
-    call h5lexists_f(hdf_root, trim(name), exists, ierr)
+    call vtkhdf_prepare_rewrite(hdf_root, trim(name), dims, precision_hdf, &
+         exists)
     if (exists) then
        call h5dopen_f(hdf_root, trim(name), dset_id, ierr)
     else
@@ -1666,7 +1728,7 @@ contains
     integer :: mpi_info, mpi_comm, pct_pos, nsteps, layout
     integer :: lx_f, cell_type, ndims
     integer(hsize_t), dimension(2) :: dims, maxdims
-    logical :: same_order, layout_ok
+    logical :: same_order, layout_ok, selected
     type(space_t), target :: file_Xh
     type(interpolator_t) :: space_interp
     character(len=256) :: error_message
@@ -1944,25 +2006,26 @@ contains
        call h5screate_simple_f(2, dcount2, memspace, ierr)
        call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
             doffset2, dcount2, ierr)
-       if (ierr .ne. 0) then
-          call neko_error('VTKHDF: Cannot select the values to read of ' // &
-               'PointData field: ' // trim(dset_name))
-       end if
+       selected = ierr .eq. 0
+       call MPI_Allreduce(MPI_IN_PLACE, selected, 1, MPI_LOGICAL, MPI_LAND, &
+            NEKO_COMM, ierr)
 
-       allocate(vec_component(1, local_points))
-       call h5dread_f(dset_id, H5T_NEKO_REAL, vec_component, dcount2, ierr, &
-            file_space_id = filespace, mem_space_id = memspace, &
-            xfer_prp = xf_id)
-       if (ierr .ne. 0) then
-          call neko_error('VTKHDF: Cannot read PointData field: ' // &
-               trim(dset_name))
+       if (selected) then
+          allocate(vec_component(1, local_points))
+          call h5dread_f(dset_id, H5T_NEKO_REAL, vec_component, dcount2, &
+               ierr, file_space_id = filespace, mem_space_id = memspace, &
+               xfer_prp = xf_id)
+          if (ierr .ne. 0) then
+             call neko_error('VTKHDF: Cannot read PointData field: ' // &
+                  trim(dset_name))
+          end if
+          if (same_order) then
+             fld%x = reshape(vec_component, shape(fld%x))
+          else
+             read_buf(1:local_points) = vec_component(1, :)
+          end if
+          deallocate(vec_component)
        end if
-       if (same_order) then
-          fld%x = reshape(vec_component, shape(fld%x))
-       else
-          read_buf(1:local_points) = vec_component(1, :)
-       end if
-       deallocate(vec_component)
     else
        ! Scalar field: 1D array
        dcount1 = int(local_points, hsize_t)
@@ -1971,21 +2034,20 @@ contains
        call h5screate_simple_f(1, dcount1, memspace, ierr)
        call h5sselect_hyperslab_f(filespace, H5S_SELECT_SET_F, &
             doffset1, dcount1, ierr)
-       if (ierr .ne. 0) then
-          call neko_error('VTKHDF: Cannot select the values to read of ' // &
-               'PointData field: ' // trim(dset_name))
-       end if
+       selected = ierr .eq. 0
+       call MPI_Allreduce(MPI_IN_PLACE, selected, 1, MPI_LOGICAL, MPI_LAND, &
+            NEKO_COMM, ierr)
 
-       if (same_order) then
+       if (selected .and. same_order) then
           call h5dread_f(dset_id, H5T_NEKO_REAL, fld%x(1,1,1,1), dcount1, &
                ierr, file_space_id = filespace, mem_space_id = memspace, &
                xfer_prp = xf_id)
-       else
+       else if (selected) then
           call h5dread_f(dset_id, H5T_NEKO_REAL, read_buf, dcount1, &
                ierr, file_space_id = filespace, mem_space_id = memspace, &
                xfer_prp = xf_id)
        end if
-       if (ierr .ne. 0) then
+       if (selected .and. ierr .ne. 0) then
           call neko_error('VTKHDF: Cannot read PointData field: ' // &
                trim(dset_name))
        end if
@@ -2000,6 +2062,15 @@ contains
        call h5fclose_f(ext_file_id, ierr)
     else
        call h5gclose_f(pointdata_grp, ierr)
+    end if
+
+    ! The read is collective, so every rank skips it if the values of any
+    ! rank cannot be selected
+    if (.not. selected) then
+       if (allocated(read_buf)) deallocate(read_buf)
+       call neko_error('VTKHDF: Cannot select the values to read of ' // &
+            'PointData field: ' // trim(dset_name))
+       return
     end if
 
     ! Interpolate a file of another order to the field's order, element by

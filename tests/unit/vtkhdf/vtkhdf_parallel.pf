@@ -2385,6 +2385,138 @@ contains
 
   end subroutine test_vtkhdf_rewrite_nontemporal
 
+  ! A file without time steps that one file object writes at one order and
+  ! then at another must hold the datasets of the last write, at their
+  ! extent. The writer used to reuse the datasets of the first write, so a
+  ! larger write ran into the storage of the next dataset and a smaller one
+  ! left stale values behind its own, and the points kept their first
+  ! coordinates.
+  @test(npes=[2])
+  subroutine test_vtkhdf_rewrite_nontemporal_order(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: LX_WRITE(3) = [4, 6, 4]
+    type(space_t) :: Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, u_f, v_f, w_f, s, w
+    type(field_list_t) :: fl
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+    integer :: k, lx, npts, local_points, point_offset, ierr, hdferr
+    integer(hid_t) :: file_id, dset_id, filespace
+    integer(hsize_t), dimension(2) :: h5dims, h5maxdims
+    real(kind=dp), allocatable :: coords(:,:)
+    real(kind=dp) :: err
+
+    rfname = "test_write_order_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+    call test_vtkhdf_gen_msh(msh)
+
+    call file%init("test_write_order.vtkhdf")
+    do k = 1, size(LX_WRITE)
+       lx = LX_WRITE(k)
+       call Xh%init(GLL, lx, lx, lx)
+       call s_f%init(msh, Xh, 's')
+       call u_f%init(msh, Xh, 'u')
+       call v_f%init(msh, Xh, 'v')
+       call w_f%init(msh, Xh, 'w')
+       call s%init(msh, Xh, 's')
+       call w%init(msh, Xh, 'w')
+       npts = s_f%dof%global_size()
+       local_points = s_f%dof%size()
+
+       call test_vtkhdf_fill_cubic(s_f, 10.0_rp * real(k, rp))
+       call test_vtkhdf_fill_cubic(u_f, 100.0_rp * real(k, rp))
+       v_f%x = 2.0_rp * u_f%x
+       w_f%x = 3.0_rp * u_f%x
+       call v_f%copy_from(HOST_TO_DEVICE, sync = .false.)
+       call w_f%copy_from(HOST_TO_DEVICE, sync = .true.)
+
+       ! Velocity is written after s, so a larger write of s runs into it
+       call fl%init(4)
+       call fl%assign_to_field(1, s_f)
+       call fl%assign_to_field(2, u_f)
+       call fl%assign_to_field(3, v_f)
+       call fl%assign_to_field(4, w_f)
+       call file%write(fl)
+       call fl%free()
+       call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
+
+       ! The extents and the points of this write, checked by every rank,
+       ! so that a failed assertion returns on all of them
+       call MPI_Exscan(local_points, point_offset, 1, MPI_INTEGER, MPI_SUM, &
+            NEKO_COMM%mpi_val, ierr)
+       if (pe_rank .eq. 0) point_offset = 0
+       call h5open_f(hdferr)
+       call h5fopen_f(trim(rfname), H5F_ACC_RDONLY_F, file_id, hdferr)
+
+       call h5dopen_f(file_id, "VTKHDF/PointData/s", dset_id, hdferr)
+       call h5dget_space_f(dset_id, filespace, hdferr)
+       call h5sget_simple_extent_dims_f(filespace, h5dims(1:1), &
+            h5maxdims(1:1), hdferr)
+       call h5sclose_f(filespace, hdferr)
+       call h5dclose_f(dset_id, hdferr)
+       message = "PointData/s must hold the points of the last write"
+       @assertEqual(npts, int(h5dims(1)), message = message)
+
+       call h5dopen_f(file_id, "VTKHDF/PointData/Velocity", dset_id, hdferr)
+       call h5dget_space_f(dset_id, filespace, hdferr)
+       call h5sget_simple_extent_dims_f(filespace, h5dims, h5maxdims, hdferr)
+       call h5sclose_f(filespace, hdferr)
+       call h5dclose_f(dset_id, hdferr)
+       message = "PointData/Velocity must hold the points of the last write"
+       @assertEqual(npts, int(h5dims(2)), message = message)
+
+       call h5dopen_f(file_id, "VTKHDF/Points", dset_id, hdferr)
+       call h5dget_space_f(dset_id, filespace, hdferr)
+       call h5sget_simple_extent_dims_f(filespace, h5dims, h5maxdims, hdferr)
+       call h5sclose_f(filespace, hdferr)
+       message = "Points must hold the points of the last write"
+       @assertEqual(npts, int(h5dims(2)), message = message)
+       allocate(coords(3, h5dims(2)))
+       call h5dread_f(dset_id, H5T_NATIVE_DOUBLE, coords, h5dims, hdferr)
+       call h5dclose_f(dset_id, hdferr)
+       associate(c => coords(:, point_offset + 1:point_offset + local_points))
+         err = max( &
+              maxval(abs(c(1, :) - &
+              real(reshape(s_f%dof%x%x, [local_points]), dp))), &
+              maxval(abs(c(2, :) - &
+              real(reshape(s_f%dof%y%x, [local_points]), dp))), &
+              maxval(abs(c(3, :) - &
+              real(reshape(s_f%dof%z%x, [local_points]), dp))))
+       end associate
+       deallocate(coords)
+       message = "Points must hold the coordinates of the last write"
+       @assertEqual(0.0_dp, err, message = message)
+
+       call h5fclose_f(file_id, hdferr)
+       call h5close_f(hdferr)
+
+       ! The fields read back at the order they were written in
+       s%x = -999.0_rp
+       w%x = -999.0_rp
+       block
+         type(file_t) :: rfile
+         call rfile%init(rfname)
+         call rfile%read(s)
+         call rfile%read(w)
+         call rfile%free()
+       end block
+       message = "A rewritten file without time steps must hold the last s"
+       @assertEqual(0.0_rp, maxval(abs(s%x - s_f%x)), message = message)
+       message = "A rewritten file without time steps must hold the last w"
+       @assertEqual(0.0_rp, maxval(abs(w%x - w_f%x)), message = message)
+
+       call s_f%free(); call u_f%free(); call v_f%free(); call w_f%free()
+       call s%free(); call w%free()
+       call Xh%free()
+    end do
+    call file%free()
+
+    call msh%free()
+
+  end subroutine test_vtkhdf_rewrite_nontemporal_order
+
   ! A file without time steps holds step 0 only, so reading a later step
   ! must stop with an error, as it does for fld files and temporal VTKHDF
   ! files. The reader used to return step 0 instead.
