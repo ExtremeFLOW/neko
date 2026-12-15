@@ -1,4 +1,4 @@
-! Copyright (c) 2024, The Neko Authors
+! Copyright (c) 2024-2026, The Neko Authors
 ! All rights reserved.
 !
 ! Redistribution and use in source and binary forms, with or without
@@ -95,7 +95,13 @@ contains
 
   end subroutine step_function_device
 
-  !> @brief Apply the RAMP interpolation to a scalar.
+  !> @brief Apply the RAMP interpolation to a device array.
+  !! @param[in,out] x Device pointer to values in [0, 1], overwritten by the
+  !! interpolated values.
+  !! @param[in] f_min Value at x = 0.
+  !! @param[in] f_max Value at x = 1.
+  !! @param[in] q Penalty parameter, non-negative.
+  !! @param[in] n Number of entries.
   subroutine ramp_device(x, f_min, f_max, q, n)
     type(c_ptr), intent(inout) :: x
     real(kind=rp), intent(in) :: f_min, f_max, q

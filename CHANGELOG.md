@@ -84,10 +84,11 @@
   `[k0, k1]` are the `limits` and `q` is the `penalty`. The same `penalty`
   therefore gives a different permeability wherever the indicator is between
   0 and 1: with a `smooth_step` distance transform, a PDE filter, or `field`
-  and `file` objects. Indicators that are exactly 0 or 1 give the same
-  permeability as before. `penalty` must now be non-negative, so the old curve
-  cannot be reproduced. `permeability_field` of the `mappings` module is
-  replaced by `ramp_field`.
+  and `file` objects. For a positive `penalty`, indicators that are exactly 0
+  or 1 give the same permeability as before, to rounding. `penalty` must now
+  be non-negative, so the old curve cannot be reproduced.
+  `permeability_field` of the `mappings` module, and its backend routines, are
+  replaced by `ramp_field` and its backend routines.
 
 ## Develop
 

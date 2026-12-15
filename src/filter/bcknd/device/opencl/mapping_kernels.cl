@@ -1,7 +1,7 @@
 #ifndef __SOURCE_TERMS_MAPPING_KERNELS__
 #define __SOURCE_TERMS_MAPPING_KERNELS__
 /*
- Copyright (c) 2021-2024, The Neko Authors
+ Copyright (c) 2021-2026, The Neko Authors
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without

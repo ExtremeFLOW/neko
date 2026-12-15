@@ -1,7 +1,7 @@
 #ifndef __MAPPING_KERNELS__
 #define __MAPPING_KERNELS__
 /*
- Copyright (c) 2024, The Neko Authors
+ Copyright (c) 2024-2026, The Neko Authors
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without

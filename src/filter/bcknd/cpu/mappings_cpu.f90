@@ -1,4 +1,4 @@
-! Copyright (c) 2024, The Neko Authors
+! Copyright (c) 2024-2026, The Neko Authors
 ! All rights reserved.
 !
 ! Redistribution and use in source and binary forms, with or without
@@ -59,7 +59,12 @@ contains
 
   end subroutine step_function_cpu
 
-  !> @brief Apply the RAMP interpolation to a scalar.
+  !> @brief Apply the RAMP interpolation to an array.
+  !! @param[in,out] x Values in [0, 1], overwritten by the interpolated values.
+  !! @param[in] f_min Value at x = 0.
+  !! @param[in] f_max Value at x = 1.
+  !! @param[in] q Penalty parameter, non-negative.
+  !! @param[in] n Number of entries.
   subroutine ramp_cpu(x, f_min, f_max, q, n)
     integer, intent(in) :: n
     real(kind=rp), dimension(n), intent(inout) :: x
@@ -105,6 +110,10 @@ contains
   end function step_function_kernel
 
   !> @brief Apply the RAMP interpolation to a scalar.
+  !! @param[in] x Value in [0, 1].
+  !! @param[in] f_min Value at x = 0.
+  !! @param[in] f_max Value at x = 1.
+  !! @param[in] q Penalty parameter, non-negative.
   elemental function ramp_kernel(x, f_min, f_max, q) result(res)
     real(kind=rp), intent(in) :: x, f_min, f_max, q
     real(kind=rp) :: res
