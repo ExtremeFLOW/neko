@@ -88,12 +88,13 @@ inline real tau_convective(const real magu, const real Ri_b, const real h,
 
 inline real heat_flux_convective(const real ti, const real ts, const real Ri_b,
                                  const real h, const real magu, const real z0h,
-                                 const real kappa) {
+                                 const real kappa,
+                                 const real Pr) {
   const real a = kappa / log(h / z0h);
   const real b = (real) 2.0;
   const real c = (real) 5.3 * (a * a) * b * sqrt(h / z0h);
 
-  return -(a * a) / (real) 0.74 * magu * (ti - ts)
+  return -(a * a) / Pr * magu * (ti - ts)
     * f_theta_convective(Ri_b, c);
 }
 
@@ -197,7 +198,7 @@ inline void richardson_body(__global const real * __restrict__ u_d,
       q = bc_value;
     } else {                    /* Dirichlet */
       ts = bc_value;
-      q = kappa * utau * (ts - ti) / log(hi / z0h);
+      q = kappa * utau * (ts - ti) / (Pr * log(hi / z0h));
     }
 
     real Ri_b;
@@ -223,7 +224,7 @@ inline void richardson_body(__global const real * __restrict__ u_d,
       tau_mag = tau_convective(magu, Ri_b, hi, z0, kappa);
       utau = sqrt(tau_mag);
       if (bc_type == 1) {
-        q = heat_flux_convective(ti, ts, Ri_b, hi, magu, z0h, kappa);
+        q = heat_flux_convective(ti, ts, Ri_b, hi, magu, z0h, kappa, Pr);
       }
     } else {                            /* Neutral */
       tau_mag = tau_neutral(magu, hi, z0, kappa);

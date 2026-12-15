@@ -66,8 +66,6 @@ extern "C" {
     /* chunk candidate chosen for the 1d variant */
     static int autotune_ch[17] = { 0 };
 
-    const dim3 nthrds_1d(1024, 1, 1);
-    const dim3 nthrds_kstep((*lx), (*lx), 1);
     const dim3 nblcks((*nel), 1, 1);
     const cudaStream_t stream = (cudaStream_t) glb_cmd_queue;
 
@@ -190,8 +188,6 @@ int tune_convect_scalar(void *du, void *u,
     time1[c] = NEKO_TUNE_INIT;
   }
 
-  const dim3 nthrds_1d(1024, 1, 1);
-  const dim3 nthrds_kstep((*lx), (*lx), 1);
   const dim3 nblcks((*nel), 1, 1);
   const cudaStream_t stream = (cudaStream_t) glb_cmd_queue;
 

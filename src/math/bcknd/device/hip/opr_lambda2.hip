@@ -71,8 +71,6 @@ extern "C" {
     /* chunk candidate chosen for the 1d variant */
     static int autotune_ch[17] = { 0 };
     
-    const dim3 nthrds_1d(1024, 1, 1);
-    const dim3 nthrds_kstep((*lx), (*lx), 1);
     const dim3 nblcks((*nel), 1, 1);
     const hipStream_t stream = (hipStream_t) glb_cmd_queue;      
 
@@ -190,8 +188,6 @@ int tune_lambda2(void *lambda2, void *u, void *v, void *w,
     time1[c] = NEKO_TUNE_INIT;
   }
 
-  const dim3 nthrds_1d(1024, 1, 1);
-  const dim3 nthrds_kstep((*lx), (*lx), 1);
   const dim3 nblcks((*nel), 1, 1);
   const hipStream_t stream = (hipStream_t) glb_cmd_queue;
   
