@@ -78,6 +78,16 @@
   `cache_file` and `mesh_transform` on `point_zone`, `field` and `file`, and
   `file_name`, `field_name` and `file_index` on `boundary_mesh`, `point_zone`
   and `field`. Remove these keys from cases that fail validation.
+- The `brinkman` source term maps its indicator `xi` to the permeability with
+  the RAMP interpolation `k0 + (k1 - k0) * xi / (1 + q * (1 - xi))`, as
+  Neko-TOP does, instead of `k0 + (k1 - k0) * xi * (q + 1) / (q + xi)`, where
+  `[k0, k1]` are the `limits` and `q` is the `penalty`. The same `penalty`
+  therefore gives a different permeability wherever the indicator is between
+  0 and 1: with a `smooth_step` distance transform, a PDE filter, or `field`
+  and `file` objects. Indicators that are exactly 0 or 1 give the same
+  permeability as before. `penalty` must now be non-negative, so the old curve
+  cannot be reproduced. `permeability_field` of the `mappings` module is
+  replaced by `ramp_field`.
 
 ## Develop
 

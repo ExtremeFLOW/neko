@@ -1,11 +1,12 @@
-!> Tests of the step mapping and of the Brinkman boundary-mesh step transform.
+!> Tests of the step and RAMP mappings and of the Brinkman boundary-mesh step
+!! transform.
 module test_mappings
   use pfunit
   use num_types, only : rp, dp
   use comm, only : NEKO_COMM, pe_rank, pe_size
   use pfunit_comm_utils, only : comm_init_test, comm_free_test
   use device, only : device_init, device_finalize, device_memcpy, &
-       DEVICE_TO_HOST
+       DEVICE_TO_HOST, HOST_TO_DEVICE
   use neko_config, only : NEKO_BCKND_DEVICE
   use neko_mpi_types, only : neko_mpi_types_init, neko_mpi_types_free
   use utils, only : throw_warning, default_throw_warning
@@ -16,8 +17,8 @@ module test_mappings
   use field, only : field_t
   use point, only : point_t
   use tri_mesh, only : tri_mesh_t
-  use mappings_cpu, only : step_function_cpu
-  use mappings, only : step_function_field
+  use mappings_cpu, only : step_function_cpu, ramp_cpu
+  use mappings, only : step_function_field, ramp_field
   use signed_distance, only : signed_distance_field
   implicit none
 
@@ -56,6 +57,87 @@ contains
     call step_function_cpu(x, 0.1_rp, 1.0_rp, 0.0_rp, 5)
     @assertEqual([1.0_rp, 1.0_rp, 1.0_rp, 0.0_rp, 0.0_rp], x)
   end subroutine test_step_function_cpu_sides
+
+  !> Apply ramp_field to eight values on a single element with two GLL
+  !! points in each direction. On a device backend the values are copied to
+  !! the device, so ramp_field runs the device kernel.
+  !! @param x The values to map.
+  !! @param f_min Value at x = 0.
+  !! @param f_max Value at x = 1.
+  !! @param q Penalty parameter.
+  !! @return The mapped values.
+  function ramp_field_values(x, f_min, f_max, q) result(y)
+    real(kind=rp), intent(in) :: x(8), f_min, f_max, q
+    real(kind=rp) :: y(8)
+    type(mesh_t) :: msh
+    type(space_t) :: Xh
+    type(dofmap_t) :: dof
+    type(field_t) :: f
+
+    call single_unit_hex_mesh(msh)
+    call Xh%init(GLL, 2, 2, 2)
+    call dof%init(msh, Xh)
+    call f%init(dof, 'x')
+
+    f%x = reshape(x, shape(f%x))
+    if (NEKO_BCKND_DEVICE .eq. 1) then
+       call device_memcpy(f%x, f%x_d, f%size(), HOST_TO_DEVICE, sync = .true.)
+    end if
+    call ramp_field(f, f_min, f_max, q)
+    if (NEKO_BCKND_DEVICE .eq. 1) then
+       call device_memcpy(f%x, f%x_d, f%size(), DEVICE_TO_HOST, sync = .true.)
+    end if
+    y = reshape(f%x, [8])
+
+    call f%free()
+    call dof%free()
+    call Xh%free()
+    call msh%free()
+  end function ramp_field_values
+
+  !> RAMP with limits [0, 1000] and q = 3 against its closed form
+  !! 1000 x / (1 + 3 (1 - x)), on the backend in use.
+  @test(npes=[1])
+  subroutine test_ramp_field_convex(this)
+    class(test_mappings_case), intent(inout) :: this
+    real(kind=rp) :: x(4), expected(4), y(8), tol
+
+    x = [0.0_rp, 0.25_rp, 0.5_rp, 1.0_rp]
+    expected = [0.0_rp, 250.0_rp / 3.25_rp, 200.0_rp, 1000.0_rp]
+    tol = 1.0e4_rp * epsilon(1.0_rp)
+
+    y = ramp_field_values([x, x], 0.0_rp, 1000.0_rp, 3.0_rp)
+    @assertEqual([expected, expected], y, tol)
+  end subroutine test_ramp_field_convex
+
+  !> RAMP with q = 0 is linear, and with limits [0, 1] it is the identity.
+  @test(npes=[1])
+  subroutine test_ramp_field_linear(this)
+    class(test_mappings_case), intent(inout) :: this
+    real(kind=rp) :: x(8), y(8), tol
+
+    x = [0.0_rp, 0.25_rp, 0.5_rp, 1.0_rp, 0.1_rp, 0.3_rp, 0.7_rp, 0.9_rp]
+    tol = 1.0e4_rp * epsilon(1.0_rp)
+
+    y = ramp_field_values(x, 0.0_rp, 1000.0_rp, 0.0_rp)
+    @assertEqual(1000.0_rp * x, y, tol)
+    y = ramp_field_values(x, 0.0_rp, 1.0_rp, 0.0_rp)
+    @assertEqual(x, y)
+  end subroutine test_ramp_field_linear
+
+  !> The CPU kernel against the closed form, also on a device backend.
+  @test(npes=[1])
+  subroutine test_ramp_cpu_convex(this)
+    class(test_mappings_case), intent(inout) :: this
+    real(kind=rp) :: x(4), expected(4), tol
+
+    x = [0.0_rp, 0.25_rp, 0.5_rp, 1.0_rp]
+    expected = [0.0_rp, 250.0_rp / 3.25_rp, 200.0_rp, 1000.0_rp]
+    tol = 1.0e4_rp * epsilon(1.0_rp)
+
+    call ramp_cpu(x, 0.0_rp, 1000.0_rp, 3.0_rp, 4)
+    @assertEqual(expected, x, tol)
+  end subroutine test_ramp_cpu_convex
 
   !> Add a triangle wound so that its normal points away from `c`.
   subroutine add_outward(msh, a, b, d, c, id)

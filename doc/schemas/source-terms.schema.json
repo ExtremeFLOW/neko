@@ -443,7 +443,7 @@
           "$ref": "urn:neko:schema:common#/$defs/vector2OrRef"
         },
         "penalty": {
-          "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
+          "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
         },
         "output": {
           "type": "object",

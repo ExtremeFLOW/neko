@@ -37,13 +37,13 @@ module mappings_device
   use utils, only : neko_error
 
   use cuda_mappings, only : &
-       cuda_smooth_step, cuda_step_function, cuda_permeability
+       cuda_smooth_step, cuda_step_function, cuda_ramp
   use hip_mappings, only : &
-       hip_smooth_step, hip_step_function, hip_permeability
+       hip_smooth_step, hip_step_function, hip_ramp
   use opencl_mappings, only : &
-       opencl_smooth_step, opencl_step_function, opencl_permeability
+       opencl_smooth_step, opencl_step_function, opencl_ramp
   use metal_mappings, only : &
-       metal_smooth_step, metal_step_function, metal_permeability
+       metal_smooth_step, metal_step_function, metal_ramp
 
   implicit none
 
@@ -95,26 +95,26 @@ contains
 
   end subroutine step_function_device
 
-  !> @brief Apply a permeability function to a scalar.
-  subroutine permeability_device(x, k_0, k_1, q, n)
+  !> @brief Apply the RAMP interpolation to a scalar.
+  subroutine ramp_device(x, f_min, f_max, q, n)
     type(c_ptr), intent(inout) :: x
-    real(kind=rp), intent(in) :: k_0, k_1, q
+    real(kind=rp), intent(in) :: f_min, f_max, q
     integer, intent(in) :: n
 
 #if HAVE_HIP == 1
-    call hip_permeability(x, k_0, k_1, q, n)
+    call hip_ramp(x, f_min, f_max, q, n)
 #elif HAVE_CUDA == 1
-    call cuda_permeability(x, k_0, k_1, q, n)
+    call cuda_ramp(x, f_min, f_max, q, n)
 #elif HAVE_OPENCL == 1
-    call opencl_permeability(x, k_0, k_1, q, n)
+    call opencl_ramp(x, f_min, f_max, q, n)
 #elif HAVE_METAL
-    call metal_permeability(x, k_0, k_1, q, n)
+    call metal_ramp(x, f_min, f_max, q, n)
 #else
     call neko_error(&
-         "Permeability function not implemented for the current device.")
+         "RAMP interpolation not implemented for the current device.")
 #endif
 
-  end subroutine permeability_device
+  end subroutine ramp_device
 
 
 end module mappings_device

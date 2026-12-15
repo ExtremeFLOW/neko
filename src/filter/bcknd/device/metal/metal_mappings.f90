@@ -36,7 +36,7 @@ module metal_mappings
   implicit none
   private
 
-  public :: metal_smooth_step, metal_step_function, metal_permeability
+  public :: metal_smooth_step, metal_step_function, metal_ramp
 
   ! Interfaces for the backend functions
   interface
@@ -58,14 +58,14 @@ module metal_mappings
        integer(c_int) :: n
      end subroutine metal_step_function
 
-     subroutine metal_permeability(x, k_0, k_1, q, n) &
-          bind(c, name = "metal_permeability")
+     subroutine metal_ramp(x, f_min, f_max, q, n) &
+          bind(c, name = "metal_ramp")
        use, intrinsic :: iso_c_binding, only : c_ptr, c_int
        import c_rp
        type(c_ptr), value :: x
-       real(c_rp) :: k_0, k_1, q
+       real(c_rp) :: f_min, f_max, q
        integer(c_int) :: n
-     end subroutine metal_permeability
+     end subroutine metal_ramp
   end interface
 
 end module metal_mappings

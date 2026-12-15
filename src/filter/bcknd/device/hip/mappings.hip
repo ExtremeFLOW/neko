@@ -79,21 +79,23 @@ void hip_step_function(void* x, real* edge, real* left, real* right, int* n) {
     HIP_CHECK(hipGetLastError());
 }
 
-/** Fortran wrapper for the permeability mapping
+/** Fortran wrapper for the RAMP interpolation
  *
- * @param x array to apply the permeability mapping on
- * @param k_0 lower bound of the permeability
- * @param k_1 upper bound of the permeability
- * @param q parameter
+ * Compute f_min + (f_max - f_min) * x / (1 + q * (1 - x)).
+ *
+ * @param x array to apply the RAMP interpolation on
+ * @param f_min value at x = 0
+ * @param f_max value at x = 1
+ * @param q penalty parameter
  * @param n size of the array
  */
-void hip_permeability(void* x, real* k_0, real* k_1, real* q, int* n) {
+void hip_ramp(void* x, real* f_min, real* f_max, real* q, int* n) {
     const dim3 nthrds(1024, 1, 1);
     const dim3 nblcks(((*n) + 1024 - 1) / 1024, 1, 1);
 
     hipLaunchKernelGGL(
-        HIP_KERNEL_NAME(permeability_kernel<real>), nblcks, nthrds, 0,
-        (hipStream_t)glb_cmd_queue, (real*)x, *k_0, *k_1, *q, *n);
+        HIP_KERNEL_NAME(ramp_kernel<real>), nblcks, nthrds, 0,
+        (hipStream_t)glb_cmd_queue, (real*)x, *f_min, *f_max, *q, *n);
 
     HIP_CHECK(hipGetLastError());
 }

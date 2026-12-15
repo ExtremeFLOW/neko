@@ -42,8 +42,7 @@ module brinkman_source_term
   use field_math, only : field_pwmax2, field_subcol3, field_copy
   use registry, only : neko_registry
   use scratch_registry, only : neko_scratch_registry
-  use mappings, only : smooth_step_field, step_function_field, &
-       permeability_field
+  use mappings, only : smooth_step_field, step_function_field, ramp_field
   use file, only : file_t
   use json_module, only : json_file, json_core, json_value
   use json_utils, only : json_get, json_get_or_default, json_extract_item, &
@@ -80,7 +79,9 @@ module brinkman_source_term
 
   !> A Brinkman source term.
   !! The region and strength are controlled by assigning regions types and
-  !! brinkman limits to the source term.
+  !! brinkman limits to the source term. The indicator, 0 in the fluid and 1
+  !! in the solid, is mapped to the permeability by the RAMP interpolation
+  !! between the limits, with the penalty as its parameter.
   type, public, extends(source_term_t) :: brinkman_source_term_t
      private
 
@@ -88,7 +89,7 @@ module brinkman_source_term
      type(field_t), pointer :: unfiltered => null()
      !> The value of the source term.
      type(field_t), pointer :: indicator => null()
-     !> Brinkman permeability field.
+     !> Brinkman permeability field, the RAMP interpolation of the indicator.
      type(field_t), pointer :: brinkman => null()
      !> Filter
      class(filter_t), allocatable :: filter
@@ -172,6 +173,10 @@ contains
 
     if (size(brinkman_limits) .ne. 2) then
        call neko_error('brinkman_limits must be a 2 element array of reals')
+    end if
+
+    if (brinkman_penalty .lt. 0.0_rp) then
+       call neko_error('The Brinkman penalty must be non-negative')
     end if
 
     if (output_path(len_trim(output_path):len_trim(output_path)) .ne. '/') then
@@ -264,7 +269,7 @@ contains
     ! Compute the permeability field
 
     this%brinkman = this%indicator
-    call permeability_field(this%brinkman, &
+    call ramp_field(this%brinkman, &
          brinkman_limits(1), brinkman_limits(2), brinkman_penalty)
 
     ! ------------------------------------------------------------------------ !

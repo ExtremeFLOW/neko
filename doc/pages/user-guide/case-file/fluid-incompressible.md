@@ -944,13 +944,21 @@ fluid velocity component \f$ u_i \f$.
 
 \f{eqnarray*}{
    f_i(x) &=& - B(x) u_i(x), \\
-   B(x) &=& \kappa_0 + (\kappa_1 - \kappa_0) \xi(x) \frac{q + 1}{q + \xi(x)},
+   B(x) &=& \kappa_0 + (\kappa_1 - \kappa_0) \frac{\xi(x)}{1 + q (1 - \xi(x))},
  \f}
 
-where, \f$ x \f$ is the current location in the domain, \f$ \xi: x \mapsto [0,1] \f$
-represent an indicator function for the resistance where \f$ \xi(x) = 0 \f$ is a free
-flow. \f$ \kappa_i \f$ describes the limits for the force application at \f$ \xi(x)=0 \f$
-and \f$ \xi(x)=1 \f$. A penalty parameter \f$ q \f$ help us to reduce numerical problems.
+where, \f$ x \f$ is the current location in the domain,
+\f$ \xi: x \mapsto [0,1] \f$ represent an indicator function for the
+resistance where \f$ \xi(x) = 0 \f$ is a free flow and \f$ \xi(x) = 1 \f$ is
+solid. \f$ \kappa_i \f$ describes the limits for the force application at
+\f$ \xi(x)=0 \f$ and \f$ \xi(x)=1 \f$. The map from \f$ \xi \f$ to \f$ B \f$
+is the RAMP interpolation (Rational Approximation of Material Properties,
+Stolpe and Svanberg, 2001, doi:10.1007/s001580100129) with the penalty
+parameter \f$ q \ge 0 \f$. It is linear for \f$ q = 0 \f$ and convex for
+\f$ q > 0 \f$: a larger \f$ q \f$ keeps \f$ B \f$ closer to \f$ \kappa_0 \f$
+for intermediate values of \f$ \xi \f$. The penalty only matters where
+\f$ 0 < \xi < 1 \f$, such as for a `smooth_step` distance transform, a
+filtered indicator, or a `field` or `file` object.
 
 The indicator function will be defined based on the object type. The following
 types are currently implemented.
@@ -1049,7 +1057,7 @@ Additional keywords are available to modify the Brinkman force term.
 | Name                               | Description                                                                                   | Admissible values                 | Default value |
 | ---------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------- | ------------- |
 | `limits`                           | Brinkman factor at free-flow (\f$ \kappa_0 \f$) and solid domain (\f$ \kappa_1 \f$).          | Vector of 2 reals.                | -             |
-| `penalty`                          | Penalty parameter \f$ q \f$ when estimating Brinkman factor.                                  | Real                              | -             |
+| `penalty`                          | Penalty parameter \f$ q \f$ of the RAMP interpolation of the Brinkman factor, see above.      | Non-negative real                 | -             |
 | `objects`                          | Array of JSON objects, defining the objects to be immersed.                                   | Each object must specify a `type` | -             |
 | `distance_transform.type`          | How the signed distance is mapped to the indicator for a `boundary_mesh` object, see above.   | `step`, `smooth_step`             | -             |
 | `distance_transform.value`         | Cut-off distance of the distance transform (see above), in the units of the boundary mesh.    | Real                              | -             |

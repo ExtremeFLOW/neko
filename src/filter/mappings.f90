@@ -39,15 +39,14 @@ module mappings
   use num_types, only : rp
   use utils, only : neko_error
 
-  use mappings_cpu, only : smooth_step_cpu, permeability_cpu, &
-       step_function_cpu
-  use mappings_device, only : smooth_step_device, permeability_device, &
+  use mappings_cpu, only : smooth_step_cpu, ramp_cpu, step_function_cpu
+  use mappings_device, only : smooth_step_device, ramp_device, &
        step_function_device
 
   implicit none
 
   private
-  public :: smooth_step_field, permeability_field, step_function_field
+  public :: smooth_step_field, ramp_field, step_function_field
 
 contains
 
@@ -79,26 +78,29 @@ contains
     end if
   end subroutine smooth_step_field
 
-  !> @brief Apply a permeability function to a field.
-  !! @details The permeability function is defined as:
-  !! \f[ k(x) = k_0 + (k_1 - k_0) x \frac{q + 1}{q + x}} \f]
+  !> @brief Apply the RAMP interpolation to a field.
+  !! @details The RAMP interpolation (Stolpe and Svanberg, 2001) is defined
+  !! as:
+  !! \f[ f(x) = f_{min} + (f_{max} - f_{min}) \frac{x}{1 + q (1 - x)} \f]
+  !! It maps x = 0 to f_min and x = 1 to f_max. It is linear for q = 0 and
+  !! convex for q > 0.
   !! @param[in,out] F Field to be modified.
-  !! @param[in] k_0 Permeability at x=0.
-  !! @param[in] k_1 Permeability at x=1.
-  !! @param[in] q Penalty factor.
-  subroutine permeability_field(F, k_0, k_1, q)
+  !! @param[in] f_min Value at x = 0.
+  !! @param[in] f_max Value at x = 1.
+  !! @param[in] q Penalty parameter.
+  subroutine ramp_field(F, f_min, f_max, q)
     type(field_t), intent(inout) :: F
-    real(kind=rp), intent(in) :: k_0, k_1
+    real(kind=rp), intent(in) :: f_min, f_max
     real(kind=rp), intent(in) :: q
     integer :: n
 
     n = F%size()
     if (NEKO_BCKND_DEVICE .eq. 1) then
-       call permeability_device(F%x_d, k_0, k_1, q, n)
+       call ramp_device(F%x_d, f_min, f_max, q, n)
     else
-       call permeability_cpu(F%x, k_0, k_1, q, n)
+       call ramp_cpu(F%x, f_min, f_max, q, n)
     end if
-  end subroutine permeability_field
+  end subroutine ramp_field
 
   !> @brief Apply a step function to a field.
   !! @param[in,out] F Field to be modified.

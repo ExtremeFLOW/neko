@@ -35,7 +35,7 @@ module test_brinkman
   use field_list, only : field_list_t
   use filter, only : filter_t
   use PDE_filter, only : PDE_filter_t
-  use mappings, only : permeability_field
+  use mappings, only : ramp_field
   use registry, only : neko_registry
   use scratch_registry, only : neko_scratch_registry
   use brinkman_source_term, only : brinkman_source_term_t
@@ -151,13 +151,19 @@ contains
   !> The JSON object of a Brinkman source term with the objects A and B.
   !! @param a_filter The `filter` object of object A, none if absent.
   !! @param top_filter The top-level `filter` object, none if absent.
+  !! @param penalty The value of `penalty`, 1.0 if absent.
   !! @return The JSON object.
-  function brinkman_json(a_filter, top_filter) result(str)
-    character(len=*), intent(in), optional :: a_filter, top_filter
+  function brinkman_json(a_filter, top_filter, penalty) result(str)
+    character(len=*), intent(in), optional :: a_filter, top_filter, penalty
     character(len=:), allocatable :: str
 
-    str = '{"type": "brinkman", "limits": [0.0, 100.0], "penalty": 1.0, ' // &
-         '"objects": [{"type": "field", "name": "brinkman_test_a"'
+    str = '{"type": "brinkman", "limits": [0.0, 100.0], "penalty": '
+    if (present(penalty)) then
+       str = str // penalty
+    else
+       str = str // '1.0'
+    end if
+    str = str // ', "objects": [{"type": "field", "name": "brinkman_test_a"'
     if (present(a_filter)) str = str // ', "filter": ' // a_filter
     str = str // '}, {"type": "field", "name": "brinkman_test_b"}]'
     if (present(top_filter)) str = str // ', "filter": ' // top_filter
@@ -236,7 +242,7 @@ contains
     call f%init(dof, 'f')
     f%x = x
     call f%copy_from(HOST_TO_DEVICE, sync = .true.)
-    call permeability_field(f, 0.0_rp, 100.0_rp, 1.0_rp)
+    call ramp_field(f, 0.0_rp, 100.0_rp, 1.0_rp)
     call f%copy_from(DEVICE_TO_HOST, sync = .true.)
     y = f%x
     call f%free()
@@ -352,5 +358,39 @@ contains
 
     call brinkman%free()
   end subroutine test_unknown_object_filter_raises
+
+  !> Verify that a negative penalty is an error.
+  @test(npes=[1])
+  subroutine test_negative_penalty_raises(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+
+    call init_brinkman(brinkman, brinkman_json(penalty = '-0.5'))
+    @assertExceptionRaised()
+
+    call brinkman%free()
+  end subroutine test_negative_penalty_raises
+
+  !> Verify that a zero penalty is accepted and makes the permeability
+  !! linear in the indicator. The top-level filter gives the indicator values
+  !! between 0 and 1, where the penalty matters.
+  @test(npes=[1])
+  subroutine test_zero_penalty_is_linear(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    real(kind=rp), allocatable :: indicator(:,:,:,:)
+    real(kind=rp) :: err
+
+    call init_brinkman(brinkman, brinkman_json(top_filter = pde_filter_json, &
+         penalty = '0.0'))
+    indicator = registry_values('brinkman_indicator')
+
+    @assertTrue(any(indicator .gt. 0.1_rp .and. indicator .lt. 0.9_rp))
+    err = maxval(abs(registry_values('brinkman_permeability') - &
+         100.0_rp * indicator))
+    @assertEqual(0.0_rp, err)
+
+    call brinkman%free()
+  end subroutine test_zero_penalty_is_linear
 
 end module test_brinkman

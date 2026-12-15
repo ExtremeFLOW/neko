@@ -79,24 +79,24 @@ __global__ void step_kernel(
 }
 
 /**
- * Device kernel for the inverse permeability kernel.
+ * Device kernel for the RAMP interpolation.
  *
- * @param x  input array
- * @param k_0  lower bound of the permeability
- * @param k_1  upper bound of the permeability
- * @param q  parameter
+ * @param x  in/out array
+ * @param f_min  value at x = 0
+ * @param f_max  value at x = 1
+ * @param q  penalty parameter
  * @param n  size of the input array
  */
 template <typename T>
-__global__ void permeability_kernel(
-    T* __restrict__ x, const T k_0, const T k_1, const T q, const int n) {
+__global__ void ramp_kernel(
+    T* __restrict__ x, const T f_min, const T f_max, const T q, const int n) {
 
     const int idx = blockIdx.x * blockDim.x + threadIdx.x;
     const int str = blockDim.x * gridDim.x;
 
     for (int i = idx; i < n; i += str) {
         const T x_i = x[i];
-        x[i]        = k_0 + (k_1 - k_0) * x_i * (q + 1.0) / (q + x_i);
+        x[i]        = f_min + (f_max - f_min) * x_i / (1.0 + q * (1.0 - x_i));
     }
 }
 
