@@ -138,9 +138,7 @@ artificial viscosity models, wall models and preconditioners, and for scalar
 boundary conditions, scalar schemes and fluid schemes. Such an entry must name
 its type with a string that is not one of the built-in ones, and may carry any
 other keys, as your type defines them. The keys that all simulation components
-share, such as `compute_control`, are still checked. A simulation component with
-a registered type must not set `is_user`, which is reserved for the simulation
-components of the user file. Those must give a `type` too.
+share, such as `compute_control`, are still checked.
 
 A fluid scheme is the exception to the naming: it is selected by `fluid.scheme`
 and not by a `type` key, and the schema takes any non-empty string there. For a

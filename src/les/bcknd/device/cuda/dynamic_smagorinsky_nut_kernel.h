@@ -40,7 +40,8 @@
 #include <cmath>
 #include <algorithm>
 template< typename T>
-__global__ void s_abs_compute(T * __restrict__ s_abs,
+__global__ void __launch_bounds__(1024)
+  s_abs_compute(T * __restrict__ s_abs,
                               const T * __restrict__ s11,
                               const T * __restrict__ s22,
                               const T * __restrict__ s33,
@@ -71,7 +72,8 @@ __global__ void s_abs_compute(T * __restrict__ s_abs,
 }
 
 template< typename T>
-__global__ void lij_compute_part1(T * __restrict__ l11,
+__global__ void __launch_bounds__(1024)
+  lij_compute_part1(T * __restrict__ l11,
                                   T * __restrict__ l22,
                                   T * __restrict__ l33,
                                   T * __restrict__ l12,
@@ -119,7 +121,8 @@ __global__ void lij_compute_part1(T * __restrict__ l11,
 }
 
 template< typename T>
-__global__ void lij_compute_part2(T * __restrict__ l11,
+__global__ void __launch_bounds__(1024)
+  lij_compute_part2(T * __restrict__ l11,
                                   T * __restrict__ l22,
                                   T * __restrict__ l33,
                                   T * __restrict__ l12,
@@ -147,7 +150,8 @@ __global__ void lij_compute_part2(T * __restrict__ l11,
 }
 
 template< typename T>
-__global__ void mij_compute_part1(T * __restrict__ m11,
+__global__ void __launch_bounds__(1024)
+  mij_compute_part1(T * __restrict__ m11,
                                   T * __restrict__ m22,
                                   T * __restrict__ m33,
                                   T * __restrict__ m12,
@@ -205,7 +209,8 @@ __global__ void mij_compute_part1(T * __restrict__ m11,
 }
 
 template< typename T>
-__global__ void mij_nut_compute_part2(const T * __restrict__ m11,
+__global__ void __launch_bounds__(1024)
+  mij_nut_compute_part2(const T * __restrict__ m11,
                                       const T * __restrict__ m22,
                                       const T * __restrict__ m33,
                                       const T * __restrict__ m12,

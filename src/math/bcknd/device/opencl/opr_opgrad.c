@@ -144,6 +144,10 @@ void opencl_opgrad(void *ux, void *uy, void *uz, void *u,
 
 #define CASE(LX)                                                                \
   case LX:                                                                      \
+      if (autotune_opgrad[LX] == 0 &&                                           \
+          !opencl_kernel_exists(opgrad_program,                                 \
+                                STR(opgrad_kernel_lx##LX)))                     \
+        autotune_opgrad[LX] = 2;                                                \
       if(autotune_opgrad[LX] == 0 ) {                                           \
         char *env_value = NULL;                                                 \
         char neko_log_buf[80];                                                  \

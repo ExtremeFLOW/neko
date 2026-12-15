@@ -147,6 +147,10 @@ void opencl_conv1(void *du, void *u,
 
 #define CASE(LX)                                                                \
   case LX:                                                                      \
+      if (autotune_conv1[LX] == 0 &&                                            \
+          !opencl_kernel_exists(conv1_program,                                  \
+                                STR(conv1_kernel_lx##LX)))                      \
+        autotune_conv1[LX] = 2;                                                 \
       if(autotune_conv1[LX] == 0 ) {                                            \
         char *env_value = NULL;                                                 \
         char neko_log_buf[80];                                                  \

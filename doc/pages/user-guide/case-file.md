@@ -39,8 +39,10 @@ initial conditions of type `user`, boundary conditions of the `user_*` types, of
 objects of the split form, and source terms of type `user`, whose parameters the
 user file defines. Linear solver objects, wall model entries, and
 `viscous_regularization` accept further keys as well. Types registered through
-Neko's extension mechanism are accepted by the schemas with any keys, see @ref
-extending_checking.
+Neko's extension mechanism, such as simulation components registered with
+`register_simulation_component`, are accepted by the schemas with any keys; a
+simulation component is still checked against the keys common to all
+simulation components. See @ref extending_checking.
 
 ## Checking a case file {#case-file_checking}
 

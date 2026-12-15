@@ -57,7 +57,7 @@ void opencl_smooth_step(void* x, real* edge0, real* edge1, int* n) {
     cl_int err;
 
     if (mapping_program == NULL)
-        opencl_kernel_jit(mapping_kernels, (cl_program*)mapping_program);
+        opencl_kernel_jit(mapping_kernels, (cl_program*)&mapping_program);
 
     cl_kernel kernel =
         clCreateKernel(mapping_program, "smooth_step_kernel", &err);
@@ -95,10 +95,10 @@ void opencl_step_function(
     cl_int err;
 
     if (mapping_program == NULL)
-        opencl_kernel_jit(mapping_kernels, (cl_program*)mapping_program);
+        opencl_kernel_jit(mapping_kernels, (cl_program*)&mapping_program);
 
     cl_kernel kernel =
-        clCreateKernel(mapping_program, "step_function_kernel", &err);
+        clCreateKernel(mapping_program, "step_kernel", &err);
     CL_CHECK(err);
 
     CL_CHECK(clSetKernelArg(kernel, 0, sizeof(cl_mem), (void*)&x));
@@ -129,7 +129,7 @@ void opencl_permeability(void* x, real* k_0, real* k_1, real* q, int* n) {
     cl_int err;
 
     if (mapping_program == NULL)
-        opencl_kernel_jit(mapping_kernels, (cl_program*)mapping_program);
+        opencl_kernel_jit(mapping_kernels, (cl_program*)&mapping_program);
 
     cl_kernel kernel =
         clCreateKernel(mapping_program, "permeability_kernel", &err);
