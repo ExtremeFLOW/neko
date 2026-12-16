@@ -511,6 +511,10 @@
         "mu": {
           "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
         },
+        "material_properties_variation": {
+          "type": "string",
+          "enum": ["constant", "time_dependent", "field"]
+        },
         "kappa": {
           "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
         },

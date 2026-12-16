@@ -11,6 +11,7 @@ module pnpn_res_sx
   use mesh, only : mesh_t
   use num_types, only : rp
   use space, only : space_t
+  use material_property, only : material_property_t
   use math, only : copy, cmult2, invers2, rzero
   use, intrinsic :: iso_c_binding, only : c_ptr
   implicit none
@@ -42,8 +43,8 @@ contains
     class(ax_t), intent(inout) :: Ax
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     type(c_ptr), intent(inout) :: event
     real(kind=rp) :: dtbd, rho_val, mu_val
     integer :: n
@@ -63,8 +64,8 @@ contains
     n = c_Xh%dof%size()
 
     ! We assume the material properties are constant
-    rho_val = rho%x(1,1,1,1)
-    mu_val = mu%x(1,1,1,1)
+    rho_val = rho%value
+    mu_val = mu%value
     do i = 1, n
        c_Xh%h1(i,1,1,1) = 1.0_rp / rho_val
        c_Xh%h2(i,1,1,1) = 0.0_rp
@@ -143,8 +144,8 @@ contains
     type(field_t), intent(inout) :: u_res, v_res, w_res
     type(field_t), intent(in) :: f_x, f_y, f_z
     type(coef_t), intent(inout) :: c_Xh
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
     integer, intent(in) :: n
@@ -153,8 +154,8 @@ contains
     integer :: i
     real(kind=rp) :: rho_val, mu_val
 
-    rho_val = rho%x(1,1,1,1)
-    mu_val = mu%x(1,1,1,1)
+    rho_val = rho%value
+    mu_val = mu%value
 
     do i = 1, n
        c_Xh%h1(i,1,1,1) = mu_val

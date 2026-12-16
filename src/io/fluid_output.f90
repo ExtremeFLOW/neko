@@ -75,7 +75,7 @@ contains
     integer :: i, j, n_scalars
     character(len=10) :: suffix
     logical :: has_max_wave_speed, has_density
-    type(field_t), pointer :: max_wave_speed_field
+    type(field_t), pointer :: max_wave_speed_field, density
 
     suffix = '.fld'
     if (present(fmt)) then
@@ -115,15 +115,13 @@ contains
     ! Check if max_wave_speed field exists (for compressible flows)
     has_max_wave_speed = neko_registry%field_exists("max_wave_speed")
 
-    ! Check if density field exists (for compressible flows)
-    ! We need to check the solver type here since the incompressible
-    ! solver also has a rho field due to the material properties
+    ! The density is a part of the solution only for compressible flows
+    nullify(density)
     select type (fluid)
     class is (fluid_scheme_compressible_t)
-       has_density = associated(fluid%rho)
-    class default
-       has_density = .false.
+       density => fluid%rho
     end select
+    has_density = associated(density)
 
     ! Initialize field list with appropriate size
     ! Standard fields: p, u, v, w (4)
@@ -158,7 +156,7 @@ contains
     ! Add density field if it exists (for compressible flows)
     if (has_density) then
        i = i + 1
-       call this%fluid%assign(i, fluid%rho)
+       call this%fluid%assign(i, density)
     end if
 
     ! Add max_wave_speed field if it exists (for compressible flows)

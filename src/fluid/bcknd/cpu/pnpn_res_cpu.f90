@@ -11,6 +11,7 @@ module pnpn_res_cpu
   use mesh, only : mesh_t
   use num_types, only : rp
   use space, only : space_t
+  use material_property, only : material_property_t
   use math, only : copy, cmult2, invers2, rzero
   use, intrinsic :: iso_c_binding, only : c_ptr
   implicit none
@@ -42,8 +43,8 @@ contains
     class(ax_t), intent(inout) :: Ax
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     type(c_ptr), intent(inout) :: event
     real(kind=rp) :: dtbd, rho_inv, mu_rho
     integer :: n
@@ -62,10 +63,10 @@ contains
 
     n = c_Xh%dof%size()
 
-    ! We assume the material properties are constant, and only their
-    ! reciprocals are needed here.
-    rho_inv = 1.0_rp / rho%x(1,1,1,1)
-    mu_rho = mu%x(1,1,1,1) / rho%x(1,1,1,1)
+    ! The material properties are uniform, and only their reciprocals are
+    ! needed here.
+    rho_inv = 1.0_rp / rho%value
+    mu_rho = mu%value / rho%value
     !OCL NORECURRENCE, NOVREC, NOALIAS
     !DIR$ CONCURRENT
     !DIR$ IVDEP
@@ -154,8 +155,8 @@ contains
     type(field_t), intent(inout) :: u_res, v_res, w_res
     type(field_t), intent(in) :: f_x, f_y, f_z
     type(coef_t), intent(inout) :: c_Xh
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
     real(kind=rp) :: rho_val, mu_val
@@ -164,9 +165,9 @@ contains
     integer, intent(in) :: n
     integer :: i
 
-    ! We assume the material properties are constant
-    rho_val = rho%x(1,1,1,1)
-    mu_val = mu%x(1,1,1,1)
+    ! The material properties are uniform
+    rho_val = rho%value
+    mu_val = mu%value
 
     !OCL NORECURRENCE, NOVREC, NOALIAS
     !DIR$ CONCURRENT

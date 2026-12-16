@@ -40,6 +40,7 @@ module pnpn_residual
   use space, only : space_t
   use mesh, only : mesh_t
   use num_types, only : rp
+  use material_property, only : material_property_t
   use, intrinsic :: iso_c_binding, only : c_ptr
   implicit none
   private
@@ -60,6 +61,7 @@ module pnpn_residual
      subroutine prs_res(p, p_res, u, v, w, u_e, v_e, w_e, f_x, f_y, f_z, c_xh,&
           gs_Xh, bc_prs_surface, bc_sym_surface, Ax, bd, dt, mu, rho, event)
        import field_t
+       import material_property_t
        import Ax_t
        import gs_t
        import facet_normal_t
@@ -78,8 +80,8 @@ module pnpn_residual
        class(Ax_t), intent(inout) :: Ax
        real(kind=rp), intent(in) :: bd
        real(kind=rp), intent(in) :: dt
-       type(field_t), intent(in) :: mu
-       type(field_t), intent(in) :: rho
+       type(material_property_t), intent(in) :: mu
+       type(material_property_t), intent(in) :: rho
        type(c_ptr), intent(inout) :: event
      end subroutine prs_res
   end interface
@@ -88,6 +90,7 @@ module pnpn_residual
      subroutine vel_res(Ax, u, v, w, u_res, v_res, w_res, &
           p, f_x, f_y, f_z, c_Xh, msh, Xh, mu, rho, bd, dt, n)
        import field_t
+       import material_property_t
        import Ax_t
        import gs_t
        import facet_normal_t
@@ -102,8 +105,8 @@ module pnpn_residual
        type(field_t), intent(inout) :: u_res, v_res, w_res
        type(field_t), intent(in) :: f_x, f_y, f_z
        type(coef_t), intent(inout) :: c_Xh
-       type(field_t), intent(in) :: mu
-       type(field_t), intent(in) :: rho
+       type(material_property_t), intent(in) :: mu
+       type(material_property_t), intent(in) :: rho
        real(kind=rp), intent(in) :: bd
        real(kind=rp), intent(in) :: dt
        integer, intent(in) :: n

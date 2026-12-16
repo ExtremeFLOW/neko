@@ -61,6 +61,7 @@ module case
   use mpi_f08, only : MPI_Bcast, MPI_CHARACTER, MPI_INTEGER, MPI_LOGICAL
   use registry, only : neko_registry, neko_const_registry
   use vector, only : vector_t
+  use field, only : field_t
 
   implicit none
   private
@@ -157,6 +158,7 @@ contains
     type(json_file) :: fluid_params, scalar_params, numerics_params
     type(json_file) :: json_subdict
     integer :: n_scalars, i
+    type(field_t), pointer :: rho
     logical :: tmp_feature
 
     !
@@ -325,6 +327,7 @@ contains
     end if
 
     if (scalar) then
+       rho => neko_registry%get_field(this%fluid%name // "_rho")
        allocate(this%scalars)
        if (this%params%valid_path('case.scalar')) then
           ! For backward compatibility
@@ -332,14 +335,14 @@ contains
           call this%scalars%init(this%msh, this%fluid%c_Xh, this%fluid%gs_Xh, &
                scalar_params, numerics_params, this%user, this%chkp, &
                this%fluid%ulag, this%fluid%vlag, this%fluid%wlag, &
-               this%fluid%ext_bdf, this%fluid%rho)
+               this%fluid%ext_bdf, rho)
        else
           ! Multiple scalars
           call json_get(this%params, 'case.scalars', json_subdict)
           call this%scalars%init(n_scalars, this%msh, this%fluid%c_Xh, &
                this%fluid%gs_Xh, json_subdict, numerics_params, this%user, &
                this%chkp, this%fluid%ulag, this%fluid%vlag, this%fluid%wlag, &
-               this%fluid%ext_bdf, this%fluid%rho)
+               this%fluid%ext_bdf, rho)
        end if
     end if
 

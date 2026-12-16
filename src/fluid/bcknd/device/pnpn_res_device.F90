@@ -40,6 +40,7 @@ module pnpn_res_device
   use mesh, only : mesh_t
   use num_types, only : rp, c_rp
   use space, only : space_t
+  use material_property, only : material_property_t
   use device_math, only : device_cfill, device_rzero
   use device_mathops, only : device_opcolv
   use pnpn_residual, only : pnpn_prs_res_t, pnpn_vel_res_t
@@ -285,8 +286,8 @@ contains
     class(Ax_t), intent(inout) :: Ax
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     type(c_ptr), intent(inout) :: event
     real(kind=rp) :: dtbd
     real(kind=rp) :: mu_val, rho_val
@@ -296,8 +297,8 @@ contains
 
 
     ! We assume the material properties are constant
-    mu_val = mu%x(1,1,1,1)
-    rho_val = rho%x(1,1,1,1)
+    mu_val = mu%value
+    rho_val = rho%value
 
     call neko_scratch_registry%request_field(ta1, temp_indices(1), .false.)
     call neko_scratch_registry%request_field(ta2, temp_indices(2), .false.)
@@ -414,8 +415,8 @@ contains
     type(field_t), intent(inout) :: u_res, v_res, w_res
     type(field_t), intent(in) :: f_x, f_y, f_z
     type(coef_t), intent(inout) :: c_Xh
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
     integer, intent(in) :: n
@@ -424,8 +425,8 @@ contains
     real(kind=rp) :: mu_val, rho_val
 
     ! We assume the material properties are constant
-    mu_val = mu%x(1,1,1,1)
-    rho_val = rho%x(1,1,1,1)
+    mu_val = mu%value
+    rho_val = rho%value
 
     call device_cfill(c_Xh%h1_d, mu_val, n)
     call device_cfill(c_Xh%h2_d, rho_val * (bd / dt), n)

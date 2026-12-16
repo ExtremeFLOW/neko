@@ -69,6 +69,10 @@ module fluid_scheme_compressible
   !> Base type of compressible fluid formulations.
   type, public, abstract, extends(fluid_scheme_base_t) :: &
        fluid_scheme_compressible_t
+     !> The density field
+     type(field_t), pointer :: rho => null()
+     !> The dynamic viscosity
+     type(field_t), pointer :: mu => null()
      !> The momentum field
      type(field_t), pointer :: m_x => null() !< x-component of Momentum
      type(field_t), pointer :: m_y => null() !< y-component of Momentum

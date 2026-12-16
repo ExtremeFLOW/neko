@@ -69,10 +69,13 @@ module fluid_volflow
   use coefs, only : coef_t
   use time_state, only : time_state_t
   use time_scheme_controller, only : time_scheme_controller_t
-  use math, only : copy, glsc2, glmin, glmax, add2, abscmp
+  use math, only : copy, glsc2, glmin, glmax, add2, abscmp, relcmp, &
+       invers2, cmult2, &
+       rzero
   use neko_config, only : NEKO_BCKND_DEVICE
-  use device_math, only : device_cfill, device_rzero, device_copy, &
-       device_add2, device_add2s2, device_glsc2
+  use device_math, only : device_rzero, device_copy, &
+       device_add2, device_add2s2, device_glsc2, device_invcol1, device_cmult2
+  use material_property, only : material_property_t
   use device_mathops, only : device_opchsign
   use gather_scatter, only : gs_t, GS_OP_ADD
   use json_module, only : json_file
@@ -95,6 +98,10 @@ module fluid_volflow
      real(kind=rp) :: flow_rate
      real(kind=rp) :: dtlag = 0d0
      real(kind=rp) :: bdlag = 0d0 !< Pointless since we do not vary the timestep
+     !> Density used for the base flow, when it is uniform.
+     real(kind=rp) :: rholag = 0.0_rp
+     !> Viscosity used for the base flow, when it is uniform.
+     real(kind=rp) :: mulag = 0.0_rp
      type(field_t) :: u_vol, v_vol, w_vol, p_vol
      real(kind=rp) :: domain_length, base_flow
    contains
@@ -169,10 +176,10 @@ contains
     class(ksp_t), intent(inout) :: ksp_prs, ksp_vel
     class(pc_t), intent(inout) :: pc_prs, pc_vel
     real(kind=rp), intent(in) :: bd
-    real(kind=rp), intent(in) :: rho, dt
-    type(field_t) :: mu
+    real(kind=rp), intent(in) :: dt
+    type(material_property_t), intent(in) :: rho, mu
     integer, intent(in) :: vel_max_iter, prs_max_iter
-    integer :: n, i
+    integer :: n
     real(kind=rp) :: xlmin, xlmax
     real(kind=rp) :: ylmin, ylmax
     real(kind=rp) :: zlmin, zlmax
@@ -205,20 +212,15 @@ contains
          this%domain_length = zlmax - zlmin
       end if
 
+      ! The base flow is computed rarely, so the material properties are
+      ! always used as fields here.
       if (NEKO_BCKND_DEVICE .eq. 1) then
-         call device_cfill(c_Xh%h1_d, 1.0_rp/rho, n)
+         call device_copy(c_Xh%h1_d, rho%f%x_d, n)
+         call device_invcol1(c_Xh%h1_d, n)
          call device_rzero(c_Xh%h2_d, n)
       else
-         !OCL NORECURRENCE, NOVREC, NOALIAS
-         !DIR$ CONCURRENT
-         !DIR$ IVDEP
-         !GCC$ ivdep
-         !$omp parallel do
-         do i = 1, n
-            c_Xh%h1(i,1,1,1) = 1.0_rp / rho
-            c_Xh%h2(i,1,1,1) = 0.0_rp
-         end do
-         !$omp end parallel do
+         call invers2(c_Xh%h1, rho%f%x, n)
+         call rzero(c_Xh%h2, n)
       end if
       c_Xh%ifh2 = .false.
 
@@ -280,11 +282,11 @@ contains
       end if
 
       if (NEKO_BCKND_DEVICE .eq. 1) then
-         call device_copy(c_Xh%h1_d, mu%x_d, n)
-         call device_cfill(c_Xh%h2_d, rho * (bd / dt), n)
+         call device_copy(c_Xh%h1_d, mu%f%x_d, n)
+         call device_cmult2(c_Xh%h2_d, rho%f%x_d, bd / dt, n)
       else
-         call copy(c_Xh%h1, mu%x, n)
-         c_Xh%h2 = rho * (bd / dt)
+         call copy(c_Xh%h1, mu%f%x, n)
+         call cmult2(c_Xh%h2, rho%f%x, bd / dt, n)
       end if
       c_Xh%ifh2 = .true.
 
@@ -357,8 +359,8 @@ contains
     type(gs_t), intent(inout) :: gs_Xh
     type(time_scheme_controller_t), intent(in) :: ext_bdf
     type(time_state_t), intent(in) :: time
-    real(kind=rp), intent(in) :: rho, dt
-    type(field_t) :: mu
+    real(kind=rp), intent(in) :: dt
+    type(material_property_t), intent(in) :: rho, mu
     type(scalar_bc_projector_t), intent(inout) :: dp_projector
     class(vector_bc_projector_t), intent(inout) :: vel_projector
     class(ax_t), intent(in) :: Ax_vel
@@ -392,10 +394,24 @@ contains
       this%dtlag = dt
       this%bdlag = ext_bdf%diffusion_coeffs%x(1)
 
+      ! Also recompute if a uniform material property has changed. The
+      ! base flow is not recomputed for properties that vary in space.
+      if (rho%is_uniform()) then
+         if (.not. relcmp(rho%value, this%rholag)) ifcomp = 1.0_rp
+      end if
+      if (mu%is_uniform()) then
+         if (.not. relcmp(mu%value, this%mulag)) ifcomp = 1.0_rp
+      end if
+
       call MPI_Allreduce(MPI_IN_PLACE, ifcomp, 1, &
            MPI_REAL_PRECISION, MPI_SUM, NEKO_COMM, ierr)
 
       if (ifcomp .gt. 0d0) then
+         ! Only stored here, so that slow changes accumulate until they are
+         ! large enough to be detected.
+         if (rho%is_uniform()) this%rholag = rho%value
+         if (mu%is_uniform()) this%mulag = mu%value
+
          call this%compute(u_res, v_res, w_res, p_res, &
               ext_bdf, gs_Xh, c_Xh, rho, mu, ext_bdf%diffusion_coeffs%x(1), dt, &
               dp_projector, vel_projector, &
