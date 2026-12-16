@@ -38,11 +38,12 @@ var searchData=
   ['preview_35',['Mesh preview',['../d6/dcf/case-file_fluid.html#autotoc_md88',1,'']]],
   ['priority_36',['Boundary classes and priority',['../d9/d16/mixed-bc-resolution.html#mixed-bc-priority',1,'']]],
   ['probes_37',['probes',['../d3/d84/simcomps.html#simcomp_probes',1,'']]],
-  ['programming_20patterns_20and_20conventions_38',['Programming patterns and conventions',['../d0/d47/dev_patterns.html',1,'developer-guide']]],
-  ['projectors_39',['Nodal projectors',['../d9/d16/mixed-bc-resolution.html#mixed-bc-projectors',1,'']]],
-  ['properties_40',['properties',['../d6/dcf/case-file_fluid.html#autotoc_md79',1,'Material properties'],['../d9/d6d/case-file_scalar.html#autotoc_md99',1,'Material properties'],['../d6/def/user-file.html#user-file_mat-prop',1,'Setting material properties']]],
-  ['publications_41',['Publications',['../de/d26/publications.html',1,'appendices']]],
-  ['pyneko_42',['Python (pyneko)',['../d8/daa/api.html#autotoc_md67',1,'']]],
-  ['python_20optional_43',['Python (optional)',['../d5/dfc/installation.html#deps-python',1,'']]],
-  ['python_20pyneko_44',['Python (pyneko)',['../d8/daa/api.html#autotoc_md67',1,'']]]
+  ['process_20control_38',['Process control',['../dc/d3c/performance.html#performance-process-control',1,'']]],
+  ['programming_20patterns_20and_20conventions_39',['Programming patterns and conventions',['../d0/d47/dev_patterns.html',1,'developer-guide']]],
+  ['projectors_40',['Nodal projectors',['../d9/d16/mixed-bc-resolution.html#mixed-bc-projectors',1,'']]],
+  ['properties_41',['properties',['../d6/dcf/case-file_fluid.html#autotoc_md79',1,'Material properties'],['../d9/d6d/case-file_scalar.html#autotoc_md99',1,'Material properties'],['../d6/def/user-file.html#user-file_mat-prop',1,'Setting material properties']]],
+  ['publications_42',['Publications',['../de/d26/publications.html',1,'appendices']]],
+  ['pyneko_43',['Python (pyneko)',['../d8/daa/api.html#autotoc_md67',1,'']]],
+  ['python_20optional_44',['Python (optional)',['../d5/dfc/installation.html#deps-python',1,'']]],
+  ['python_20pyneko_45',['Python (pyneko)',['../d8/daa/api.html#autotoc_md67',1,'']]]
 ];

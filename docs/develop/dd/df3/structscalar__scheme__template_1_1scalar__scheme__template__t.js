@@ -46,6 +46,7 @@ var structscalar__scheme__template_1_1scalar__scheme__template__t =
     [ "u", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a44037993bd8743a0f5021ddf8c0b49de", null ],
     [ "user_material_properties", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a8520f100dad699d7a112b4042ab695e4", null ],
     [ "v", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a6eb0f84d7e313f889e52bdc44ceeaba6", null ],
+    [ "variable_material_properties", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#aff5d012a7acc34d0ab14a9a38c3825fc", null ],
     [ "w", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a0b26b36a90acaf3a7936a1f2865ee291", null ],
     [ "xh", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a98d6e15f64240a0e2bbdce68c4e0b4ec", null ]
 ];

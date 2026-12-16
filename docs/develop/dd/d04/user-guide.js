@@ -145,6 +145,7 @@ var user_guide =
         [ "SEM operator auto-tuning", "dc/d3c/performance.html#performance-operator-autotuning", null ]
       ] ],
       [ "Running a simulation", "dc/d3c/performance.html#autotoc_md164", [
+        [ "Process control", "dc/d3c/performance.html#performance-process-control", null ],
         [ "Gather-scatter communication backends", "dc/d3c/performance.html#autotoc_md165", [
           [ "The crystal router backends", "dc/d3c/performance.html#performance-gs-crystal", null ],
           [ "Runtime autotuning of the comm. backend", "dc/d3c/performance.html#performance-gs-autotuning", [

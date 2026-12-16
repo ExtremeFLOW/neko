@@ -143,8 +143,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a9df9d0bd360b6ae889de1fe53e8759e1 template"><td class="memItemLeft" align="right" valign="top">__device__ T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9df9d0bd360b6ae889de1fe53e8759e1">f_theta_convective</a> (T Ri_b, T c)</td></tr>
 <tr class="memitem:a4bc5296cee245d3f8633310bd127a3b7" id="r_a4bc5296cee245d3f8633310bd127a3b7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a4bc5296cee245d3f8633310bd127a3b7 template"><td class="memItemLeft" align="right" valign="top">__device__ T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bc5296cee245d3f8633310bd127a3b7">tau_convective</a> (T magu, T Ri_b, T h, T z0, T kappa)</td></tr>
-<tr class="memitem:a62ddc2320f6eb2286b3160f33a9e8a42" id="r_a62ddc2320f6eb2286b3160f33a9e8a42"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a62ddc2320f6eb2286b3160f33a9e8a42 template"><td class="memItemLeft" align="right" valign="top">__device__ T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62ddc2320f6eb2286b3160f33a9e8a42">heat_flux_convective</a> (T ti, T ts, T Ri_b, T h, T magu, T z0h, T kappa)</td></tr>
+<tr class="memitem:a32ac80deb45edf7f531ea1c8c1f9d91b" id="r_a32ac80deb45edf7f531ea1c8c1f9d91b"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a32ac80deb45edf7f531ea1c8c1f9d91b template"><td class="memItemLeft" align="right" valign="top">__device__ T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32ac80deb45edf7f531ea1c8c1f9d91b">heat_flux_convective</a> (T ti, T ts, T Ri_b, T h, T magu, T z0h, T kappa, T Pr)</td></tr>
 <tr class="memitem:a59df68e443b14ca8e02935af81ee61ed" id="r_a59df68e443b14ca8e02935af81ee61ed"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a59df68e443b14ca8e02935af81ee61ed template"><td class="memItemLeft" align="right" valign="top">__device__ T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59df68e443b14ca8e02935af81ee61ed">tau_neutral</a> (T magu, T h, T z0, T kappa)</td></tr>
 <tr class="memitem:ac54a5f42c455117a3eaa8ca29a1f70a5" id="r_ac54a5f42c455117a3eaa8ca29a1f70a5"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -271,7 +271,7 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="../../da/d4a/cuda_2richardson__kernel_8h_a9df9d0bd360b6ae889de1fe53e8759e1_icgraph.png" border="0" usemap="#ada/d4a/cuda_2richardson__kernel_8h_a9df9d0bd360b6ae889de1fe53e8759e1_icgraph" loading="lazy" alt=""/></div>
 <map name="ada/d4a/cuda_2richardson__kernel_8h_a9df9d0bd360b6ae889de1fe53e8759e1_icgraph" id="ada/d4a/cuda_2richardson__kernel_8h_a9df9d0bd360b6ae889de1fe53e8759e1_icgraph">
 <area shape="rect" title=" " alt="" coords="1141,88,1286,115"/>
-<area shape="rect" href="../../da/d4a/cuda_2richardson__kernel_8h.html#a62ddc2320f6eb2286b3160f33a9e8a42" title=" " alt="" coords="934,88,1093,115"/>
+<area shape="rect" href="../../da/d4a/cuda_2richardson__kernel_8h.html#a32ac80deb45edf7f531ea1c8c1f9d91b" title=" " alt="" coords="934,88,1093,115"/>
 <area shape="poly" title=" " alt="" coords="1123,102,1094,104,1094,99,1128,101"/>
 <area shape="rect" href="../../da/d4a/cuda_2richardson__kernel_8h.html#ae3ca444aa846fdc12c5a4a1bd8d1ff2f" title=" " alt="" coords="732,88,886,115"/>
 <area shape="poly" title=" " alt="" coords="916,102,886,104,886,99,921,101"/>
@@ -333,8 +333,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a62ddc2320f6eb2286b3160f33a9e8a42" name="a62ddc2320f6eb2286b3160f33a9e8a42"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a62ddc2320f6eb2286b3160f33a9e8a42">&#9670;&#160;</a></span>heat_flux_convective()</h2>
+<a id="a32ac80deb45edf7f531ea1c8c1f9d91b" name="a32ac80deb45edf7f531ea1c8c1f9d91b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32ac80deb45edf7f531ea1c8c1f9d91b">&#9670;&#160;</a></span>heat_flux_convective()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -374,7 +374,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>kappa</em></span>&#160;)</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>kappa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>Pr</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -383,8 +388,8 @@ template&lt;typename T&gt; </div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../da/d4a/cuda_2richardson__kernel_8h_a62ddc2320f6eb2286b3160f33a9e8a42_cgraph.png" border="0" usemap="#ada/d4a/cuda_2richardson__kernel_8h_a62ddc2320f6eb2286b3160f33a9e8a42_cgraph" loading="lazy" alt=""/></div>
-<map name="ada/d4a/cuda_2richardson__kernel_8h_a62ddc2320f6eb2286b3160f33a9e8a42_cgraph" id="ada/d4a/cuda_2richardson__kernel_8h_a62ddc2320f6eb2286b3160f33a9e8a42_cgraph">
+<div class="center"><img src="../../da/d4a/cuda_2richardson__kernel_8h_a32ac80deb45edf7f531ea1c8c1f9d91b_cgraph.png" border="0" usemap="#ada/d4a/cuda_2richardson__kernel_8h_a32ac80deb45edf7f531ea1c8c1f9d91b_cgraph" loading="lazy" alt=""/></div>
+<map name="ada/d4a/cuda_2richardson__kernel_8h_a32ac80deb45edf7f531ea1c8c1f9d91b_cgraph" id="ada/d4a/cuda_2richardson__kernel_8h_a32ac80deb45edf7f531ea1c8c1f9d91b_cgraph">
 <area shape="rect" title=" " alt="" coords="5,5,165,33"/>
 <area shape="rect" href="../../da/d4a/cuda_2richardson__kernel_8h.html#a9df9d0bd360b6ae889de1fe53e8759e1" title=" " alt="" coords="213,5,358,33"/>
 <area shape="poly" title=" " alt="" coords="165,17,200,19,195,19,165,22"/>
@@ -393,8 +398,8 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../da/d4a/cuda_2richardson__kernel_8h_a62ddc2320f6eb2286b3160f33a9e8a42_icgraph.png" border="0" usemap="#ada/d4a/cuda_2richardson__kernel_8h_a62ddc2320f6eb2286b3160f33a9e8a42_icgraph" loading="lazy" alt=""/></div>
-<map name="ada/d4a/cuda_2richardson__kernel_8h_a62ddc2320f6eb2286b3160f33a9e8a42_icgraph" id="ada/d4a/cuda_2richardson__kernel_8h_a62ddc2320f6eb2286b3160f33a9e8a42_icgraph">
+<div class="center"><img src="../../da/d4a/cuda_2richardson__kernel_8h_a32ac80deb45edf7f531ea1c8c1f9d91b_icgraph.png" border="0" usemap="#ada/d4a/cuda_2richardson__kernel_8h_a32ac80deb45edf7f531ea1c8c1f9d91b_icgraph" loading="lazy" alt=""/></div>
+<map name="ada/d4a/cuda_2richardson__kernel_8h_a32ac80deb45edf7f531ea1c8c1f9d91b_icgraph" id="ada/d4a/cuda_2richardson__kernel_8h_a32ac80deb45edf7f531ea1c8c1f9d91b_icgraph">
 <area shape="rect" title=" " alt="" coords="934,88,1093,115"/>
 <area shape="rect" href="../../da/d4a/cuda_2richardson__kernel_8h.html#ae3ca444aa846fdc12c5a4a1bd8d1ff2f" title=" " alt="" coords="732,88,886,115"/>
 <area shape="poly" title=" " alt="" coords="916,102,886,104,886,99,921,101"/>
@@ -736,7 +741,7 @@ Here is the call graph for this function:</div>
 <div class="center"><img src="../../da/d4a/cuda_2richardson__kernel_8h_ae3ca444aa846fdc12c5a4a1bd8d1ff2f_cgraph.png" border="0" usemap="#ada/d4a/cuda_2richardson__kernel_8h_ae3ca444aa846fdc12c5a4a1bd8d1ff2f_cgraph" loading="lazy" alt=""/></div>
 <map name="ada/d4a/cuda_2richardson__kernel_8h_ae3ca444aa846fdc12c5a4a1bd8d1ff2f_cgraph" id="ada/d4a/cuda_2richardson__kernel_8h_ae3ca444aa846fdc12c5a4a1bd8d1ff2f_cgraph">
 <area shape="rect" title=" " alt="" coords="5,136,159,164"/>
-<area shape="rect" href="../../da/d4a/cuda_2richardson__kernel_8h.html#a62ddc2320f6eb2286b3160f33a9e8a42" title=" " alt="" coords="207,5,366,33"/>
+<area shape="rect" href="../../da/d4a/cuda_2richardson__kernel_8h.html#a32ac80deb45edf7f531ea1c8c1f9d91b" title=" " alt="" coords="207,5,366,33"/>
 <area shape="poly" title=" " alt="" coords="95,134,141,90,172,65,205,44,222,38,218,41,208,48,175,70,145,94,99,137"/>
 <area shape="rect" href="../../da/d4a/cuda_2richardson__kernel_8h.html#ac54a5f42c455117a3eaa8ca29a1f70a5" title=" " alt="" coords="219,57,354,85"/>
 <area shape="poly" title=" " alt="" coords="114,133,206,95,229,89,224,92,208,100,117,138"/>

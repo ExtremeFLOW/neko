@@ -123,15 +123,15 @@ Collaboration diagram for rhs_maker_cpu::rhs_maker_ext_cpu_t:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:aa53665fddcdda5cd7f97c9b5898265cd" id="r_aa53665fddcdda5cd7f97c9b5898265cd"><td class="memItemLeft" align="right" valign="top">procedure, nopass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa53665fddcdda5cd7f97c9b5898265cd">compute_fluid</a> (fx_lag, fy_lag, fz_lag, fx_laglag, fy_laglag, fz_laglag, fx, fy, fz, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, ext_coeffs, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a85acb4f4699985c9b2191dac3f9b3515" id="r_a85acb4f4699985c9b2191dac3f9b3515"><td class="memItemLeft" align="right" valign="top">procedure, nopass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85acb4f4699985c9b2191dac3f9b3515">compute_fluid</a> (fx_lag, fy_lag, fz_lag, fx_laglag, fy_laglag, fz_laglag, fx, fy, fz, ext_coeffs, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memitem:a0f4c8807fab1abc419066d27dfc36c5c" id="r_a0f4c8807fab1abc419066d27dfc36c5c"><td class="memItemLeft" align="right" valign="top">procedure, nopass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f4c8807fab1abc419066d27dfc36c5c">compute_scalar</a> (fs_lag, fs_laglag, fs, ext_coeffs, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
 <p class="definition">Definition at line <a class="el" href="../../d3/d72/rhs__maker__cpu_8f90_source.html#l00016">16</a> of file <a class="el" href="../../d3/d72/rhs__maker__cpu_8f90_source.html">rhs_maker_cpu.f90</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function/Subroutine Documentation</h2>
-<a id="aa53665fddcdda5cd7f97c9b5898265cd" name="aa53665fddcdda5cd7f97c9b5898265cd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa53665fddcdda5cd7f97c9b5898265cd">&#9670;&#160;</a></span>compute_fluid()</h2>
+<a id="a85acb4f4699985c9b2191dac3f9b3515" name="a85acb4f4699985c9b2191dac3f9b3515"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85acb4f4699985c9b2191dac3f9b3515">&#9670;&#160;</a></span>compute_fluid()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -187,11 +187,6 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(4), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ext_coeffs</em></span>, </td>
         </tr>
         <tr>
@@ -207,7 +202,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="../../d8/d03/structrhs__maker_1_1rhs__maker__ext__t.html#a7e948924624f78008211632f80ec7aa6">rhs_maker::rhs_maker_ext_t</a>.</p>
+<p>Implements <a class="el" href="../../d8/d03/structrhs__maker_1_1rhs__maker__ext__t.html#a5f67b431a209ff24c5219f4bf4b24256">rhs_maker::rhs_maker_ext_t</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="../../d3/d72/rhs__maker__cpu_8f90_source.html#l00018">18</a> of file <a class="el" href="../../d3/d72/rhs__maker__cpu_8f90_source.html">rhs_maker_cpu.f90</a>.</p>
 

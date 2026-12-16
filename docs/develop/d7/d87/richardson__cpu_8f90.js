@@ -2,7 +2,7 @@ var richardson__cpu_8f90 =
 [
     [ "richardson_cpu::tau_interface", "d0/d9b/interfacerichardson__cpu_1_1tau__interface.html", "d0/d9b/interfacerichardson__cpu_1_1tau__interface" ],
     [ "richardson_cpu::heat_flux_interface", "d4/da1/interfacerichardson__cpu_1_1heat__flux__interface.html", "d4/da1/interfacerichardson__cpu_1_1heat__flux__interface" ],
-    [ "richardson_cpu::assign_bc_value", "d4/d09/namespacerichardson__cpu.html#a0a8c76b53d0bdedb36ec98a1c21c1ec5", null ],
+    [ "richardson_cpu::assign_bc_value", "d4/d09/namespacerichardson__cpu.html#a63b86101735e11756d1eb2cf9aea213a", null ],
     [ "richardson_cpu::compute_ri_b", "d4/d09/namespacerichardson__cpu.html#aecc3d61378ca08eb69291355923e6823", null ],
     [ "richardson_cpu::f_tau_convective", "d4/d09/namespacerichardson__cpu.html#ab4ba78a64b7945c05e5527144d4e2c43", null ],
     [ "richardson_cpu::f_tau_stable", "d4/d09/namespacerichardson__cpu.html#a70162ab3de40f999dcfb319aedc50793", null ],

@@ -1,13 +1,21 @@
 <map id="neko::neko_job_info" name="neko::neko_job_info">
-<area shape="rect" id="Node000001" title="Display job information, number of MPI ranks, CPU type and selected hardware backend." alt="" coords="5,84,156,112"/>
-<area shape="rect" id="Node000002" href="$d0/dbe/namespacedevice.html#aacdc0ad29b09298498fc06f3106fe4f4" title=" " alt="" coords="224,57,383,85"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,86,211,82,206,83,156,91"/>
-<area shape="rect" id="Node000006" href="$d5/d81/namespacesystem.html#a35841ee3fbe6882a5d4c8507984d9904" title="Retrieve the system&#39;s CPU name (type)." alt="" coords="204,109,403,137"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="156,104,191,110,186,110,156,109"/>
+<area shape="rect" id="Node000001" title="Display job information, number of MPI ranks, CPU type and selected hardware backend." alt="" coords="5,177,156,205"/>
+<area shape="rect" id="Node000002" href="$d0/dbe/namespacedevice.html#aacdc0ad29b09298498fc06f3106fe4f4" title=" " alt="" coords="224,88,383,116"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,174,253,119,252,124,118,179"/>
+<area shape="rect" id="Node000006" href="$d4/d63/namespaceprocctrl.html#a81990a56bc2e185923b1379f62040bbf" title="Log the outcome of the settings requested through the environment." alt="" coords="240,169,367,214"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="155,189,227,190,222,192,156,194"/>
+<area shape="rect" id="Node000010" href="$d5/d81/namespacesystem.html#a35841ee3fbe6882a5d4c8507984d9904" title="Retrieve the system&#39;s CPU name (type)." alt="" coords="204,237,403,265"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="132,203,204,223,233,233,227,233,203,228,131,208"/>
 <area shape="rect" id="Node000003" href="$db/d9a/namespacecuda__intf.html#a05388b77b2bea0507b51694ea4bceb1f" title=" " alt="" coords="451,5,664,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="374,54,474,36,469,37,375,59"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="338,85,450,43,482,36,477,38,452,48,340,90"/>
 <area shape="rect" id="Node000004" href="$d0/d4e/namespacehip__intf.html#a1c8e3cf5e89ffe1b50253b6b38e45a93" title=" " alt="" coords="462,57,653,85"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="383,69,449,71,444,72,384,74"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="383,90,449,84,444,85,384,95"/>
 <area shape="rect" id="Node000005" href="$d3/d3b/namespaceopencl__intf.html#a07ec4ed5818678cf793c11b2b44543ca" title=" " alt="" coords="486,109,629,154"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="365,83,473,111,468,111,365,88"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="383,108,473,121,468,122,384,114"/>
+<area shape="rect" id="Node000007" href="$d6/d84/namespaceutils.html#a8de91e60607d8bf98d265d9e9a90f88f" title="Reports a warning to standard output." alt="" coords="484,177,631,205"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="367,189,471,191,466,192,368,194"/>
+<area shape="rect" id="Node000009" href="$d4/d63/namespaceprocctrl.html#a8336995c64b110ac7552309bc5dafa7f" title="Retrieve the outcome of a setting." alt="" coords="494,229,621,274"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="368,204,481,232,476,233,367,209"/>
+<area shape="rect" id="Node000008" href="$d6/d84/namespaceutils.html#a9d0e38f6ffcd4c728be74f8b39b9ffc1" title="Default throw method for warnings. Does nothing." alt="" coords="712,169,860,214"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="631,189,699,191,694,191,632,194"/>
 </map>

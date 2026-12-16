@@ -10,7 +10,7 @@
 <area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="119,291,281,418,276,421,118,296"/>
 <area shape="rect" id="Node000033" href="$d3/d22/namespacerichardson.html#a21876c302c8bbb83882d77251432e958" title=" " alt="" coords="238,520,403,565"/>
 <area shape="poly" id="edge32_Node000001_Node000033" title=" " alt="" coords="98,290,118,332,145,382,179,436,220,484,255,512,250,512,217,488,175,439,140,385,114,334,98,296"/>
-<area shape="rect" id="Node000005" href="$d4/d09/namespacerichardson__cpu.html#a0a8c76b53d0bdedb36ec98a1c21c1ec5" title="Initialises q when the temperature surface bc is dirichlet." alt="" coords="493,128,662,173"/>
+<area shape="rect" id="Node000005" href="$d4/d09/namespacerichardson__cpu.html#a63b86101735e11756d1eb2cf9aea213a" title="Initialises q and ts from the surface boundary condition." alt="" coords="493,128,662,173"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="399,245,420,233,435,221,444,209,453,196,468,183,481,178,477,181,472,187,457,199,448,212,439,225,424,238,402,250"/>
 <area shape="rect" id="Node000006" href="$d4/d09/namespacerichardson__cpu.html#aecc3d61378ca08eb69291355923e6823" title="Computes the Richardson number." alt="" coords="470,196,685,224"/>
 <area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="417,245,503,227,498,230,419,250"/>
@@ -42,7 +42,7 @@
 <area shape="poly" id="edge30_Node000018_Node000031" title=" " alt="" coords="422,470,493,486,488,487,422,475"/>
 <area shape="rect" id="Node000020" href="$da/d4a/cuda_2richardson__kernel_8h.html#ae3ca444aa846fdc12c5a4a1bd8d1ff2f" title=" " alt="" coords="735,438,888,466"/>
 <area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="673,449,722,451,716,452,674,454"/>
-<area shape="rect" id="Node000021" href="$da/d4a/cuda_2richardson__kernel_8h.html#a62ddc2320f6eb2286b3160f33a9e8a42" title=" " alt="" coords="945,351,1104,379"/>
+<area shape="rect" id="Node000021" href="$da/d4a/cuda_2richardson__kernel_8h.html#a32ac80deb45edf7f531ea1c8c1f9d91b" title=" " alt="" coords="945,351,1104,379"/>
 <area shape="poly" id="edge20_Node000020_Node000021" title=" " alt="" coords="839,435,937,389,956,385,961,383,939,394,841,440"/>
 <area shape="rect" id="Node000023" href="$da/d4a/cuda_2richardson__kernel_8h.html#ac54a5f42c455117a3eaa8ca29a1f70a5" title=" " alt="" coords="957,403,1092,431"/>
 <area shape="poly" id="edge22_Node000020_Node000023" title=" " alt="" coords="888,437,944,430,939,431,889,442"/>

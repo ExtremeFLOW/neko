@@ -1588,6 +1588,11 @@ var annotated_dup =
     [ "probes", "d2/d4d/namespaceprobes.html", [
       [ "probes_t", "d7/dd3/structprobes_1_1probes__t.html", "d7/dd3/structprobes_1_1probes__t" ]
     ] ],
+    [ "procctrl", "d4/d63/namespaceprocctrl.html", [
+      [ "procctrl_init", "d3/dc8/interfaceprocctrl_1_1procctrl__init.html", "d3/dc8/interfaceprocctrl_1_1procctrl__init" ],
+      [ "procctrl_size", "d1/d59/interfaceprocctrl_1_1procctrl__size.html", "d1/d59/interfaceprocctrl_1_1procctrl__size" ],
+      [ "procctrl_get", "d4/dda/interfaceprocctrl_1_1procctrl__get.html", "d4/dda/interfaceprocctrl_1_1procctrl__get" ]
+    ] ],
     [ "projection", "d3/d06/namespaceprojection.html", [
       [ "projection_t", "d5/dcf/structprojection_1_1projection__t.html", "d5/dcf/structprojection_1_1projection__t" ]
     ] ],

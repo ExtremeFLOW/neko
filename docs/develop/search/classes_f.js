@@ -55,7 +55,10 @@ var searchData=
   ['precon_5fallocator_5fentry_52',['precon_allocator_entry',['../dd/d81/structprecon_1_1precon__allocator__entry.html',1,'precon']]],
   ['preconditioner_5ftemplate_5ft_53',['preconditioner_template_t',['../d9/d31/structpreconditioner__template_1_1preconditioner__template__t.html',1,'preconditioner_template']]],
   ['probes_5ft_54',['probes_t',['../d7/dd3/structprobes_1_1probes__t.html',1,'probes']]],
-  ['projection_5ft_55',['projection_t',['../d5/dcf/structprojection_1_1projection__t.html',1,'projection']]],
-  ['projection_5fvel_5ft_56',['projection_vel_t',['../d8/dfd/structprojection__vel_1_1projection__vel__t.html',1,'projection_vel']]],
-  ['prs_5fres_57',['prs_res',['../dc/d18/interfacepnpn__residual_1_1prs__res.html',1,'pnpn_residual']]]
+  ['procctrl_5fget_55',['procctrl_get',['../d4/dda/interfaceprocctrl_1_1procctrl__get.html',1,'procctrl']]],
+  ['procctrl_5finit_56',['procctrl_init',['../d3/dc8/interfaceprocctrl_1_1procctrl__init.html',1,'procctrl']]],
+  ['procctrl_5fsize_57',['procctrl_size',['../d1/d59/interfaceprocctrl_1_1procctrl__size.html',1,'procctrl']]],
+  ['projection_5ft_58',['projection_t',['../d5/dcf/structprojection_1_1projection__t.html',1,'projection']]],
+  ['projection_5fvel_5ft_59',['projection_vel_t',['../d8/dfd/structprojection__vel_1_1projection__vel__t.html',1,'projection_vel']]],
+  ['prs_5fres_60',['prs_res',['../dc/d18/interfacepnpn__residual_1_1prs__res.html',1,'pnpn_residual']]]
 ];

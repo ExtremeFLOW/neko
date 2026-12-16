@@ -299,7 +299,7 @@ Available conditions</h2>
 <div class="line">  &quot;zone_indices&quot;: [1, 2]</div>
 <div class="line">}</div>
 </div><!-- fragment --></li>
-<li><span class="tt"><a class="el" href="../../da/dea/namespaceshear__stress.html" title="Defines a shear stress boundary condition for a vector field. Maintainer: Timofey Mukha.">shear_stress</a></span>. Non-penetration condition combined with a set shear stress vector. Only works with axis-aligned boundaries. The stress value is specified by the <span class="tt">value</span> keyword, which should be an array of 3 reals. It is the responsibility of the user to set the vector in the direction parallel to the boundary. <div class="fragment"><div class="line">{</div>
+<li><span class="tt"><a class="el" href="../../da/dea/namespaceshear__stress.html" title="Defines a shear stress boundary condition for a vector field. Maintainer: Timofey Mukha.">shear_stress</a></span>. Non-penetration condition combined with a set shear stress vector. Only works with axis-aligned boundaries. The stress value is specified by the <span class="tt">value</span> keyword, which should be an array of 3 reals. It is a stress, i.e. a force per unit area, not divided by the density. It is the responsibility of the user to set the vector in the direction parallel to the boundary. <div class="fragment"><div class="line">{</div>
 <div class="line">  &quot;type&quot;: &quot;shear_stress&quot;,</div>
 <div class="line">  &quot;value&quot;: [&quot;1, 0, 0&quot;],</div>
 <div class="line">  &quot;zone_indices&quot;: [1, 2]</div>

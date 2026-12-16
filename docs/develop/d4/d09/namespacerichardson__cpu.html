@@ -113,8 +113,8 @@ Data Types</h2></td></tr>
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:aecc3d61378ca08eb69291355923e6823" id="r_aecc3d61378ca08eb69291355923e6823"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aecc3d61378ca08eb69291355923e6823">compute_ri_b</a> (bc_type, g_dot_n, hi, ti, ts, magu, kappa, q, ri_b)</td></tr>
 <tr class="memdesc:aecc3d61378ca08eb69291355923e6823"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the Richardson number.  <br /></td></tr>
-<tr class="memitem:a0a8c76b53d0bdedb36ec98a1c21c1ec5" id="r_a0a8c76b53d0bdedb36ec98a1c21c1ec5"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a8c76b53d0bdedb36ec98a1c21c1ec5">assign_bc_value</a> (bc_type, bc_value, q, ts, ti, kappa, utau, z0h, hi)</td></tr>
-<tr class="memdesc:a0a8c76b53d0bdedb36ec98a1c21c1ec5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialises q when the temperature surface bc is dirichlet.  <br /></td></tr>
+<tr class="memitem:a63b86101735e11756d1eb2cf9aea213a" id="r_a63b86101735e11756d1eb2cf9aea213a"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63b86101735e11756d1eb2cf9aea213a">assign_bc_value</a> (bc_type, bc_value, q, ts, ti, kappa, utau, z0h, hi, pr)</td></tr>
+<tr class="memdesc:a63b86101735e11756d1eb2cf9aea213a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialises q and ts from the surface boundary condition.  <br /></td></tr>
 <tr class="memitem:aaf05f6297c003348e01bd01b9312eb49" id="r_aaf05f6297c003348e01bd01b9312eb49"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf05f6297c003348e01bd01b9312eb49">set_stability_regime</a> (ri_b, ri_threshold)</td></tr>
 <tr class="memdesc:aaf05f6297c003348e01bd01b9312eb49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the stability regime based on the Richardson number value (quite arbitrary).  <br /></td></tr>
 <tr class="memitem:a3b07783371c8108662acdc99e2943b82" id="r_a3b07783371c8108662acdc99e2943b82"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b07783371c8108662acdc99e2943b82">richardson_compute_cpu</a> (<a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a7c8003e3422abb0b6eec11f6ebf6e6fb">u</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ad44828fa187c7f6962d8ef80a111c535">v</a>, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#a43799c7789aa82c19649dc9f75f8a87f">w</a>, temp, temp_w, n_x, n_y, n_z, h, tau_x, tau_y, tau_z, n_nodes, kappa, mu_w, rho_w, g_vec, pr, z0, z0h_in, bc_type, bc_value, tstep, ri_b_diagn, l_ob_diagn, utau_diagn, magu_diagn, ti_diagn, ts_diagn, q_diagn)</td></tr>
@@ -139,8 +139,8 @@ Variables</h2></td></tr>
 <tr class="memitem:a149cb567a288d4a9f2d59e50a6c7180d" id="r_a149cb567a288d4a9f2d59e50a6c7180d"><td class="memItemLeft" align="right" valign="top">procedure(<a class="el" href="../../d4/da1/interfacerichardson__cpu_1_1heat__flux__interface.html">heat_flux_interface</a>), pointer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a149cb567a288d4a9f2d59e50a6c7180d">heat_flux_ptr</a> =&gt; null()</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
-<a id="a0a8c76b53d0bdedb36ec98a1c21c1ec5" name="a0a8c76b53d0bdedb36ec98a1c21c1ec5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0a8c76b53d0bdedb36ec98a1c21c1ec5">&#9670;&#160;</a></span>assign_bc_value()</h2>
+<a id="a63b86101735e11756d1eb2cf9aea213a" name="a63b86101735e11756d1eb2cf9aea213a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63b86101735e11756d1eb2cf9aea213a">&#9670;&#160;</a></span>assign_bc_value()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -191,7 +191,12 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>hi</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>hi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>pr</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -200,14 +205,15 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>For a Neumann condition, q is the prescribed flux and ts is set to the sampled temperature as a placeholder, it is computed later from the flux law. For a Dirichlet condition, ts is the prescribed surface temperature and q is a neutral first estimate, overwritten later. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00090">90</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00094">94</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d4/d09/namespacerichardson__cpu_a0a8c76b53d0bdedb36ec98a1c21c1ec5_icgraph.png" border="0" usemap="#ad4/d09/namespacerichardson__cpu_a0a8c76b53d0bdedb36ec98a1c21c1ec5_icgraph" loading="lazy" alt=""/></div>
-<map name="ad4/d09/namespacerichardson__cpu_a0a8c76b53d0bdedb36ec98a1c21c1ec5_icgraph" id="ad4/d09/namespacerichardson__cpu_a0a8c76b53d0bdedb36ec98a1c21c1ec5_icgraph">
-<area shape="rect" title="Initialises q when the temperature surface bc is dirichlet." alt="" coords="462,5,631,50"/>
+<div class="center"><img src="../../d4/d09/namespacerichardson__cpu_a63b86101735e11756d1eb2cf9aea213a_icgraph.png" border="0" usemap="#ad4/d09/namespacerichardson__cpu_a63b86101735e11756d1eb2cf9aea213a_icgraph" loading="lazy" alt=""/></div>
+<map name="ad4/d09/namespacerichardson__cpu_a63b86101735e11756d1eb2cf9aea213a_icgraph" id="ad4/d09/namespacerichardson__cpu_a63b86101735e11756d1eb2cf9aea213a_icgraph">
+<area shape="rect" title="Initialises q and ts from the surface boundary condition." alt="" coords="462,5,631,50"/>
 <area shape="rect" href="../../d4/d09/namespacerichardson__cpu.html#a3b07783371c8108662acdc99e2943b82" title="Main routine to compute the surface stresses based on richardson." alt="" coords="219,5,414,50"/>
 <area shape="poly" title=" " alt="" coords="444,28,415,30,415,25,449,28"/>
 <area shape="rect" href="../../d3/d22/namespacerichardson.html#a37303822979f671c98c36e6719449f4d" title="Compute the wall shear stress." alt="" coords="5,5,171,50"/>
@@ -322,7 +328,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00304">304</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00317">317</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -365,7 +371,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00260">260</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00273">273</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -412,7 +418,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00311">311</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00324">324</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -455,7 +461,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00267">267</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00280">280</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -542,7 +548,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00288">288</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00301">301</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -637,7 +643,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00326">326</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00339">339</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -722,7 +728,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00249">249</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00262">262</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -915,14 +921,14 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00127">127</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00132">132</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d4/d09/namespacerichardson__cpu_a3b07783371c8108662acdc99e2943b82_cgraph.png" border="0" usemap="#ad4/d09/namespacerichardson__cpu_a3b07783371c8108662acdc99e2943b82_cgraph" loading="lazy" alt=""/></div>
 <map name="ad4/d09/namespacerichardson__cpu_a3b07783371c8108662acdc99e2943b82_cgraph" id="ad4/d09/namespacerichardson__cpu_a3b07783371c8108662acdc99e2943b82_cgraph">
 <area shape="rect" title="Main routine to compute the surface stresses based on richardson." alt="" coords="5,119,201,163"/>
-<area shape="rect" href="../../d4/d09/namespacerichardson__cpu.html#a0a8c76b53d0bdedb36ec98a1c21c1ec5" title="Initialises q when the temperature surface bc is dirichlet." alt="" coords="272,59,441,103"/>
+<area shape="rect" href="../../d4/d09/namespacerichardson__cpu.html#a63b86101735e11756d1eb2cf9aea213a" title="Initialises q and ts from the surface boundary condition." alt="" coords="272,59,441,103"/>
 <area shape="poly" title=" " alt="" coords="199,116,259,103,254,106,201,120"/>
 <area shape="rect" href="../../d4/d09/namespacerichardson__cpu.html#aecc3d61378ca08eb69291355923e6823" title="Computes the Richardson number." alt="" coords="249,127,464,155"/>
 <area shape="poly" title=" " alt="" coords="200,139,236,140,231,142,202,143"/>
@@ -990,7 +996,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00110">110</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00115">115</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1081,7 +1087,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00276">276</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00289">289</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1156,7 +1162,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00319">319</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00332">332</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1221,7 +1227,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00241">241</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html#l00254">254</a> of file <a class="el" href="../../d7/d87/richardson__cpu_8f90_source.html">richardson_cpu.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

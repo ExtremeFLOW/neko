@@ -64,6 +64,7 @@ var structscalar__pnpn_1_1scalar__pnpn__t =
     [ "ulag", "d9/dfd/structscalar__pnpn_1_1scalar__pnpn__t.html#ab3a9eead42fe305538c3fa198eecb4bf", null ],
     [ "user_material_properties", "d9/dfd/structscalar__pnpn_1_1scalar__pnpn__t.html#a8520f100dad699d7a112b4042ab695e4", null ],
     [ "v", "d9/dfd/structscalar__pnpn_1_1scalar__pnpn__t.html#a6eb0f84d7e313f889e52bdc44ceeaba6", null ],
+    [ "variable_material_properties", "d9/dfd/structscalar__pnpn_1_1scalar__pnpn__t.html#aff5d012a7acc34d0ab14a9a38c3825fc", null ],
     [ "vlag", "d9/dfd/structscalar__pnpn_1_1scalar__pnpn__t.html#a88215d66b923475846753a2bfda9db11", null ],
     [ "w", "d9/dfd/structscalar__pnpn_1_1scalar__pnpn__t.html#a0b26b36a90acaf3a7936a1f2865ee291", null ],
     [ "wlag", "d9/dfd/structscalar__pnpn_1_1scalar__pnpn__t.html#aa3fedde0ad126513e509132b36b231cb", null ],

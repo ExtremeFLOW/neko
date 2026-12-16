@@ -388,9 +388,13 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:af0a44febfd05048ee3a85e2a047bd722"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fluid statistics.  <br /></td></tr>
 <tr class="memitem:a1f12e64552dbaf12bfbd51fd7aef4b24" id="r_a1f12e64552dbaf12bfbd51fd7aef4b24"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html#a1f12e64552dbaf12bfbd51fd7aef4b24">forced_flow_rate</a> = .false.</td></tr>
 <tr class="memdesc:a1f12e64552dbaf12bfbd51fd7aef4b24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the flow rate forced?  <br /></td></tr>
+<tr class="memitem:a0d2c0ac750ed70b44121fee44775fb8d" id="r_a0d2c0ac750ed70b44121fee44775fb8d"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html#a0d2c0ac750ed70b44121fee44775fb8d">moving_mesh</a> = .false.</td></tr>
+<tr class="memdesc:a0d2c0ac750ed70b44121fee44775fb8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is ALE (moving mesh) enabled?  <br /></td></tr>
 <tr class="memitem:a301b3115313a8f50ed2fc9385cbb021b" id="r_a301b3115313a8f50ed2fc9385cbb021b"><td class="memItemLeft" align="right" valign="top">character(len=:), allocatable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html#a301b3115313a8f50ed2fc9385cbb021b">nut_field_name</a></td></tr>
 <tr class="memdesc:a301b3115313a8f50ed2fc9385cbb021b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The turbulent kinematic viscosity field name.  <br /></td></tr>
 <tr class="memitem:acd5b3b361b04d8e9e246f216e939ef45" id="r_acd5b3b361b04d8e9e246f216e939ef45"><td class="memItemLeft" align="right" valign="top">type(field_t), pointer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html#acd5b3b361b04d8e9e246f216e939ef45">mu_tot</a> =&gt; null()</td></tr>
+<tr class="memitem:a4a93233cb013cbbd8692cb2742ec885c" id="r_a4a93233cb013cbbd8692cb2742ec885c"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html#a4a93233cb013cbbd8692cb2742ec885c">variable_material_properties</a> = .false.</td></tr>
+<tr class="memdesc:a4a93233cb013cbbd8692cb2742ec885c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a user routine re-evaluates the material properties every time-step, in which case their host values have to be refreshed.  <br /></td></tr>
 <tr class="memitem:ab760168a65c7b8b4118301e5fff3e6e7" id="r_ab760168a65c7b8b4118301e5fff3e6e7"><td class="memItemLeft" align="right" valign="top">integer(kind=i8)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html#ab760168a65c7b8b4118301e5fff3e6e7">glb_n_points</a></td></tr>
 <tr class="memdesc:ab760168a65c7b8b4118301e5fff3e6e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global number of GLL points for the fluid (not unique).  <br /></td></tr>
 <tr class="memitem:a394dd55d71e04153ff4a7f053a1d8c31" id="r_a394dd55d71e04153ff4a7f053a1d8c31"><td class="memItemLeft" align="right" valign="top">integer(kind=i8)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html#a394dd55d71e04153ff4a7f053a1d8c31">glb_unique_points</a></td></tr>
@@ -479,7 +483,7 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="todo"><dt><b><a class="el" href="../../dd/da0/todo.html#_todo000005">Todo</a></b></dt><dd>Why can't we call the interface here? </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00120">120</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00125">125</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -516,7 +520,7 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="todo"><dt><b><a class="el" href="../../dd/da0/todo.html#_todo000004">Todo</a></b></dt><dd>Why can't we call the interface here? </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00118">118</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00123">123</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -578,7 +582,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00122">122</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00127">127</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -798,7 +802,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00110">110</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00115">115</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -854,7 +858,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00133">133</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00138">138</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -912,7 +916,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00111">111</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00116">116</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -1053,7 +1057,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00124">124</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00129">129</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -1121,7 +1125,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00115">115</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00120">120</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -1194,7 +1198,7 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section note"><dt>Note</dt><dd>Currently only supporting Krylov solvers </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00131">131</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00136">136</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -1337,7 +1341,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00128">128</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00133">133</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -1391,7 +1395,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00113">113</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00118">118</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -1760,7 +1764,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00105">105</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00110">110</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -1784,7 +1788,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00107">107</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00112">112</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -1900,6 +1904,30 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a0d2c0ac750ed70b44121fee44775fb8d" name="a0d2c0ac750ed70b44121fee44775fb8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d2c0ac750ed70b44121fee44775fb8d">&#9670;&#160;</a></span>moving_mesh</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">logical fluid_scheme_incompressible::fluid_scheme_incompressible_t::moving_mesh = .false.</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00097">97</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+
+</div>
+</div>
 <a id="a36e8b27bc76d0b9bbbee5ea9d39b2076" name="a36e8b27bc76d0b9bbbee5ea9d39b2076"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a36e8b27bc76d0b9bbbee5ea9d39b2076">&#9670;&#160;</a></span>msh</h2>
 
@@ -1968,7 +1996,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00102">102</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00103">103</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -2016,7 +2044,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00099">99</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00100">100</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>
@@ -2451,6 +2479,30 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00092">92</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4a93233cb013cbbd8692cb2742ec885c" name="a4a93233cb013cbbd8692cb2742ec885c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a93233cb013cbbd8692cb2742ec885c">&#9670;&#160;</a></span>variable_material_properties</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">logical fluid_scheme_incompressible::fluid_scheme_incompressible_t::variable_material_properties = .false.</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html#l00107">107</a> of file <a class="el" href="../../d8/d5a/fluid__scheme__incompressible_8f90_source.html">fluid_scheme_incompressible.f90</a>.</p>
 
 </div>
 </div>

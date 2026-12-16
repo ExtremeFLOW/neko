@@ -234,6 +234,16 @@ Running a simulation</h1>
 <p>Neko has been optimised with strong scalability in mind, and has demonstrated nearly ideal scaling and parallel efficiency with as few as 10 elements per MPI rank on CPUs or 7000-10000 elements per MPI rank on GPUs.</p>
 <dl class="section note"><dt>Note</dt><dd>Given the significant computational capacity of GPUs, ideal strong scalability, with as few elements per device as possible, is not a guarantee of achieving the best time-to-solution. It is often better to fill each GPU with as many elements as possible within the device's memory. The indicative numbers given above (7000-10000 elements) should be seen as the capability of Neko to scale out a problem across a large machine efficiently.</dd></dl>
 <p>Finally, achieved performance depends on many factors, for example, the interconnect; it is therefore advisable to invest time in establishing a performance baseline the first time a new machine is used.</p>
+<h2 class="doxsection"><a class="anchor" id="performance-process-control"></a>
+Process control</h2>
+<p>Neko can change a few operating system settings of its own process at start-up. Each setting is requested through an environment variable, is applied before MPI is initialised, and its outcome is reported in the job information of the log. A setting that the system does not support, or refuses, gives a warning and the run continues.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Variable  </th><th class="markdownTableHeadNone">Setting  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">NEKO_THP_DISABLE</span>  </td><td class="markdownTableBodyNone">Disable transparent huge pages for the process (Linux)  </td></tr>
+</table>
+<p>With <span class="tt">NEKO_THP_DISABLE=1</span>, the memory of the process is no longer backed by transparent huge pages, and the kernel no longer collapses it into huge pages in the background, whatever the system-wide setting is. On systems with large huge pages (e.g. 512 MiB on kernels with 64 KiB base pages), such collapses have been observed to coincide with occasional time-steps that are 100 ms or more slower than the rest. Huge pages reduce the cost of address translation, so the setting is mainly of interest for accelerator backends, where the host memory is rarely touched during time-stepping.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md165"></a>
 Gather-scatter communication backends</h2>
 <p>The dominant communication pattern in spectral element methods is the gather-scatter (gs) operation that assembles partial element-local contributions across element boundaries. Neko ships several implementations of the off-process gs exchange, and the right choice depends on the host/accelerator combination and the interconnect.</p>
@@ -314,7 +324,7 @@ Choosing the candidates</h4>
 <div class="line">MPI neigh.   :  6.147E-05 s</div>
 <div class="line">uTofu        :  1.732E-04 s</div>
 <div class="line">Tuned comm   :          MPI</div>
-</div><!-- fragment --><p>On a GPU build the device candidates appear in the same table, below the host ones. The device MPI row names the synchronisation strategy it was measured under, the way the <span class="tt">CAF</span> row names its signaling mode, since that is part of what was measured and is what the run goes on to use; <span class="tt">(env)</span> marks a strategy that came from <span class="tt">NEKO_GS_STRTGY</span> rather than from the benchmark:</p>
+</div><!-- fragment --><p>On a GPU build the device candidates appear in the same table, below the host ones. The device MPI row names the synchronisation strategy it was measured under, the way the <span class="tt">CAF</span> row names its signaling mode, since that is part of what was measured and is what the run goes on to use; <span class="tt">(<a class="el" href="../../d2/d81/prctl_8c.html#a9e33a4e814bb62ae7755acbe09bbefe0">env</a>)</span> marks a strategy that came from <span class="tt">NEKO_GS_STRTGY</span> rather than from the benchmark:</p>
 <div class="fragment"><div class="line">Comm         :         auto</div>
 <div class="line">...</div>
 <div class="line">MPI          :  8.031E-05 s</div>

@@ -12,7 +12,7 @@ var namespacerhs__maker__device =
     [ "rhs_maker_oifs_hip", "d7/db9/interfacerhs__maker__device_1_1rhs__maker__oifs__hip.html", "d7/db9/interfacerhs__maker__device_1_1rhs__maker__oifs__hip" ],
     [ "scalar_rhs_maker_oifs_hip", "d9/d5d/interfacerhs__maker__device_1_1scalar__rhs__maker__oifs__hip.html", "d9/d5d/interfacerhs__maker__device_1_1scalar__rhs__maker__oifs__hip" ],
     [ "rhs_maker_bdf_device", "d1/d29/namespacerhs__maker__device.html#a84f2d286ed4000e245cfdcc4302a2878", null ],
-    [ "rhs_maker_ext_device", "d1/d29/namespacerhs__maker__device.html#ac1263f64319e0bda5966fac0e67f3f3f", null ],
+    [ "rhs_maker_ext_device", "d1/d29/namespacerhs__maker__device.html#aa22b5187371f66f36eba25be5eff881c", null ],
     [ "rhs_maker_oifs_device", "d1/d29/namespacerhs__maker__device.html#a46d2bbbc55b8973af39448d17dab92bc", null ],
     [ "rhs_maker_sumab_device", "d1/d29/namespacerhs__maker__device.html#a3ab42ff71df2fb175fade36961369027", null ],
     [ "scalar_rhs_maker_bdf_device", "d1/d29/namespacerhs__maker__device.html#a1f1b802af2eb9e7d81c19396f3ba920d", null ],

@@ -77,5 +77,6 @@ var searchData=
   ['neko_5ftune_5fverify_5fthreads_74',['NEKO_TUNE_VERIFY_THREADS',['../d7/df2/hip_2elem__block__tune_8h.html#a08016ce653e48d5c62591c8887860383',1,'elem_block_tune.h']]],
   ['neko_5ftune_5fwarmup_75',['NEKO_TUNE_WARMUP',['../db/d36/cuda_2elem__block__tune_8h.html#aed9e9add51fc2b7a20bd2f6a45468f8f',1,'NEKO_TUNE_WARMUP:&#160;elem_block_tune.h'],['../d7/df2/hip_2elem__block__tune_8h.html#aed9e9add51fc2b7a20bd2f6a45468f8f',1,'NEKO_TUNE_WARMUP:&#160;elem_block_tune.h']]],
   ['neko_5fwave_5fsize_76',['NEKO_WAVE_SIZE',['../dc/d61/wave_8h.html#a73f1e6cc21422fe71fbb14ae8f60a57d',1,'wave.h']]],
-  ['neko_5fwave_5fsize_5funiform_77',['NEKO_WAVE_SIZE_UNIFORM',['../dc/d61/wave_8h.html#af0a3eb0c75f15ecbb8c93aab214cca8a',1,'wave.h']]]
+  ['neko_5fwave_5fsize_5funiform_77',['NEKO_WAVE_SIZE_UNIFORM',['../dc/d61/wave_8h.html#af0a3eb0c75f15ecbb8c93aab214cca8a',1,'wave.h']]],
+  ['nsettings_78',['NSETTINGS',['../d2/d81/prctl_8c.html#a9a677502e42de399fb6ad5c719930f03',1,'prctl.c']]]
 ];

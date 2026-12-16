@@ -57,7 +57,7 @@ var searchData=
   ['container_20types_54',['Array container types',['../d3/d40/important_types.html#important_types_array-containers',1,'']]],
   ['containers_55',['Generic containers',['../d3/d40/important_types.html#important_types_generic-containers',1,'']]],
   ['contributing_20to_20neko_56',['Contributing to Neko',['../d1/d5a/contributing.html',1,'developer-guide']]],
-  ['control_57',['control',['../dd/d33/case-file.html#autotoc_md77',1,'Output frequency control'],['../dd/d33/case-file.html#case-file_time-control',1,'Time control']]],
+  ['control_57',['control',['../dd/d33/case-file.html#autotoc_md77',1,'Output frequency control'],['../dc/d3c/performance.html#performance-process-control',1,'Process control'],['../dd/d33/case-file.html#case-file_time-control',1,'Time control']]],
   ['controlling_20execution_20and_20file_20output_58',['Controlling execution and file output',['../d3/d84/simcomps.html#autotoc_md180',1,'']]],
   ['conventions_59',['Programming patterns and conventions',['../d0/d47/dev_patterns.html',1,'developer-guide']]],
   ['converting_20a_20gmsh_20mesh_60',['Converting a Gmsh mesh',['../d9/df2/meshing.html#constructing-meshes-gmsh',1,'']]],

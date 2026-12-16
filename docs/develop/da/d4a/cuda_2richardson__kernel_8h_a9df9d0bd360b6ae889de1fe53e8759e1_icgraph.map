@@ -1,6 +1,6 @@
 <map id="f_theta_convective" name="f_theta_convective">
 <area shape="rect" id="Node000001" title=" " alt="" coords="1141,88,1286,115"/>
-<area shape="rect" id="Node000002" href="$da/d4a/cuda_2richardson__kernel_8h.html#a62ddc2320f6eb2286b3160f33a9e8a42" title=" " alt="" coords="934,88,1093,115"/>
+<area shape="rect" id="Node000002" href="$da/d4a/cuda_2richardson__kernel_8h.html#a32ac80deb45edf7f531ea1c8c1f9d91b" title=" " alt="" coords="934,88,1093,115"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1123,102,1094,104,1094,99,1128,101"/>
 <area shape="rect" id="Node000003" href="$da/d4a/cuda_2richardson__kernel_8h.html#ae3ca444aa846fdc12c5a4a1bd8d1ff2f" title=" " alt="" coords="732,88,886,115"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="916,102,886,104,886,99,921,101"/>

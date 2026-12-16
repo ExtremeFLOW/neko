@@ -315,6 +315,13 @@ var namespaces_dup =
       [ "field_subcol3", "d5/de6/namespacefield__math.html#aa8a83165a055588be30d198cc8701605", null ],
       [ "field_vdot3", "d5/de6/namespacefield__math.html#aec3d5a9d2e66f8b6d1200f02d5169c35", null ]
     ] ],
+    [ "field_mathops", "de/d7f/namespacefield__mathops.html", [
+      [ "field_opadd2cm", "de/d7f/namespacefield__mathops.html#a0c5b6e5fed61b88d79f617ea1469a801", null ],
+      [ "field_opadd2col", "de/d7f/namespacefield__mathops.html#afc5ebab9716a955ac4aea76b77a7ef6d", null ],
+      [ "field_opchsign", "de/d7f/namespacefield__mathops.html#ae71cb2e054098854e4b01b23322ea850", null ],
+      [ "field_opcolv", "de/d7f/namespacefield__mathops.html#ae0f95fc313892ffb4495dd51e73fe61e", null ],
+      [ "field_opcolv3c", "de/d7f/namespacefield__mathops.html#a9684bdc8bbe28ce12389c33f319b1521", null ]
+    ] ],
     [ "field_neumann", "d6/d93/namespacefield__neumann.html", "d6/d93/namespacefield__neumann" ],
     [ "field_output", "d4/d0e/namespacefield__output.html", "d4/d0e/namespacefield__output" ],
     [ "field_series", "d6/d32/namespacefield__series.html", "d6/d32/namespacefield__series" ],
@@ -768,6 +775,7 @@ var namespaces_dup =
     [ "precon", "d0/dbb/namespaceprecon.html", "d0/dbb/namespaceprecon" ],
     [ "preconditioner_template", "d3/dfd/namespacepreconditioner__template.html", "d3/dfd/namespacepreconditioner__template" ],
     [ "probes", "d2/d4d/namespaceprobes.html", "d2/d4d/namespaceprobes" ],
+    [ "procctrl", "d4/d63/namespaceprocctrl.html", "d4/d63/namespaceprocctrl" ],
     [ "profiler", "dc/dfc/namespaceprofiler.html", [
       [ "profiler_end_region", "dc/dfc/namespaceprofiler.html#ad7a4d2965ed5d225bcd418d8587dc8b5", null ],
       [ "profiler_start", "dc/dfc/namespaceprofiler.html#a80393e8359dfb47f6aea6abfc78ca54d", null ],

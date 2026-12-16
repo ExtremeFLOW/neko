@@ -120,15 +120,15 @@ Inheritance diagram for rhs_maker::rhs_maker_ext_t:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a7e948924624f78008211632f80ec7aa6" id="r_a7e948924624f78008211632f80ec7aa6"><td class="memItemLeft" align="right" valign="top">procedure(<a class="el" href="../../d2/dc6/interfacerhs__maker_1_1rhs__maker__ext.html">rhs_maker_ext</a>), deferred, nopass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e948924624f78008211632f80ec7aa6">compute_fluid</a> (fx_lag, fy_lag, fz_lag, fx_laglag, fy_laglag, fz_laglag, fx, fy, fz, <a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a>, ext_coeffs, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:a5f67b431a209ff24c5219f4bf4b24256" id="r_a5f67b431a209ff24c5219f4bf4b24256"><td class="memItemLeft" align="right" valign="top">procedure(<a class="el" href="../../d2/dc6/interfacerhs__maker_1_1rhs__maker__ext.html">rhs_maker_ext</a>), deferred, nopass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f67b431a209ff24c5219f4bf4b24256">compute_fluid</a> (fx_lag, fy_lag, fz_lag, fx_laglag, fy_laglag, fz_laglag, fx, fy, fz, ext_coeffs, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 <tr class="memitem:a4810d27398b692fc384d9f7839c5990c" id="r_a4810d27398b692fc384d9f7839c5990c"><td class="memItemLeft" align="right" valign="top">procedure(<a class="el" href="../../db/dfb/interfacerhs__maker_1_1scalar__rhs__maker__ext.html">scalar_rhs_maker_ext</a>), deferred, nopass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4810d27398b692fc384d9f7839c5990c">compute_scalar</a> (fs_lag, fs_laglag, fs, ext_coeffs, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
 <p class="definition">Definition at line <a class="el" href="../../da/dfa/rhs__maker_8f90_source.html#l00052">52</a> of file <a class="el" href="../../da/dfa/rhs__maker_8f90_source.html">rhs_maker.f90</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function/Subroutine Documentation</h2>
-<a id="a7e948924624f78008211632f80ec7aa6" name="a7e948924624f78008211632f80ec7aa6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e948924624f78008211632f80ec7aa6">&#9670;&#160;</a></span>compute_fluid()</h2>
+<a id="a5f67b431a209ff24c5219f4bf4b24256" name="a5f67b431a209ff24c5219f4bf4b24256"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f67b431a209ff24c5219f4bf4b24256">&#9670;&#160;</a></span>compute_fluid()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -184,11 +184,6 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(4), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ext_coeffs</em></span>, </td>
         </tr>
         <tr>
@@ -204,7 +199,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="../../d2/d47/structrhs__maker__cpu_1_1rhs__maker__ext__cpu__t.html#aa53665fddcdda5cd7f97c9b5898265cd">rhs_maker_cpu::rhs_maker_ext_cpu_t</a>, <a class="el" href="../../d6/d58/structrhs__maker__device_1_1rhs__maker__ext__device__t.html#a3f36bf3154ad41c151dbb9182c14784b">rhs_maker_device::rhs_maker_ext_device_t</a>, and <a class="el" href="../../d7/d0d/structrhs__maker__sx_1_1rhs__maker__ext__sx__t.html#a4c6aa142fed9bb66a8350033f58036b7">rhs_maker_sx::rhs_maker_ext_sx_t</a>.</p>
+<p>Implemented in <a class="el" href="../../d2/d47/structrhs__maker__cpu_1_1rhs__maker__ext__cpu__t.html#a85acb4f4699985c9b2191dac3f9b3515">rhs_maker_cpu::rhs_maker_ext_cpu_t</a>, <a class="el" href="../../d6/d58/structrhs__maker__device_1_1rhs__maker__ext__device__t.html#a8af9da6bf3968311e4b926c07d02db56">rhs_maker_device::rhs_maker_ext_device_t</a>, and <a class="el" href="../../d7/d0d/structrhs__maker__sx_1_1rhs__maker__ext__sx__t.html#ae81cc9e92c32fd5f21304afa04e585f3">rhs_maker_sx::rhs_maker_ext_sx_t</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="../../da/dfa/rhs__maker_8f90_source.html#l00054">54</a> of file <a class="el" href="../../da/dfa/rhs__maker_8f90_source.html">rhs_maker.f90</a>.</p>
 
