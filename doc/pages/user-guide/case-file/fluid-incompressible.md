@@ -1004,7 +1004,9 @@ types are currently implemented.
    followed by the index of a passive scalar, e.g. `s1`; in a VTKHDF file, the
    name of the field. By default, the field is the indicator as written by the
    `output` of this source term, i.e. `s1` in an fld file and
-   `brinkman_indicator` in a VTKHDF file.
+   `brinkman_indicator` in a VTKHDF file. A VTKHDF file written without a time
+   holds a single step, so only index `0` can be read, see the
+   [VTKHDF limitations](@ref vtkhdf-limitations).
 
 Each object is added to a common indicator field, which is initially zero, by
 means of a point-wise max operator. This means that the indicator field will be
@@ -1066,7 +1068,7 @@ Additional keywords are available to modify the Brinkman force term.
 | `filter.radius`                    | Radius of a `PDE` filter, see the [PDE filter](@ref filter_pde) for its other keywords.       | Real                              | -             |
 | `file_name`                        | `file` objects only. Name of the file to read the indicator field from.                       | String                            | -             |
 | `field_name`                       | `file` objects only. Name of the field to read from the file.                                 | String                            | `s1` (fld), `brinkman_indicator` (VTKHDF) |
-| `file_index`                       | `file` objects only. Index of the file in the series to read.                                 | Non-negative integer              | `0`           |
+| `file_index`                       | `file` objects only. Index of the sample to read: the file of an fld series, or the time step of a VTKHDF file. | Non-negative integer              | `0`           |
 | `output.enable`                    | Write the indicator and permeability fields to file.                                          | `true` or `false`                 | `false`       |
 | `output.precision`                 | Floating point precision of the output file.                                                  | `sp`, `single`, `dp`, `double`    | `sp`          |
 | `output.path`                      | Directory the output file is written to. A trailing `/` is added if missing.                  | String                            | `./`          |
