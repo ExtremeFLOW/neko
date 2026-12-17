@@ -60,7 +60,7 @@ module fluid_scheme_incompressible
   use user_intf, only : user_t, dummy_user_material_properties, &
        user_material_properties_intf
   use utils, only : neko_error
-  use field_math, only : field_cfill, field_addcol3, field_copy
+  use field_math, only : field_cfill, field_addcol3, field_copy, field_sub3
   use device, only : glb_cmd_event, DEVICE_TO_HOST, device_memcpy
   use time_state, only : time_state_t
   use spectral_vanishing_viscosity, only : svv_t
@@ -94,12 +94,17 @@ module fluid_scheme_incompressible
 
      type(fluid_stats_t) :: stats !< Fluid statistics
      logical :: forced_flow_rate = .false. !< Is the flow rate forced?
+     logical :: moving_mesh = .false. !< Is ALE (moving mesh) enabled?
 
      !> The turbulent kinematic viscosity field name
      character(len=:), allocatable :: nut_field_name
 
      ! The total viscosity field
      type(field_t), pointer :: mu_tot => null()
+
+     !> Whether a user routine re-evaluates the material properties every
+     !! time-step, in which case their host values have to be refreshed.
+     logical :: variable_material_properties = .false.
 
      !> Global number of GLL points for the fluid (not unique)
      integer(kind=i8) :: glb_n_points
@@ -238,6 +243,8 @@ contains
     if (params%valid_path("flow_rate_force")) then
        this%forced_flow_rate = .true.
     end if
+
+    call json_get_or_default(params, 'ale.enabled', this%moving_mesh, .false.)
 
 
     if (lx .lt. 10) then
@@ -619,14 +626,30 @@ contains
 
   end subroutine fluid_scheme_precon_factory
 
-  !> Compute CFL
+  !> Compute CFL.
   function fluid_compute_cfl(this, dt) result(c)
     class(fluid_scheme_incompressible_t), intent(in) :: this
     real(kind=dp), intent(in) :: dt
     real(kind=dp) :: c
+    type(field_t), pointer :: u_rel, v_rel, w_rel
+    integer :: tmp_indices(3)
 
-    c = cfl(dt, this%u, this%v, this%w, &
-         this%Xh, this%c_Xh, this%msh%nelv, this%msh%gdim)
+    if (.not. this%moving_mesh) then
+       c = cfl(dt, this%u, this%v, this%w, &
+            this%Xh, this%c_Xh, this%msh%nelv, this%msh%gdim)
+    else
+       ! With a moving mesh, CFL is based
+       ! on the velocity relative to the mesh, as done in Nek5000.
+       call neko_scratch_registry%request_field(u_rel, tmp_indices(1), .false.)
+       call neko_scratch_registry%request_field(v_rel, tmp_indices(2), .false.)
+       call neko_scratch_registry%request_field(w_rel, tmp_indices(3), .false.)
+       call field_sub3(u_rel, this%u, neko_registry%get_field('wm_x'))
+       call field_sub3(v_rel, this%v, neko_registry%get_field('wm_y'))
+       call field_sub3(w_rel, this%w, neko_registry%get_field('wm_z'))
+       c = cfl(dt, u_rel, v_rel, w_rel, &
+            this%Xh, this%c_Xh, this%msh%nelv, this%msh%gdim)
+       call neko_scratch_registry%relinquish_field(tmp_indices)
+    end if
 
   end function fluid_compute_cfl
 
@@ -654,10 +677,12 @@ contains
     ! Since mu, rho is a field_t, and we use the %x(1,1,1,1)
     ! host array data to pass constant density and viscosity
     ! to some routines, we need to make sure that the host
-    ! values are also filled
-    if (NEKO_BCKND_DEVICE .eq. 1) then
-       call device_memcpy(this%rho%x, this%rho%x_d, this%rho%size(), &
-            DEVICE_TO_HOST, sync = .false.)
+    ! values are also filled. Without a user routine the properties
+    ! do not change after initialisation, where the host values were
+    ! filled, so there is nothing to copy.
+    if (NEKO_BCKND_DEVICE .eq. 1 .and. &
+         this%variable_material_properties) then
+       call this%rho%copy_from(DEVICE_TO_HOST, sync = .false.)
     end if
   end subroutine fluid_scheme_update_material_properties
 
@@ -696,12 +721,14 @@ contains
             ' file!'
        call neko_log%message(log_buf)
        this%user_material_properties => user%material_properties
+       this%variable_material_properties = .true.
 
        call user%material_properties(this%name, this%material_properties, &
             dummy_time_state)
 
     else
        this%user_material_properties => dummy_user_material_properties
+       this%variable_material_properties = .false.
        ! Incorrect user input
        if (params%valid_path('Re') .and. &
             (params%valid_path('mu') .or. &

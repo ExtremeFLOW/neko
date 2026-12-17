@@ -86,19 +86,24 @@ contains
     end select
   end subroutine compute_Ri_b
 
-  !> Initialises q when the temperature surface bc is dirichlet.
-  subroutine assign_bc_value(bc_type,bc_value,q,ts,ti,kappa,utau,z0h,hi)
+  !> Initialises q and ts from the surface boundary condition.
+  !! @details For a Neumann condition, q is the prescribed flux and ts is set
+  !! to the sampled temperature as a placeholder, it is computed later from
+  !! the flux law. For a Dirichlet condition, ts is the prescribed surface
+  !! temperature and q is a neutral first estimate, overwritten later.
+  subroutine assign_bc_value(bc_type, bc_value, q, ts, ti, kappa, utau, z0h, &
+       hi, Pr)
     character(len=*), intent(in) :: bc_type
-    real(kind=rp), intent(in) :: hi, ti, kappa, utau, z0h,bc_value
-    real(kind=rp), intent(inout) :: q,ts
+    real(kind=rp), intent(in) :: hi, ti, kappa, utau, z0h, bc_value, Pr
+    real(kind=rp), intent(inout) :: q, ts
 
     select case (bc_type)
     case ("neumann")
-       ! ts not used
+       ts = ti
        q = bc_value
     case ("dirichlet")
        ts = bc_value
-       q = kappa*utau*(ts - ti)/log(hi/z0h)
+       q = kappa*utau*(ts - ti)/(Pr*log(hi/z0h))
     case default
        call neko_error("Invalid specified temperature b.c. type " // &
             "('neumann' or 'dirichlet'?)")
@@ -147,13 +152,15 @@ contains
     real(kind=rp), parameter :: Ri_threshold = 0.0001_rp
     character(len=LOG_SIZE) :: log_buf
     real(kind=rp) :: utau, Ri_b, L_ob, magu, q, ti, ts
+    ! Heat transfer coefficient, flux per degree of temperature difference.
+    real(kind=rp) :: C
     real(kind=rp), dimension(n_nodes), intent(inout) :: Ri_b_diagn, L_ob_diagn
     real(kind=rp), dimension(n_nodes), intent(inout) :: utau_diagn, magu_diagn
     real(kind=rp), dimension(n_nodes), intent(inout) :: ti_diagn, ts_diagn
     real(kind=rp), dimension(n_nodes), intent(inout) :: q_diagn
 
     !$omp parallel do private(i, ui, vi, wi, hi, rho, mu, normu, z0h, l, &
-    !$omp& utau, Ri_b, L_ob, magu, q, ti, ts, g_dot_n)
+    !$omp& utau, Ri_b, L_ob, magu, q, ti, ts, g_dot_n, C)
     do i=1, n_nodes
        ! Sample the variables
        ui = u(i)
@@ -185,7 +192,8 @@ contains
 
        ! Get q, ts based on bc_type
        ! Maybe redundant, but needed to initialise Rib
-       call assign_bc_value(bc_type,bc_value,q,ts,ti,kappa,utau,z0h,hi)
+       call assign_bc_value(bc_type, bc_value, q, ts, ti, kappa, utau, z0h, &
+            hi, Pr)
 
        ! Compute g along the normal (generalisation for hills and similar)
        g_dot_n = abs(g_vec(1)*n_x(i) + g_vec(2)*n_y(i) + g_vec(3)*n_z(i))
@@ -200,9 +208,14 @@ contains
        utau = sqrt(tau_ptr(magu, Ri_b, hi, z0, l, kappa))
        select case (bc_type)
        case ("neumann")
-          !!! TEMPORARY: neutral log-law approximation
-          ts = ti - (q * Pr * log(hi/z0h)) / (max(utau, 1e-6_rp) * kappa)
-          q = q
+          ! Diagnose ts from the prescribed q. At fixed Ri_b all the flux laws
+          ! are linear in (ts - ti), q = C * (ts - ti), so the flux for a
+          ! temperature difference of one degree (ti + 1.0) gives the transfer
+          ! coefficient C, which is positive in all stability regimes.
+          C = heat_flux_ptr(ti, ti + 1.0_rp, Ri_b, hi, magu, z0h, Pr, l, &
+               utau, kappa)
+          C = max(C, 1.0e-6_rp)
+          ts = ti + q / C
        case ("dirichlet")
           ! Compute q
           q = heat_flux_ptr(ti, ts, Ri_b, hi, magu, z0h, Pr, l, utau, kappa)
@@ -296,7 +309,7 @@ contains
     b = 2.0
     c = 5.3 * a**2 * b * (h/z0h)**0.5
 
-    heat_flux = - a**2 / 0.74 * magu * &
+    heat_flux = - a**2 / Pr * magu * &
          (ti - ts) * f_theta_convective(Ri_b, c)
 
   end function heat_flux_convective

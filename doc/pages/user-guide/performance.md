@@ -550,6 +550,48 @@ the interconnect; it is therefore advisable to invest time in
 establishing a performance baseline the first time a new machine is
 used.
 
+### Process control {#performance-process-control}
+
+Neko can change a few operating system settings of its own process at
+start-up. Each setting is requested through an environment variable,
+is applied before MPI is initialised, and its outcome is reported in
+the job information of the log, with the number of ranks it was
+applied on. A setting that the system does not support, or refuses,
+gives a warning and the run continues.
+
+| Variable           | Setting                                                  |
+| ------------------ | -------------------------------------------------------- |
+| `NEKO_THP_DISABLE` | Disable transparent huge pages for the process (Linux)   |
+| `NEKO_MEMBIND`     | Bind the memory of the process to its NUMA nodes (Linux) |
+
+With `NEKO_THP_DISABLE=1`, the memory of the process is no longer
+backed by transparent huge pages, and the kernel no longer collapses
+it into huge pages in the background, whatever the system-wide setting
+is. On systems with large huge pages (e.g. 512 MiB on kernels with
+64 KiB base pages), such collapses have been observed to coincide with
+occasional time-steps that are 100 ms or more slower than the rest.
+Huge pages reduce the cost of address translation, so the setting is
+mainly of interest for accelerator backends, where the host memory is
+rarely touched during time-stepping.
+
+With `NEKO_MEMBIND=1`, the memory of the process is bound to the NUMA
+nodes of the CPUs it runs on, taken from the CPU affinity of the rank
+and, in an OpenMP build, its OpenMP places. Memory is then only
+allocated from those nodes, as with `numactl --membind`, and the kernel
+no longer applies automatic NUMA balancing to the process. With
+automatic NUMA balancing, the kernel periodically unmaps the memory of
+a process to find out which node uses it, and the next access to each
+unmapped page takes a fault. This has been observed to delay copies
+between device and host memory by several hundred milliseconds in
+occasional time-steps. Each rank selects its own nodes; the log names
+those of the first rank.
+
+@note The binding is strict: if the selected nodes run out of memory,
+allocations fail and do not fall back to other nodes. The setting
+relies on the rank being bound to the CPUs it will use before Neko
+starts; a rank that is not bound to any CPUs is bound to the memory
+of all nodes.
+
 ### Gather-scatter communication backends
 
 The dominant communication pattern in spectral element methods is the

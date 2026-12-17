@@ -122,6 +122,11 @@ void opencl_check(const char *fname, const int line, const cl_int err)
   if (err != CL_SUCCESS) {
     const char *err_str = clGetError(err);
     fprintf(stderr, "%s in %s:%d \n", err_str, fname, line);
+    if (err == CL_INVALID_KERNEL_NAME) {
+      fprintf(stderr, "The kernel is not part of its program. At high "
+              "polynomial orders a kernel is left out\nif it needs more "
+              "work-group local memory than the device provides.\n");
+    }
     exit(1);
   }						  
 }

@@ -34,6 +34,7 @@ neko_fortran_SOURCES = \
 	common/mask.f90\
 	common/expression.f90\
 	common/system.f90\
+	common/procctrl.f90\
 	common/runtime_statistics.f90\
 	common/user_access_singleton.f90\
 	data_types/host_array.f90\
@@ -369,6 +370,7 @@ neko_fortran_SOURCES = \
 	device/metal_intf.F90\
 	device/device.F90\
 	math/field_math.f90\
+	math/field_mathops.f90\
 	math/bcknd/device/device_math.F90\
 	math/bcknd/device/hip/hip_math.f90\
 	math/bcknd/device/cuda/cuda_math.f90\
@@ -408,14 +410,17 @@ neko_fortran_SOURCES = \
 	simulation_components/lambda2.f90\
 	lpt/bcknd/cpu/lpt_periodic_bc_cpu.f90\
 	lpt/bcknd/cpu/lpt_wall_collision_cpu.f90\
+	lpt/bcknd/cpu/lpt_flat_wall_collision_cpu.f90\
 	lpt/bcknd/device/lpt_periodic_bc_device.F90\
 	lpt/bcknd/device/lpt_wall_collision_device.F90\
+	lpt/bcknd/device/lpt_flat_wall_collision_device.F90\
 	lpt/lpt_periodic_bc.f90\
 	lpt/lpt_output.f90\
 	lpt/lpt.f90\
 	simulation_components/lpt_simcomp.f90\
 	lpt/lpt_migration.f90\
 	lpt/lpt_wall_collision.f90\
+	lpt/lpt_wall_geometry.f90\
 	simulation_components/curl_simcomp.f90\
 	simulation_components/divergence_simcomp.f90\
 	simulation_components/weak_gradient_simcomp.f90\
@@ -528,6 +533,7 @@ neko_c_SOURCES = \
 	comm/comm_nccl.c\
 	common/sighdl.c\
 	common/cpuid.c\
+	common/prctl.c\
 	gs/bcknd/device/device_mpi.c\
 	gs/bcknd/device/device_nccl.c\
 	math/bcknd/device/device_mpi_reduce.c\
@@ -606,6 +612,7 @@ libneko_la_SOURCES += \
 	filter/bcknd/device/hip/mappings.hip\
 	lpt/bcknd/device/hip/lpt_periodic_bc.hip\
 	lpt/bcknd/device/hip/lpt_wall_collision.hip\
+	lpt/bcknd/device/hip/lpt_flat_wall_collision.hip\
 	source_terms/bcknd/device/hip/gradient_jump_penalty.hip\
 	les/bcknd/device/hip/sigma_nut.hip\
 	les/bcknd/device/hip/vreman_nut.hip\
@@ -684,6 +691,7 @@ libneko_la_SOURCES += \
 	filter/bcknd/device/cuda/mappings.cu\
 	lpt/bcknd/device/cuda/lpt_periodic_bc.cu\
 	lpt/bcknd/device/cuda/lpt_wall_collision.cu\
+	lpt/bcknd/device/cuda/lpt_flat_wall_collision.cu\
 	source_terms/bcknd/device/cuda/gradient_jump_penalty.cu\
 	les/bcknd/device/cuda/sigma_nut.cu\
 	les/bcknd/device/cuda/vreman_nut.cu\
@@ -1182,6 +1190,8 @@ EXTRA_DIST = \
 	sem/bcknd/device/cuda/coef_kernel.h\
 	lpt/bcknd/device/cuda/lpt_periodic_bc_kernel.h\
 	lpt/bcknd/device/cuda/lpt_wall_collision_kernel.h\
+	lpt/bcknd/device/cuda/lpt_flat_wall_collision_kernel.h\
+	lpt/bcknd/device/lpt_wall_intersect.h\
 	les/bcknd/device/cuda/sigma_nut_kernel.h\
 	les/bcknd/device/cuda/vreman_nut_kernel.h\
 	les/bcknd/device/cuda/smagorinsky_nut_kernel.h\
@@ -1258,6 +1268,7 @@ EXTRA_DIST = \
 	sem/bcknd/device/hip/coef_kernel.h\
 	lpt/bcknd/device/hip/lpt_periodic_bc_kernel.h\
 	lpt/bcknd/device/hip/lpt_wall_collision_kernel.h\
+	lpt/bcknd/device/hip/lpt_flat_wall_collision_kernel.h\
 	les/bcknd/device/hip/sigma_nut_kernel.h\
 	les/bcknd/device/hip/vreman_nut_kernel.h\
 	les/bcknd/device/hip/smagorinsky_nut_kernel.h\
