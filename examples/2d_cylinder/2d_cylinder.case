@@ -1,6 +1,5 @@
-// Case file for the flow past circular cylinder cavity
-// Here, a 2D mesh is loaded, which is then extended to a 3D
-// mesh with width one element.
+// Case file for the two-dimensional flow past a circular cylinder.
+// The mesh is two-dimensional, and so is the simulation.
 {
     "version": 1.0,
     "case": {
@@ -17,7 +16,7 @@
         "numerics": {
             "time_order": 3,
             "polynomial_order": 7,
-            "dealias": true
+            "dealias": false
         },
         "fluid": {
             "scheme": "pnpn",
@@ -38,7 +37,7 @@
             "pressure_solver": {
                 "type": "gmres",
                 "preconditioner": {
-                    "type": "hsmg"
+                    "type": "phmg"
                 },
                 "projection_space_size": 8,
                 "absolute_tolerance": 1e-7,

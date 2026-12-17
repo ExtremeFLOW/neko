@@ -65,15 +65,23 @@ program prepart
      idx = idx_cntr(rank) + new_el(rank)
      idx_cntr(rank) = idx_cntr(rank) + 1
      idx_map(i) = idx
-     call new_msh%add_element(idx, idx, &
-          msh%elements(i)%e%pts(1)%p, &
-          msh%elements(i)%e%pts(2)%p, &
-          msh%elements(i)%e%pts(3)%p, &
-          msh%elements(i)%e%pts(4)%p, &
-          msh%elements(i)%e%pts(5)%p, &
-          msh%elements(i)%e%pts(6)%p, &
-          msh%elements(i)%e%pts(7)%p, &
-          msh%elements(i)%e%pts(8)%p)
+     if (msh%gdim .eq. 2) then
+        call new_msh%add_element(idx, idx, &
+             msh%elements(i)%e%pts(1)%p, &
+             msh%elements(i)%e%pts(2)%p, &
+             msh%elements(i)%e%pts(3)%p, &
+             msh%elements(i)%e%pts(4)%p)
+     else
+        call new_msh%add_element(idx, idx, &
+             msh%elements(i)%e%pts(1)%p, &
+             msh%elements(i)%e%pts(2)%p, &
+             msh%elements(i)%e%pts(3)%p, &
+             msh%elements(i)%e%pts(4)%p, &
+             msh%elements(i)%e%pts(5)%p, &
+             msh%elements(i)%e%pts(6)%p, &
+             msh%elements(i)%e%pts(7)%p, &
+             msh%elements(i)%e%pts(8)%p)
+     end if
 
   end do
 

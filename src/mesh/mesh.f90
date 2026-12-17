@@ -475,6 +475,10 @@ contains
           v = this%elements(e)%e%pts(3)%p%x - this%elements(e)%e%pts(1)%p%x
           temp = u(1)*v(1) + u(2)*v(2)
           if(.not. abscmp(temp, 0d0)) this%dfrmd_el(e) = .true.
+          u = this%elements(e)%e%pts(3)%p%x - this%elements(e)%e%pts(4)%p%x
+          v = this%elements(e)%e%pts(2)%p%x - this%elements(e)%e%pts(4)%p%x
+          temp = u(1)*v(1) + u(2)*v(2)
+          if(.not. abscmp(temp, 0d0)) this%dfrmd_el(e) = .true.
        else
           this%dfrmd_el(e) = .false.
           u = this%elements(e)%e%pts(2)%p%x - this%elements(e)%e%pts(1)%p%x
@@ -1669,6 +1673,7 @@ contains
             this%points(p(1)), this%points(p(2)), &
             this%points(p(3)), this%points(p(4)))
 
+       call this%htel%set(el_glb, el)
 
     class default
        call neko_error('Invalid element type')
@@ -2016,15 +2021,21 @@ contains
           L = L/2
           do i = 1, 2
              pi => ele%pts(edge_nodes(i,f))%p
+             match = 0
              do j = 1, 2
                 pj => elp%pts(edge_nodes(j,pf))%p
-                !whatabout thie tolerance?
                 if (norm2(pi%x(1:3) - pj%x(1:3) - L) .lt. tol) then
                    id = min(pi%id(), pj%id())
                    call pi%set_id(id)
                    call pj%set_id(id)
+                   match = match + 1
                 end if
              end do
+             if ( match .gt. 1) then
+                call neko_error('Multiple matches when creating periodic ids')
+             else if (match .eq. 0) then
+                call neko_error('Cannot find matching periodic point')
+             end if
           end do
        end select
     end select
@@ -2051,6 +2062,12 @@ contains
          1,2,4,3,&
          5,6,8,7],&
          [4,6])
+    integer, dimension(2, 4) :: edge_nodes = reshape([&
+         1,3,&
+         2,4,&
+         1,2,&
+         3,4 ],&
+         [2,4])
     select type(ele => this%elements(e)%e)
     type is(hex_t)
        do i = 1, 4
@@ -2059,6 +2076,15 @@ contains
           ! Only register the point while the mesh is being built; once the
           ! connectivity is generated the periodic ids are already known and
           ! the global->local table has been released
+          if (allocated(this%htp)) then
+             call this%add_point(pi, id)
+          end if
+       end do
+    type is(quad_t)
+       ! In two dimensions a facet is an edge, with two points
+       do i = 1, 2
+          pi => ele%pts(edge_nodes(i,f))%p
+          call pi%set_id(pids(i))
           if (allocated(this%htp)) then
              call this%add_point(pi, id)
           end if

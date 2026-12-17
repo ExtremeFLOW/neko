@@ -34,11 +34,10 @@
 module nmsh_file
   use generic_file, only : generic_file_t
   use comm, only : NEKO_COMM, pe_rank, pe_size
-  use num_types, only : rp, dp, i4, i8
+  use num_types, only : dp, i4, i8
   use mesh, only : mesh_t, NEKO_MSH_MAX_ZLBLS
   use utils, only : neko_error
   use point, only : point_t
-  use tuple, only : tuple4_i4_t
   use nmsh, only : nmsh_hex_t, nmsh_quad_t, nmsh_zone_t, nmsh_curve_el_t
   use element, only : element_t
   use datadist, only : linear_dist_t
@@ -83,6 +82,7 @@ contains
     type(linear_dist_t) :: dist
     character(len=LOG_SIZE) :: log_buf
     real(kind=dp) :: t_start, t_end
+    real(kind=dp) :: coord(3)
 
     call this%check_exists()
 
@@ -115,208 +115,93 @@ contains
 1   format('gdim = ', i1, ', nelements = ', i9)
     call neko_log%message(log_buf)
 
-    if (gdim .eq. 2) then
-       call MPI_File_close(fh, ierr)
-       call nmsh_file_read_2d(this, msh)
-    else
-
-       dist = linear_dist_t(nelv, pe_rank, pe_size, NEKO_COMM)
-       nelv = dist%num_local()
-       element_offset = dist%start_idx()
-
-       call msh%init(gdim, nelv)
-
-       call neko_log%message('Reading elements')
-
-       if (msh%gdim .eq. 2) then
-          allocate(nmsh_quad(msh%nelv))
-          mpi_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
-               int(element_offset, i8) * int(nmsh_quad_size, i8)
-          call MPI_File_read_at_all(fh, mpi_offset, &
-               nmsh_quad, msh%nelv, MPI_NMSH_QUAD, status, ierr)
-          do i = 1, nelv
-             do j = 1, 4
-                call p(j)%init(nmsh_quad(i)%v(j)%v_xyz, nmsh_quad(i)%v(j)%v_idx)
-             end do
-             ! swap vertices to keep symmetric vertex numbering in neko
-             call msh%add_element(i, nmsh_quad(i)%el_idx, &
-                  p(1), p(2), p(4), p(3))
-          end do
-          deallocate(nmsh_quad)
-          mpi_el_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
-               int(dist%num_global(), i8) * int(nmsh_quad_size, i8)
-       else if (msh%gdim .eq. 3) then
-          allocate(nmsh_hex(msh%nelv))
-          mpi_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
-               int(element_offset, i8) * int(nmsh_hex_size, i8)
-          call MPI_File_read_at_all(fh, mpi_offset, &
-               nmsh_hex, msh%nelv, MPI_NMSH_HEX, status, ierr)
-          do i = 1, nelv
-             do j = 1, 8
-                call p(j)%init(nmsh_hex(i)%v(j)%v_xyz, nmsh_hex(i)%v(j)%v_idx)
-             end do
-             ! swap vertices to keep symmetric vertex numbering in neko
-             call msh%add_element(i, nmsh_hex(i)%el_idx, &
-                  p(1), p(2), p(4), p(3), p(5), p(6), p(8), p(7))
-          end do
-          deallocate(nmsh_hex)
-          mpi_el_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
-               int(dist%num_global(), i8) * int(nmsh_hex_size, i8)
-       else
-          if (pe_rank .eq. 0) call neko_error('Invalid dimension of mesh')
-       end if
-       call neko_log%message('Reading BC/zone data')
-
-       mpi_offset = mpi_el_offset
-       call MPI_File_read_at_all(fh, mpi_offset, &
-            nzones, 1, MPI_INTEGER, status, ierr)
-       if (nzones .gt. 0) then
-          mpi_offset = mpi_el_offset + int(MPI_INTEGER_SIZE, i8)
-          call nmsh_file_read_zones(fh, mpi_offset, nzones, msh)
-       end if
-       call neko_log%message('Reading deformation data')
-
-       mpi_offset = mpi_el_offset + int(MPI_INTEGER_SIZE, i8) + &
-            int(nzones, i8)*int(nmsh_zone_size, i8)
-       call MPI_File_read_at_all(fh, mpi_offset, &
-            ncurves, 1, MPI_INTEGER, status, ierr)
-
-       if (ncurves .gt. 0) then
-          mpi_offset = mpi_el_offset + int(2 * MPI_INTEGER_SIZE, i8) + &
-               int(nzones, i8)*int(nmsh_zone_size, i8)
-          call nmsh_file_read_curves(fh, mpi_offset, ncurves, msh)
-       end if
-
-       call MPI_File_close(fh, ierr)
-       call neko_log%message('Mesh read, setting up connectivity')
-
-       t_start = MPI_WTIME()
-       call msh%finalize()
-       call MPI_Barrier(NEKO_COMM, ierr)
-       t_end = MPI_WTIME()
-       write(log_buf, '(A)') 'Done setting up mesh and connectivity'
-       call neko_log%message(log_buf)
-       write(log_buf, '(A,F9.6)') &
-            'Mesh and connectivity setup (excluding read) time (s): ', &
-            t_end - t_start
-       call neko_log%message(log_buf)
-
-       call neko_log%end_section()
-    end if
-
-  end subroutine nmsh_file_read
-
-  !> Load a mesh from a binary Neko nmsh file
-  subroutine nmsh_file_read_2d(this, msh)
-    class(nmsh_file_t) :: this
-    type(mesh_t), pointer, intent(inout) :: msh
-    type(nmsh_hex_t), allocatable :: nmsh_hex(:)
-    type(nmsh_quad_t), allocatable :: nmsh_quad(:)
-    type(MPI_Status) :: status
-    type(MPI_File) :: fh
-    integer (kind=MPI_OFFSET_KIND) :: mpi_offset, mpi_el_offset
-    integer :: i, j, ierr, element_offset, id
-    integer :: nmsh_quad_size, nmsh_hex_size, nmsh_zone_size
-    integer :: nelv, gdim, nzones, ncurves
-    integer :: el_idx
-    type(point_t) :: p(8)
-    type(linear_dist_t) :: dist
-    character(len=LOG_SIZE) :: log_buf
-    real(kind=dp) :: depth = 1.0_dp
-    real(kind=dp) :: coord(3)
-    type(tuple4_i4_t) :: glb_pt_ids
-
-
-    call MPI_Type_size(MPI_NMSH_HEX, nmsh_hex_size, ierr)
-    call MPI_Type_size(MPI_NMSH_QUAD, nmsh_quad_size, ierr)
-    call MPI_Type_size(MPI_NMSH_ZONE, nmsh_zone_size, ierr)
-
-    call MPI_File_open(NEKO_COMM, trim(this%get_fname()), &
-         MPI_MODE_RDONLY, MPI_INFO_NULL, fh, ierr)
-    call MPI_File_read_all(fh, nelv, 1, MPI_INTEGER, status, ierr)
-    call MPI_File_read_all(fh, gdim, 1, MPI_INTEGER, status, ierr)
-
-    write(log_buf,2) gdim
-2   format('gdim = ', i1, ', no full 2d support, creating thin slab')
-    call neko_log%message(log_buf)
-    gdim = 3
-
     dist = linear_dist_t(nelv, pe_rank, pe_size, NEKO_COMM)
     nelv = dist%num_local()
     element_offset = dist%start_idx()
 
     call msh%init(gdim, nelv)
 
-    allocate(nmsh_quad(msh%nelv))
-    mpi_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
-         int(element_offset, i8) * int(nmsh_quad_size, i8)
-    call MPI_File_read_at_all(fh, mpi_offset, &
-         nmsh_quad, msh%nelv, MPI_NMSH_QUAD, status, ierr)
-    do i = 1, nelv
-       do j = 1, 4
-          coord = nmsh_quad(i)%v(j)%v_xyz
-          coord(3) = 0_rp
-          call p(j)%init(coord, nmsh_quad(i)%v(j)%v_idx)
+    call neko_log%message('Reading elements')
+
+    if (msh%gdim .eq. 2) then
+       allocate(nmsh_quad(msh%nelv))
+       mpi_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
+            int(element_offset, i8) * int(nmsh_quad_size, i8)
+       call MPI_File_read_at_all(fh, mpi_offset, &
+            nmsh_quad, msh%nelv, MPI_NMSH_QUAD, status, ierr)
+       do i = 1, nelv
+          do j = 1, 4
+             ! A two-dimensional mesh lives in the x-y plane
+             coord = nmsh_quad(i)%v(j)%v_xyz
+             coord(3) = 0.0_dp
+             call p(j)%init(coord, nmsh_quad(i)%v(j)%v_idx)
+          end do
+          ! swap vertices to keep symmetric vertex numbering in neko
+          call msh%add_element(i, nmsh_quad(i)%el_idx, &
+               p(1), p(2), p(4), p(3))
        end do
-       do j = 1, 4
-          coord = nmsh_quad(i)%v(j)%v_xyz
-          coord(3) = depth
-          id = nmsh_quad(i)%v(j)%v_idx+msh%glb_nelv*8
-          call p(j+4)%init(coord, id)
+       deallocate(nmsh_quad)
+       mpi_el_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
+            int(dist%num_global(), i8) * int(nmsh_quad_size, i8)
+    else if (msh%gdim .eq. 3) then
+       allocate(nmsh_hex(msh%nelv))
+       mpi_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
+            int(element_offset, i8) * int(nmsh_hex_size, i8)
+       call MPI_File_read_at_all(fh, mpi_offset, &
+            nmsh_hex, msh%nelv, MPI_NMSH_HEX, status, ierr)
+       do i = 1, nelv
+          do j = 1, 8
+             call p(j)%init(nmsh_hex(i)%v(j)%v_xyz, nmsh_hex(i)%v(j)%v_idx)
+          end do
+          ! swap vertices to keep symmetric vertex numbering in neko
+          call msh%add_element(i, nmsh_hex(i)%el_idx, &
+               p(1), p(2), p(4), p(3), p(5), p(6), p(8), p(7))
        end do
-       ! swap vertices to keep symmetric vertex numbering in neko
-       call msh%add_element(i, nmsh_quad(i)%el_idx, &
-            p(1), p(2), p(4), p(3), p(5), p(6), p(8), p(7))
-    end do
-    deallocate(nmsh_quad)
-    mpi_el_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
-         int(dist%num_global(), i8) * int(nmsh_quad_size, i8)
+       deallocate(nmsh_hex)
+       mpi_el_offset = int(2 * MPI_INTEGER_SIZE, i8) + &
+            int(dist%num_global(), i8) * int(nmsh_hex_size, i8)
+    else
+       if (pe_rank .eq. 0) call neko_error('Invalid dimension of mesh')
+    end if
+    call neko_log%message('Reading BC/zone data')
 
     mpi_offset = mpi_el_offset
     call MPI_File_read_at_all(fh, mpi_offset, &
          nzones, 1, MPI_INTEGER, status, ierr)
     if (nzones .gt. 0) then
        mpi_offset = mpi_el_offset + int(MPI_INTEGER_SIZE, i8)
-       call nmsh_file_read_zones_2d(fh, mpi_offset, nzones, msh)
-
-       !Do the same for extruded 3d points
-       do el_idx = 1, nelv
-          call msh%elements(el_idx)%e%facet_order(glb_pt_ids,5)
-          call msh%mark_periodic_facet(6, el_idx, &
-               5, el_idx, glb_pt_ids%x)
-          call msh%elements(el_idx)%e%facet_order(glb_pt_ids,5)
-          call msh%mark_periodic_facet(5, el_idx, &
-               6, el_idx, glb_pt_ids%x)
-       end do
-       do el_idx = 1, nelv
-          call msh%elements(el_idx)%e%facet_order(glb_pt_ids,5)
-          call msh%apply_periodic_facet(6, el_idx, &
-               5, el_idx, glb_pt_ids%x)
-          call msh%elements(el_idx)%e%facet_order(glb_pt_ids,5)
-          call msh%apply_periodic_facet(5, el_idx, &
-               6, el_idx, glb_pt_ids%x)
-       end do
+       call nmsh_file_read_zones(fh, mpi_offset, nzones, msh)
     end if
+    call neko_log%message('Reading deformation data')
 
-    mpi_offset = mpi_el_offset + &
-         int(MPI_INTEGER_SIZE, i8) + int(nzones, i8)*int(nmsh_zone_size, i8)
+    mpi_offset = mpi_el_offset + int(MPI_INTEGER_SIZE, i8) + &
+         int(nzones, i8)*int(nmsh_zone_size, i8)
     call MPI_File_read_at_all(fh, mpi_offset, &
          ncurves, 1, MPI_INTEGER, status, ierr)
 
     if (ncurves .gt. 0) then
-       mpi_offset = mpi_el_offset + &
-            int(2*MPI_INTEGER_SIZE, i8) + &
+       mpi_offset = mpi_el_offset + int(2 * MPI_INTEGER_SIZE, i8) + &
             int(nzones, i8)*int(nmsh_zone_size, i8)
-       call nmsh_file_read_curves(fh, mpi_offset, ncurves, msh, depth)
+       call nmsh_file_read_curves(fh, mpi_offset, ncurves, msh)
     end if
 
     call MPI_File_close(fh, ierr)
+    call neko_log%message('Mesh read, setting up connectivity')
 
+    t_start = MPI_WTIME()
     call msh%finalize()
+    call MPI_Barrier(NEKO_COMM, ierr)
+    t_end = MPI_WTIME()
+    write(log_buf, '(A)') 'Done setting up mesh and connectivity'
+    call neko_log%message(log_buf)
+    write(log_buf, '(A,F9.6)') &
+         'Mesh and connectivity setup (excluding read) time (s): ', &
+         t_end - t_start
+    call neko_log%message(log_buf)
 
     call neko_log%end_section()
 
-  end subroutine nmsh_file_read_2d
+  end subroutine nmsh_file_read
 
   !> Read zone data in chunks and ring-pass between ranks,
   !! avoiding storage of the full zone list on every rank.
@@ -428,167 +313,19 @@ contains
 
   end subroutine nmsh_file_read_zones
 
-  !> Compute the extruded periodic point ids for the 2D thin-slab path.
-  !! Pure function of the zone fields; safe to invoke independently from
-  !! the mark and apply ring passes.
-  pure subroutine nmsh_file_extrude_periodic_ids(f, glb_pt_ids, glb_nelv, ids)
-    integer, intent(in) :: f
-    integer, intent(in) :: glb_pt_ids(4)
-    integer, intent(in) :: glb_nelv
-    integer, intent(out) :: ids(4)
-    integer :: pt(4)
-
-    pt(1) = glb_pt_ids(1)
-    pt(2) = glb_pt_ids(2)
-    pt(3) = glb_pt_ids(1) + glb_nelv * 8
-    pt(4) = glb_pt_ids(2) + glb_nelv * 8
-
-    if (f .eq. 1 .or. f .eq. 2) then
-       ids(1) = pt(1)
-       ids(2) = pt(3)
-       ids(3) = pt(4)
-       ids(4) = pt(2)
-    else
-       ids(1) = pt(1)
-       ids(2) = pt(2)
-       ids(3) = pt(4)
-       ids(4) = pt(3)
-    end if
-  end subroutine nmsh_file_extrude_periodic_ids
-
-  !> Read zone data in chunks and ring-pass between ranks for the
-  !! 2D thin-slab path. Two ring traversals as in nmsh_file_read_zones,
-  !! but periodic entries also need their glb_pt_ids reordered to
-  !! account for the extruded layer.
-  subroutine nmsh_file_read_zones_2d(fh, base_offset, nzones, msh)
-    type(MPI_File), intent(inout) :: fh
-    integer(kind=MPI_OFFSET_KIND), intent(in) :: base_offset
-    integer, intent(in) :: nzones
-    type(mesh_t), intent(inout) :: msh
-    type(nmsh_zone_t), allocatable :: zone_send(:), zone_recv(:)
-    type(linear_dist_t) :: dist
-    type(MPI_Status) :: status
-    integer(kind=MPI_OFFSET_KIND) :: mpi_offset
-    integer :: nmsh_zone_size, nlocal, max_recv, n_recv
-    integer :: i, ierr, src, dst, step, el_idx, el_idx_glb
-    integer :: ids(4)
-
-    call MPI_Type_size(MPI_NMSH_ZONE, nmsh_zone_size, ierr)
-
-    dist = linear_dist_t(nzones, pe_rank, pe_size, NEKO_COMM)
-    nlocal = dist%num_local()
-
-    allocate(zone_send(nlocal))
-
-    mpi_offset = base_offset + &
-         int(dist%start_idx(), i8) * int(nmsh_zone_size, i8)
-    call MPI_File_read_at_all(fh, mpi_offset, &
-         zone_send, nlocal, MPI_NMSH_ZONE, status, ierr)
-
-    call MPI_Allreduce(nlocal, max_recv, 1, MPI_INTEGER, MPI_MAX, &
-         NEKO_COMM, ierr)
-    allocate(zone_recv(max_recv))
-
-    ! Mark pass: process local chunk. We recompute the extruded ids on
-    ! demand rather than storing them back into zone_send, so the buffer
-    ! we ring-shift always carries the original on-disk values.
-    do i = 1, nlocal
-       el_idx_glb = zone_send(i)%e
-       if (msh%htel%get(el_idx_glb, el_idx) .eq. 0) then
-          select case (zone_send(i)%type)
-          case (5)
-             call nmsh_file_extrude_periodic_ids(zone_send(i)%f, &
-                  zone_send(i)%glb_pt_ids, msh%glb_nelv, ids)
-             call msh%mark_periodic_facet(zone_send(i)%f, el_idx, &
-                  zone_send(i)%p_f, zone_send(i)%p_e, ids)
-          case (7)
-             call msh%mark_labeled_facet(zone_send(i)%f, el_idx, &
-                  zone_send(i)%p_f)
-          end select
-       end if
-    end do
-
-    ! Mark pass: ring-shift through all other ranks
-    do step = 1, pe_size - 1
-       src = modulo(pe_rank - step + pe_size, pe_size)
-       dst = modulo(pe_rank + step, pe_size)
-       call MPI_Sendrecv(zone_send, nlocal, MPI_NMSH_ZONE, dst, 0, &
-            zone_recv, max_recv, MPI_NMSH_ZONE, src, 0, &
-            NEKO_COMM, status, ierr)
-       call MPI_Get_count(status, MPI_NMSH_ZONE, n_recv, ierr)
-       do i = 1, n_recv
-          el_idx_glb = zone_recv(i)%e
-          if (msh%htel%get(el_idx_glb, el_idx) .eq. 0) then
-             select case (zone_recv(i)%type)
-             case (5)
-                call nmsh_file_extrude_periodic_ids(zone_recv(i)%f, &
-                     zone_recv(i)%glb_pt_ids, msh%glb_nelv, ids)
-                call msh%mark_periodic_facet(zone_recv(i)%f, el_idx, &
-                     zone_recv(i)%p_f, zone_recv(i)%p_e, ids)
-             case (7)
-                call msh%mark_labeled_facet(zone_recv(i)%f, el_idx, &
-                     zone_recv(i)%p_f)
-             end select
-          end if
-       end do
-    end do
-
-    ! Apply pass (periodic only): local chunk
-    do i = 1, nlocal
-       el_idx_glb = zone_send(i)%e
-       if (msh%htel%get(el_idx_glb, el_idx) .eq. 0) then
-          if (zone_send(i)%type .eq. 5) then
-             call nmsh_file_extrude_periodic_ids(zone_send(i)%f, &
-                  zone_send(i)%glb_pt_ids, msh%glb_nelv, ids)
-             call msh%apply_periodic_facet(zone_send(i)%f, el_idx, &
-                  zone_send(i)%p_f, zone_send(i)%p_e, ids)
-          end if
-       end if
-    end do
-
-    ! Apply pass: ring-shift through all other ranks
-    do step = 1, pe_size - 1
-       src = modulo(pe_rank - step + pe_size, pe_size)
-       dst = modulo(pe_rank + step, pe_size)
-       call MPI_Sendrecv(zone_send, nlocal, MPI_NMSH_ZONE, dst, 1, &
-            zone_recv, max_recv, MPI_NMSH_ZONE, src, 1, &
-            NEKO_COMM, status, ierr)
-       call MPI_Get_count(status, MPI_NMSH_ZONE, n_recv, ierr)
-       do i = 1, n_recv
-          el_idx_glb = zone_recv(i)%e
-          if (msh%htel%get(el_idx_glb, el_idx) .eq. 0) then
-             if (zone_recv(i)%type .eq. 5) then
-                call nmsh_file_extrude_periodic_ids(zone_recv(i)%f, &
-                     zone_recv(i)%glb_pt_ids, msh%glb_nelv, ids)
-                call msh%apply_periodic_facet(zone_recv(i)%f, el_idx, &
-                     zone_recv(i)%p_f, zone_recv(i)%p_e, ids)
-             end if
-          end if
-       end do
-    end do
-
-    deallocate(zone_send)
-    deallocate(zone_recv)
-
-  end subroutine nmsh_file_read_zones_2d
-
   !> Read curve element data in chunks and ring-pass between ranks,
   !! avoiding storage of the full curve list on every rank.
-  !! If @a extrusion_depth is present, copy the four 2D curve edges to the
-  !! corresponding upper edges of the extruded slab.
-  subroutine nmsh_file_read_curves(fh, base_offset, ncurves, msh, &
-       extrusion_depth)
+  subroutine nmsh_file_read_curves(fh, base_offset, ncurves, msh)
     type(MPI_File), intent(inout) :: fh
     integer(kind=MPI_OFFSET_KIND), intent(in) :: base_offset
     integer, intent(in) :: ncurves
     type(mesh_t), intent(inout) :: msh
-    real(kind=dp), intent(in), optional :: extrusion_depth
     type(nmsh_curve_el_t), allocatable :: curve_send(:), curve_recv(:)
     type(linear_dist_t) :: dist
     type(MPI_Status) :: status
     integer(kind=MPI_OFFSET_KIND) :: mpi_offset
     integer :: nmsh_curve_size, nlocal, max_recv, n_recv
-    integer :: i, j, ierr, src, dst, step, el_idx, el_idx_glb
+    integer :: i, ierr, src, dst, step, el_idx, el_idx_glb
 
     call MPI_Type_size(MPI_NMSH_CURVE, nmsh_curve_size, ierr)
 
@@ -601,19 +338,6 @@ contains
          int(dist%start_idx(), i8) * int(nmsh_curve_size, i8)
     call MPI_File_read_at_all(fh, mpi_offset, &
          curve_send, nlocal, MPI_NMSH_CURVE, status, ierr)
-
-    if (present(extrusion_depth)) then
-       do i = 1, nlocal
-          curve_send(i)%curve_data(:,5:8) = &
-               curve_send(i)%curve_data(:,1:4)
-          curve_send(i)%type(5:8) = curve_send(i)%type(1:4)
-          do j = 5, 8
-             if (curve_send(i)%type(j) .eq. 4) then
-                curve_send(i)%curve_data(3,j) = extrusion_depth
-             end if
-          end do
-       end do
-    end if
 
     call MPI_Allreduce(nlocal, max_recv, 1, MPI_INTEGER, MPI_MAX, &
          NEKO_COMM, ierr)

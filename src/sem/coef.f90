@@ -486,7 +486,8 @@ contains
        call invcol1(this%mult, n)
     end if
 
-    ncyc = this%msh%periodic%size * this%Xh%lx * this%Xh%lx
+    ! Number of points on a facet, which is an edge in two dimensions
+    ncyc = this%msh%periodic%size * this%Xh%lx * this%Xh%lz
     allocate(this%cyc_msk(0:ncyc))
     this%cyc_msk(0) = ncyc + 1
     if (ncyc .gt. 0) then
@@ -1664,6 +1665,10 @@ contains
        call device_memcpy(coef%nz, coef%nz_d, &
             m, DEVICE_TO_HOST, sync = .true.)
 
+    else if (coef%msh%gdim .eq. 2) then
+
+       call coef_generate_area_and_normal_2d(coef)
+
     else
 
        allocate(a(coef%Xh%lx, coef%Xh%lx, coef%Xh%lx, coef%msh%nelv))
@@ -1807,6 +1812,63 @@ contains
     end if
 
   end subroutine coef_generate_area_and_normal
+
+  !> Generate facet lengths and normals for a two-dimensional mesh.
+  !! @details In two dimensions the facets are the four edges of an element.
+  !! They are stored in the first row of the facet arrays, so that
+  !! `area(j, 1, f, e)` is the quadrature weighted length at point `j` of
+  !! facet `f`. This is the layout obtained by setting `lz = 1` in the
+  !! three-dimensional one, and what coef_get_normal() and coef_get_area()
+  !! expect. The normals have no component in the third direction.
+  subroutine coef_generate_area_and_normal_2d(coef)
+    type(coef_t), intent(inout) :: coef
+    integer :: e, j, f, lx
+    real(kind=rp) :: len
+
+    lx = coef%Xh%lx
+
+    coef%area = 0.0_rp
+    coef%nx = 0.0_rp
+    coef%ny = 0.0_rp
+    coef%nz = 0.0_rp
+
+    !$omp parallel do private(e, j, f, len)
+    do e = 1, coef%msh%nelv
+       do j = 1, lx
+          ! Facets at r = -1 and r = 1, the tangent is along s
+          coef%area(j, 1, 1, e) = sqrt(coef%dxds(1, j, 1, e)**2 + &
+               coef%dyds(1, j, 1, e)**2) * coef%Xh%wy(j)
+          coef%nx(j, 1, 1, e) = -coef%dyds(1, j, 1, e)
+          coef%ny(j, 1, 1, e) = coef%dxds(1, j, 1, e)
+
+          coef%area(j, 1, 2, e) = sqrt(coef%dxds(lx, j, 1, e)**2 + &
+               coef%dyds(lx, j, 1, e)**2) * coef%Xh%wy(j)
+          coef%nx(j, 1, 2, e) = coef%dyds(lx, j, 1, e)
+          coef%ny(j, 1, 2, e) = -coef%dxds(lx, j, 1, e)
+
+          ! Facets at s = -1 and s = 1, the tangent is along r
+          coef%area(j, 1, 3, e) = sqrt(coef%dxdr(j, 1, 1, e)**2 + &
+               coef%dydr(j, 1, 1, e)**2) * coef%Xh%wx(j)
+          coef%nx(j, 1, 3, e) = coef%dydr(j, 1, 1, e)
+          coef%ny(j, 1, 3, e) = -coef%dxdr(j, 1, 1, e)
+
+          coef%area(j, 1, 4, e) = sqrt(coef%dxdr(j, lx, 1, e)**2 + &
+               coef%dydr(j, lx, 1, e)**2) * coef%Xh%wx(j)
+          coef%nx(j, 1, 4, e) = -coef%dydr(j, lx, 1, e)
+          coef%ny(j, 1, 4, e) = coef%dxdr(j, lx, 1, e)
+
+          do f = 1, 4
+             len = sqrt(coef%nx(j, 1, f, e)**2 + coef%ny(j, 1, f, e)**2)
+             if (len .gt. NEKO_EPS) then
+                coef%nx(j, 1, f, e) = coef%nx(j, 1, f, e) / len
+                coef%ny(j, 1, f, e) = coef%ny(j, 1, f, e) / len
+             end if
+          end do
+       end do
+    end do
+    !$omp end parallel do
+
+  end subroutine coef_generate_area_and_normal_2d
 
   subroutine coef_generate_cyclic_bc(this)
     class(coef_t), intent(inout) :: this

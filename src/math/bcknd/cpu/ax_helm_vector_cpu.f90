@@ -63,6 +63,14 @@ contains
     real(kind=rp), intent(in) :: v(Xh%lx, Xh%ly, Xh%lz, msh%nelv)
     real(kind=rp), intent(in) :: w(Xh%lx, Xh%ly, Xh%lz, msh%nelv)
 
+    if (Xh%lz .eq. 1) then
+       ! In two dimensions the scalar kernel is applied per component
+       call this%compute(au, u, coef, msh, Xh)
+       call this%compute(av, v, coef, msh, Xh)
+       call this%compute(aw, w, coef, msh, Xh)
+       return
+    end if
+
     !$omp parallel
     select case(Xh%lx)
     case (14)

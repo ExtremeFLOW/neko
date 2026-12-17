@@ -39,7 +39,7 @@ module dofmap
   use space, only : space_t, GLL
   use tuple, only : tuple4_i4_t
   use num_types, only : i4, i8, rp, xp
-  use utils, only : neko_error, neko_warning
+  use utils, only : neko_error
   use fast3d, only : fd_weights_full
   use tensor4, only: tensor4_t
   use tensor, only : tensr3, tnsr2d_el, trsp, addtnsr
@@ -926,7 +926,6 @@ contains
        call gh_face_extend_3d(y3, zg, 3, 2, w(1,1), w(1,2))
        call gh_face_extend_3d(z3, zg, 3, 2, w(1,1), w(1,2))
     else
-       call neko_warning(' m deformation not supported for 2d yet')
        call gh_face_extend_2d(x3, zg, 3, 2, w(1,1), w(1,2)) ! 2 --> edge extend
        call gh_face_extend_2d(y3, zg, 3, 2, w(1,1), w(1,2))
     end if
