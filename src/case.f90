@@ -145,6 +145,8 @@ contains
     type(mesh_fld_t) :: msh_part, parts
     logical :: found, logical_val, load_balance
     logical :: write_at_start, output_boundary
+    logical :: write_fluid_at_start
+    real(kind=dp) :: output_start_time
     integer :: integer_val, var_type
     real(kind=rp) :: real_val
     real(kind=dp) :: double_val
