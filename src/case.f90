@@ -472,6 +472,15 @@ contains
        call json_get_or_lookup(this%params, 'case.fluid.output_value', &
             double_val)
        call this%output_controller%add(this%f_out, double_val, string_val)
+       call json_get_or_lookup_or_default(this%params, &
+            'case.fluid.output_start_time', double_val, this%time%start_time)
+      double_val = max(double_val, this%time%start_time)
+      ! Override "write_at_start" flag 
+      write_fluid_at_start = write_at_start .or. &
+            output_start_time .gt. this%time%start_time
+       call this%output_controller%add(this%f_out, double_val, string_val, &
+            start_time = output_start_time, &
+            write_at_start = write_fluid_at_start)
     else
        call neko_log%error('Unknown output control type for the fluid: ' // &
             trim(string_val))
