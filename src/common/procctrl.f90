@@ -37,7 +37,8 @@
 module procctrl
   use, intrinsic :: iso_c_binding
   use utils, only : neko_warning
-  use comm, only : pe_rank
+  use mpi_f08, only : MPI_Allreduce, MPI_IN_PLACE, MPI_INTEGER, MPI_SUM
+  use comm, only : pe_rank, pe_size, NEKO_COMM
   use logger, only : neko_log, LOG_SIZE, NEKO_LOG_QUIET
   implicit none
   private
@@ -63,12 +64,14 @@ module procctrl
      !! kind.
      !! @param descr Stores the description of the setting, same type as
      !! `env`.
+     !! @param detail Stores the detail of the outcome on the calling rank,
+     !! same type as `env`.
      !! @param len The maximum anticipated length of the retrieved strings.
-     function procctrl_get(i, env, descr, len) result(status) &
+     function procctrl_get(i, env, descr, detail, len) result(status) &
           bind(c, name = 'procctrl_get')
        use, intrinsic :: iso_c_binding
        integer(c_int), value :: i
-       type(c_ptr), value :: env, descr
+       type(c_ptr), value :: env, descr, detail
        integer(c_size_t), value :: len
        integer(c_int) :: status
      end function procctrl_get
@@ -83,59 +86,107 @@ module procctrl
 contains
 
   !> Log the outcome of the settings requested through the environment
-  !! @note Reports the outcome on the calling rank, in practice rank 0.
+  !! @details The outcome is reduced over all ranks, the detail given is
+  !! that of the first rank.
+  !! @note Collective, has to be called on all ranks.
   subroutine procctrl_report()
-    character(len=LOG_SIZE) :: log_buf
-    character(len=80) :: env, descr
-    integer :: i
+    character(len=2*LOG_SIZE) :: line
+    character(len=80) :: env, descr, detail
+    integer, allocatable :: counts(:,:)
+    integer :: i, n, status, ierr
 
-    do i = 1, procctrl_size()
-       select case (procctrl_setting(i, env, descr))
-       case (PROCCTRL_APPLIED)
-          log_buf = 'Process   : ' // trim(descr) // ' (' // trim(env) // ')'
-          call neko_log%message(log_buf, NEKO_LOG_QUIET)
-       case (PROCCTRL_UNSUPPORTED)
-          if (pe_rank .eq. 0) then
-             call neko_warning(trim(env) // ' is not supported on this system')
-          end if
-       case (PROCCTRL_FAILED)
-          if (pe_rank .eq. 0) then
-             call neko_warning(trim(env) // ' could not be applied')
-          end if
-       end select
+    ! Number of ranks with each outcome, per setting
+    n = procctrl_size()
+    allocate(counts(PROCCTRL_APPLIED:PROCCTRL_FAILED, n))
+    counts = 0
+    do i = 1, n
+       status = procctrl_setting(i, env, descr, detail)
+       if (status .ge. PROCCTRL_APPLIED .and. status .le. PROCCTRL_FAILED) then
+          counts(status, i) = 1
+       end if
     end do
+    call MPI_Allreduce(MPI_IN_PLACE, counts, size(counts), MPI_INTEGER, &
+         MPI_SUM, NEKO_COMM, ierr)
+
+    if (pe_rank .eq. 0) then
+       do i = 1, n
+          status = procctrl_setting(i, env, descr, detail)
+
+          if (counts(PROCCTRL_APPLIED, i) .gt. 0) then
+             line = 'Process   : ' // trim(descr) // ', ' // &
+                  trim(ranks_str(counts(PROCCTRL_APPLIED, i)))
+             if (status .eq. PROCCTRL_APPLIED .and. &
+                  len_trim(detail) .gt. 0) then
+                detail = '(rank 0: ' // trim(detail) // ')'
+                if (len_trim(line) + 1 + len_trim(detail) .gt. LOG_SIZE) then
+                   ! Too long for one line, continue under the description
+                   call neko_log%message(trim(line), NEKO_LOG_QUIET)
+                   line = repeat(' ', 12) // trim(detail)
+                else
+                   line = trim(line) // ' ' // trim(detail)
+                end if
+             end if
+             call neko_log%message(trim(line), NEKO_LOG_QUIET)
+          end if
+
+          if (counts(PROCCTRL_UNSUPPORTED, i) .eq. pe_size) then
+             call neko_warning(trim(env) // ' is not supported on this system')
+          else if (counts(PROCCTRL_UNSUPPORTED, i) .gt. 0) then
+             call neko_warning(trim(env) // ' is not supported on ' // &
+                  trim(ranks_str(counts(PROCCTRL_UNSUPPORTED, i))))
+          end if
+
+          if (counts(PROCCTRL_FAILED, i) .eq. pe_size) then
+             call neko_warning(trim(env) // ' could not be applied')
+          else if (counts(PROCCTRL_FAILED, i) .gt. 0) then
+             call neko_warning(trim(env) // ' could not be applied on ' // &
+                  trim(ranks_str(counts(PROCCTRL_FAILED, i))))
+          end if
+       end do
+    end if
+
+    deallocate(counts)
+
+  contains
+
+    !> A number of ranks out of all ranks, as "3 of 8 ranks"
+    function ranks_str(nranks) result(str)
+      integer, intent(in) :: nranks
+      character(len=40) :: str
+
+      if (pe_size .eq. 1) then
+         write(str, '(i0,a)') nranks, ' of 1 rank'
+      else
+         write(str, '(i0,a,i0,a)') nranks, ' of ', pe_size, ' ranks'
+      end if
+    end function ranks_str
+
   end subroutine procctrl_report
 
-  !> Retrieve the outcome of a setting
+  !> Retrieve the outcome of a setting on the calling rank
   !! @param i Index of the setting, from 1 to `procctrl_size()`.
   !! @param env Stores the name of the environment variable requesting
   !! the setting.
   !! @param descr Stores the description of the setting.
-  function procctrl_setting(i, env, descr) result(status)
+  !! @param detail Stores the detail of the outcome, if any.
+  function procctrl_setting(i, env, descr, detail) result(status)
     integer, intent(in) :: i
     character(len=*), intent(inout) :: env
     character(len=*), intent(inout) :: descr
+    character(len=*), intent(inout) :: detail
     integer :: status
-    character(kind=c_char, len=80), target :: c_env, c_descr
-    integer :: end_pos
+    character(kind=c_char, len=80), target :: c_env, c_descr, c_detail
     integer(c_size_t), parameter :: c_len = 80
 
     c_env = C_NULL_CHAR
     c_descr = C_NULL_CHAR
+    c_detail = C_NULL_CHAR
     status = procctrl_get(int(i - 1, c_int), c_loc(c_env), &
-         c_loc(c_descr), c_len)
+         c_loc(c_descr), c_loc(c_detail), c_len)
 
-    env = ''
-    end_pos = scan(c_env, C_NULL_CHAR)
-    if (end_pos .ge. 2) then
-       env = c_env(1:end_pos-1)
-    end if
-
-    descr = ''
-    end_pos = scan(c_descr, C_NULL_CHAR)
-    if (end_pos .ge. 2) then
-       descr = c_descr(1:end_pos-1)
-    end if
+    env = c_env(1:scan(c_env, C_NULL_CHAR) - 1)
+    descr = c_descr(1:scan(c_descr, C_NULL_CHAR) - 1)
+    detail = c_detail(1:scan(c_detail, C_NULL_CHAR) - 1)
   end function procctrl_setting
 
 end module procctrl
