@@ -371,7 +371,8 @@ contains
        call neko_error("For now, can only use greedy agg after elms " // &
             "have been aggregated to points (level 1)")
     else if (lvl_id .eq. 2) then
-       n_facet = 6 ! NEKO elements are hexes, thus have 6 face neighbors
+       ! One neighbor per facet of an element, 6 for hexes and 4 for quads
+       n_facet = size(facet_neigh, 1)
        offset_el = tamg%msh%offset_el
     else
        n_facet = size(facet_neigh, 1)
@@ -620,7 +621,8 @@ contains
        call neko_error("For now, can only use greedy agg after elms " // &
             "have been aggregated to points (level 1)")
     else if (lvl_id .eq. 2) then
-       n_facet = 6 !> NEKO elements are hexes, thus have 6 face neighbors
+       ! One neighbor per facet of an element, 6 for hexes and 4 for quads
+       n_facet = size(facet_neigh, 1)
        offset_el = tamg%msh%offset_el
     else
        n_facet = size(facet_neigh, 1)
