@@ -172,6 +172,12 @@ explicit terms. Both \f$ a \f$ and \f$ b \f$ are per unit \f$ \rho c_p \f$. A
 negative \f$ a \f$, a sink, makes the system more diagonally dominant and
 removes the time-step restriction of the explicit treatment.
 
+Leave `solver.projection_space_size` at its default of `0` for any scalar with
+an implicit source. A change in the coefficient changes the Helmholtz operator
+and invalidates the stored projection data. Therefore, a positive projection
+space size is treated as a setup error when implicit sources are present in the
+case file.
+
 ~~~~~~~~~~~~~~~{.json}
 "source_terms": [
    {

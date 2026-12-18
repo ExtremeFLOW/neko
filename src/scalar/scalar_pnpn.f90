@@ -300,6 +300,13 @@ contains
        end if
     end do
 
+    ! A changing implicit coefficient invalidates the stored operator images.
+    if (this%projection_dim .gt. 0 .and. this%source_term%n_implicit .gt. 0) then
+       call neko_error("Scalar projection is incompatible with implicit " // &
+            "sources for scalar " // trim(this%name) // &
+            ". Set solver.projection_space_size to 0.")
+    end if
+
     ! Initialize projection space
     call this%proj_s%init(this%dm_Xh%size(), this%projection_dim, &
          this%projection_activ_step)

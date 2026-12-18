@@ -10,12 +10,7 @@ SOLVER_TOLERANCE = {"dp": 1e-12, "sp": 1e-6}
 CHECK_TOLERANCE = {"dp": 1e-10, "sp": 1e-5}
 
 
-def test_scalar_implicit_source(launcher_script, log_file, tmp_path):
-    """One BDF1 step of rho cp ds/dt = rho cp (a s + b) with a = -90, b = 2,
-    s(0) = 1, dt = 0.1, on a periodic box with a uniform scalar. With a s
-    treated implicitly, s(dt) = (1 + b dt) / (1 - a dt) = 0.12, independent
-    of rho cp. An explicit treatment would give 1 + (a + b) dt = -7.8."""
-
+def run_case(launcher_script, log_file, tmp_path, projection=False):
     makeneko = get_makeneko()
     result = subprocess.run(
         [makeneko, join("tests", "test_scalar_implicit_source",
@@ -44,6 +39,9 @@ def test_scalar_implicit_source(launcher_script, log_file, tmp_path):
                    case_data["case"]["scalar"]["solver"]):
         solver["absolute_tolerance"] = SOLVER_TOLERANCE[RP]
 
+    if projection:
+        case_data["case"]["scalar"]["solver"]["projection_space_size"] = 2
+
     case_file = tmp_path / "test_scalar_implicit_source.case"
     with open(case_file, "w", encoding="utf-8") as handle:
         json.dump(case_data, handle, indent=2)
@@ -51,11 +49,20 @@ def test_scalar_implicit_source(launcher_script, log_file, tmp_path):
 
     result = run_neko(launcher_script, configure_nprocs(1), case_file,
                       "./neko", log_file)
+    with open(log_file, "r", encoding="utf-8") as handle:
+        return result, handle.read()
+
+
+def test_scalar_implicit_source(launcher_script, log_file, tmp_path):
+    """One BDF1 step of rho cp ds/dt = rho cp (a s + b) with a = -90, b = 2,
+    s(0) = 1, dt = 0.1, on a periodic box with a uniform scalar. With a s
+    treated implicitly, s(dt) = (1 + b dt) / (1 - a dt) = 0.12, independent
+    of rho cp. An explicit treatment would give 1 + (a + b) dt = -7.8."""
+
+    result, log = run_case(launcher_script, log_file, tmp_path)
     assert result.returncode == 0, \
         f"neko process failed with exit code {result.returncode}"
 
-    with open(log_file, "r", encoding="utf-8") as handle:
-        log = handle.read()
     values = re.findall(
         r"implicit_source_scalar\s+(\S+)\s+(\S+)", log)
     assert values, "Scalar value was not reported"
@@ -63,3 +70,10 @@ def test_scalar_implicit_source(launcher_script, log_file, tmp_path):
     s_min, s_max = (float(v) for v in values[-1])
     assert abs(s_min - 0.12) < CHECK_TOLERANCE[RP], f"min(s) = {s_min}"
     assert abs(s_max - 0.12) < CHECK_TOLERANCE[RP], f"max(s) = {s_max}"
+
+
+def test_scalar_implicit_source_projection(launcher_script, log_file, tmp_path):
+    """Reject projection at setup, before the projection hold period ends."""
+    result, log = run_case(launcher_script, log_file, tmp_path, projection=True)
+    assert result.returncode != 0
+    assert "Scalar projection is incompatible with implicit sources" in log
