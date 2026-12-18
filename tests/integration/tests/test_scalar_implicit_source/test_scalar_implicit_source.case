@@ -1,0 +1,67 @@
+{
+  "version": 1.0,
+  "case": {
+    "mesh_file": "box.nmsh",
+    "output_at_end": false,
+    "output_boundary": false,
+    "output_checkpoints": false,
+    "time": {
+      "end_time": 0.1,
+      "timestep": 0.1
+    },
+    "numerics": {
+      "time_order": 1,
+      "polynomial_order": 3,
+      "dealias": false
+    },
+    "fluid": {
+      "scheme": "pnpn",
+      "rho": 2.0,
+      "mu": 0.01,
+      "freeze": true,
+      "initial_condition": {
+        "type": "user"
+      },
+      "velocity_solver": {
+        "type": "cg",
+        "preconditioner": {
+          "type": "jacobi"
+        },
+        "absolute_tolerance": 1e-12
+      },
+      "pressure_solver": {
+        "type": "gmres",
+        "preconditioner": {
+          "type": "jacobi"
+        },
+        "absolute_tolerance": 1e-12
+      },
+      "boundary_conditions": [],
+      "output_control": "never"
+    },
+    "scalar": {
+      "name": "s",
+      "lambda": 0.01,
+      "cp": 3.0,
+      "initial_condition": {
+        "type": "user"
+      },
+      "source_terms": [
+        {
+          "type": "field",
+          "field_names": ["scalar_source_b"],
+          "implicit_coefficient_field_names": ["scalar_source_a"]
+        }
+      ],
+      "solver": {
+        "type": "cg",
+        "preconditioner": {
+          "type": "jacobi"
+        },
+        "absolute_tolerance": 1e-12
+      },
+      "boundary_conditions": [],
+      "output_control": "never"
+    }
+  }
+}
