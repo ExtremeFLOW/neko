@@ -111,6 +111,28 @@
         }
       ]
     },
+    "realNumber": {
+      "type": "number",
+      "x-neko-real": true
+    },
+    "positiveRealNumber": {
+      "type": "number",
+      "x-neko-real": true,
+      "exclusiveMinimum": 0
+    },
+    "nonNegativeRealNumber": {
+      "type": "number",
+      "x-neko-real": true,
+      "minimum": 0
+    },
+    "nonNegativeInteger": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "positiveInteger": {
+      "type": "integer",
+      "minimum": 1
+    },
     "numberArray": {
       "type": "array",
       "items": {
@@ -380,14 +402,40 @@
         },
         {
           "$ref": "#/$defs/phmgPreconditioner"
+        },
+        {
+          "$ref": "#/$defs/customPreconditioner"
         }
       ]
     },
-    "svv": {
+    "customPreconditioner": {
+      "description": "A preconditioner registered through the extension mechanism, which defines its own keys.",
       "type": "object",
       "required": [
-        "enabled"
+        "type"
       ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "not": {
+        "properties": {
+          "type": {
+            "enum": [
+              "ident",
+              "jacobi",
+              "hsmg",
+              "phmg"
+            ]
+          }
+        },
+        "required": ["type"]
+      },
+      "additionalProperties": true
+    },
+    "svv": {
+      "type": "object",
       "properties": {
         "enabled": {
           "type": "boolean"
@@ -457,6 +505,7 @@
       "allOf": [
         {
           "if": {
+            "required": ["enabled"],
             "properties": {
               "enabled": {"const": true}
             }
@@ -492,9 +541,6 @@
           "$ref": "#/$defs/nonNegativeIntegerOrRef"
         },
         "absolute_tolerance": {
-          "$ref": "#/$defs/numberOrRef"
-        },
-        "relative_tolerance": {
           "$ref": "#/$defs/numberOrRef"
         },
         "max_iterations": {

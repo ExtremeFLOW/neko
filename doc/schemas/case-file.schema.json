@@ -4,7 +4,6 @@
   "title": "Neko case file",
   "type": "object",
   "required": [
-    "version",
     "case"
   ],
   "properties": {
@@ -17,6 +16,17 @@
   },
   "additionalProperties": true,
   "$defs": {
+    "notHsmgSolver": {
+      "$comment": "A solver block whose preconditioner is not hsmg.",
+      "properties": {
+        "preconditioner": {
+          "not": {
+            "properties": {"type": {"const": "hsmg"}},
+            "required": ["type"]
+          }
+        }
+      }
+    },
     "constantEntry": {
       "type": "object",
       "required": [
@@ -46,7 +56,8 @@
         "mesh_file",
         "time",
         "numerics",
-        "fluid"
+        "fluid",
+        "output_checkpoints"
       ],
       "properties": {
         "load_balance": false,
@@ -182,6 +193,46 @@
       "allOf": [
         {
           "if": {
+            "not": {
+              "required": ["restart_file"]
+            }
+          },
+          "then": {
+            "properties": {
+              "fluid": {
+                "required": ["initial_condition"]
+              },
+              "scalar": {
+                "$ref": "urn:neko:schema:scalar#/$defs/scalarInitialConditionRequired"
+              },
+              "scalars": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:neko:schema:scalar#/$defs/scalarInitialConditionRequired"
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "output_control org reads the number of samples from case.nsamples",
+          "if": {
+            "properties": {
+              "fluid": {
+                "properties": {
+                  "output_control": {"const": "org"}
+                },
+                "required": ["output_control"]
+              }
+            },
+            "required": ["fluid"]
+          },
+          "then": {
+            "required": ["nsamples"]
+          }
+        },
+        {
+          "if": {
             "properties": {
               "output_checkpoints": {"const": true}
             },
@@ -254,12 +305,66 @@
           "then": {
             "properties": {
               "numerics": {
+                "required": ["time_order", "dealias"],
                 "properties": {
-                  "polynomial_order": {
+                  "time_order": {
                     "oneOf": [
-                      {"type": "integer", "minimum": 3},
+                      {"type": "integer", "minimum": 1, "maximum": 3},
                       {"$ref": "urn:neko:schema:common#/$defs/constRef"}
                     ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "src/krylov/pc_hsmg.f90 (hsmg init) aborts with 'Polynomial order < 2 not supported for hsmg precon' when the polynomial order is 1. hsmg can be selected through precon_factory for fluid velocity_solver, fluid pressure_solver and the scalar solver, all built on the numerics space. Only a literal order is checked here.",
+          "if": {
+            "properties": {
+              "numerics": {
+                "properties": {"polynomial_order": {"const": 1}},
+                "required": ["polynomial_order"]
+              }
+            },
+            "required": ["numerics"]
+          },
+          "then": {
+            "properties": {
+              "fluid": {
+                "properties": {
+                  "velocity_solver": {"$ref": "#/$defs/notHsmgSolver"},
+                  "pressure_solver": {"$ref": "#/$defs/notHsmgSolver"}
+                }
+              },
+              "scalar": {
+                "properties": {
+                  "solver": {"$ref": "#/$defs/notHsmgSolver"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fluid": {
+                "properties": {
+                  "scheme": {"const": "compressible"}
+                },
+                "required": ["scheme"]
+              }
+            },
+            "required": ["fluid"]
+          },
+          "then": {
+            "properties": {
+              "numerics": {
+                "properties": {
+                  "time_order": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
                   }
                 }
               }

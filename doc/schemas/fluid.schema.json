@@ -14,7 +14,7 @@
           "oneOf": [
             {
               "type": "integer",
-              "minimum": 1,
+              "minimum": 0,
               "maximum": 3
             },
             {
@@ -206,13 +206,43 @@
           "type": "object",
           "required": ["type", "zone_indices"],
           "properties": {
-            "type": {"enum": ["no_slip", "symmetry", "outflow", "normal_outflow"]},
+            "type": {"enum": ["no_slip", "slip", "symmetry", "outflow", "normal_outflow"]},
             "zone_indices": {"$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"},
             "name": {"$ref": "urn:neko:schema:common#/$defs/nonEmptyString"}
           },
           "additionalProperties": false
         }
       ]
+    },
+    "viscousRegularization": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "artificial_viscosity"
+          ]
+        },
+        "reg_coeff_name": {
+          "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {"const": "artificial_viscosity"}
+            }
+          },
+          "then": {
+            "required": ["reg_coeff_name"]
+          }
+        }
+      ],
+      "additionalProperties": true
     },
     "ale": {
       "type": "object",
@@ -491,7 +521,6 @@
       "type": "object",
       "required": [
         "scheme",
-        "initial_condition",
         "output_control"
       ],
       "properties": {
@@ -519,6 +548,9 @@
         },
         "freeze": {
           "type": "boolean"
+        },
+        "viscous_regularization": {
+          "$ref": "#/$defs/viscousRegularization"
         },
         "full_stress_formulation": {
           "type": "boolean"
@@ -665,6 +697,63 @@
                 "type": "array",
                 "items": {
                   "$ref": "urn:neko:schema:fluid-pnpn-boundary-conditions#/$defs/fluidPnpnBoundaryCondition"
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "shear_stress and wall_model abort without the full stress formulation",
+          "if": {
+            "properties": {
+              "scheme": {
+                "const": "pnpn"
+              },
+              "boundary_conditions": {
+                "type": "array",
+                "items": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "properties": {
+                          "type": {
+                            "enum": ["shear_stress", "wall_model"]
+                          }
+                        },
+                        "required": ["type"]
+                      },
+                      {
+                        "properties": {
+                          "velocity": {
+                            "properties": {
+                              "type": {
+                                "enum": ["shear_stress", "wall_model"]
+                              }
+                            },
+                            "required": ["type"]
+                          }
+                        },
+                        "required": ["velocity"]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {
+                "scheme": {
+                  "const": "pnpn"
+                }
+              }
+            },
+            "then": {
+              "required": ["full_stress_formulation"],
+              "properties": {
+                "full_stress_formulation": {
+                  "const": true
                 }
               }
             }

@@ -21,7 +21,8 @@
               "$ref": "urn:neko:schema:simulation-components#/$defs/simcompFields"
             },
             "output_file": {
-              "$ref": "urn:neko:schema:simulation-components#/$defs/nonEmptyString"
+              "type": "string",
+              "pattern": "\\.(csv|h5|hdf5)$"
             },
             "points_file": {
               "$ref": "urn:neko:schema:simulation-components#/$defs/nonEmptyString"
@@ -30,8 +31,7 @@
               "type": "array",
               "items": {
                 "$ref": "urn:neko:schema:simulation-components#/$defs/simcompProbesPoint"
-              },
-              "minItems": 1
+              }
             },
             "append_output": {
               "type": "boolean"
@@ -52,18 +52,6 @@
               "$ref": "urn:neko:schema:simulation-components#/$defs/numberOrRef"
             }
           },
-          "anyOf": [
-            {
-              "required": [
-                "points_file"
-              ]
-            },
-            {
-              "required": [
-                "points"
-              ]
-            }
-          ],
           "additionalProperties": true
         }
       ]
