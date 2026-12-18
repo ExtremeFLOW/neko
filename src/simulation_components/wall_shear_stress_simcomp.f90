@@ -51,7 +51,7 @@ module wall_shear_stress_simcomp
   use device_math, only : device_vdot3, device_sqrt_inplace
   use neko_config, only : NEKO_BCKND_DEVICE
   use ale_manager, only : neko_ale
-  use logger, only : neko_log, LOG_SIZE
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE
   use utils, only : neko_error, NEKO_VARNAME_LEN
   implicit none
   private
@@ -345,6 +345,7 @@ contains
     type(coef_t), intent(inout), target :: coef
     character(len=NEKO_VARNAME_LEN), allocatable :: fields(:)
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     integer :: i, glb_n_pts
     logical :: ale_enabled
 
@@ -407,24 +408,24 @@ contains
     glb_n_pts = this%bdata%n_global
 
     call neko_log%section("Wall shear stress")
-    write(log_buf, '(A,A)') "Name: ", trim(this%name)
-    call neko_log%message(log_buf)
-    write(log_buf, '(A,*(I0,:,", "))') "Zone indices: ", this%zone_indices
-    call neko_log%message(log_buf)
+    msg = "Name: " // trim(this%name)
+    call neko_log%message(msg)
+    write(msg, '(A,*(I0,:,", "))') "Zone indices: ", this%zone_indices
+    call neko_log%message(msg)
     write(log_buf, '(A,I0)') "Global number of masked points: ", glb_n_pts
     call neko_log%message(log_buf)
-    write(log_buf, '(A,A)') "Viscosity field: ", trim(viscosity_field)
-    call neko_log%message(log_buf)
-    log_buf = "Registered fields: "
-    if (this%want_x) log_buf = trim(log_buf) // " " // &
+    msg = "Viscosity field: " // trim(viscosity_field)
+    call neko_log%message(msg)
+    msg = "Registered fields:"
+    if (this%want_x) msg = trim(msg) // " " // &
          trim(computed_field) // "_x"
-    if (this%want_y) log_buf = trim(log_buf) // " " // &
+    if (this%want_y) msg = trim(msg) // " " // &
          trim(computed_field) // "_y"
-    if (this%want_z) log_buf = trim(log_buf) // " " // &
+    if (this%want_z) msg = trim(msg) // " " // &
          trim(computed_field) // "_z"
-    if (this%want_mag) log_buf = trim(log_buf) // " " // &
+    if (this%want_mag) msg = trim(msg) // " " // &
          trim(computed_field) // "_mag"
-    call neko_log%message(log_buf)
+    call neko_log%message(msg)
     write(log_buf, '(A,L1)') "Moving mesh: ", this%mesh_has_changed
     call neko_log%message(log_buf)
     call neko_log%end_section()
@@ -469,7 +470,7 @@ contains
     integer :: field_indices(6)
     integer :: vector_indices(15)
     integer :: n_pts
-    character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
 
     n_pts = this%bdata%n_local
 
@@ -578,10 +579,9 @@ contains
 
     call neko_scratch_registry%relinquish_field(field_indices)
 
-    write(log_buf, '(A,A,A,E15.7,A,*(I0,:,", "))') &
-         "WSS: '", trim(this%name), "' computed at t = ", &
-         time%t, ", zones: ", this%zone_indices
-    call neko_log%message(log_buf)
+    write(msg, '(A,A,A,E15.7,A,*(I0,:,", "))') "WSS: '", trim(this%name), &
+         "' computed at t = ", time%t, ", zones: ", this%zone_indices
+    call neko_log%message(msg)
 
   end subroutine wall_shear_stress_compute
 
