@@ -1,5 +1,12 @@
 var NAVTREEINDEX102 =
 {
+"dc/d01/structpipecg__device_1_1pipecg__device__t.html#a8f0fbc400d5e8d4b1acf11654bb45c63":[1,0,339,0,8],
+"dc/d01/structpipecg__device_1_1pipecg__device__t.html#a8f0fbc400d5e8d4b1acf11654bb45c63":[2,0,291,0,8],
+"dc/d01/structpipecg__device_1_1pipecg__device__t.html#a919f46cedba40962024d26a886ab31f9":[1,0,339,0,23],
+"dc/d01/structpipecg__device_1_1pipecg__device__t.html#a919f46cedba40962024d26a886ab31f9":[2,0,291,0,23],
+"dc/d01/structpipecg__device_1_1pipecg__device__t.html#a9f817f04599272a4e9594b1b4bf20c47":[1,0,339,0,15],
+"dc/d01/structpipecg__device_1_1pipecg__device__t.html#a9f817f04599272a4e9594b1b4bf20c47":[2,0,291,0,15],
+"dc/d01/structpipecg__device_1_1pipecg__device__t.html#aa93557061efb3f02ecd62cf8c05931c0":[1,0,339,0,7],
 "dc/d01/structpipecg__device_1_1pipecg__device__t.html#aa93557061efb3f02ecd62cf8c05931c0":[2,0,291,0,7],
 "dc/d01/structpipecg__device_1_1pipecg__device__t.html#aad2d887bac63e4d47e7ece03d7266b1f":[1,0,339,0,13],
 "dc/d01/structpipecg__device_1_1pipecg__device__t.html#aad2d887bac63e4d47e7ece03d7266b1f":[2,0,291,0,13],
@@ -242,12 +249,5 @@ var NAVTREEINDEX102 =
 "dc/d15/viscous__regularization_8f90.html":[3,0,3,29,2],
 "dc/d15/viscous__regularization_8f90_source.html":[3,0,3,29,2],
 "dc/d17/boussinesq__source__term__device_8f90.html":[3,0,3,27,0,1,3],
-"dc/d17/boussinesq__source__term__device_8f90_source.html":[3,0,3,27,0,1,3],
-"dc/d18/interfaceopencl__math_1_1opencl__add4s3.html":[1,0,321,29],
-"dc/d18/interfaceopencl__math_1_1opencl__add4s3.html":[2,0,277,29],
-"dc/d18/interfaceopencl__math_1_1opencl__add4s3.html#a27515a4eb403186503ee045f541a0c5a":[1,0,321,29,0],
-"dc/d18/interfaceopencl__math_1_1opencl__add4s3.html#a27515a4eb403186503ee045f541a0c5a":[2,0,277,29,0],
-"dc/d18/interfacepnpn__residual_1_1prs__res.html":[1,0,346,2],
-"dc/d18/interfacepnpn__residual_1_1prs__res.html":[2,0,298,2],
-"dc/d18/interfacepnpn__residual_1_1prs__res.html#ab89eccebf691cb594f5b7850da48ab2e":[1,0,346,2,0]
+"dc/d17/boussinesq__source__term__device_8f90_source.html":[3,0,3,27,0,1,3]
 };

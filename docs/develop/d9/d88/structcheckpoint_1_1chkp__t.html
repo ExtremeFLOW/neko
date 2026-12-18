@@ -229,6 +229,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a1e7c358eec4f493775429a0682a29d61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return pointers to the simulation time history.  <br /></td></tr>
 <tr class="memitem:a6e8f28d16a52b02b4eecbddab94a739e" id="r_a6e8f28d16a52b02b4eecbddab94a739e"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e8f28d16a52b02b4eecbddab94a739e">restart_time</a> (this)</td></tr>
 <tr class="memdesc:a6e8f28d16a52b02b4eecbddab94a739e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the restart time from a loaded checkpoint.  <br /></td></tr>
+<tr class="memitem:a1a24d575070fae514b581c5e8b76c476" id="r_a1a24d575070fae514b581c5e8b76c476"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a24d575070fae514b581c5e8b76c476">is_interpolated</a> (this, xh)</td></tr>
+<tr class="memdesc:a1a24d575070fae514b581c5e8b76c476"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a loaded checkpoint was interpolated onto the running case.  <br /></td></tr>
 <tr class="memitem:a50ee746a388defb823c47d1d41ef4539" id="r_a50ee746a388defb823c47d1d41ef4539"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50ee746a388defb823c47d1d41ef4539">set_time_state</a> (this, <a class="el" href="../../d8/d92/namespacetime__state.html">time_state</a>)</td></tr>
 <tr class="memdesc:a50ee746a388defb823c47d1d41ef4539"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore a simulation time state from the checkpoint.  <br /></td></tr>
 <tr class="memitem:ac1a5982719b770929819faff36dec35c" id="r_ac1a5982719b770929819faff36dec35c"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1a5982719b770929819faff36dec35c">free</a> (this)</td></tr>
@@ -325,7 +327,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00087">87</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00089">89</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -410,6 +412,36 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00065">65</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+
+</div>
+</div>
+<a id="a1a24d575070fae514b581c5e8b76c476" name="a1a24d575070fae514b581c5e8b76c476"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a24d575070fae514b581c5e8b76c476">&#9670;&#160;</a></span>is_interpolated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass(this) checkpoint::chkp_t::is_interpolated </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="../../d9/d88/structcheckpoint_1_1chkp__t.html">chkp_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../da/d99/structspace_1_1space__t.html">space_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>xh</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Xh</td><td>Function space of the running case. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the checkpoint data was interpolated when read. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00085">85</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -498,7 +530,7 @@ Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00085">85</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00087">87</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>

@@ -1,5 +1,6 @@
 var NAVTREEINDEX15 =
 {
+"d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a34dae2b9d3aff8de33af53f6bb156bc4":[2,0,292,0,6],
 "d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a39467d0a5f0620de72b7a1a6e68e93d0":[1,0,340,0,0],
 "d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a39467d0a5f0620de72b7a1a6e68e93d0":[2,0,292,0,0],
 "d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a44eba0ad85d833e9b907d8fba7c68af5":[1,0,340,0,26],
@@ -248,6 +249,5 @@ var NAVTREEINDEX15 =
 "d1/daf/namespacesignal.html#a05ea34a12169705ced009c42856bcb62":[1,0,410,5],
 "d1/daf/namespacesignal.html#a2290a09befe1d36d50034e39096dcfe7":[1,0,410,9],
 "d1/daf/namespacesignal.html#a4b575d7f80b06fdb51ca6a8c7486d825":[1,0,410,8],
-"d1/daf/namespacesignal.html#a6b00a55dcd3c7bd830fa925efd51e571":[1,0,410,6],
-"d1/daf/namespacesignal.html#adbf88cfbdc7991b88f2ddcc67304f05f":[1,0,410,7]
+"d1/daf/namespacesignal.html#a6b00a55dcd3c7bd830fa925efd51e571":[1,0,410,6]
 };

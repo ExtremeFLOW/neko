@@ -1,9 +1,11 @@
 <map id="procctrl::procctrl_report" name="procctrl::procctrl_report">
-<area shape="rect" id="Node000001" title="Log the outcome of the settings requested through the environment." alt="" coords="5,36,133,81"/>
+<area shape="rect" id="Node000001" title="Log the outcome of the settings requested through the environment." alt="" coords="5,65,133,110"/>
 <area shape="rect" id="Node000002" href="$d6/d84/namespaceutils.html#a8de91e60607d8bf98d265d9e9a90f88f" title="Reports a warning to standard output." alt="" coords="181,14,328,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,45,168,41,163,43,134,50"/>
-<area shape="rect" id="Node000004" href="$d4/d63/namespaceprocctrl.html#a8336995c64b110ac7552309bc5dafa7f" title="Retrieve the outcome of a setting." alt="" coords="191,65,318,110"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="133,66,178,75,172,76,133,71"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,65,197,45,192,48,134,69"/>
+<area shape="rect" id="Node000004" href="$d4/d63/namespaceprocctrl.html#a1cf8759c92aae58ae0497fca3c8db4e0" title="Retrieve the outcome of a setting on the calling rank." alt="" coords="191,65,318,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="133,85,178,87,173,89,134,90"/>
+<area shape="rect" id="Node000005" href="$d1/d62/procctrl_8f90.html#a7e9ee914f67d5e5b878720e12d791e6e" title="A number of ranks out of all ranks, as &quot;3 of 8 ranks&quot;." alt="" coords="214,134,295,162"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="134,106,202,129,196,131,133,111"/>
 <area shape="rect" id="Node000003" href="$d6/d84/namespaceutils.html#a9d0e38f6ffcd4c728be74f8b39b9ffc1" title="Default throw method for warnings. Does nothing." alt="" coords="376,5,523,50"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="328,25,363,27,357,28,329,30"/>
 </map>

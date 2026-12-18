@@ -1,5 +1,12 @@
 var NAVTREEINDEX114 =
 {
+"dd/d8e/structcg__device_1_1cg__device__t.html#a3df41832a2871825d1436e5f5e0bd0f8":[2,0,68,0,15],
+"dd/d8e/structcg__device_1_1cg__device__t.html#a405ad8f6bc490ce1b1217b849ab1926e":[1,0,74,0,13],
+"dd/d8e/structcg__device_1_1cg__device__t.html#a405ad8f6bc490ce1b1217b849ab1926e":[2,0,68,0,13],
+"dd/d8e/structcg__device_1_1cg__device__t.html#a4f01bfbf0a5979a60a0612e504c64489":[1,0,74,0,9],
+"dd/d8e/structcg__device_1_1cg__device__t.html#a4f01bfbf0a5979a60a0612e504c64489":[2,0,68,0,9],
+"dd/d8e/structcg__device_1_1cg__device__t.html#a5173b26936e675890bcccb5577d76f4a":[1,0,74,0,2],
+"dd/d8e/structcg__device_1_1cg__device__t.html#a5173b26936e675890bcccb5577d76f4a":[2,0,68,0,2],
 "dd/d8e/structcg__device_1_1cg__device__t.html#a71850db584fa23d3ba44e4f301fc4449":[1,0,74,0,18],
 "dd/d8e/structcg__device_1_1cg__device__t.html#a71850db584fa23d3ba44e4f301fc4449":[2,0,68,0,18],
 "dd/d8e/structcg__device_1_1cg__device__t.html#a7270680591de6311ccd4cfbf807b90f7":[1,0,74,0,29],
@@ -242,12 +249,5 @@ var NAVTREEINDEX114 =
 "dd/dad/structscalar__stats_1_1scalar__stats__t.html#aaee1508234105bc8a883f0e387714417":[1,0,399,0,55],
 "dd/dad/structscalar__stats_1_1scalar__stats__t.html#aaee1508234105bc8a883f0e387714417":[2,0,345,0,55],
 "dd/dad/structscalar__stats_1_1scalar__stats__t.html#ab1567c2f4b4566d0b5bf3eadbc14af4e":[1,0,399,0,31],
-"dd/dad/structscalar__stats_1_1scalar__stats__t.html#ab1567c2f4b4566d0b5bf3eadbc14af4e":[2,0,345,0,31],
-"dd/dad/structscalar__stats_1_1scalar__stats__t.html#ab714b30e1355b164a04357e85d1c1d45":[1,0,399,0,29],
-"dd/dad/structscalar__stats_1_1scalar__stats__t.html#ab714b30e1355b164a04357e85d1c1d45":[2,0,345,0,29],
-"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abb89fbff4f8e533c79312594f7f5ef5c":[1,0,399,0,43],
-"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abb89fbff4f8e533c79312594f7f5ef5c":[2,0,345,0,43],
-"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abd40bdb3daeb2993c32058d1cec82c7b":[1,0,399,0,15],
-"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abd40bdb3daeb2993c32058d1cec82c7b":[2,0,345,0,15],
-"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abf5423e1411f33f82893322f8ccce248":[1,0,399,0,23]
+"dd/dad/structscalar__stats_1_1scalar__stats__t.html#ab1567c2f4b4566d0b5bf3eadbc14af4e":[2,0,345,0,31]
 };

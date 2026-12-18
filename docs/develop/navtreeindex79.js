@@ -1,5 +1,12 @@
 var NAVTREEINDEX79 =
 {
+"d9/dd0/interfacehip__math_1_1hip__cmult.html#a4d29cb6264ca509f3fa713a34030b19f":[1,0,245,10,0],
+"d9/dd0/interfacehip__math_1_1hip__cmult.html#a4d29cb6264ca509f3fa713a34030b19f":[2,0,216,10,0],
+"d9/dd0/structadv__no__dealias_1_1adv__no__dealias__t.html":[1,0,7,0],
+"d9/dd0/structadv__no__dealias_1_1adv__no__dealias__t.html":[2,0,7,0],
+"d9/dd0/structadv__no__dealias_1_1adv__no__dealias__t.html#a0649948237c64d89c09dd3af3fbac3f3":[1,0,7,0,2],
+"d9/dd0/structadv__no__dealias_1_1adv__no__dealias__t.html#a0649948237c64d89c09dd3af3fbac3f3":[2,0,7,0,2],
+"d9/dd0/structadv__no__dealias_1_1adv__no__dealias__t.html#a0c688c439dc4a10699f9b098f8482a3f":[1,0,7,0,8],
 "d9/dd0/structadv__no__dealias_1_1adv__no__dealias__t.html#a0c688c439dc4a10699f9b098f8482a3f":[2,0,7,0,8],
 "d9/dd0/structadv__no__dealias_1_1adv__no__dealias__t.html#a248dc2dea9e9b9c0722f7a0e2a47b988":[1,0,7,0,6],
 "d9/dd0/structadv__no__dealias_1_1adv__no__dealias__t.html#a248dc2dea9e9b9c0722f7a0e2a47b988":[2,0,7,0,6],
@@ -242,12 +249,5 @@ var NAVTREEINDEX79 =
 "d9/dfa/namespacegs__device__mpi.html#a3c4cdecb2527137b5665bfbb823e0518":[1,0,230,23],
 "d9/dfa/namespacegs__device__mpi.html#a467e70ece8c5500ace71594579ccd501":[1,0,230,16],
 "d9/dfa/namespacegs__device__mpi.html#a5bce0fee1d8049dd5b5162b4b8b4732b":[1,0,230,20],
-"d9/dfa/namespacegs__device__mpi.html#a5ff8b80324d32c136ca9c472c80ba066":[1,0,230,24],
-"d9/dfa/namespacegs__device__mpi.html#abb045b3b7a92b5de7ffeed36d4da2a26":[1,0,230,13],
-"d9/dfa/namespacegs__device__mpi.html#af149a413dba89bc1fed2d20d646cc066":[1,0,230,21],
-"d9/dfa/namespacegs__device__mpi.html#af753bf1814fa5c7d240b6ad21d01369e":[1,0,230,15],
-"d9/dfa/namespacegs__device__mpi.html#afe2c32b8ff7fe4f3941b8653b47ec885":[1,0,230,17],
-"d9/dfa/namespacegs__device__mpi.html#aff2aa34c6b655038a9f29d0da998f7b3":[1,0,230,19],
-"d9/dfc/interfacehip__math_1_1hip__add2.html":[1,0,245,21],
-"d9/dfc/interfacehip__math_1_1hip__add2.html":[2,0,216,21]
+"d9/dfa/namespacegs__device__mpi.html#a5ff8b80324d32c136ca9c472c80ba066":[1,0,230,24]
 };

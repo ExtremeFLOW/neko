@@ -1,5 +1,9 @@
 var NAVTREEINDEX24 =
 {
+"d2/dae/structsigma_1_1sigma__t.html#a0d0e89828dee76c8cbadd904762b270c":[1,0,407,0,14],
+"d2/dae/structsigma_1_1sigma__t.html#a0d0e89828dee76c8cbadd904762b270c":[2,0,353,0,14],
+"d2/dae/structsigma_1_1sigma__t.html#a1357a77d4d7334927eb465ddc1fcb470":[1,0,407,0,4],
+"d2/dae/structsigma_1_1sigma__t.html#a1357a77d4d7334927eb465ddc1fcb470":[2,0,353,0,4],
 "d2/dae/structsigma_1_1sigma__t.html#a18e6fd1225346cd927ad62541925d525":[1,0,407,0,15],
 "d2/dae/structsigma_1_1sigma__t.html#a18e6fd1225346cd927ad62541925d525":[2,0,353,0,15],
 "d2/dae/structsigma_1_1sigma__t.html#a1d2dd482311d1923dc422f6aa313af17":[1,0,407,0,17],
@@ -245,9 +249,5 @@ var NAVTREEINDEX24 =
 "d2/dbd/structtree__amg__aggregate_1_1tamg__agg__monitor__t.html#a9a40bae1fcb0805a00aa38c33ecac597":[1,0,462,0,3],
 "d2/dbd/structtree__amg__aggregate_1_1tamg__agg__monitor__t.html#a9a40bae1fcb0805a00aa38c33ecac597":[2,0,396,0,3],
 "d2/dbd/structtree__amg__aggregate_1_1tamg__agg__monitor__t.html#ac39b51e3f697976d202cd49c6346dd67":[1,0,462,0,1],
-"d2/dbd/structtree__amg__aggregate_1_1tamg__agg__monitor__t.html#ac39b51e3f697976d202cd49c6346dd67":[2,0,396,0,1],
-"d2/dbf/field__array_8f90.html":[3,0,3,9,1],
-"d2/dbf/field__array_8f90_source.html":[3,0,3,9,1],
-"d2/dc0/hip_2symmetry__aligned__kernel_8h.html":[3,0,3,3,0,0,1,18],
-"d2/dc0/hip_2symmetry__aligned__kernel_8h.html#a05e8abc0b7a33280597f106c777bd055":[3,0,3,3,0,0,1,18,0]
+"d2/dbd/structtree__amg__aggregate_1_1tamg__agg__monitor__t.html#ac39b51e3f697976d202cd49c6346dd67":[2,0,396,0,1]
 };

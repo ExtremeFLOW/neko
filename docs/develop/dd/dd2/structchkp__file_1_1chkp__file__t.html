@@ -538,7 +538,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(this%<a class="el" href="#a14dde2dfb24f2d73f73730250428166c">sim_xh</a>%lxyz, nel)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), dimension(*)</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -551,8 +551,8 @@ Private Attributes</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">fh</td><td>Open MPI file handle. </td></tr>
     <tr><td class="paramname">byte_offset</td><td>Byte offset of the rank-local field data. </td></tr>
-    <tr><td class="paramname">x</td><td>Simulation-space field storage to populate. </td></tr>
-    <tr><td class="paramname">nel</td><td>Number of local elements. </td></tr>
+    <tr><td class="paramname">x</td><td>Simulation-space field storage to populate. With mesh2mesh interpolation it has the running case's size, not <span class="tt">nel</span> elements. </td></tr>
+    <tr><td class="paramname">nel</td><td>Number of local elements of the mesh the checkpoint is laid out in. </td></tr>
   </table>
   </dd>
 </dl>

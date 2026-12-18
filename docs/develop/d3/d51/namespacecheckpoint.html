@@ -133,6 +133,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a588c2264b772a8899f038a0f5915a1e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return pointers to the simulation time history.  <br /></td></tr>
 <tr class="memitem:a4690a123d6f80666a70b4783269d2c82" id="r_a4690a123d6f80666a70b4783269d2c82"><td class="memItemLeft" align="right" valign="top">pure <a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=dp) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4690a123d6f80666a70b4783269d2c82">chkp_restart_time</a> (this)</td></tr>
 <tr class="memdesc:a4690a123d6f80666a70b4783269d2c82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the restart time from a loaded checkpoint.  <br /></td></tr>
+<tr class="memitem:a4ec04c0358a3329d782f2d6466f2fca7" id="r_a4ec04c0358a3329d782f2d6466f2fca7"><td class="memItemLeft" align="right" valign="top">pure logical function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ec04c0358a3329d782f2d6466f2fca7">chkp_is_interpolated</a> (this, xh)</td></tr>
+<tr class="memdesc:a4ec04c0358a3329d782f2d6466f2fca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a loaded checkpoint was interpolated onto the running case. This is true when it was written on another mesh, set through <span class="tt">case.restart_mesh_file</span>, or at another polynomial order.  <br /></td></tr>
 <tr class="memitem:a2068c366fb503976f64212b0ab248496" id="r_a2068c366fb503976f64212b0ab248496"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2068c366fb503976f64212b0ab248496">chkp_set_time_state</a> (this, <a class="el" href="../../d8/d92/namespacetime__state.html">time_state</a>)</td></tr>
 <tr class="memdesc:a2068c366fb503976f64212b0ab248496"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore a simulation time state from the checkpoint.  <br /></td></tr>
 </table>
@@ -171,7 +173,7 @@ Functions/Subroutines</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the registered payload. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00234">234</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00236">236</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -208,7 +210,7 @@ Functions/Subroutines</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00295">295</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00297">297</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -235,7 +237,7 @@ Functions/Subroutines</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00102">102</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00104">104</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -273,7 +275,7 @@ Functions/Subroutines</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the registered payload. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00261">261</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00263">263</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -316,7 +318,7 @@ Functions/Subroutines</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00309">309</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00311">311</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -335,7 +337,45 @@ Functions/Subroutines</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00093">93</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00095">95</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4ec04c0358a3329d782f2d6466f2fca7" name="a4ec04c0358a3329d782f2d6466f2fca7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ec04c0358a3329d782f2d6466f2fca7">&#9670;&#160;</a></span>chkp_is_interpolated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure logical function checkpoint::chkp_is_interpolated </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="../../d9/d88/structcheckpoint_1_1chkp__t.html">chkp_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../da/d99/structspace_1_1space__t.html">space_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>xh</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Xh</td><td>Function space of the running case. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the checkpoint data was interpolated when read. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00339">339</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -363,7 +403,7 @@ Functions/Subroutines</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>Number of registered payloads. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00281">281</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00283">283</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -391,7 +431,7 @@ Functions/Subroutines</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>Restart time stored in the checkpoint. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00325">325</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00327">327</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -419,7 +459,7 @@ Functions/Subroutines</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>Number of registered scalar payloads. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00218">218</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00220">220</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -456,7 +496,7 @@ Functions/Subroutines</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00334">334</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00350">350</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -483,7 +523,7 @@ Functions/Subroutines</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00171">171</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00173">173</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>
@@ -510,7 +550,7 @@ Functions/Subroutines</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00124">124</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d71/checkpoint_8f90_source.html#l00126">126</a> of file <a class="el" href="../../d3/d71/checkpoint_8f90_source.html">checkpoint.f90</a>.</p>
 
 </div>
 </div>

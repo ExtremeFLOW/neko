@@ -7,6 +7,7 @@ var checkpoint_8f90 =
     [ "checkpoint::chkp_get_payload", "d3/d51/namespacecheckpoint.html#aae1969f8f991d0faeda67f114bad3cbf", null ],
     [ "checkpoint::chkp_get_time_history", "d3/d51/namespacecheckpoint.html#a588c2264b772a8899f038a0f5915a1e6", null ],
     [ "checkpoint::chkp_init", "d3/d51/namespacecheckpoint.html#aabfb09926b3f1edc7ef5054ec1d87a0b", null ],
+    [ "checkpoint::chkp_is_interpolated", "d3/d51/namespacecheckpoint.html#a4ec04c0358a3329d782f2d6466f2fca7", null ],
     [ "checkpoint::chkp_payload_count", "d3/d51/namespacecheckpoint.html#a02a6521460777ed0a9c7866e1504640e", null ],
     [ "checkpoint::chkp_restart_time", "d3/d51/namespacecheckpoint.html#a4690a123d6f80666a70b4783269d2c82", null ],
     [ "checkpoint::chkp_scalar_payload_count", "d3/d51/namespacecheckpoint.html#a49a4a9a2320ac14d9c28f3935593dec6", null ],

@@ -4,8 +4,8 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="49,1432,206,430,207,435,55,1433"/>
 <area shape="rect" id="Node000022" href="$dd/d62/namespaceneko.html#a7428543ecc3d1960dc260270d94466bd" title="Initialise Neko." alt="" coords="153,1433,272,1461"/>
 <area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="90,1445,139,1445,135,1449,94,1449"/>
-<area shape="rect" id="Node000062" href="$dd/d62/namespaceneko.html#abf12d6da8fb2dd09f7ff843e0356ee04" title="Main driver to solve a case C." alt="" coords="146,2637,279,2665"/>
-<area shape="poly" id="edge65_Node000001_Node000062" title=" " alt="" coords="54,1461,210,2622,204,2622,49,1462"/>
+<area shape="rect" id="Node000063" href="$dd/d62/namespaceneko.html#abf12d6da8fb2dd09f7ff843e0356ee04" title="Main driver to solve a case C." alt="" coords="146,2637,279,2665"/>
+<area shape="poly" id="edge66_Node000001_Node000063" title=" " alt="" coords="54,1461,210,2622,204,2622,49,1462"/>
 <area shape="rect" id="Node000003" href="$d3/d8f/namespacecomm.html#a064af56a87bebfb8224de6dd655ea7b3" title=" " alt="" coords="362,133,506,161"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="214,388,226,345,249,287,283,225,305,196,331,172,349,162,347,166,335,176,309,200,288,228,254,289,231,347,219,389"/>
 <area shape="rect" id="Node000004" href="$d0/dbe/namespacedevice.html#a1e3084493809835d96d99e4ddeeba980" title=" " alt="" coords="350,185,519,213"/>
@@ -56,8 +56,8 @@
 <area shape="poly" id="edge40_Node000022_Node000037" title=" " alt="" coords="260,1459,334,1479,363,1488,358,1490,332,1484,263,1464"/>
 <area shape="rect" id="Node000041" href="$dd/d62/namespaceneko.html#a12ac3a3e9d30fbc66d5a77e012e90edb" title="Display job information, number of MPI ranks, CPU type and selected hardware backend." alt="" coords="359,1632,509,1660"/>
 <area shape="poly" id="edge44_Node000022_Node000041" title=" " alt="" coords="229,1459,408,1620,404,1623,230,1464"/>
-<area shape="rect" id="Node000051" href="$d7/dd4/namespaceneko__mpi__types.html#a119aebb71e9f7bc6fff6105784ecac3b" title="Define all MPI derived types." alt="" coords="351,2050,517,2095"/>
-<area shape="poly" id="edge54_Node000022_Node000051" title=" " alt="" coords="220,1459,422,2035,417,2036,218,1464"/>
+<area shape="rect" id="Node000052" href="$d7/dd4/namespaceneko__mpi__types.html#a119aebb71e9f7bc6fff6105784ecac3b" title="Define all MPI derived types." alt="" coords="351,2050,517,2095"/>
+<area shape="poly" id="edge55_Node000022_Node000052" title=" " alt="" coords="220,1459,422,2035,417,2036,218,1464"/>
 <area shape="rect" id="Node000024" href="$d3/d8f/namespacecomm.html#aa8ddde0090060fc67f9299432f93fd86" title="Decide whether the thread level an OpenSHMEM library handed back is usable, given how Neko drives it." alt="" coords="583,1009,797,1054"/>
 <area shape="poly" id="edge23_Node000023_Node000024" title=" " alt="" coords="463,1116,582,1063,603,1057,600,1061,584,1068,467,1120"/>
 <area shape="rect" id="Node000026" href="$db/d9a/namespacecuda__intf.html#a7be9d4a8d82859375deb54ec039b58fc" title=" " alt="" coords="616,1077,764,1105"/>
@@ -92,8 +92,8 @@
 <area shape="poly" id="edge45_Node000041_Node000042" title=" " alt="" coords="508,1635,597,1625,593,1628,511,1639"/>
 <area shape="rect" id="Node000046" href="$d4/d63/namespaceprocctrl.html#a81990a56bc2e185923b1379f62040bbf" title="Log the outcome of the settings requested through the environment." alt="" coords="626,1653,754,1698"/>
 <area shape="poly" id="edge49_Node000041_Node000046" title=" " alt="" coords="509,1652,613,1665,609,1668,511,1657"/>
-<area shape="rect" id="Node000050" href="$d5/d81/namespacesystem.html#a35841ee3fbe6882a5d4c8507984d9904" title="Retrieve the system&#39;s CPU name (type)." alt="" coords="590,1721,790,1749"/>
-<area shape="poly" id="edge53_Node000041_Node000050" title=" " alt="" coords="463,1658,520,1682,584,1707,609,1716,604,1718,582,1712,518,1687,465,1663"/>
+<area shape="rect" id="Node000051" href="$d5/d81/namespacesystem.html#a35841ee3fbe6882a5d4c8507984d9904" title="Retrieve the system&#39;s CPU name (type)." alt="" coords="590,1721,790,1749"/>
+<area shape="poly" id="edge54_Node000041_Node000051" title=" " alt="" coords="463,1658,520,1682,584,1707,609,1716,604,1718,582,1712,518,1687,465,1663"/>
 <area shape="rect" id="Node000043" href="$db/d9a/namespacecuda__intf.html#a05388b77b2bea0507b51694ea4bceb1f" title=" " alt="" coords="845,1489,1058,1517"/>
 <area shape="poly" id="edge46_Node000042_Node000043" title=" " alt="" coords="768,1599,795,1586,810,1573,818,1558,827,1542,843,1528,858,1522,854,1525,846,1532,831,1546,823,1560,814,1576,798,1591,772,1603"/>
 <area shape="rect" id="Node000044" href="$d0/d4e/namespacehip__intf.html#a1c8e3cf5e89ffe1b50253b6b38e45a93" title=" " alt="" coords="856,1541,1047,1569"/>
@@ -102,56 +102,58 @@
 <area shape="poly" id="edge48_Node000042_Node000045" title=" " alt="" coords="769,1613,866,1614,862,1617,771,1618"/>
 <area shape="rect" id="Node000047" href="$d6/d84/namespaceutils.html#a8de91e60607d8bf98d265d9e9a90f88f" title="Reports a warning to standard output." alt="" coords="878,1661,1025,1689"/>
 <area shape="poly" id="edge50_Node000046_Node000047" title=" " alt="" coords="753,1673,865,1674,860,1677,755,1678"/>
-<area shape="rect" id="Node000049" href="$d4/d63/namespaceprocctrl.html#a8336995c64b110ac7552309bc5dafa7f" title="Retrieve the outcome of a setting." alt="" coords="888,1713,1015,1758"/>
+<area shape="rect" id="Node000049" href="$d4/d63/namespaceprocctrl.html#a1cf8759c92aae58ae0497fca3c8db4e0" title="Retrieve the outcome of a setting on the calling rank." alt="" coords="888,1713,1015,1758"/>
 <area shape="poly" id="edge52_Node000046_Node000049" title=" " alt="" coords="753,1687,875,1716,870,1718,755,1692"/>
+<area shape="rect" id="Node000050" href="$d1/d62/procctrl_8f90.html#a7e9ee914f67d5e5b878720e12d791e6e" title="A number of ranks out of all ranks, as &quot;3 of 8 ranks&quot;." alt="" coords="911,1781,992,1809"/>
+<area shape="poly" id="edge53_Node000046_Node000050" title=" " alt="" coords="754,1687,798,1708,814,1723,823,1739,831,1754,846,1768,870,1779,898,1788,893,1790,868,1784,843,1772,827,1757,818,1742,810,1726,795,1712,755,1692"/>
 <area shape="rect" id="Node000048" href="$d6/d84/namespaceutils.html#a9d0e38f6ffcd4c728be74f8b39b9ffc1" title="Default throw method for warnings. Does nothing." alt="" coords="1106,1653,1253,1698"/>
 <area shape="poly" id="edge51_Node000047_Node000048" title=" " alt="" coords="1024,1673,1092,1674,1088,1676,1026,1678"/>
-<area shape="rect" id="Node000052" href="$d7/dd4/namespaceneko__mpi__types.html#a19e534d22e0873bb1fc4e4255ee5dd14" title="Define a MPI derived type for a nmsh curved element." alt="" coords="604,1773,776,1818"/>
-<area shape="poly" id="edge55_Node000051_Node000052" title=" " alt="" coords="441,2049,459,2003,489,1943,530,1881,554,1853,582,1828,593,1822,590,1826,585,1832,558,1857,534,1885,493,1946,464,2005,446,2051"/>
-<area shape="rect" id="Node000053" href="$d7/dd4/namespaceneko__mpi__types.html#a493d894ba2476b7133f84584baf6ee39" title="Define a MPI derived type for a 3d nmsh hex." alt="" coords="610,1842,770,1887"/>
-<area shape="poly" id="edge56_Node000051_Node000053" title=" " alt="" coords="447,2049,500,1974,538,1933,582,1897,597,1890,594,1894,585,1901,542,1937,504,1978,451,2051"/>
-<area shape="rect" id="Node000054" href="$d7/dd4/namespaceneko__mpi__types.html#a08d4bce14d80ce9956cf3b8555324bd6" title="Define a MPI derived type for a 2d nmsh quad." alt="" coords="606,1912,774,1956"/>
-<area shape="poly" id="edge57_Node000051_Node000054" title=" " alt="" coords="461,2048,515,2007,582,1966,599,1960,595,1964,585,1971,518,2011,465,2051"/>
-<area shape="rect" id="Node000055" href="$d7/dd4/namespaceneko__mpi__types.html#a3aa0dcbfe591954955a65ac8cabfd832" title="Define a MPI derived type for a nmsh zone." alt="" coords="607,1981,773,2026"/>
-<area shape="poly" id="edge58_Node000051_Node000055" title=" " alt="" coords="516,2048,594,2028,590,2031,519,2052"/>
-<area shape="rect" id="Node000056" href="$d7/dd4/namespaceneko__mpi__types.html#a9b0a9d3c3e4cf3a2c654d16638c129dc" title="Define a MPI derived type for re2 bc data." alt="" coords="610,2050,770,2095"/>
-<area shape="poly" id="edge59_Node000051_Node000056" title=" " alt="" coords="517,2070,597,2071,592,2074,519,2075"/>
-<area shape="rect" id="Node000057" href="$d7/dd4/namespaceneko__mpi__types.html#a6db42947561a610ff314927baf3518d8" title="Define a MPI derived type for re2 cv data." alt="" coords="610,2120,770,2164"/>
-<area shape="poly" id="edge60_Node000051_Node000057" title=" " alt="" coords="517,2092,597,2115,592,2117,518,2098"/>
-<area shape="rect" id="Node000058" href="$d7/dd4/namespaceneko__mpi__types.html#abdd7089722ec1da503ebc0bf3fd5b666" title="Define a MPI derived type for a 2d re2 data." alt="" coords="610,2189,770,2234"/>
-<area shape="poly" id="edge61_Node000051_Node000058" title=" " alt="" coords="462,2093,518,2134,585,2174,599,2182,594,2183,582,2179,515,2138,463,2098"/>
-<area shape="rect" id="Node000059" href="$d7/dd4/namespaceneko__mpi__types.html#ac4a4ed902f6de403063346d52120f97c" title="Define a MPI derived type for a 3d re2 data." alt="" coords="610,2258,770,2303"/>
-<area shape="poly" id="edge62_Node000051_Node000059" title=" " alt="" coords="449,2092,504,2167,542,2208,585,2244,598,2253,593,2254,582,2248,538,2212,500,2171,449,2098"/>
-<area shape="rect" id="Node000060" href="$d7/dd4/namespaceneko__mpi__types.html#a145a40499bcab0b08fb996f110328d30" title="Define a MPI dervied type for a STL header." alt="" coords="610,2328,770,2372"/>
-<area shape="poly" id="edge63_Node000051_Node000060" title=" " alt="" coords="443,2093,464,2140,493,2199,534,2260,558,2288,585,2313,599,2324,594,2324,582,2317,554,2292,530,2264,489,2202,459,2142,443,2098"/>
-<area shape="rect" id="Node000061" href="$d7/dd4/namespaceneko__mpi__types.html#a42574c77310686e48827dfff24bd55c0" title="Define a MPI derived type for a STL triangle." alt="" coords="607,2397,773,2442"/>
-<area shape="poly" id="edge64_Node000051_Node000061" title=" " alt="" coords="440,2093,457,2153,484,2230,503,2271,526,2312,553,2349,585,2383,596,2392,591,2393,582,2386,549,2353,522,2315,498,2274,479,2232,452,2154,439,2098"/>
-<area shape="rect" id="Node000063" href="$d7/d06/namespacejobctrl.html#a668d576b7980c2488dece4c06fcbb41b" title="Check if the job&#39;s time limit has been reached." alt="" coords="360,2500,508,2544"/>
-<area shape="poly" id="edge66_Node000062_Node000063" title=" " alt="" coords="226,2635,271,2595,332,2554,348,2548,344,2552,334,2559,275,2600,230,2639"/>
-<area shape="rect" id="Node000066" href="$dc/dfc/namespaceprofiler.html#a80393e8359dfb47f6aea6abfc78ca54d" title="Start profiling." alt="" coords="374,2569,495,2614"/>
-<area shape="poly" id="edge69_Node000062_Node000066" title=" " alt="" coords="265,2634,361,2610,356,2613,267,2639"/>
-<area shape="rect" id="Node000068" href="$dc/dfc/namespaceprofiler.html#afd3dc3a9ab67bfba7e27c560e6339be0" title="Stop profiling." alt="" coords="356,2637,512,2665"/>
-<area shape="poly" id="edge71_Node000062_Node000068" title=" " alt="" coords="279,2649,343,2650,338,2652,280,2654"/>
-<area shape="rect" id="Node000070" href="$d1/d2d/namespacesimulation.html#a898649586b608770d5ea349927136ba0" title="Finalize a simulation of a case." alt="" coords="350,2689,518,2734"/>
-<area shape="poly" id="edge73_Node000062_Node000070" title=" " alt="" coords="266,2663,338,2684,333,2685,267,2668"/>
-<area shape="rect" id="Node000072" href="$d1/d2d/namespacesimulation.html#ace16571473f6d4b638c29de2d77aaf7d" title="Initialise a simulation of a case." alt="" coords="336,2757,532,2785"/>
-<area shape="poly" id="edge75_Node000062_Node000072" title=" " alt="" coords="228,2663,274,2704,303,2725,334,2743,349,2752,344,2752,332,2748,300,2730,271,2708,227,2668"/>
-<area shape="rect" id="Node000073" href="$d1/d2d/namespacesimulation.html#a625edcf01f19970ace9c4af485edfb19" title="Compute a single time&#45;step of a case." alt="" coords="333,2823,535,2850"/>
-<area shape="poly" id="edge76_Node000062_Node000073" title=" " alt="" coords="223,2663,267,2726,298,2762,335,2794,372,2816,366,2817,331,2799,295,2766,263,2729,221,2668"/>
-<area shape="rect" id="Node000064" href="$d1/daf/namespacesignal.html#a6b00a55dcd3c7bd830fa925efd51e571" title="Check if any timeout has occurred (either SIGXCPU or SIGALRM)." alt="" coords="607,2465,773,2493"/>
-<area shape="poly" id="edge67_Node000063_Node000064" title=" " alt="" coords="508,2507,594,2494,589,2497,510,2512"/>
-<area shape="rect" id="Node000065" href="$d1/daf/namespacesignal.html#a2290a09befe1d36d50034e39096dcfe7" title="Check if a user signal has been raised." alt="" coords="623,2517,757,2545"/>
-<area shape="poly" id="edge68_Node000063_Node000065" title=" " alt="" coords="508,2522,610,2527,605,2529,509,2527"/>
-<area shape="rect" id="Node000067" href="$d0/dbe/namespacedevice.html#a6e8f2cb5ecf9fa00e06346d10dc8d478" title="Start device profiling." alt="" coords="606,2569,774,2614"/>
-<area shape="poly" id="edge70_Node000066_Node000067" title=" " alt="" coords="495,2589,593,2590,588,2592,496,2594"/>
-<area shape="rect" id="Node000069" href="$d0/dbe/namespacedevice.html#a61bac73fa0ec55d800487ab4c645ad86" title="Stop device profiling." alt="" coords="588,2637,792,2665"/>
-<area shape="poly" id="edge72_Node000068_Node000069" title=" " alt="" coords="512,2649,576,2650,571,2652,513,2654"/>
-<area shape="rect" id="Node000071" href="$d1/d2d/namespacesimulation.html#ad5774a0a06b35c326984f6ba2ccce3e6" title="Write a checkpoint at joblimit." alt="" coords="606,2689,774,2734"/>
-<area shape="poly" id="edge74_Node000070_Node000071" title=" " alt="" coords="518,2709,594,2711,588,2712,519,2714"/>
-<area shape="rect" id="Node000074" href="$dc/dfc/namespaceprofiler.html#ad7a4d2965ed5d225bcd418d8587dc8b5" title="End the most recently started profiler region." alt="" coords="629,2758,751,2803"/>
-<area shape="poly" id="edge77_Node000073_Node000074" title=" " alt="" coords="500,2819,617,2796,611,2798,501,2825"/>
-<area shape="rect" id="Node000075" href="$dc/dfc/namespaceprofiler.html#acc799d92dd19a73b36500a4ddd021101" title="Started a named (name) profiler region." alt="" coords="629,2828,751,2872"/>
-<area shape="poly" id="edge78_Node000073_Node000075" title=" " alt="" coords="536,2839,616,2846,611,2846,536,2844"/>
-<area shape="rect" id="Node000076" href="$d1/d2d/namespacesimulation.html#a7db8b311cbafdaca7602b3c7812394bc" title=" " alt="" coords="606,2897,774,2942"/>
-<area shape="poly" id="edge79_Node000073_Node000076" title=" " alt="" coords="480,2848,607,2891,601,2892,479,2854"/>
+<area shape="rect" id="Node000053" href="$d7/dd4/namespaceneko__mpi__types.html#a19e534d22e0873bb1fc4e4255ee5dd14" title="Define a MPI derived type for a nmsh curved element." alt="" coords="604,1773,776,1818"/>
+<area shape="poly" id="edge56_Node000052_Node000053" title=" " alt="" coords="441,2049,459,2003,489,1943,530,1881,554,1853,582,1828,593,1822,590,1826,585,1832,558,1857,534,1885,493,1946,464,2005,446,2051"/>
+<area shape="rect" id="Node000054" href="$d7/dd4/namespaceneko__mpi__types.html#a493d894ba2476b7133f84584baf6ee39" title="Define a MPI derived type for a 3d nmsh hex." alt="" coords="610,1842,770,1887"/>
+<area shape="poly" id="edge57_Node000052_Node000054" title=" " alt="" coords="447,2049,500,1974,538,1933,582,1897,597,1890,594,1894,585,1901,542,1937,504,1978,451,2051"/>
+<area shape="rect" id="Node000055" href="$d7/dd4/namespaceneko__mpi__types.html#a08d4bce14d80ce9956cf3b8555324bd6" title="Define a MPI derived type for a 2d nmsh quad." alt="" coords="606,1912,774,1956"/>
+<area shape="poly" id="edge58_Node000052_Node000055" title=" " alt="" coords="461,2048,515,2007,582,1966,599,1960,595,1964,585,1971,518,2011,465,2051"/>
+<area shape="rect" id="Node000056" href="$d7/dd4/namespaceneko__mpi__types.html#a3aa0dcbfe591954955a65ac8cabfd832" title="Define a MPI derived type for a nmsh zone." alt="" coords="607,1981,773,2026"/>
+<area shape="poly" id="edge59_Node000052_Node000056" title=" " alt="" coords="516,2048,594,2028,590,2031,519,2052"/>
+<area shape="rect" id="Node000057" href="$d7/dd4/namespaceneko__mpi__types.html#a9b0a9d3c3e4cf3a2c654d16638c129dc" title="Define a MPI derived type for re2 bc data." alt="" coords="610,2050,770,2095"/>
+<area shape="poly" id="edge60_Node000052_Node000057" title=" " alt="" coords="517,2070,597,2071,592,2074,519,2075"/>
+<area shape="rect" id="Node000058" href="$d7/dd4/namespaceneko__mpi__types.html#a6db42947561a610ff314927baf3518d8" title="Define a MPI derived type for re2 cv data." alt="" coords="610,2120,770,2164"/>
+<area shape="poly" id="edge61_Node000052_Node000058" title=" " alt="" coords="517,2092,597,2115,592,2117,518,2098"/>
+<area shape="rect" id="Node000059" href="$d7/dd4/namespaceneko__mpi__types.html#abdd7089722ec1da503ebc0bf3fd5b666" title="Define a MPI derived type for a 2d re2 data." alt="" coords="610,2189,770,2234"/>
+<area shape="poly" id="edge62_Node000052_Node000059" title=" " alt="" coords="462,2093,518,2134,585,2174,599,2182,594,2183,582,2179,515,2138,463,2098"/>
+<area shape="rect" id="Node000060" href="$d7/dd4/namespaceneko__mpi__types.html#ac4a4ed902f6de403063346d52120f97c" title="Define a MPI derived type for a 3d re2 data." alt="" coords="610,2258,770,2303"/>
+<area shape="poly" id="edge63_Node000052_Node000060" title=" " alt="" coords="449,2092,504,2167,542,2208,585,2244,598,2253,593,2254,582,2248,538,2212,500,2171,449,2098"/>
+<area shape="rect" id="Node000061" href="$d7/dd4/namespaceneko__mpi__types.html#a145a40499bcab0b08fb996f110328d30" title="Define a MPI dervied type for a STL header." alt="" coords="610,2328,770,2372"/>
+<area shape="poly" id="edge64_Node000052_Node000061" title=" " alt="" coords="443,2093,464,2140,493,2199,534,2260,558,2288,585,2313,599,2324,594,2324,582,2317,554,2292,530,2264,489,2202,459,2142,443,2098"/>
+<area shape="rect" id="Node000062" href="$d7/dd4/namespaceneko__mpi__types.html#a42574c77310686e48827dfff24bd55c0" title="Define a MPI derived type for a STL triangle." alt="" coords="607,2397,773,2442"/>
+<area shape="poly" id="edge65_Node000052_Node000062" title=" " alt="" coords="440,2093,457,2153,484,2230,503,2271,526,2312,553,2349,585,2383,596,2392,591,2393,582,2386,549,2353,522,2315,498,2274,479,2232,452,2154,439,2098"/>
+<area shape="rect" id="Node000064" href="$d7/d06/namespacejobctrl.html#a668d576b7980c2488dece4c06fcbb41b" title="Check if the job&#39;s time limit has been reached." alt="" coords="360,2500,508,2544"/>
+<area shape="poly" id="edge67_Node000063_Node000064" title=" " alt="" coords="226,2635,271,2595,332,2554,348,2548,344,2552,334,2559,275,2600,230,2639"/>
+<area shape="rect" id="Node000067" href="$dc/dfc/namespaceprofiler.html#a80393e8359dfb47f6aea6abfc78ca54d" title="Start profiling." alt="" coords="374,2569,495,2614"/>
+<area shape="poly" id="edge70_Node000063_Node000067" title=" " alt="" coords="265,2634,361,2610,356,2613,267,2639"/>
+<area shape="rect" id="Node000069" href="$dc/dfc/namespaceprofiler.html#afd3dc3a9ab67bfba7e27c560e6339be0" title="Stop profiling." alt="" coords="356,2637,512,2665"/>
+<area shape="poly" id="edge72_Node000063_Node000069" title=" " alt="" coords="279,2649,343,2650,338,2652,280,2654"/>
+<area shape="rect" id="Node000071" href="$d1/d2d/namespacesimulation.html#a898649586b608770d5ea349927136ba0" title="Finalize a simulation of a case." alt="" coords="350,2689,518,2734"/>
+<area shape="poly" id="edge74_Node000063_Node000071" title=" " alt="" coords="266,2663,338,2684,333,2685,267,2668"/>
+<area shape="rect" id="Node000073" href="$d1/d2d/namespacesimulation.html#ace16571473f6d4b638c29de2d77aaf7d" title="Initialise a simulation of a case." alt="" coords="336,2757,532,2785"/>
+<area shape="poly" id="edge76_Node000063_Node000073" title=" " alt="" coords="228,2663,274,2704,303,2725,334,2743,349,2752,344,2752,332,2748,300,2730,271,2708,227,2668"/>
+<area shape="rect" id="Node000074" href="$d1/d2d/namespacesimulation.html#a625edcf01f19970ace9c4af485edfb19" title="Compute a single time&#45;step of a case." alt="" coords="333,2823,535,2850"/>
+<area shape="poly" id="edge77_Node000063_Node000074" title=" " alt="" coords="223,2663,267,2726,298,2762,335,2794,372,2816,366,2817,331,2799,295,2766,263,2729,221,2668"/>
+<area shape="rect" id="Node000065" href="$d1/daf/namespacesignal.html#a6b00a55dcd3c7bd830fa925efd51e571" title="Check if any timeout has occurred (either SIGXCPU or SIGALRM)." alt="" coords="607,2465,773,2493"/>
+<area shape="poly" id="edge68_Node000064_Node000065" title=" " alt="" coords="508,2507,594,2494,589,2497,510,2512"/>
+<area shape="rect" id="Node000066" href="$d1/daf/namespacesignal.html#a2290a09befe1d36d50034e39096dcfe7" title="Check if a user signal has been raised." alt="" coords="623,2517,757,2545"/>
+<area shape="poly" id="edge69_Node000064_Node000066" title=" " alt="" coords="508,2522,610,2527,605,2529,509,2527"/>
+<area shape="rect" id="Node000068" href="$d0/dbe/namespacedevice.html#a6e8f2cb5ecf9fa00e06346d10dc8d478" title="Start device profiling." alt="" coords="606,2569,774,2614"/>
+<area shape="poly" id="edge71_Node000067_Node000068" title=" " alt="" coords="495,2589,593,2590,588,2592,496,2594"/>
+<area shape="rect" id="Node000070" href="$d0/dbe/namespacedevice.html#a61bac73fa0ec55d800487ab4c645ad86" title="Stop device profiling." alt="" coords="588,2637,792,2665"/>
+<area shape="poly" id="edge73_Node000069_Node000070" title=" " alt="" coords="512,2649,576,2650,571,2652,513,2654"/>
+<area shape="rect" id="Node000072" href="$d1/d2d/namespacesimulation.html#ad5774a0a06b35c326984f6ba2ccce3e6" title="Write a checkpoint at joblimit." alt="" coords="606,2689,774,2734"/>
+<area shape="poly" id="edge75_Node000071_Node000072" title=" " alt="" coords="518,2709,594,2711,588,2712,519,2714"/>
+<area shape="rect" id="Node000075" href="$dc/dfc/namespaceprofiler.html#ad7a4d2965ed5d225bcd418d8587dc8b5" title="End the most recently started profiler region." alt="" coords="629,2758,751,2803"/>
+<area shape="poly" id="edge78_Node000074_Node000075" title=" " alt="" coords="500,2819,617,2796,611,2798,501,2825"/>
+<area shape="rect" id="Node000076" href="$dc/dfc/namespaceprofiler.html#acc799d92dd19a73b36500a4ddd021101" title="Started a named (name) profiler region." alt="" coords="629,2828,751,2872"/>
+<area shape="poly" id="edge79_Node000074_Node000076" title=" " alt="" coords="536,2839,616,2846,611,2846,536,2844"/>
+<area shape="rect" id="Node000077" href="$d1/d2d/namespacesimulation.html#a7db8b311cbafdaca7602b3c7812394bc" title=" " alt="" coords="606,2897,774,2942"/>
+<area shape="poly" id="edge80_Node000074_Node000077" title=" " alt="" coords="480,2848,607,2891,601,2892,479,2854"/>
 </map>

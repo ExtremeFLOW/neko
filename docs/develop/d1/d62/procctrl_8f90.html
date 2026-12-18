@@ -121,8 +121,10 @@ Modules</h2></td></tr>
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a81990a56bc2e185923b1379f62040bbf" id="r_a81990a56bc2e185923b1379f62040bbf"><td class="memItemLeft" align="right" valign="top">subroutine, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/d63/namespaceprocctrl.html#a81990a56bc2e185923b1379f62040bbf">procctrl::procctrl_report</a> ()</td></tr>
 <tr class="memdesc:a81990a56bc2e185923b1379f62040bbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log the outcome of the settings requested through the environment.  <br /></td></tr>
-<tr class="memitem:a8336995c64b110ac7552309bc5dafa7f" id="r_a8336995c64b110ac7552309bc5dafa7f"><td class="memItemLeft" align="right" valign="top">integer function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/d63/namespaceprocctrl.html#a8336995c64b110ac7552309bc5dafa7f">procctrl::procctrl_setting</a> (<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>, <a class="el" href="../../d2/d81/prctl_8c.html#a9e33a4e814bb62ae7755acbe09bbefe0">env</a>, <a class="el" href="../../d2/d81/prctl_8c.html#abf794d6208a15a1b5b0d4d15ca3cbdd3">descr</a>)</td></tr>
-<tr class="memdesc:a8336995c64b110ac7552309bc5dafa7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the outcome of a setting.  <br /></td></tr>
+<tr class="memitem:a7e9ee914f67d5e5b878720e12d791e6e" id="r_a7e9ee914f67d5e5b878720e12d791e6e"><td class="memItemLeft" align="right" valign="top">character(len=40) function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e9ee914f67d5e5b878720e12d791e6e">ranks_str</a> (nranks)</td></tr>
+<tr class="memdesc:a7e9ee914f67d5e5b878720e12d791e6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">A number of ranks out of all ranks, as "3 of 8 ranks".  <br /></td></tr>
+<tr class="memitem:a1cf8759c92aae58ae0497fca3c8db4e0" id="r_a1cf8759c92aae58ae0497fca3c8db4e0"><td class="memItemLeft" align="right" valign="top">integer function, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/d63/namespaceprocctrl.html#a1cf8759c92aae58ae0497fca3c8db4e0">procctrl::procctrl_setting</a> (<a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>, <a class="el" href="../../d2/d81/prctl_8c.html#a9e33a4e814bb62ae7755acbe09bbefe0">env</a>, <a class="el" href="../../d2/d81/prctl_8c.html#abf794d6208a15a1b5b0d4d15ca3cbdd3">descr</a>, <a class="el" href="../../d2/d81/prctl_8c.html#a7c329fe4210d1ecc9db0bc7f645cb667">detail</a>)</td></tr>
+<tr class="memdesc:a1cf8759c92aae58ae0497fca3c8db4e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve the outcome of a setting on the calling rank.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -132,6 +134,64 @@ Variables</h2></td></tr>
 <tr class="memitem:a8613fb2eb87adc884a8ad2b79e700f0d" id="r_a8613fb2eb87adc884a8ad2b79e700f0d"><td class="memItemLeft" align="right" valign="top">integer, parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/d63/namespaceprocctrl.html#a8613fb2eb87adc884a8ad2b79e700f0d">procctrl::procctrl_unsupported</a> = 2</td></tr>
 <tr class="memitem:a6ce18e789a1e5d918c810f791f445f1b" id="r_a6ce18e789a1e5d918c810f791f445f1b"><td class="memItemLeft" align="right" valign="top">integer, parameter, public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/d63/namespaceprocctrl.html#a6ce18e789a1e5d918c810f791f445f1b">procctrl::procctrl_failed</a> = 3</td></tr>
 </table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
+<a id="a7e9ee914f67d5e5b878720e12d791e6e" name="a7e9ee914f67d5e5b878720e12d791e6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e9ee914f67d5e5b878720e12d791e6e">&#9670;&#160;</a></span>ranks_str()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">character(len=40) function procctrl_report::ranks_str </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>nranks</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d1/d62/procctrl_8f90_source.html#l00153">153</a> of file <a class="el" href="../../d1/d62/procctrl_8f90_source.html">procctrl.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d62/procctrl_8f90_a7e9ee914f67d5e5b878720e12d791e6e_icgraph.png" border="0" usemap="#ad1/d62/procctrl_8f90_a7e9ee914f67d5e5b878720e12d791e6e_icgraph" loading="lazy" alt=""/></div>
+<map name="ad1/d62/procctrl_8f90_a7e9ee914f67d5e5b878720e12d791e6e_icgraph" id="ad1/d62/procctrl_8f90_a7e9ee914f67d5e5b878720e12d791e6e_icgraph">
+<area shape="rect" title="A number of ranks out of all ranks, as &quot;3 of 8 ranks&quot;." alt="" coords="794,132,875,160"/>
+<area shape="rect" href="../../d4/d63/namespaceprocctrl.html#a81990a56bc2e185923b1379f62040bbf" title="Log the outcome of the settings requested through the environment." alt="" coords="618,124,746,168"/>
+<area shape="poly" title=" " alt="" coords="775,146,746,148,746,143,781,145"/>
+<area shape="rect" href="../../dd/d62/namespaceneko.html#a12ac3a3e9d30fbc66d5a77e012e90edb" title="Display job information, number of MPI ranks, CPU type and selected hardware backend." alt="" coords="420,132,570,160"/>
+<area shape="poly" title=" " alt="" coords="600,146,571,148,570,143,605,145"/>
+<area shape="rect" href="../../d5/dd3/namespaceneko__api.html#a4400b3d8102e65c6cb49de4b8de929f3" title="Display job information." alt="" coords="227,93,372,138"/>
+<area shape="poly" title=" " alt="" coords="402,132,373,129,372,124,407,131"/>
+<area shape="rect" href="../../dd/d62/namespaceneko.html#a7428543ecc3d1960dc260270d94466bd" title="Initialise Neko." alt="" coords="240,161,359,189"/>
+<area shape="poly" title=" " alt="" coords="402,160,360,169,359,164,408,158"/>
+<area shape="rect" href="../../d9/dd1/average__field__in__space_8f90.html#a37dc68f9f9805d99614ae0ca36d971a3" title="Program to sum up a field in space in a homogenous direction Martin Karp 17/02&#45;23." alt="" coords="5,5,179,33"/>
+<area shape="poly" title=" " alt="" coords="227,153,225,152,213,138,206,125,200,98,195,72,188,60,177,48,160,36,159,31,180,44,192,57,200,71,206,97,211,123,218,135,229,148,233,153"/>
+<area shape="rect" href="../../d3/dc7/average__fields__in__time_8f90.html#ac6905300ca74b33833aa210ef56e2bb7" title="Program to sum up averaged fields computed for statistics and mean field Martin Karp 27/01&#45;23." alt="" coords="6,57,178,85"/>
+<area shape="poly" title=" " alt="" coords="231,155,225,152,210,139,201,125,192,112,177,100,154,88,153,83,180,96,196,109,205,122,214,135,228,148,237,154"/>
+<area shape="rect" href="../../dc/da2/genmeshbox_8f90.html#ac2c2abdf1b6ab8a11de24035862245d5" title="Simple program to generate a mesh for a box Gives some insight into how one can use built in function..." alt="" coords="39,109,145,137"/>
+<area shape="poly" title=" " alt="" coords="224,158,145,139,145,134,229,156"/>
+<area shape="rect" href="../../d5/dd3/namespaceneko__api.html#afa3748b2eb116fe51b3eb603236c36e1" title="Initialise Neko." alt="" coords="5,161,179,189"/>
+<area shape="poly" title=" " alt="" coords="222,176,180,178,178,173,227,174"/>
+<area shape="rect" href="../../d1/dd9/postprocess__fluid__stats_8f90.html#a54f8c504cff2703e12c6c4fce128f532" title="Somewhat preliminary program to sum up averaged fields computed for statistics and mean field Martin ..." alt="" coords="5,213,179,241"/>
+<area shape="poly" title=" " alt="" coords="224,195,151,215,149,210,228,192"/>
+<area shape="rect" href="../../d7/d64/rea2nbin_8f90.html#ab8d17097ee23bae0a0911d8d65590e5e" title=" " alt="" coords="53,265,131,293"/>
+<area shape="poly" title=" " alt="" coords="270,197,228,228,180,255,133,272,131,267,178,250,225,224,265,199"/>
+<area shape="rect" href="../../d0/dd9/driver_8f90.html#a30d609876f05bf02c9ca79b0448dc937" title="Main driver for TurboNeko." alt="" coords="49,317,135,345"/>
+<area shape="poly" title=" " alt="" coords="282,201,239,256,211,283,180,307,136,325,135,320,177,302,208,279,235,252,278,203"/>
+</map>
+</div>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

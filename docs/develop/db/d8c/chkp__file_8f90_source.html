@@ -1096,37 +1096,37 @@ $(function(){initNavTree('db/d8c/chkp__file_8f90_source.html','../../',''); });
 <div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span><span class="comment">  !&gt; Read and optionally interpolate one legacy checkpoint field.</span></div>
 <div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span><span class="comment">  !! @param fh Open MPI file handle.</span></div>
 <div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span><span class="comment">  !! @param byte_offset Byte offset of the rank-local field data.</span></div>
-<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span><span class="comment">  !! @param x Simulation-space field storage to populate.</span></div>
-<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span><span class="comment">  !! @param nel Number of local elements.</span></div>
-<div class="foldopen" id="foldopen00996" data-start="" data-end="">
-<div class="line"><a id="l00996" name="l00996"></a><span class="lineno"><a class="line" href="../../dc/dcb/namespacechkp__file.html#abdd803205d3c07f2564e810040947279">  996</a></span>  <span class="keyword">subroutine </span><a class="code hl_function" href="../../dc/dcb/namespacechkp__file.html#abdd803205d3c07f2564e810040947279">chkp_read_field</a>(this, fh, byte_offset, x, nel)</div>
-<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span>    <span class="keywordtype">class</span>(<a class="code hl_struct" href="../../dd/dd2/structchkp__file_1_1chkp__file__t.html">chkp_file_t</a>) :: this</div>
-<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>    <span class="keywordtype">type</span>(mpi_file) :: fh</div>
-<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>    <span class="keywordtype">integer(kind=MPI_OFFSET_KIND)</span> :: byte_offset</div>
-<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>    <span class="keywordtype">integer</span>, <span class="keywordtype">intent(in)</span> :: nel</div>
-<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span><span class="keywordtype">    real</span>(kind=rp) :: x(this%sim_Xh%lxyz, nel)</div>
-<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span><span class="keywordtype">    real</span>(kind=rp), <span class="keywordtype">allocatable</span> :: read_array(:)</div>
-<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>    <span class="keywordtype">integer</span> :: nel_stride, frac_space</div>
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>    <span class="keywordtype">type</span>(mpi_status) :: status</div>
-<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>    <span class="keywordtype">integer</span> :: ierr, i, n</div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>    <span class="keywordtype">logical</span> :: interp_on_host = .true.</div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span> </div>
-<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>    n = this%chkp_xh%lxyz*nel</div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>    <span class="keyword">allocate</span>(read_array(n))</div>
-<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span> </div>
-<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>    <span class="keyword">call </span>rzero(read_array,n)</div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>    <span class="keyword">call </span>mpi_file_read_at_all(fh, byte_offset, read_array, &amp;</div>
-<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>         n, mpi_real_precision, status, ierr)</div>
-<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>    <span class="keywordflow">if</span> (this%mesh2mesh) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>       x = 0.0_rp</div>
-<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>       <span class="keyword">call </span>this%global_interp%evaluate(x, read_array, interp_on_host)</div>
-<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span> </div>
-<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (this%sim_Xh%lx .ne. this%chkp_Xh%lx) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>       <span class="keyword">call </span>this%space_interp%map_host(x, read_array, nel, this%sim_Xh)</div>
-<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>    <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>       <span class="keywordflow">do</span> i = 1,n</div>
-<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>          x(i,1) = read_array(i)</div>
-<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span><span class="keywordflow">       end do</span></div>
+<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span><span class="comment">  !! @param x Simulation-space field storage to populate. With mesh2mesh</span></div>
+<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span><span class="comment">  !! interpolation it has the running case&#39;s size, not `nel` elements.</span></div>
+<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span><span class="comment">  !! @param nel Number of local elements of the mesh the checkpoint is</span></div>
+<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span><span class="comment">  !! laid out in.</span></div>
+<div class="foldopen" id="foldopen00998" data-start="" data-end="">
+<div class="line"><a id="l00998" name="l00998"></a><span class="lineno"><a class="line" href="../../dc/dcb/namespacechkp__file.html#abdd803205d3c07f2564e810040947279">  998</a></span>  <span class="keyword">subroutine </span><a class="code hl_function" href="../../dc/dcb/namespacechkp__file.html#abdd803205d3c07f2564e810040947279">chkp_read_field</a>(this, fh, byte_offset, x, nel)</div>
+<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>    <span class="keywordtype">class</span>(<a class="code hl_struct" href="../../dd/dd2/structchkp__file_1_1chkp__file__t.html">chkp_file_t</a>) :: this</div>
+<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>    <span class="keywordtype">type</span>(mpi_file) :: fh</div>
+<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>    <span class="keywordtype">integer(kind=MPI_OFFSET_KIND)</span> :: byte_offset</div>
+<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>    <span class="keywordtype">integer</span>, <span class="keywordtype">intent(in)</span> :: nel</div>
+<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span><span class="keywordtype">    real</span>(kind=rp) :: x(*)</div>
+<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span><span class="keywordtype">    real</span>(kind=rp), <span class="keywordtype">allocatable</span> :: read_array(:)</div>
+<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>    <span class="keywordtype">integer</span> :: nel_stride, frac_space</div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>    <span class="keywordtype">type</span>(mpi_status) :: status</div>
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>    <span class="keywordtype">integer</span> :: ierr, n</div>
+<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>    <span class="keywordtype">logical</span> :: interp_on_host = .true.</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span> </div>
+<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>    n = this%chkp_xh%lxyz*nel</div>
+<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>    <span class="keyword">allocate</span>(read_array(n))</div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span> </div>
+<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>    <span class="keyword">call </span>rzero(read_array,n)</div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>    <span class="keyword">call </span>mpi_file_read_at_all(fh, byte_offset, read_array, &amp;</div>
+<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>         n, mpi_real_precision, status, ierr)</div>
+<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>    <span class="keywordflow">if</span> (this%mesh2mesh) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>       <span class="comment">! x has the running case&#39;s size, one value per interpolation point</span></div>
+<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>       <span class="keyword">call </span>rzero(x, this%global_interp%n_points)</div>
+<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>       <span class="keyword">call </span>this%global_interp%evaluate(x, read_array, interp_on_host)</div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (this%sim_Xh%lx .ne. this%chkp_Xh%lx) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>       <span class="keyword">call </span>this%space_interp%map_host(x, read_array, nel, this%sim_Xh)</div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>    <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>       x(1:n) = read_array(1:n)</div>
 <div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span><span class="keywordflow">    end if</span></div>
 <div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>    <span class="keyword">deallocate</span>(read_array)</div>
 </div>
@@ -1251,7 +1251,7 @@ $(function(){initNavTree('db/d8c/chkp__file_8f90_source.html','../../',''); });
 <div class="ttc" id="anamespacechkp__file_html_a6899407e25ef17d5097beddc6ce9f22f"><div class="ttname"><a href="../../dc/dcb/namespacechkp__file.html#a6899407e25ef17d5097beddc6ce9f22f">chkp_file::chkp_file_get_next_output_fname</a></div><div class="ttdeci">character(len=1024) function chkp_file_get_next_output_fname(this)</div><div class="ttdoc">Get the physical file name generated by the next write.</div><div class="ttdef"><b>Definition</b> <a href="#l00122">chkp_file.f90:123</a></div></div>
 <div class="ttc" id="anamespacechkp__file_html_a774c47a3488d8c2d6913de5e055bbc05"><div class="ttname"><a href="../../dc/dcb/namespacechkp__file.html#a774c47a3488d8c2d6913de5e055bbc05">chkp_file::chkp_find_payload</a></div><div class="ttdeci">type(checkpoint_payload_t) function, pointer chkp_find_payload(chkp, name)</div><div class="ttdoc">Find a payload without making its absence an error.</div><div class="ttdef"><b>Definition</b> <a href="#l01108">chkp_file.f90:1109</a></div></div>
 <div class="ttc" id="anamespacechkp__file_html_a80dd889c6e195bb7c41b3bb18cbb09b1"><div class="ttname"><a href="../../dc/dcb/namespacechkp__file.html#a80dd889c6e195bb7c41b3bb18cbb09b1">chkp_file::chkp_file_set_overwrite</a></div><div class="ttdeci">subroutine chkp_file_set_overwrite(this, overwrite)</div><div class="ttdoc">Set whether checkpoint files may be overwritten.</div><div class="ttdef"><b>Definition</b> <a href="#l01126">chkp_file.f90:1127</a></div></div>
-<div class="ttc" id="anamespacechkp__file_html_abdd803205d3c07f2564e810040947279"><div class="ttname"><a href="../../dc/dcb/namespacechkp__file.html#abdd803205d3c07f2564e810040947279">chkp_file::chkp_read_field</a></div><div class="ttdeci">subroutine chkp_read_field(this, fh, byte_offset, x, nel)</div><div class="ttdoc">Read and optionally interpolate one legacy checkpoint field.</div><div class="ttdef"><b>Definition</b> <a href="#l00996">chkp_file.f90:997</a></div></div>
+<div class="ttc" id="anamespacechkp__file_html_abdd803205d3c07f2564e810040947279"><div class="ttname"><a href="../../dc/dcb/namespacechkp__file.html#abdd803205d3c07f2564e810040947279">chkp_file::chkp_read_field</a></div><div class="ttdeci">subroutine chkp_read_field(this, fh, byte_offset, x, nel)</div><div class="ttdoc">Read and optionally interpolate one legacy checkpoint field.</div><div class="ttdef"><b>Definition</b> <a href="#l00998">chkp_file.f90:999</a></div></div>
 <div class="ttc" id="anamespacechkp__file_html_ac8e5c80d28809b5024f9412b19a1338f"><div class="ttname"><a href="../../dc/dcb/namespacechkp__file.html#ac8e5c80d28809b5024f9412b19a1338f">chkp_file::chkp_build_legacy_view</a></div><div class="ttdeci">subroutine chkp_build_legacy_view(chkp, view)</div><div class="ttdoc">Build the fixed legacy view from format-independent payloads.</div><div class="ttdef"><b>Definition</b> <a href="#l01031">chkp_file.f90:1032</a></div></div>
 <div class="ttc" id="anamespacecomm_html"><div class="ttname"><a href="../../d3/d8f/namespacecomm.html">comm</a></div><div class="ttdef"><b>Definition</b> <a href="../../d1/db1/comm_8F90_source.html#l00001">comm.F90:1</a></div></div>
 <div class="ttc" id="anamespacecomm_html_a3119ac9b00aa5192f43296a1edb405bc"><div class="ttname"><a href="../../d3/d8f/namespacecomm.html#a3119ac9b00aa5192f43296a1edb405bc">comm::mpi_real_precision</a></div><div class="ttdeci">type(mpi_datatype), public mpi_real_precision</div><div class="ttdoc">MPI type for working precision of REAL types.</div><div class="ttdef"><b>Definition</b> <a href="../../d1/db1/comm_8F90_source.html#l00054">comm.F90:54</a></div></div>

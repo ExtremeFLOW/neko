@@ -100,18 +100,21 @@ $(function(){initNavTree('d2/d81/prctl_8c.html','../../',''); });
   <div class="headertitle"><div class="title">prctl.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;stdlib.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for prctl.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="../../d7/d14/prctl_8c__incl.png" border="0" usemap="#a_2home_2runner_2work_2neko_2neko_2src_2common_2prctl_8c" loading="lazy" alt=""/></div>
 <map name="a_2home_2runner_2work_2neko_2neko_2src_2common_2prctl_8c" id="a_2home_2runner_2work_2neko_2neko_2src_2common_2prctl_8c">
-<area shape="rect" title=" " alt="" coords="5,5,190,50"/>
-<area shape="rect" title=" " alt="" coords="16,98,86,126"/>
-<area shape="poly" title=" " alt="" coords="87,49,68,86,64,83,83,52"/>
-<area shape="rect" title=" " alt="" coords="109,98,179,126"/>
-<area shape="poly" title=" " alt="" coords="111,48,132,84,126,84,108,53"/>
+<area shape="rect" title=" " alt="" coords="38,5,222,50"/>
+<area shape="rect" title=" " alt="" coords="5,98,71,126"/>
+<area shape="poly" title=" " alt="" coords="108,49,66,90,62,85,103,51"/>
+<area shape="rect" title=" " alt="" coords="95,98,165,126"/>
+<area shape="poly" title=" " alt="" coords="132,48,132,83,128,81,128,52"/>
+<area shape="rect" title=" " alt="" coords="188,98,258,126"/>
+<area shape="poly" title=" " alt="" coords="155,48,200,87,194,88,154,53"/>
 </map>
 </div>
 </div>
@@ -123,22 +126,26 @@ Macros</h2></td></tr>
 <tr class="memitem:a257cb899a2d0c21d8de8b3efbc467b30" id="r_a257cb899a2d0c21d8de8b3efbc467b30"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a257cb899a2d0c21d8de8b3efbc467b30">PROCCTRL_APPLIED</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memitem:ac3963dad7db5fca39e4f870663f136b1" id="r_ac3963dad7db5fca39e4f870663f136b1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3963dad7db5fca39e4f870663f136b1">PROCCTRL_UNSUPPORTED</a>&#160;&#160;&#160;2</td></tr>
 <tr class="memitem:aabb44961dc95d81ba756ca2450bc5817" id="r_aabb44961dc95d81ba756ca2450bc5817"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aabb44961dc95d81ba756ca2450bc5817">PROCCTRL_FAILED</a>&#160;&#160;&#160;3</td></tr>
+<tr class="memitem:a8fe8f88ffed1459d0f6f543f4cd14b2c" id="r_a8fe8f88ffed1459d0f6f543f4cd14b2c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8fe8f88ffed1459d0f6f543f4cd14b2c">PROCCTRL_DETAIL_LEN</a>&#160;&#160;&#160;80</td></tr>
 <tr class="memitem:a9a677502e42de399fb6ad5c719930f03" id="r_a9a677502e42de399fb6ad5c719930f03"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a677502e42de399fb6ad5c719930f03">NSETTINGS</a>&#160;&#160;&#160;((int) (sizeof(<a class="el" href="#a6a0e4094dbbf6ac65c30391e66c10a63">settings</a>) / sizeof(<a class="el" href="#a6a0e4094dbbf6ac65c30391e66c10a63">settings</a>[0])))</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a045c7acc25b4e5d5ca070d5debd3324a" id="r_a045c7acc25b4e5d5ca070d5debd3324a"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a045c7acc25b4e5d5ca070d5debd3324a">procctrl_thp_disable</a> (const char *value)</td></tr>
+<tr class="memitem:a2d085b21ea2a268a318a7842f2c621b4" id="r_a2d085b21ea2a268a318a7842f2c621b4"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d085b21ea2a268a318a7842f2c621b4">procctrl_thp_disable</a> (const char *value, char *<a class="el" href="#a7c329fe4210d1ecc9db0bc7f645cb667">detail</a>, size_t len)</td></tr>
+<tr class="memitem:ac2ac2f979fd5cf0035709459536461c3" id="r_ac2ac2f979fd5cf0035709459536461c3"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2ac2f979fd5cf0035709459536461c3">procctrl_membind</a> (const char *value, char *<a class="el" href="#a7c329fe4210d1ecc9db0bc7f645cb667">detail</a>, size_t len)</td></tr>
 <tr class="memitem:af153bec97508cc1c0ea4887f6d1ec12b" id="r_af153bec97508cc1c0ea4887f6d1ec12b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af153bec97508cc1c0ea4887f6d1ec12b">procctrl_init</a> (void)</td></tr>
 <tr class="memitem:aaadf30f10128f29576ea71718cd53533" id="r_aaadf30f10128f29576ea71718cd53533"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaadf30f10128f29576ea71718cd53533">procctrl_size</a> (void)</td></tr>
-<tr class="memitem:af4d651aec4d023c4d8e201dd1d750109" id="r_af4d651aec4d023c4d8e201dd1d750109"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4d651aec4d023c4d8e201dd1d750109">procctrl_get</a> (int <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>, char *<a class="el" href="#a9e33a4e814bb62ae7755acbe09bbefe0">env</a>, char *<a class="el" href="#abf794d6208a15a1b5b0d4d15ca3cbdd3">descr</a>, size_t len)</td></tr>
+<tr class="memitem:a89df10955060b349bf7831c058327a2c" id="r_a89df10955060b349bf7831c058327a2c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89df10955060b349bf7831c058327a2c">procctrl_get</a> (int <a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a516e79afaff41160487af846f7360b3d">i</a>, char *<a class="el" href="#a9e33a4e814bb62ae7755acbe09bbefe0">env</a>, char *<a class="el" href="#abf794d6208a15a1b5b0d4d15ca3cbdd3">descr</a>, char *<a class="el" href="#a7c329fe4210d1ecc9db0bc7f645cb667">detail</a>, size_t len)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft anon">struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="memitem:a27fda39c38dcbef29cea69f49a9c3c91" id="r_a27fda39c38dcbef29cea69f49a9c3c91"><td class="memItemLeft anon">&#160;&#160;&#160;const char *&#160;&#160;&#160;<a class="el" href="#a9e33a4e814bb62ae7755acbe09bbefe0">env</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="memitem:a8e41dbc9765a1e8d7173f4cc2b7957b4" id="r_a8e41dbc9765a1e8d7173f4cc2b7957b4"><td class="memItemLeft anon">&#160;&#160;&#160;const char *&#160;&#160;&#160;<a class="el" href="#abf794d6208a15a1b5b0d4d15ca3cbdd3">descr</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="memitem:aed25465a04fb4e2e6a0424aa3b7d59e3" id="r_aed25465a04fb4e2e6a0424aa3b7d59e3"><td class="memItemLeft anon">&#160;&#160;&#160;int(*&#160;&#160;&#160;<a class="el" href="#a1108e5d8d4a30cc9704d47f91dd55a30">apply</a> )(const char *value)&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a91c871c264a6dfe5891f40bb086dae23" id="r_a91c871c264a6dfe5891f40bb086dae23"><td class="memItemLeft anon">&#160;&#160;&#160;int(*&#160;&#160;&#160;<a class="el" href="#a88c0cbafe193be03f60d6e76f6c5359e">apply</a> )(const char *value, char <br class="typebreak" />
+&#160;&#160;&#160;&#160;&#160;&#160;*detail, size_t len)&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="memitem:aa4aebfe70f0c043d945b9a0f8ec70593" id="r_aa4aebfe70f0c043d945b9a0f8ec70593"><td class="memItemLeft anon">&#160;&#160;&#160;int&#160;&#160;&#160;<a class="el" href="#a6e27f49150e9a14580fb313cc2777e00">status</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a6e9faf196ca93df4eab1cd493feb75f2" id="r_a6e9faf196ca93df4eab1cd493feb75f2"><td class="memItemLeft anon">&#160;&#160;&#160;char&#160;&#160;&#160;<a class="el" href="#a7c329fe4210d1ecc9db0bc7f645cb667">detail</a> [80]&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="memitem:a6a0e4094dbbf6ac65c30391e66c10a63" id="r_a6a0e4094dbbf6ac65c30391e66c10a63"><td class="memItemLeft anonEnd" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a0e4094dbbf6ac65c30391e66c10a63">settings</a> []</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -154,7 +161,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00087">87</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00306">306</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
@@ -170,7 +177,23 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00053">53</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00066">66</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+
+</div>
+</div>
+<a id="a8fe8f88ffed1459d0f6f543f4cd14b2c" name="a8fe8f88ffed1459d0f6f543f4cd14b2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fe8f88ffed1459d0f6f543f4cd14b2c">&#9670;&#160;</a></span>PROCCTRL_DETAIL_LEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PROCCTRL_DETAIL_LEN&#160;&#160;&#160;80</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00071">71</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
@@ -186,7 +209,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00055">55</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00068">68</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
@@ -202,9 +225,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Process control: operating system settings of the running process, each requested through its own environment variable.</p>
-<p>To add a setting, write a routine applying it and add a row to the table below. A routine is called once, at start-up, if its variable is set to anything but 0, and is passed the value of the variable. </p>
+<p>To add a setting, write a routine applying it and add a row to the table below. A routine is called once, at start-up, if its variable is set to anything but 0. It is passed the value of the variable and a buffer for a detail of the outcome on the calling rank, for the log. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00052">52</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00065">65</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
@@ -220,13 +243,13 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00054">54</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00067">67</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="af4d651aec4d023c4d8e201dd1d750109" name="af4d651aec4d023c4d8e201dd1d750109"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af4d651aec4d023c4d8e201dd1d750109">&#9670;&#160;</a></span>procctrl_get()</h2>
+<a id="a89df10955060b349bf7831c058327a2c" name="a89df10955060b349bf7831c058327a2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89df10955060b349bf7831c058327a2c">&#9670;&#160;</a></span>procctrl_get()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -249,13 +272,18 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>detail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Return the outcome of setting <em class="arg">i</em> (zero based), with the name of its environment variable and its description </p>
+<p>Return the outcome of setting <em class="arg">i</em> (zero based), with the name of its environment variable, its description and the detail of the outcome on the calling rank </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00116">116</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00338">338</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
@@ -275,7 +303,45 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Apply the settings requested through the environment </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00092">92</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00311">311</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+
+</div>
+</div>
+<a id="ac2ac2f979fd5cf0035709459536461c3" name="ac2ac2f979fd5cf0035709459536461c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2ac2f979fd5cf0035709459536461c3">&#9670;&#160;</a></span>procctrl_membind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int procctrl_membind </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>detail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Bind the memory of the process to the NUMA nodes it runs on</p>
+<p>Sets a strict memory policy on the calling thread, restricted to the NUMA nodes of the CPUs the process runs on. Threads created later inherit the policy, so this has to run before any other thread exists. Pages are then only allocated from those nodes, and the kernel leaves automatic NUMA balancing off for a task with an explicit policy. Memory allocated before the call is not moved. The detail names the nodes selected. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00203">203</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
@@ -295,12 +361,12 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Return the number of known settings </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00108">108</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00329">329</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
-<a id="a045c7acc25b4e5d5ca070d5debd3324a" name="a045c7acc25b4e5d5ca070d5debd3324a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a045c7acc25b4e5d5ca070d5debd3324a">&#9670;&#160;</a></span>procctrl_thp_disable()</h2>
+<a id="a2d085b21ea2a268a318a7842f2c621b4" name="a2d085b21ea2a268a318a7842f2c621b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d085b21ea2a268a318a7842f2c621b4">&#9670;&#160;</a></span>procctrl_thp_disable()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -311,8 +377,17 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">int procctrl_thp_disable </td>
           <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>detail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -324,27 +399,36 @@ Variables</h2></td></tr>
 <p>Disable transparent huge pages for the process</p>
 <p>Page faults no longer allocate huge pages and khugepaged no longer collapses the memory of the process into huge pages, whatever the system-wide setting is. Huge pages the process already has are kept. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00064">64</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00177">177</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="a1108e5d8d4a30cc9704d47f91dd55a30" name="a1108e5d8d4a30cc9704d47f91dd55a30"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1108e5d8d4a30cc9704d47f91dd55a30">&#9670;&#160;</a></span>apply</h2>
+<a id="a88c0cbafe193be03f60d6e76f6c5359e" name="a88c0cbafe193be03f60d6e76f6c5359e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88c0cbafe193be03f60d6e76f6c5359e">&#9670;&#160;</a></span>apply</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int(* apply) (const char *value) </td>
+          <td class="memname">int(* apply) (const char *value, char *<a class="el" href="#a7c329fe4210d1ecc9db0bc7f645cb667">detail</a>, size_t len) </td>
           <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>detail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00080">80</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00296">296</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
@@ -360,7 +444,23 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00079">79</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00295">295</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+
+</div>
+</div>
+<a id="a7c329fe4210d1ecc9db0bc7f645cb667" name="a7c329fe4210d1ecc9db0bc7f645cb667"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c329fe4210d1ecc9db0bc7f645cb667">&#9670;&#160;</a></span>detail</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char detail[80]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00298">298</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
@@ -376,7 +476,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00078">78</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00294">294</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>
@@ -393,9 +493,12 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">= {</div>
 <div class="line">  {<span class="stringliteral">&quot;NEKO_THP_DISABLE&quot;</span>, <span class="stringliteral">&quot;Transparent huge pages disabled&quot;</span>,</div>
-<div class="line">   <a class="code hl_function" href="#a045c7acc25b4e5d5ca070d5debd3324a">procctrl_thp_disable</a>, 0 },</div>
+<div class="line">   <a class="code hl_function" href="#a2d085b21ea2a268a318a7842f2c621b4">procctrl_thp_disable</a>, 0 , <span class="stringliteral">&quot;&quot;</span>},</div>
+<div class="line">  {<span class="stringliteral">&quot;NEKO_MEMBIND&quot;</span>, <span class="stringliteral">&quot;Memory bound to local NUMA nodes&quot;</span>,</div>
+<div class="line">   <a class="code hl_function" href="#ac2ac2f979fd5cf0035709459536461c3">procctrl_membind</a>, 0 , <span class="stringliteral">&quot;&quot;</span>},</div>
 <div class="line">}</div>
-<div class="ttc" id="aprctl_8c_html_a045c7acc25b4e5d5ca070d5debd3324a"><div class="ttname"><a href="#a045c7acc25b4e5d5ca070d5debd3324a">procctrl_thp_disable</a></div><div class="ttdeci">static int procctrl_thp_disable(const char *value)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d81/prctl_8c_source.html#l00064">prctl.c:64</a></div></div>
+<div class="ttc" id="aprctl_8c_html_a2d085b21ea2a268a318a7842f2c621b4"><div class="ttname"><a href="#a2d085b21ea2a268a318a7842f2c621b4">procctrl_thp_disable</a></div><div class="ttdeci">static int procctrl_thp_disable(const char *value, char *detail, size_t len)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d81/prctl_8c_source.html#l00177">prctl.c:177</a></div></div>
+<div class="ttc" id="aprctl_8c_html_ac2ac2f979fd5cf0035709459536461c3"><div class="ttname"><a href="#ac2ac2f979fd5cf0035709459536461c3">procctrl_membind</a></div><div class="ttdeci">static int procctrl_membind(const char *value, char *detail, size_t len)</div><div class="ttdef"><b>Definition</b> <a href="../../d2/d81/prctl_8c_source.html#l00203">prctl.c:203</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -411,7 +514,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00081">81</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d2/d81/prctl_8c_source.html#l00297">297</a> of file <a class="el" href="../../d2/d81/prctl_8c_source.html">prctl.c</a>.</p>
 
 </div>
 </div>

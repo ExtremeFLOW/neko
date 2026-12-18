@@ -1,5 +1,10 @@
 var NAVTREEINDEX59 =
 {
+"d7/d7d/opr__convect__scalar_8hip.html#af1b27e921d0aac6cdcc7e8f8d166ac2f":[3,0,3,18,0,1,1,34,6],
+"d7/d7d/opr__convect__scalar_8hip.html#af477c3e24e538a16c75439061804fb62":[3,0,3,18,0,1,1,34,7],
+"d7/d7d/opr__convect__scalar_8hip_source.html":[3,0,3,18,0,1,1,34],
+"d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html":[3,0,3,16,0,1,0,3],
+"d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#a02acd8ee4266de24b682c116bb91fc6e":[3,0,3,16,0,1,0,3,16],
 "d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#a1751a57c0a6599341ead3b062f336dde":[3,0,3,16,0,1,0,3,23],
 "d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#a19b36a34a911a98241bbcf585f93b3ca":[3,0,3,16,0,1,0,3,10],
 "d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#a318a1542bd9a557d9b6ee992f2fc85e8":[3,0,3,16,0,1,0,3,51],
@@ -244,10 +249,5 @@ var NAVTREEINDEX59 =
 "d7/d85/structdudxyz__mfma__dispatch.html":[2,0,453],
 "d7/d85/structdudxyz__mfma__dispatch.html#a14fe360dcb754a05740a74b06930d9de":[2,0,453,0],
 "d7/d87/interfacemost__device_1_1hip__most__compute.html":[1,0,303,0],
-"d7/d87/interfacemost__device_1_1hip__most__compute.html":[2,0,265,0],
-"d7/d87/interfacemost__device_1_1hip__most__compute.html#add6a3c12245540e0798447be665b195d":[1,0,303,0,0],
-"d7/d87/interfacemost__device_1_1hip__most__compute.html#add6a3c12245540e0798447be665b195d":[2,0,265,0,0],
-"d7/d87/namespacehost__array.html":[1,0,246],
-"d7/d87/namespacehost__array.html#a0423da6d93544d8ac819599a10a43b15":[1,0,246,2],
-"d7/d87/namespacehost__array.html#a16bf2091c2fb29e34b71b5a2f3698aea":[1,0,246,1]
+"d7/d87/interfacemost__device_1_1hip__most__compute.html":[2,0,265,0]
 };

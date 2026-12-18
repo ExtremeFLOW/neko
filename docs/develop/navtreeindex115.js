@@ -1,5 +1,12 @@
 var NAVTREEINDEX115 =
 {
+"dd/dad/structscalar__stats_1_1scalar__stats__t.html#ab714b30e1355b164a04357e85d1c1d45":[1,0,399,0,29],
+"dd/dad/structscalar__stats_1_1scalar__stats__t.html#ab714b30e1355b164a04357e85d1c1d45":[2,0,345,0,29],
+"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abb89fbff4f8e533c79312594f7f5ef5c":[1,0,399,0,43],
+"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abb89fbff4f8e533c79312594f7f5ef5c":[2,0,345,0,43],
+"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abd40bdb3daeb2993c32058d1cec82c7b":[1,0,399,0,15],
+"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abd40bdb3daeb2993c32058d1cec82c7b":[2,0,345,0,15],
+"dd/dad/structscalar__stats_1_1scalar__stats__t.html#abf5423e1411f33f82893322f8ccce248":[1,0,399,0,23],
 "dd/dad/structscalar__stats_1_1scalar__stats__t.html#abf5423e1411f33f82893322f8ccce248":[2,0,345,0,23],
 "dd/dad/structscalar__stats_1_1scalar__stats__t.html#ac54219fc340d1649820f0d6ac1f44d7c":[1,0,399,0,16],
 "dd/dad/structscalar__stats_1_1scalar__stats__t.html#ac54219fc340d1649820f0d6ac1f44d7c":[2,0,345,0,16],
@@ -242,12 +249,5 @@ var NAVTREEINDEX115 =
 "dd/dcd/structdeardorff_1_1deardorff__t.html#a1d2dd482311d1923dc422f6aa313af17":[1,0,111,0,18],
 "dd/dcd/structdeardorff_1_1deardorff__t.html#a1d2dd482311d1923dc422f6aa313af17":[2,0,97,0,18],
 "dd/dcd/structdeardorff_1_1deardorff__t.html#a2b2c9401ac01f39826e16026283b1c05":[1,0,111,0,8],
-"dd/dcd/structdeardorff_1_1deardorff__t.html#a2b2c9401ac01f39826e16026283b1c05":[2,0,97,0,8],
-"dd/dcd/structdeardorff_1_1deardorff__t.html#a39ea0df9640bff32b27071ab50b2ad33":[1,0,111,0,24],
-"dd/dcd/structdeardorff_1_1deardorff__t.html#a39ea0df9640bff32b27071ab50b2ad33":[2,0,97,0,24],
-"dd/dcd/structdeardorff_1_1deardorff__t.html#a3baf42fffce72a2ed1e12ca7b4e57158":[1,0,111,0,6],
-"dd/dcd/structdeardorff_1_1deardorff__t.html#a3baf42fffce72a2ed1e12ca7b4e57158":[2,0,97,0,6],
-"dd/dcd/structdeardorff_1_1deardorff__t.html#a589e988f9fcb08a40755a639b2c38b5b":[1,0,111,0,15],
-"dd/dcd/structdeardorff_1_1deardorff__t.html#a589e988f9fcb08a40755a639b2c38b5b":[2,0,97,0,15],
-"dd/dcd/structdeardorff_1_1deardorff__t.html#a64b838c9f9027d1e46cb97583200c9cb":[1,0,111,0,7]
+"dd/dcd/structdeardorff_1_1deardorff__t.html#a2b2c9401ac01f39826e16026283b1c05":[2,0,97,0,8]
 };

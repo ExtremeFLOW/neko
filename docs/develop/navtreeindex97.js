@@ -1,5 +1,12 @@
 var NAVTREEINDEX97 =
 {
+"db/d98/structcg_1_1cg__t.html":[2,0,65,0],
+"db/d98/structcg_1_1cg__t.html#a0604caa64f407001658d0678f200e426":[1,0,71,0,21],
+"db/d98/structcg_1_1cg__t.html#a0604caa64f407001658d0678f200e426":[2,0,65,0,21],
+"db/d98/structcg_1_1cg__t.html#a212e2f4ae22fc2b8b984a036ac549985":[1,0,71,0,3],
+"db/d98/structcg_1_1cg__t.html#a212e2f4ae22fc2b8b984a036ac549985":[2,0,65,0,3],
+"db/d98/structcg_1_1cg__t.html#a23bd4feaa3faea1c9ef96f32106154ff":[1,0,71,0,4],
+"db/d98/structcg_1_1cg__t.html#a23bd4feaa3faea1c9ef96f32106154ff":[2,0,65,0,4],
 "db/d98/structcg_1_1cg__t.html#a28a4c9b86fb1d7419f87185bcdff744d":[1,0,71,0,22],
 "db/d98/structcg_1_1cg__t.html#a28a4c9b86fb1d7419f87185bcdff744d":[2,0,65,0,22],
 "db/d98/structcg_1_1cg__t.html#a2a27126d7e255eb318856063d2e4a9ab":[1,0,71,0,17],
@@ -242,12 +249,5 @@ var NAVTREEINDEX97 =
 "db/da2/structuser__source__term_1_1user__source__term__t.html#a16f8a77468a8ed54adfaec4b4b6295ed":[1,0,472,0,18],
 "db/da2/structuser__source__term_1_1user__source__term__t.html#a16f8a77468a8ed54adfaec4b4b6295ed":[2,0,404,0,18],
 "db/da2/structuser__source__term_1_1user__source__term__t.html#a17f03549a1a6ff88e0332fedf5aebbf2":[1,0,472,0,3],
-"db/da2/structuser__source__term_1_1user__source__term__t.html#a17f03549a1a6ff88e0332fedf5aebbf2":[2,0,404,0,3],
-"db/da2/structuser__source__term_1_1user__source__term__t.html#a27443e3344440dfb4d645750f885ccce":[1,0,472,0,17],
-"db/da2/structuser__source__term_1_1user__source__term__t.html#a27443e3344440dfb4d645750f885ccce":[2,0,404,0,17],
-"db/da2/structuser__source__term_1_1user__source__term__t.html#a2f81050c15948b866c2e2b53ba32a559":[1,0,472,0,14],
-"db/da2/structuser__source__term_1_1user__source__term__t.html#a2f81050c15948b866c2e2b53ba32a559":[2,0,404,0,14],
-"db/da2/structuser__source__term_1_1user__source__term__t.html#a2fa44c29c3d13f3ef0bb08560db851a8":[1,0,472,0,13],
-"db/da2/structuser__source__term_1_1user__source__term__t.html#a2fa44c29c3d13f3ef0bb08560db851a8":[2,0,404,0,13],
-"db/da2/structuser__source__term_1_1user__source__term__t.html#a51c557dc215e81eee2e4f19ff4025ec3":[1,0,472,0,11]
+"db/da2/structuser__source__term_1_1user__source__term__t.html#a17f03549a1a6ff88e0332fedf5aebbf2":[2,0,404,0,3]
 };

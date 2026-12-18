@@ -54,8 +54,8 @@
 <area shape="poly" id="edge40_Node000022_Node000037" title=" " alt="" coords="228,1425,274,1450,326,1475,343,1483,338,1485,324,1480,271,1455,230,1429"/>
 <area shape="rect" id="Node000041" href="$dd/d62/namespaceneko.html#a12ac3a3e9d30fbc66d5a77e012e90edb" title="Display job information, number of MPI ranks, CPU type and selected hardware backend." alt="" coords="334,1632,485,1660"/>
 <area shape="poly" id="edge44_Node000022_Node000041" title=" " alt="" coords="218,1424,389,1620,384,1622,218,1429"/>
-<area shape="rect" id="Node000051" href="$d7/dd4/namespaceneko__mpi__types.html#a119aebb71e9f7bc6fff6105784ecac3b" title="Define all MPI derived types." alt="" coords="326,2050,493,2095"/>
-<area shape="poly" id="edge54_Node000022_Node000051" title=" " alt="" coords="212,1425,400,2035,394,2036,208,1429"/>
+<area shape="rect" id="Node000052" href="$d7/dd4/namespaceneko__mpi__types.html#a119aebb71e9f7bc6fff6105784ecac3b" title="Define all MPI derived types." alt="" coords="326,2050,493,2095"/>
+<area shape="poly" id="edge55_Node000022_Node000052" title=" " alt="" coords="212,1425,400,2035,394,2036,208,1429"/>
 <area shape="rect" id="Node000024" href="$d3/d8f/namespacecomm.html#aa8ddde0090060fc67f9299432f93fd86" title="Decide whether the thread level an OpenSHMEM library handed back is usable, given how Neko drives it." alt="" coords="542,1009,756,1054"/>
 <area shape="poly" id="edge23_Node000023_Node000024" title=" " alt="" coords="435,1116,541,1063,561,1057,557,1061,543,1068,439,1120"/>
 <area shape="rect" id="Node000026" href="$db/d9a/namespacecuda__intf.html#a7be9d4a8d82859375deb54ec039b58fc" title=" " alt="" coords="575,1077,723,1105"/>
@@ -90,8 +90,8 @@
 <area shape="poly" id="edge45_Node000041_Node000042" title=" " alt="" coords="484,1634,556,1626,552,1629,487,1639"/>
 <area shape="rect" id="Node000046" href="$d4/d63/namespaceprocctrl.html#a81990a56bc2e185923b1379f62040bbf" title="Log the outcome of the settings requested through the environment." alt="" coords="585,1653,713,1698"/>
 <area shape="poly" id="edge49_Node000041_Node000046" title=" " alt="" coords="484,1653,572,1664,567,1667,486,1658"/>
-<area shape="rect" id="Node000050" href="$d5/d81/namespacesystem.html#a35841ee3fbe6882a5d4c8507984d9904" title="Retrieve the system&#39;s CPU name (type)." alt="" coords="549,1721,749,1749"/>
-<area shape="poly" id="edge53_Node000041_Node000050" title=" " alt="" coords="436,1658,486,1683,543,1707,567,1716,562,1718,541,1712,484,1688,437,1663"/>
+<area shape="rect" id="Node000051" href="$d5/d81/namespacesystem.html#a35841ee3fbe6882a5d4c8507984d9904" title="Retrieve the system&#39;s CPU name (type)." alt="" coords="549,1721,749,1749"/>
+<area shape="poly" id="edge54_Node000041_Node000051" title=" " alt="" coords="436,1658,486,1683,543,1707,567,1716,562,1718,541,1712,484,1688,437,1663"/>
 <area shape="rect" id="Node000043" href="$db/d9a/namespacecuda__intf.html#a05388b77b2bea0507b51694ea4bceb1f" title=" " alt="" coords="804,1489,1017,1517"/>
 <area shape="poly" id="edge46_Node000042_Node000043" title=" " alt="" coords="728,1599,754,1586,769,1573,777,1558,786,1542,802,1528,817,1522,813,1525,805,1532,790,1546,782,1560,773,1576,757,1591,731,1603"/>
 <area shape="rect" id="Node000044" href="$d0/d4e/namespacehip__intf.html#a1c8e3cf5e89ffe1b50253b6b38e45a93" title=" " alt="" coords="815,1541,1006,1569"/>
@@ -100,28 +100,30 @@
 <area shape="poly" id="edge48_Node000042_Node000045" title=" " alt="" coords="728,1613,826,1614,821,1616,730,1618"/>
 <area shape="rect" id="Node000047" href="$d6/d84/namespaceutils.html#a8de91e60607d8bf98d265d9e9a90f88f" title="Reports a warning to standard output." alt="" coords="837,1661,984,1689"/>
 <area shape="poly" id="edge50_Node000046_Node000047" title=" " alt="" coords="712,1673,824,1674,819,1676,714,1678"/>
-<area shape="rect" id="Node000049" href="$d4/d63/namespaceprocctrl.html#a8336995c64b110ac7552309bc5dafa7f" title="Retrieve the outcome of a setting." alt="" coords="847,1713,974,1758"/>
+<area shape="rect" id="Node000049" href="$d4/d63/namespaceprocctrl.html#a1cf8759c92aae58ae0497fca3c8db4e0" title="Retrieve the outcome of a setting on the calling rank." alt="" coords="847,1713,974,1758"/>
 <area shape="poly" id="edge52_Node000046_Node000049" title=" " alt="" coords="712,1687,834,1716,829,1718,713,1692"/>
+<area shape="rect" id="Node000050" href="$d1/d62/procctrl_8f90.html#a7e9ee914f67d5e5b878720e12d791e6e" title="A number of ranks out of all ranks, as &quot;3 of 8 ranks&quot;." alt="" coords="870,1781,951,1809"/>
+<area shape="poly" id="edge53_Node000046_Node000050" title=" " alt="" coords="713,1687,757,1708,773,1723,782,1739,790,1754,805,1768,829,1779,857,1789,852,1790,827,1784,802,1772,786,1757,777,1742,769,1726,754,1712,714,1692"/>
 <area shape="rect" id="Node000048" href="$d6/d84/namespaceutils.html#a9d0e38f6ffcd4c728be74f8b39b9ffc1" title="Default throw method for warnings. Does nothing." alt="" coords="1065,1653,1212,1698"/>
 <area shape="poly" id="edge51_Node000047_Node000048" title=" " alt="" coords="984,1673,1052,1674,1047,1676,985,1678"/>
-<area shape="rect" id="Node000052" href="$d7/dd4/namespaceneko__mpi__types.html#a19e534d22e0873bb1fc4e4255ee5dd14" title="Define a MPI derived type for a nmsh curved element." alt="" coords="563,1773,735,1818"/>
-<area shape="poly" id="edge55_Node000051_Node000052" title=" " alt="" coords="415,2048,430,2003,455,1943,492,1882,515,1853,541,1828,552,1822,548,1826,544,1832,519,1857,496,1885,460,1946,435,2005,419,2051"/>
-<area shape="rect" id="Node000053" href="$d7/dd4/namespaceneko__mpi__types.html#a493d894ba2476b7133f84584baf6ee39" title="Define a MPI derived type for a 3d nmsh hex." alt="" coords="569,1842,729,1887"/>
-<area shape="poly" id="edge56_Node000051_Node000053" title=" " alt="" coords="420,2048,466,1974,500,1933,541,1897,557,1890,553,1893,544,1901,504,1937,470,1978,424,2051"/>
-<area shape="rect" id="Node000054" href="$d7/dd4/namespaceneko__mpi__types.html#a08d4bce14d80ce9956cf3b8555324bd6" title="Define a MPI derived type for a 2d nmsh quad." alt="" coords="565,1912,733,1956"/>
-<area shape="poly" id="edge57_Node000051_Node000054" title=" " alt="" coords="433,2048,481,2007,541,1966,556,1961,552,1964,544,1971,484,2011,436,2052"/>
-<area shape="rect" id="Node000055" href="$d7/dd4/namespaceneko__mpi__types.html#a3aa0dcbfe591954955a65ac8cabfd832" title="Define a MPI derived type for a nmsh zone." alt="" coords="566,1981,732,2026"/>
-<area shape="poly" id="edge58_Node000051_Node000055" title=" " alt="" coords="488,2047,557,2029,553,2032,490,2052"/>
-<area shape="rect" id="Node000056" href="$d7/dd4/namespaceneko__mpi__types.html#a9b0a9d3c3e4cf3a2c654d16638c129dc" title="Define a MPI derived type for re2 bc data." alt="" coords="569,2050,729,2095"/>
-<area shape="poly" id="edge59_Node000051_Node000056" title=" " alt="" coords="492,2070,556,2072,551,2073,494,2075"/>
-<area shape="rect" id="Node000057" href="$d7/dd4/namespaceneko__mpi__types.html#a6db42947561a610ff314927baf3518d8" title="Define a MPI derived type for re2 cv data." alt="" coords="569,2120,729,2164"/>
-<area shape="poly" id="edge60_Node000051_Node000057" title=" " alt="" coords="489,2093,558,2114,552,2115,489,2098"/>
-<area shape="rect" id="Node000058" href="$d7/dd4/namespaceneko__mpi__types.html#abdd7089722ec1da503ebc0bf3fd5b666" title="Define a MPI derived type for a 2d re2 data." alt="" coords="569,2189,729,2234"/>
-<area shape="poly" id="edge61_Node000051_Node000058" title=" " alt="" coords="435,2093,484,2134,544,2174,557,2182,551,2182,541,2179,481,2138,434,2098"/>
-<area shape="rect" id="Node000059" href="$d7/dd4/namespaceneko__mpi__types.html#ac4a4ed902f6de403063346d52120f97c" title="Define a MPI derived type for a 3d re2 data." alt="" coords="569,2258,729,2303"/>
-<area shape="poly" id="edge62_Node000051_Node000059" title=" " alt="" coords="423,2093,470,2167,504,2208,544,2244,558,2254,552,2253,541,2248,500,2212,466,2171,421,2098"/>
-<area shape="rect" id="Node000060" href="$d7/dd4/namespaceneko__mpi__types.html#a145a40499bcab0b08fb996f110328d30" title="Define a MPI dervied type for a STL header." alt="" coords="569,2328,729,2372"/>
-<area shape="poly" id="edge63_Node000051_Node000060" title=" " alt="" coords="418,2093,435,2140,460,2199,496,2260,519,2288,544,2313,557,2324,552,2323,541,2317,515,2292,492,2263,455,2202,430,2142,416,2098"/>
-<area shape="rect" id="Node000061" href="$d7/dd4/namespaceneko__mpi__types.html#a42574c77310686e48827dfff24bd55c0" title="Define a MPI derived type for a STL triangle." alt="" coords="566,2397,732,2442"/>
-<area shape="poly" id="edge64_Node000051_Node000061" title=" " alt="" coords="415,2093,428,2153,451,2230,468,2271,489,2312,514,2349,544,2383,555,2393,550,2392,541,2386,510,2353,484,2314,463,2273,446,2232,423,2154,413,2098"/>
+<area shape="rect" id="Node000053" href="$d7/dd4/namespaceneko__mpi__types.html#a19e534d22e0873bb1fc4e4255ee5dd14" title="Define a MPI derived type for a nmsh curved element." alt="" coords="563,1773,735,1818"/>
+<area shape="poly" id="edge56_Node000052_Node000053" title=" " alt="" coords="415,2048,430,2003,455,1943,492,1882,515,1853,541,1828,552,1822,548,1826,544,1832,519,1857,496,1885,460,1946,435,2005,419,2051"/>
+<area shape="rect" id="Node000054" href="$d7/dd4/namespaceneko__mpi__types.html#a493d894ba2476b7133f84584baf6ee39" title="Define a MPI derived type for a 3d nmsh hex." alt="" coords="569,1842,729,1887"/>
+<area shape="poly" id="edge57_Node000052_Node000054" title=" " alt="" coords="420,2048,466,1974,500,1933,541,1897,557,1890,553,1893,544,1901,504,1937,470,1978,424,2051"/>
+<area shape="rect" id="Node000055" href="$d7/dd4/namespaceneko__mpi__types.html#a08d4bce14d80ce9956cf3b8555324bd6" title="Define a MPI derived type for a 2d nmsh quad." alt="" coords="565,1912,733,1956"/>
+<area shape="poly" id="edge58_Node000052_Node000055" title=" " alt="" coords="433,2048,481,2007,541,1966,556,1961,552,1964,544,1971,484,2011,436,2052"/>
+<area shape="rect" id="Node000056" href="$d7/dd4/namespaceneko__mpi__types.html#a3aa0dcbfe591954955a65ac8cabfd832" title="Define a MPI derived type for a nmsh zone." alt="" coords="566,1981,732,2026"/>
+<area shape="poly" id="edge59_Node000052_Node000056" title=" " alt="" coords="488,2047,557,2029,553,2032,490,2052"/>
+<area shape="rect" id="Node000057" href="$d7/dd4/namespaceneko__mpi__types.html#a9b0a9d3c3e4cf3a2c654d16638c129dc" title="Define a MPI derived type for re2 bc data." alt="" coords="569,2050,729,2095"/>
+<area shape="poly" id="edge60_Node000052_Node000057" title=" " alt="" coords="492,2070,556,2072,551,2073,494,2075"/>
+<area shape="rect" id="Node000058" href="$d7/dd4/namespaceneko__mpi__types.html#a6db42947561a610ff314927baf3518d8" title="Define a MPI derived type for re2 cv data." alt="" coords="569,2120,729,2164"/>
+<area shape="poly" id="edge61_Node000052_Node000058" title=" " alt="" coords="489,2093,558,2114,552,2115,489,2098"/>
+<area shape="rect" id="Node000059" href="$d7/dd4/namespaceneko__mpi__types.html#abdd7089722ec1da503ebc0bf3fd5b666" title="Define a MPI derived type for a 2d re2 data." alt="" coords="569,2189,729,2234"/>
+<area shape="poly" id="edge62_Node000052_Node000059" title=" " alt="" coords="435,2093,484,2134,544,2174,557,2182,551,2182,541,2179,481,2138,434,2098"/>
+<area shape="rect" id="Node000060" href="$d7/dd4/namespaceneko__mpi__types.html#ac4a4ed902f6de403063346d52120f97c" title="Define a MPI derived type for a 3d re2 data." alt="" coords="569,2258,729,2303"/>
+<area shape="poly" id="edge63_Node000052_Node000060" title=" " alt="" coords="423,2093,470,2167,504,2208,544,2244,558,2254,552,2253,541,2248,500,2212,466,2171,421,2098"/>
+<area shape="rect" id="Node000061" href="$d7/dd4/namespaceneko__mpi__types.html#a145a40499bcab0b08fb996f110328d30" title="Define a MPI dervied type for a STL header." alt="" coords="569,2328,729,2372"/>
+<area shape="poly" id="edge64_Node000052_Node000061" title=" " alt="" coords="418,2093,435,2140,460,2199,496,2260,519,2288,544,2313,557,2324,552,2323,541,2317,515,2292,492,2263,455,2202,430,2142,416,2098"/>
+<area shape="rect" id="Node000062" href="$d7/dd4/namespaceneko__mpi__types.html#a42574c77310686e48827dfff24bd55c0" title="Define a MPI derived type for a STL triangle." alt="" coords="566,2397,732,2442"/>
+<area shape="poly" id="edge65_Node000052_Node000062" title=" " alt="" coords="415,2093,428,2153,451,2230,468,2271,489,2312,514,2349,544,2383,555,2393,550,2392,541,2386,510,2353,484,2314,463,2273,446,2232,423,2154,413,2098"/>
 </map>

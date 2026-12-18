@@ -6,6 +6,7 @@ var structcheckpoint_1_1chkp__t =
     [ "get_payload", "d9/d88/structcheckpoint_1_1chkp__t.html#abe21873b17054edfc839614e94dbd132", null ],
     [ "get_time_history", "d9/d88/structcheckpoint_1_1chkp__t.html#a1e7c358eec4f493775429a0682a29d61", null ],
     [ "init", "d9/d88/structcheckpoint_1_1chkp__t.html#a05c7202a69c1b199925530bd9dd25486", null ],
+    [ "is_interpolated", "d9/d88/structcheckpoint_1_1chkp__t.html#a1a24d575070fae514b581c5e8b76c476", null ],
     [ "payload_count", "d9/d88/structcheckpoint_1_1chkp__t.html#a3906733d8d6b1d3cfbf9533c965098a9", null ],
     [ "restart_time", "d9/d88/structcheckpoint_1_1chkp__t.html#a6e8f28d16a52b02b4eecbddab94a739e", null ],
     [ "scalar_payload_count", "d9/d88/structcheckpoint_1_1chkp__t.html#a6bf23fe3900beed87e15102450a5de31", null ],
