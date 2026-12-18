@@ -56,6 +56,7 @@ SUBDIRS = tuple\
 	  geo_compression\
 	  restart_consistency\
 	  crystal_router\
+	  filter\
 	  reichardt\
 	  source_term_handler\
 	  templates/serial
@@ -118,6 +119,7 @@ TESTS = device/device_test\
 	geo_compression/geo_compression_test\
 	restart_consistency/restart_consistency_test\
 	crystal_router/crystal_router_test\
+	filter/filter_test\
 	reichardt/reichardt_test\
 	source_term_handler/source_term_handler_test\
 	templates/serial/serial_test
@@ -129,6 +131,8 @@ EXTRA_DIST = \
 	gather_scatter/test_gather_scatter_parallel.pf\
 	ax/test_ax_factory.pf\
 	krylov/test_krylov.pf\
+	krylov/test_gmres_breakdown.pf\
+	krylov/krylov_test\
 	hex/test_hex.pf\
 	tet/test_tet.pf\
 	tri/test_tri.pf\
@@ -230,6 +234,8 @@ EXTRA_DIST = \
 	geo_compression/geo_compression_test\
 	restart_consistency/test_restart_consistency.pf\
 	restart_consistency/restart_consistency_test\
+	filter/test_pde_filter.pf\
+	filter/filter_test\
 	htable/test_htable_r4.pf\
 	templates/parallel/test_parallel.pf\
 	templates/parallel/parallel_test\
