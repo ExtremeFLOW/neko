@@ -251,7 +251,7 @@ contains
     ! Local receive layout (one concatenated half; the other half mirrors it).
     recv_total = 0
     do i = 1, nrecv
-       this%recv_len(i) = this%recv_dof(this%recv_pe(i))%size()
+       this%recv_len(i) = this%recv_dof(i)%size()
        this%recv_offset(i) = recv_total
        recv_total = recv_total + this%recv_len(i)
     end do
@@ -260,7 +260,7 @@ contains
     ! Local send layout (concatenated per-peer slabs).
     send_total = 0
     do i = 1, nsend
-       this%send_len(i) = this%send_dof(this%send_pe(i))%size()
+       this%send_len(i) = this%send_dof(i)%size()
        this%send_offset(i) = send_total
        this%send_off64(i) = int(send_total, c_int64_t)
        this%send_len64(i) = int(this%send_len(i), c_int64_t)
@@ -598,7 +598,7 @@ contains
        dst = this%send_pe(i)
        off = this%send_offset(i)
        ndst = this%send_len(i)
-       sp => this%send_dof(dst)%array()
+       sp => this%send_dof(i)%array()
        !OCL NORECURRENCE, NOVREC, NOALIAS
        !DIR$ CONCURRENT
        !DIR$ IVDEP
@@ -676,7 +676,7 @@ contains
           src = this%recv_pe(i)
           off = this%recv_offset(i)
           nsrc = this%recv_len(i)
-          sp => this%recv_dof(src)%array()
+          sp => this%recv_dof(i)%array()
           select case (op)
           case (GS_OP_ADD)
              !OCL NORECURRENCE, NOVREC, NOALIAS
@@ -795,7 +795,7 @@ contains
        dst = this%send_pe(i)
        off = this%send_offset(i)
        ndst = this%send_len(i)
-       sp => this%send_dof(dst)%array()
+       sp => this%send_dof(i)%array()
        do c = 1, nc
           !OCL NORECURRENCE, NOVREC, NOALIAS
           !DIR$ CONCURRENT
@@ -872,7 +872,7 @@ contains
           src = this%recv_pe(i)
           off = this%recv_offset(i)
           nsrc = this%recv_len(i)
-          sp => this%recv_dof(src)%array()
+          sp => this%recv_dof(i)%array()
           select case (op)
           case (GS_OP_ADD)
              !$omp do

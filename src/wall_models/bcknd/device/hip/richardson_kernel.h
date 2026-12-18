@@ -97,13 +97,13 @@ __device__ T tau_convective(T magu, T Ri_b, T h, T z0, T kappa)
 }
 
 template<typename T>
-__device__ T heat_flux_convective(T ti, T ts, T Ri_b, T h, T magu, T z0h, T kappa)
+__device__ T heat_flux_convective(T ti, T ts, T Ri_b, T h, T magu, T z0h, T kappa, T Pr)
 {
     T a = kappa / log(h / z0h);
     T b = 2.0;
     T c = 5.3 * (a * a) * b * sqrt(h / z0h);
 
-    return -(a * a) / 0.74 * magu * (ti - ts) * f_theta_convective<T>(Ri_b, c);
+    return -(a * a) / Pr * magu * (ti - ts) * f_theta_convective<T>(Ri_b, c);
 }
 
 /*
@@ -118,9 +118,9 @@ __device__ T tau_neutral(T magu, T h, T z0, T kappa)
 }
 
 template<typename T>
-__device__ T heat_flux_neutral(T ti, T ts, T h, T z0h, T utau, T kappa)
+__device__ T heat_flux_neutral(T ti, T ts, T h, T z0h, T utau, T kappa, T Pr)
 {
-    return kappa * utau * (ti - ts) / log(h / z0h);
+    return kappa * utau * (ts - ti) / (Pr * log(h / z0h));
 }
 
 /*
@@ -208,7 +208,7 @@ __global__ void richardson_compute(
             q = bc_value;
         } else {                      // Dirichlet
             ts = bc_value;
-            q  = kappa * utau * (ts - ti) / log(hi/z0h);
+            q  = kappa * utau * (ts - ti) / (Pr * log(hi/z0h));
         }
 
         T Ri_b;
@@ -235,14 +235,14 @@ __global__ void richardson_compute(
             tau_mag = tau_convective<T>(magu, Ri_b, hi, z0, kappa);
             utau = sqrt(tau_mag);
             if constexpr (BC_TYPE == 1) {
-                q = heat_flux_convective<T>(ti, ts, Ri_b, hi, magu, z0h, kappa);
+                q = heat_flux_convective<T>(ti, ts, Ri_b, hi, magu, z0h, kappa, Pr);
             }
         }
         else { // Neutral
             tau_mag = tau_neutral<T>(magu, hi, z0, kappa);
             utau = sqrt(tau_mag);
             if constexpr (BC_TYPE == 1) {
-                q = heat_flux_neutral<T>(ti, ts, hi, z0h, utau, kappa);
+                q = heat_flux_neutral<T>(ti, ts, hi, z0h, utau, kappa, Pr);
             }
         }
 

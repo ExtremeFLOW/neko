@@ -172,7 +172,7 @@ contains
     allocate(this%send_ndofs(n), this%send_offset(n), this%send_rdisp(n))
     send_total = 0
     do i = 1, n
-       this%send_ndofs(i) = this%send_dof(this%send_pe(i))%size()
+       this%send_ndofs(i) = this%send_dof(i)%size()
        this%send_offset(i) = send_total
        send_total = send_total + this%send_ndofs(i)
     end do
@@ -184,7 +184,7 @@ contains
     allocate(this%recv_ndofs(n), this%recv_offset(n))
     this%recv_total = 0
     do i = 1, n
-       this%recv_ndofs(i) = this%recv_dof(this%recv_pe(i))%size()
+       this%recv_ndofs(i) = this%recv_dof(i)%size()
        this%recv_offset(i) = this%recv_total
        this%recv_total = this%recv_total + this%recv_ndofs(i)
     end do
@@ -388,7 +388,7 @@ contains
        dst = this%send_pe(i)
        base = this%send_offset(i)
        ndst = this%send_ndofs(i)
-       sp => this%send_dof(dst)%array()
+       sp => this%send_dof(i)%array()
        !OCL NORECURRENCE, NOVREC, NOALIAS
        !DIR$ CONCURRENT
        !DIR$ IVDEP
@@ -468,7 +468,7 @@ contains
        !$omp end master
        !$omp barrier
 
-       sp => this%recv_dof(src)%array()
+       sp => this%recv_dof(i)%array()
        select case (op)
        case (GS_OP_ADD)
           !OCL NORECURRENCE, NOVREC, NOALIAS
@@ -561,7 +561,7 @@ contains
        dst = this%send_pe(i)
        base = this%send_offset(i)
        ndst = this%send_ndofs(i)
-       sp => this%send_dof(dst)%array()
+       sp => this%send_dof(i)%array()
        !$omp do
        do j = 1, ndst
           do c = 1, nc
@@ -631,7 +631,7 @@ contains
        !$omp end master
        !$omp barrier
 
-       sp => this%recv_dof(src)%array()
+       sp => this%recv_dof(i)%array()
        select case (op)
        case (GS_OP_ADD)
           !$omp do

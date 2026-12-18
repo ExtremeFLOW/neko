@@ -145,11 +145,11 @@ contains
   !> Allocate symmetric memory and per-neighbor bookkeeping for one
   !! direction of communication.
   !! @param pe_order  ranks in send_pe / recv_pe order (1-based)
-  !! @param dof_stack indexed by rank, lower bound = 0 (per init_dofs)
+  !! @param dof_stack dofs of each rank, in the order of @a pe_order
   subroutine gs_shmem_buf_init(this, pe_order, dof_stack)
     class(gs_shmem_buf_t), intent(inout) :: this
     integer, intent(in) :: pe_order(:)
-    type(stack_i4_t), intent(inout) :: dof_stack(0:)
+    type(stack_i4_t), intent(inout) :: dof_stack(:)
     integer :: i, ierr, n
     integer(c_size_t) :: sz
     real(c_rp) :: rp_dummy
@@ -169,7 +169,7 @@ contains
 
     this%total = 0
     do i = 1, n
-       this%ndofs(i) = dof_stack(pe_order(i))%size()
+       this%ndofs(i) = dof_stack(i)%size()
        this%offset(i) = this%total
        this%total = this%total + this%ndofs(i)
     end do
@@ -378,7 +378,7 @@ contains
           call shmem_uint64_wait_until(c_loc(ack_signals(dst + 1)), &
                SHMEM_CMP_GE, this%iter - 1_8)
 
-          sp => this%send_dof(dst)%array()
+          sp => this%send_dof(i)%array()
           base = this%send_buf%offset(i)
           ndst = this%send_buf%ndofs(i)
           do concurrent (j = 1:ndst)
@@ -414,7 +414,7 @@ contains
           !$omp end master
           !$omp barrier
 
-          sp => this%send_dof(dst)%array()
+          sp => this%send_dof(i)%array()
           !OCL NORECURRENCE, NOVREC, NOALIAS
           !DIR$ CONCURRENT
           !DIR$ IVDEP
@@ -487,7 +487,7 @@ contains
        !$omp end master
        !$omp barrier
 
-       sp => this%recv_dof(src)%array()
+       sp => this%recv_dof(i)%array()
        select case (op)
        case (GS_OP_ADD)
           !OCL NORECURRENCE, NOVREC, NOALIAS
@@ -592,7 +592,7 @@ contains
           call shmem_uint64_wait_until(c_loc(ack_signals(dst + 1)), &
                SHMEM_CMP_GE, this%iter - 1_8)
 
-          sp => this%send_dof(dst)%array()
+          sp => this%send_dof(i)%array()
           base = this%send_buf%offset(i)
           ndst = this%send_buf%ndofs(i)
           do c = 1, nc
@@ -622,7 +622,7 @@ contains
           !$omp end master
           !$omp barrier
 
-          sp => this%send_dof(dst)%array()
+          sp => this%send_dof(i)%array()
           !$omp do
           do j = 1, ndst
              do c = 1, nc
@@ -686,7 +686,7 @@ contains
        !$omp end master
        !$omp barrier
 
-       sp => this%recv_dof(src)%array()
+       sp => this%recv_dof(i)%array()
        select case (op)
        case (GS_OP_ADD)
           !$omp do

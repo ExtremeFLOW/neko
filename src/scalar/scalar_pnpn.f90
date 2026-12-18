@@ -55,7 +55,7 @@ module scalar_pnpn
   use device_math, only : device_add2s2, device_col2
   use time_scheme_controller, only : time_scheme_controller_t
   use projection, only : projection_t
-  use math, only : col2, add2s2
+  use math, only : col2, add2s2, rzero
   use field_math, only : field_col2, field_col3, field_glsc2
   use scratch_registry, only : neko_scratch_registry
   use logger, only : neko_log, LOG_SIZE, NEKO_LOG_DEBUG
@@ -247,7 +247,11 @@ contains
 
     ! Setup backend dependent Ax routines
     if (this%svv_enabled) then
-       call ax_helm_allocator(this%ax, type_name = "standard_svv")
+       if (this%svv%formulation .eq. "factorized") then
+          call ax_helm_allocator(this%ax, type_name = "factorized_svv")
+       else
+          call ax_helm_allocator(this%ax, type_name = "one_sided_svv")
+       end if
        select type (operator => this%ax)
        class is (ax_helm_svv_t)
           operator%svv => this%svv
@@ -287,7 +291,7 @@ contains
     end associate
 
     ! Set up boundary conditions
-    call this%setup_bcs_(user)
+    call this%setup_bcs_(user, params)
 
     do i = 1, this%bcs%size()
        if (this%bcs%bc_type(i) .eq. BC_DIRICHLET) then
@@ -354,10 +358,16 @@ contains
     ! the copies with a gather-scatter. On a plain restart that is the
     ! identity in exact arithmetic but not in floating point, and would put
     ! about one ulp of error on every shared node. Same guard as the fluid.
-    interpolated = allocated(chkp%previous_mesh%elements) .or. &
-         chkp%previous_Xh%lx .ne. this%Xh%lx
+    interpolated = chkp%is_interpolated(this%Xh)
 
     if (interpolated) then
+       ! The RHS history is weighted by the mass matrix of the checkpoint's
+       ! discretisation, so its interpolated values are meaningless. The
+       ! case restart lowers the time order to rebuild it, see
+       ! case_restart_from_checkpoint.
+       call rzero(this%abx1%x, n)
+       call rzero(this%abx2%x, n)
+
        call col2(this%s%x, this%c_Xh%mult, n)
        call col2(this%slag%lf(1)%x, this%c_Xh%mult, n)
        call col2(this%slag%lf(2)%x, this%c_Xh%mult, n)
@@ -471,7 +481,9 @@ contains
     call neko_scratch_registry%request_field(implicit_coef, &
          implicit_coef_index, .false.)
 
-    call profiler_start_region(trim(this%name), 2)
+    ! The regions are named after the scalar, so they take no fixed id:
+    ! another scalar would start the same id under a different name.
+    call profiler_start_region(trim(this%name))
     associate(u => this%u, v => this%v, w => this%w, s => this%s, &
          cp => this%cp, rho => this%rho, lambda_tot => this%lambda_tot, &
          ds => this%ds, &
@@ -545,7 +557,10 @@ contains
       call this%apply_strong_bcs(time)
 
       ! Compute scalar residual.
-      call profiler_start_region(trim(this%name) // '_residual', 20)
+      ! Every scalar shares the fixed-id regions, which are named the same
+      ! for all, and nests its own named region inside.
+      call profiler_start_region('Scalar_residual', 20)
+      call profiler_start_region(trim(this%name) // '_residual')
       ! Source parts linear in s are moved into the Helmholtz operator.
       call compute_implicit_coef(this, time, implicit_coef)
       call res%compute(Ax, s, s_res, f_Xh, c_Xh, msh, Xh, lambda_tot, &
@@ -557,16 +572,19 @@ contains
       ! Zero-out residual at Dirichlet nodes before solving.
       call this%bc_projector%apply(s_res%x, dm_Xh%size())
 
-      call profiler_end_region(trim(this%name) // '_residual', 20)
+      call profiler_end_region(trim(this%name) // '_residual')
+      call profiler_end_region('Scalar_residual', 20)
 
       call this%proj_s%pre_solving(s_res%x, tstep, c_Xh, n, dt_controller)
 
       call this%pc%update()
-      call profiler_start_region(trim(this%name) // '_solve', 21)
+      call profiler_start_region('Scalar_solve', 21)
+      call profiler_start_region(trim(this%name) // '_solve')
       ksp_results = this%ksp%solve(Ax, ds, s_res%x, n, &
            c_Xh, this%bc_projector, gs_Xh)
       ksp_results%name = trim(this%name)
-      call profiler_end_region(trim(this%name) // '_solve', 21)
+      call profiler_end_region(trim(this%name) // '_solve')
+      call profiler_end_region('Scalar_solve', 21)
 
       call this%proj_s%post_solving(ds%x, Ax, c_Xh, this%bc_projector, gs_Xh, &
            n, tstep, dt_controller)
@@ -581,7 +599,7 @@ contains
     end associate
     call neko_scratch_registry%relinquish_field(implicit_coef_index)
     call neko_scratch_registry%relinquish_field(rho_cp_index)
-    call profiler_end_region(trim(this%name), 2)
+    call profiler_end_region(trim(this%name))
   end subroutine scalar_pnpn_step
 
   !> Compute the coefficient of the source parts that are linear in the
@@ -625,9 +643,11 @@ contains
 
   !> Initialize boundary conditions
   !! @param user The user object binding the user-defined routines.
-  subroutine scalar_pnpn_setup_bcs_(this, user)
+  !! @param params The parameters of this scalar.
+  subroutine scalar_pnpn_setup_bcs_(this, user, params)
     class(scalar_pnpn_t), target, intent(inout) :: this
     type(user_t), target, intent(in) :: user
+    type(json_file), intent(inout) :: params
     integer :: i, j, n_bcs, zone_size, global_zone_size, ierr
     type(json_core) :: core
     type(json_value), pointer :: bc_object
@@ -639,11 +659,11 @@ contains
     integer, allocatable :: zone_indices(:)
     character(len=256) :: error_msg
 
-    if (this%params%valid_path('boundary_conditions')) then
-       call this%params%info('boundary_conditions', &
+    if (params%valid_path('boundary_conditions')) then
+       call params%info('boundary_conditions', &
             n_children = n_bcs)
-       call this%params%get_core(core)
-       call this%params%get('boundary_conditions', bc_object, found)
+       call params%get_core(core)
+       call params%get('boundary_conditions', bc_object, found)
 
        call this%bcs%init(n_bcs)
 

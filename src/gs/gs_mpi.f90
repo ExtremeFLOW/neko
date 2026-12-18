@@ -104,7 +104,7 @@ contains
 
     send_total = 0
     do i = 1, nsend
-       this%send_len(i) = this%send_dof(this%send_pe(i))%size()
+       this%send_len(i) = this%send_dof(i)%size()
        this%send_offset(i) = send_total
        send_total = send_total + this%send_len(i)
     end do
@@ -112,7 +112,7 @@ contains
 
     recv_total = 0
     do i = 1, nrecv
-       this%recv_len(i) = this%recv_dof(this%recv_pe(i))%size()
+       this%recv_len(i) = this%recv_dof(i)%size()
        this%recv_offset(i) = recv_total
        recv_total = recv_total + this%recv_len(i)
     end do
@@ -217,7 +217,7 @@ contains
           dst = this%send_pe(i)
           off = this%send_offset(i)
           ndst = this%send_len(i)
-          select type (sp => this%send_dof(dst)%data)
+          select type (sp => this%send_dof(i)%data)
           type is (integer)
              !$omp do
              do j = 1, ndst
@@ -238,7 +238,7 @@ contains
           dst = this%send_pe(i)
           off = this%send_offset(i)
           ndst = this%send_len(i)
-          select type (sp => this%send_dof(dst)%data)
+          select type (sp => this%send_dof(i)%data)
           type is (integer)
              !$omp simd
              do j = 1, ndst
@@ -317,7 +317,7 @@ contains
           src = this%recv_pe(i)
           off = this%recv_offset(i)
           nsrc = this%recv_len(i)
-          select type (sp => this%recv_dof(src)%data)
+          select type (sp => this%recv_dof(i)%data)
           type is (integer)
              ! Do operation with data in buffer on dof specified by recv_dof
              select case (op)
@@ -408,7 +408,7 @@ contains
           dst = this%send_pe(i)
           off = this%send_offset(i)
           ndst = this%send_len(i)
-          select type (sp => this%send_dof(dst)%data)
+          select type (sp => this%send_dof(i)%data)
           type is (integer)
              !$omp do
              do j = 1, ndst
@@ -432,7 +432,7 @@ contains
           dst = this%send_pe(i)
           off = this%send_offset(i)
           ndst = this%send_len(i)
-          select type (sp => this%send_dof(dst)%data)
+          select type (sp => this%send_dof(i)%data)
           type is (integer)
              do c = 1, nc
                 !$omp simd
@@ -504,7 +504,7 @@ contains
           src = this%recv_pe(i)
           off = this%recv_offset(i)
           nsrc = this%recv_len(i)
-          select type (sp => this%recv_dof(src)%data)
+          select type (sp => this%recv_dof(i)%data)
           type is (integer)
              select case (op)
              case (GS_OP_ADD)

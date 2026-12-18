@@ -33,7 +33,6 @@
 !> Defines a gather-scatter communication method
 module gs_comm
   use num_types, only : rp
-  use comm, only : pe_size
   use stack, only : stack_i4_t
   use utils, only : neko_error
   use, intrinsic :: iso_c_binding
@@ -51,10 +50,11 @@ module gs_comm
 
   !> Gather-scatter communication method
   type, public, abstract :: gs_comm_t
-     !> A list of stacks of dof indices local to this process to send to rank_i
+     !> send_dof(i) is a stack of dof indices local to this process to send
+     !! to rank send_pe(i). size(send_dof) == size(send_pe)
      type(stack_i4_t), allocatable :: send_dof(:)
-     !> recv_dof(rank_i) is a stack of dof indices local to this process to
-     !! receive from rank_i. size(recv_dof) == pe_size
+     !> recv_dof(i) is a stack of dof indices local to this process to
+     !! receive from rank recv_pe(i). size(recv_dof) == size(recv_pe)
      type(stack_i4_t), allocatable :: recv_dof(:)
      !> Array of ranks that this process should send to
      !! @note: this will usually be fewer than the total number of ranks
@@ -119,7 +119,7 @@ module gs_comm
   end interface
 
   !> Abstract interface for initiating non-blocking send operations
-  !! Sends the values in u(send_dof(send_pe(i))) to each rank send_pe(i) for all
+  !! Sends the values in u(send_dof(i)) to each rank send_pe(i) for all
   !! ranks in send_pe
   !! @param n, length of u (redundant)
   !! @param deps, gather_event (for device aware mpi)
@@ -153,7 +153,7 @@ module gs_comm
   !> Abstract interface for waiting on non-blocking operations
   !! Waits and checks that data is in buffers and unpacks buffers
   !! into correct location in u
-  !! u(recv_dof(recv_pe(i))) = gs_op(recieve_buffers(recv_pe) for this dof)
+  !! u(recv_dof(i)) = gs_op(recieve_buffers(recv_pe(i)) for this dof)
   !! @param u, data to store operation into
   !! @param n, length of u (redundant)
   !! @param op, gather scatter operation to carry out
@@ -174,20 +174,21 @@ module gs_comm
 
   public :: gs_comm_init, gs_comm_free, gs_nbsend, gs_nbrecv, gs_nbwait
 contains
-  !Initalize stacks for each rank of dof indices to send/recv
-  subroutine init_dofs(this)
+  !> Allocate the stacks of dof indices to send/recv, one for each rank
+  !! this process exchanges data with
+  !! @details The stacks are in the order of @a send_pe and @a recv_pe, and
+  !! are initialised by whoever fills them (see gs_schedule)
+  !! @param n_send number of ranks this process sends to
+  !! @param n_recv number of ranks this process receives from
+  subroutine init_dofs(this, n_send, n_recv)
     class(gs_comm_t), intent(inout) :: this
-    integer :: i
+    integer, intent(in) :: n_send
+    integer, intent(in) :: n_recv
 
     call this%free_dofs()
 
-    allocate(this%send_dof(0:pe_size-1))
-    allocate(this%recv_dof(0:pe_size-1))
-
-    do i = 0, pe_size -1
-       call this%send_dof(i)%init()
-       call this%recv_dof(i)%init()
-    end do
+    allocate(this%send_dof(n_send))
+    allocate(this%recv_dof(n_recv))
 
   end subroutine init_dofs
 
@@ -196,14 +197,14 @@ contains
     integer :: i
 
     if (allocated(this%send_dof)) then
-       do i = 0, pe_size - 1
+       do i = 1, size(this%send_dof)
           call this%send_dof(i)%free()
        end do
        deallocate(this%send_dof)
     end if
 
     if (allocated(this%recv_dof)) then
-       do i = 0, pe_size - 1
+       do i = 1, size(this%recv_dof)
           call this%recv_dof(i)%free()
        end do
        deallocate(this%recv_dof)

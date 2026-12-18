@@ -30,14 +30,14 @@ jobs:
         include:
           - os: ubuntu-24.04
             setup-keyring: |
-              echo 'deb [signed-by=/usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg] https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64 /' | sudo tee /etc/apt/sources.list.d/nvhpc.list
-              curl https://developer.download.nvidia.com/hpc-sdk/ubuntu/DEB-GPG-KEY-NVIDIA-HPC-SDK | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg
+              echo 'deb [signed-by=/usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg] https://developer.download.nvidia.com/hpc-sdk/ngbeta/ubuntu/amd64 /' | sudo tee /etc/apt/sources.list.d/nvhpc.list
+              curl https://developer.download.nvidia.com/hpc-sdk/ngbeta/ubuntu/DEB-GPG-KEY-NVIDIA-HPC-SDK | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg
               sudo apt-get update
 
           - os: ubuntu-24.04-arm
             setup-keyring: |
-              echo 'deb [signed-by=/usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg] https://developer.download.nvidia.com/hpc-sdk/ubuntu/arm64 /' | sudo tee /etc/apt/sources.list.d/nvhpc.list
-              curl https://developer.download.nvidia.com/hpc-sdk/ubuntu/DEB-GPG-KEY-NVIDIA-HPC-SDK | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg
+              echo 'deb [signed-by=/usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg] https://developer.download.nvidia.com/hpc-sdk/ngbeta/ubuntu/arm64 /' | sudo tee /etc/apt/sources.list.d/nvhpc.list
+              curl https://developer.download.nvidia.com/hpc-sdk/ngbeta/ubuntu/DEB-GPG-KEY-NVIDIA-HPC-SDK | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-hpcsdk-archive-keyring.gpg
               sudo apt-get update
 
     env:
@@ -104,14 +104,14 @@ jobs:
 
       - name: Setup - Install NVIDIA HPC SDK
         run: |
-          sudo apt-get install -y nvhpc-26-5
+          sudo apt-get install -y nvhpc-26-11ng-beta
           sudo apt-get clean
 
       - name: Setup - Environment
         id: setup-env
         run: |
           export NVARCH=`uname -s`_`uname -m`
-          export NVVER=26.5
+          export NVVER=26.11ng-beta
           export NVCOMPILERS=/opt/nvidia/hpc_sdk
           export PATH=$NVCOMPILERS/$NVARCH/$NVVER/compilers/bin:$PATH
           export PATH=$NVCOMPILERS/$NVARCH/$NVVER/comm_libs/mpi/bin:$PATH
@@ -135,7 +135,9 @@ jobs:
         uses: ./.github/actions/setup_json-fortran
         with:
           version: ${{ steps.setup-deps.outputs.json-fortran-version }}
-          os: ${{ steps.setup-env.outputs.os-version }}
+          # The SDK version is part of the cache key: beta (NG, Flang-based)
+          # and classic nvfortran .mod files are not interoperable.
+          os: ${{ steps.setup-env.outputs.os-version }}-nvhpc-${{ env.NVVER }}
           compiler: ${{ matrix.compiler }}
 
       # ---------------------------------------------------------------------- #

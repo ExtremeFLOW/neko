@@ -27,7 +27,8 @@ htable_test_TESTS := test_htable_i4.pf\
 		     test_htable_pt.pf\
 		     test_htable_i4t2.pf\
 		     test_htable_i4t4.pf\
-		     test_htable_cptr.pf
+		     test_htable_cptr.pf\
+		     test_htable_r4.pf
 htable_test_OTHER_LIBRARIES = -L@top_builddir@/src/.libs/ -lneko @LDFLAGS@ @LIBS@
 $(eval $(call make_pfunit_test,htable_test))
 htable_test.inc: Makefile

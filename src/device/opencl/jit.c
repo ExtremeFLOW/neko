@@ -50,13 +50,24 @@
 void opencl_kernel_jit(const char *kernel, cl_program *program)
 {
   cl_int err;
+  cl_ulong local_mem;
+  char options[64];
 
   (*program) = clCreateProgramWithSource((cl_context) glb_ctx, 1,
                                            &kernel, NULL, &err);
   CL_CHECK(err);
-  
+
+  /* Kernels that keep a whole element in work-group local memory are
+     left out of the build at orders where they would not fit on the
+     device, see the instantiation lists in the kernel sources. */
+  CL_CHECK(clGetDeviceInfo((cl_device_id) glb_device_id,
+                           CL_DEVICE_LOCAL_MEM_SIZE, sizeof(cl_ulong),
+                           &local_mem, NULL));
+  snprintf(options, sizeof(options), "-D NEKO_LOCAL_MEM_REALS=%lu",
+           (unsigned long) (local_mem / sizeof(real)));
+
   err = clBuildProgram((*program), 1, (cl_device_id *) &glb_device_id,
-                       NULL, NULL, NULL);
+                       options, NULL, NULL);
 
   if (err == CL_BUILD_PROGRAM_FAILURE) {
     size_t log_size;
@@ -75,4 +86,20 @@ void opencl_kernel_jit(const char *kernel, cl_program *program)
   
 }
 
+/**
+ * Check if a kernel is part of a program
+ * @note A kernel is missing if it was left out of the build for needing
+ * more work-group local memory than the device provides.
+ */
+int opencl_kernel_exists(cl_program program, const char *name)
+{
+  cl_int err;
+  cl_kernel kernel = clCreateKernel(program, name, &err);
 
+  if (err == CL_INVALID_KERNEL_NAME)
+    return 0;
+
+  CL_CHECK(err);
+  CL_CHECK(clReleaseKernel(kernel));
+  return 1;
+}
