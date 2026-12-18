@@ -33,7 +33,7 @@
 !> Defines a coupled  Conjugate Gradient methods for accelerators
 module cg_cpld_device
   use num_types, only : rp
-  use krylov, only : ksp_t, ksp_monitor_t, KSP_MAX_ITER
+  use krylov, only : ksp_t, ksp_monitor_t
   use precon, only : pc_t
   use ax_product, only : ax_t
   use field, only : field_t
