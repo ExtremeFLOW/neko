@@ -944,22 +944,46 @@ fluid velocity component \f$ u_i \f$.
 
 \f{eqnarray*}{
    f_i(x) &=& - B(x) u_i(x), \\
-   B(x) &=& \kappa_0 + (\kappa_1 - \kappa_0) \xi(x) \frac{q + 1}{q + \xi(x)},
+   B(x) &=& \kappa_0 + (\kappa_1 - \kappa_0) \frac{\xi(x)}{1 + q (1 - \xi(x))},
  \f}
 
-where, \f$ x \f$ is the current location in the domain, \f$ \xi: x \mapsto [0,1] \f$
-represent an indicator function for the resistance where \f$ \xi(x) = 0 \f$ is a free
-flow. \f$ \kappa_i \f$ describes the limits for the force application at \f$ \xi(x)=0 \f$
-and \f$ \xi(x)=1 \f$. A penalty parameter \f$ q \f$ help us to reduce numerical problems.
+where \f$ x \f$ is the current location in the domain,
+\f$ \xi: x \mapsto [0,1] \f$ represents an indicator function for the
+resistance where \f$ \xi(x) = 0 \f$ is a free flow and \f$ \xi(x) = 1 \f$ is
+solid. \f$ \kappa_i \f$ describes the limits for the force application at
+\f$ \xi(x)=0 \f$ and \f$ \xi(x)=1 \f$. The map from \f$ \xi \f$ to \f$ B \f$
+is the RAMP interpolation (Rational Approximation of Material Properties,
+Stolpe and Svanberg, 2001, doi:10.1007/s001580100129) with the penalty
+parameter \f$ q \ge 0 \f$. It is linear in \f$ \xi \f$ for \f$ q = 0 \f$
+and, for \f$ \kappa_1 > \kappa_0 \f$, convex for \f$ q > 0 \f$: a larger
+\f$ q \f$ keeps \f$ B \f$ closer to \f$ \kappa_0 \f$ for intermediate
+values of \f$ \xi \f$. The penalty only matters where \f$ 0 < \xi < 1 \f$,
+such as for a `smooth_step` distance transform, a
+filtered indicator, or a `field` or `file` object.
 
 The indicator function will be defined based on the object type. The following
 types are currently implemented.
 
 1. `boundary_mesh`, the indicator function for a boundary mesh is computed in
-   two steps. First, the signed distance function is computed for the boundary
-   mesh. Then, the indicator function is computed using the distance transform
-   function specified in the case file. This is currently not very well
-   optimized, it will scale by `O(log(M)*N)`, where `M` is the number of triangles in the
+   two steps. First, the signed distance function to the boundary mesh is
+   computed at every point: negative inside the closed surface and positive
+   outside it. "Inside" is set by the winding of the triangle vertices,
+   counter-clockwise when a triangle is seen from outside the surface; any
+   normals stored in the mesh file itself are ignored. Then, the indicator
+   function is computed from the signed distance by the distance transform
+   given by `distance_transform.type`, which applies to `boundary_mesh`
+   objects only.
+
+   - `step`: the indicator is 1 where the signed distance to the boundary
+     mesh is less than `distance_transform.value` (inside the closed surface
+     and within `value` of it), 0 elsewhere.
+   - `smooth_step`: the indicator is 1 where the signed distance to the
+     boundary mesh is at or below 0 (inside the closed surface), 0 where it
+     is at or beyond `distance_transform.value`, and ramps smoothly between
+     the two.
+
+   Computing the signed distance field is currently not very well optimized,
+   it will scale by `O(log(M)*N)`, where `M` is the number of triangles in the
    boundary mesh and `N` is the number of grid points in the simulation.
    To avoid recomputing the distance field for multiple simulations with the
    same boundary mesh and numerical discretization, the distance field can be
@@ -980,11 +1004,13 @@ types are currently implemented.
    followed by the index of a passive scalar, e.g. `s1`; in a VTKHDF file, the
    name of the field. By default, the field is the indicator as written by the
    `output` of this source term, i.e. `s1` in an fld file and
-   `brinkman_indicator` in a VTKHDF file.
+   `brinkman_indicator` in a VTKHDF file. A VTKHDF file written without a time
+   holds a single step, so only index `0` can be read, see the
+   [VTKHDF limitations](@ref vtkhdf-limitations).
 
-Each object are added to a common indicator field by means of a point-wise max
-operator. This means that the indicator field will be the union of all the
-regions defined by the objects.
+Each object is added to a common indicator field, which is initially zero, by
+means of a point-wise max operator. This means that the indicator field will be
+the union of all the regions defined by the objects.
 
 To assist correct placement and scaling of objects from external sources, the
 meshes can be transformed using the `mesh_transform` object. The object can be
@@ -1003,21 +1029,50 @@ before computing the Brinkman force. The following types are currently
 implemented.
 
 1. `none`, no filtering is applied.
+2. `PDE`, the indicator field is smoothed by the [PDE filter](@ref filter_pde),
+   which takes its other keywords, such as `radius`, from the same `filter`
+   object.
 
-The filtering can be defined for each object separately. Additionally, the
-filter can be specified for the entire source term, in which case it will be
-applied to the final indicator field, after all sources have been added.
+A filter is defined by a `filter` object, either at the top level of the source
+term or inside an object. The filter of an object replaces the top-level filter
+for that object alone, and a filter of type `none` keeps the object unfiltered.
+The indicator field is computed in the following order.
+
+1. The objects without a filter of their own are combined by the point-wise max
+   operator.
+2. The top-level filter is applied once to that combination.
+3. Each object with a filter of its own is filtered separately with that filter,
+   and the result is combined with the result of step 2 by the point-wise max
+   operator.
+
+Without a filter in any object, all objects are thus combined first and the
+top-level filter is applied once to the combination. When any filter other than
+`none` is used, the point-wise max of all objects before any filtering is
+stored in the `neko_registry` as `brinkman_unfiltered`.
+
+The fields computed by the source term can be written to file through the
+`output` object. When `output.enable` is `true`, the indicator field and the
+Brinkman permeability field are written to a file named `brinkman` with an
+extension given by `output.format`, in the directory `output.path`.
 
 Additional keywords are available to modify the Brinkman force term.
 
 | Name                               | Description                                                                                   | Admissible values                 | Default value |
 | ---------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------- | ------------- |
-| `brinkman.limits`                  | Brinkman factor at free-flow (\f$ \kappa_0 \f$) and solid domain (\f$ \kappa_1 \f$).          | Vector of 2 reals.                | -             |
-| `brinkman.penalty`                 | Penalty parameter \f$ q \f$ when estimating Brinkman factor.                                  | Real                              | \f$ 1.0 \f$   |
+| `limits`                           | Brinkman factor at free-flow (\f$ \kappa_0 \f$) and solid domain (\f$ \kappa_1 \f$).          | Vector of 2 reals.                | -             |
+| `penalty`                          | Penalty parameter \f$ q \f$ of the RAMP interpolation of the Brinkman factor, see above.      | Non-negative real                 | -             |
 | `objects`                          | Array of JSON objects, defining the objects to be immersed.                                   | Each object must specify a `type` | -             |
-| `distance_transform.type`          | How to map from distance field to indicator field.                                            | `step`, `smooth_step`             | -             |
-| `distance_transform.value`         | Values used to define the distance transform, such as cut-off distance for the step function. | Real                              | -             |
-| `filter.type`                      | Type of filtering applied to the indicator field either globally or for the current object.   | `none`                            | `none`        |
+| `distance_transform.type`          | How the signed distance is mapped to the indicator for a `boundary_mesh` object, see above.   | `step`, `smooth_step`             | -             |
+| `distance_transform.value`         | Cut-off distance of the distance transform (see above), in the units of the boundary mesh.    | Real                              | -             |
+| `filter.type`                      | Type of filtering applied to the indicator field, at the top level or for one object.         | `none`, `PDE`                     | `none`        |
+| `filter.radius`                    | Radius of a `PDE` filter, see the [PDE filter](@ref filter_pde) for its other keywords.       | Real                              | -             |
+| `file_name`                        | `file` objects only. Name of the file to read the indicator field from.                       | String                            | -             |
+| `field_name`                       | `file` objects only. Name of the field to read from the file.                                 | String                            | `s1` (fld), `brinkman_indicator` (VTKHDF) |
+| `file_index`                       | `file` objects only. Index of the sample to read: the file of an fld series, or the time step of a VTKHDF file. | Non-negative integer              | `0`           |
+| `output.enable`                    | Write the indicator and permeability fields to file.                                          | `true` or `false`                 | `false`       |
+| `output.precision`                 | Floating point precision of the output file.                                                  | `sp`, `single`, `dp`, `double`    | `sp`          |
+| `output.path`                      | Directory the output file is written to. A trailing `/` is added if missing.                  | String                            | `./`          |
+| `output.format`                    | File format of the output. `nek5000`, `adios2` and `hdf5` give the extensions `.fld`, `.bp` and `.h5`; any other value is used as the extension. | String | `fld` |
 | `mesh_transform.type`              | Apply a transformation to the boundary mesh.                                                  | `bounding_box`, `none`            | `none`        |
 | `mesh_transform.box_min`           | Lower left front corner of the box to fit inside.                                             | Vector of 3 reals                 | -             |
 | `mesh_transform.box_max`           | Upper right back corner of the box to fit inside.                                             | Vector of 3 reals                 | -             |
@@ -1026,12 +1081,15 @@ Additional keywords are available to modify the Brinkman force term.
 Example of a Brinkman source term where a boundary mesh and a point zone are
 combined to define the resistance in the fluid domain. The indicator field for
 the boundary mesh is computed using a step function with a cut-off distance of
-\f$ 0.1 \f$. The indicator field for the point zone is not filtered.
+\f$ 0.1 \f$, and is smoothed by the top-level PDE filter. The point zone has a
+filter of type `none` of its own, so its indicator field is not filtered.
 
 ~~~~~~~~~~~~~~~{.json}
 "source_terms": [
    {
       "type": "brinkman",
+      "limits": [0.0, 100.0],
+      "penalty": 1.0,
       "objects": [
          {
             "type": "boundary_mesh",
@@ -1051,13 +1109,24 @@ the boundary mesh is computed using a step function with a cut-off distance of
             }
          }
       ],
-      "brinkman": {
-         "limits": [0.0, 100.0],
-         "penalty": 1.0
+      "filter": {
+         "type": "PDE",
+         "radius": 0.05
       }
    }
 ]
 ~~~~~~~~~~~~~~~
+
+For codes built on Neko, such as Neko-TOP, the Brinkman source term can also
+be built from components in Fortran, with the `init_from_components`
+constructor of
+[brinkman_source_term_t](#brinkman_source_term::brinkman_source_term_t), in
+place of a case file. The
+calling code then gives the permeability field \f$ B \f$ and the velocity
+fields the force acts on, and may change them in place during the run. The
+term neither maps nor filters the permeability field and creates no fields in
+the registry. Optionally, the force is over-integrated on a Gauss-Legendre
+space given by the calling code. This changes nothing in the case file.
 
 ### Gradient Jump Penalty
 The optional `gradient_jump_penalty` object can be used to perform gradient jump

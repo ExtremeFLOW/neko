@@ -34,7 +34,7 @@
 
 /**
  * Metal compute kernels for the design-field mapping functions
- * (smooth step, step, inverse permeability) used by the Brinkman term.
+ * (smooth step, step, RAMP) used by the Brinkman term.
  *
  * @note Apple GPUs do not support FP64; all arithmetic uses float.
  */
@@ -73,16 +73,16 @@ kernel void step_kernel(device float *x[[ buffer(0) ]],
 }
 
 /**
- * Inverse permeability mapping.
- * x = k_0 + (k_1 - k_0) * x * (q + 1) / (q + x).
+ * RAMP interpolation.
+ * x = f_min + (f_max - f_min) * x / (1 + q * (1 - x)).
  */
-kernel void permeability_kernel(device float *x[[ buffer(0) ]],
-                                constant float &k_0[[ buffer(1) ]],
-                                constant float &k_1[[ buffer(2) ]],
-                                constant float &q[[ buffer(3) ]],
-                                constant int &n[[ buffer(4) ]],
-                                uint idx [[ thread_position_in_grid ]]) {
+kernel void ramp_kernel(device float *x[[ buffer(0) ]],
+                        constant float &f_min[[ buffer(1) ]],
+                        constant float &f_max[[ buffer(2) ]],
+                        constant float &q[[ buffer(3) ]],
+                        constant int &n[[ buffer(4) ]],
+                        uint idx [[ thread_position_in_grid ]]) {
   if (idx >= (uint)n) return;
   const float x_i = x[idx];
-  x[idx] = k_0 + (k_1 - k_0) * x_i * (q + 1.0f) / (q + x_i);
+  x[idx] = f_min + (f_max - f_min) * x_i / (1.0f + q * (1.0f - x_i));
 }

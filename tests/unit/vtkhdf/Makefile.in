@@ -11,6 +11,12 @@ NEKO_LIB := $(wildcard @top_builddir@/src/libneko.la)
 %.o : %.F90 $(NEKO_LIB)
 	$(FC) -c $(FFLAGS) $<
 
+# Compile a private copy of the shared fixture, so that its module file
+# lands in this directory regardless of which suite was built first.
+error_redirection.o : ../fixtures/error_redirection.f90 $(NEKO_LIB)
+	$(FC) -c $(FFLAGS) -o error_redirection.o $<
+error_redirection.mod : error_redirection.o
+
 
 check: vtkhdf_suite
 
@@ -23,8 +29,16 @@ Makefile: Makefile.in @top_builddir@/config.status
 
 
 vtkhdf_suite_TESTS := vtkhdf_parallel.pf
-vtkhdf_suite_OTHER_LIBRARIES = -L@top_builddir@/src/.libs -lneko @LDFLAGS@ @LIBS@
+vtkhdf_suite_OTHER_LIBRARIES = error_redirection.o \
+    -L@top_builddir@/src/.libs -lneko @LDFLAGS@ @LIBS@
+# Redirect errors to pFUnit exceptions, to test the reader's layout checks.
+vtkhdf_suite_EXTRA_USE := error_redirection
+vtkhdf_suite_EXTRA_INITIALIZE := redirect_errors
 $(eval $(call make_pfunit_test,vtkhdf_suite))
+vtkhdf_suite.inc: Makefile
+vtkhdf_suite_driver.o: error_redirection.o
+vtkhdf_parallel.o: error_redirection.o
+vtkhdf_suite: error_redirection.o
 
 distclean:
 clean:

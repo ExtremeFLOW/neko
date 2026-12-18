@@ -37,13 +37,13 @@ module brinkman_source_term
   use device, only : device_memcpy, HOST_TO_DEVICE, DEVICE_TO_HOST
   use field, only : field_t
   use field_list, only : field_list_t
-  use math, only : cfill_mask, copy
-  use device_math, only : device_cfill_mask
-  use field_math, only : field_pwmax2, field_subcol3, field_copy
+  use math, only : cfill_mask, copy, col2, invcol2
+  use device_math, only : device_cfill_mask, device_col2, device_invcol2
+  use field_math, only : field_pwmax2, field_subcol3, field_copy, &
+       field_col3, field_sub2
   use registry, only : neko_registry
-  use scratch_registry, only : neko_scratch_registry
-  use mappings, only : smooth_step_field, step_function_field, &
-       permeability_field
+  use scratch_registry, only : neko_scratch_registry, scratch_registry_t
+  use mappings, only : smooth_step_field, step_function_field, ramp_field
   use file, only : file_t
   use json_module, only : json_file, json_core, json_value
   use json_utils, only : json_get, json_get_or_default, json_extract_item, &
@@ -66,15 +66,32 @@ module brinkman_source_term
   use fld_file, only : fld_file_t
   use time_state, only : time_state_t
 
-  use global_interpolation, only: global_interpolation_t
-  use interpolation, only: interpolator_t
-  use space, only: space_t, GLL
+  use global_interpolation, only : global_interpolation_t
+  use interpolation, only : interpolator_t
+  use space, only : space_t, GLL
   implicit none
   private
 
+  !> A helper type that is needed to have an array of polymorphic filters.
+  type :: filter_wrapper_t
+     !> Wrapped polymorphic filter, not allocated for no filtering.
+     class(filter_t), allocatable :: filter
+  end type filter_wrapper_t
+
   !> A Brinkman source term.
   !! The region and strength are controlled by assigning regions types and
-  !! brinkman limits to the source term.
+  !! brinkman limits to the source term. The indicator, 0 in the fluid and 1
+  !! in the solid, is mapped to the permeability by the RAMP interpolation
+  !! between the limits, with the penalty as its parameter.
+  !!
+  !! The term can also be built from components with
+  !! `init_from_components`, for codes such as Neko-TOP that compute the
+  !! permeability themselves. The term then uses the permeability field and
+  !! the velocity fields given to it, and owns none of them: it reads them on
+  !! every call to `compute`, so a change the caller makes to them in place is
+  !! seen, also by a copy of the term held by a source term handler. It
+  !! creates no fields in the registry. Over-integration is optional and uses
+  !! a Gauss-Legendre space given by the caller.
   type, public, extends(source_term_t) :: brinkman_source_term_t
      private
 
@@ -82,15 +99,38 @@ module brinkman_source_term
      type(field_t), pointer :: unfiltered => null()
      !> The value of the source term.
      type(field_t), pointer :: indicator => null()
-     !> Brinkman permeability field.
+     !> Brinkman permeability field, the RAMP interpolation of the indicator.
      type(field_t), pointer :: brinkman => null()
      !> Filter
      class(filter_t), allocatable :: filter
+     !> The filters of the objects that have a filter of their own, by object.
+     type(filter_wrapper_t), allocatable :: object_filters(:)
+
+     ! The following components are only associated by
+     ! `init_from_components`. They point to data owned by the caller.
+
+     !> The x-velocity the force acts on, the registry `u` if not associated.
+     type(field_t), pointer :: u => null()
+     !> The y-velocity the force acts on, the registry `v` if not associated.
+     type(field_t), pointer :: v => null()
+     !> The z-velocity the force acts on, the registry `w` if not associated.
+     type(field_t), pointer :: w => null()
+     !> SEM coefficients on the Gauss-Legendre space, associated if the
+     !! force is over-integrated.
+     type(coef_t), pointer :: coef_GL => null()
+     !> Interpolator between the Gauss-Lobatto-Legendre space of `coef` and
+     !! the Gauss-Legendre space of `coef_GL`.
+     type(interpolator_t), pointer :: GLL_to_GL => null()
+     !> Scratch registry of fields on the Gauss-Legendre space.
+     type(scratch_registry_t), pointer :: scratch_GL => null()
 
    contains
      !> The common constructor using a JSON object.
      procedure, public, pass(this) :: init => &
           brinkman_source_term_init_from_json
+     !> The constructor from an external permeability field.
+     procedure, public, pass(this) :: init_from_components => &
+          brinkman_source_term_init_from_components
      !> Destructor.
      procedure, public, pass(this) :: free => brinkman_source_term_free
      !> Computes the source term and adds the result to `fields`.
@@ -100,6 +140,7 @@ module brinkman_source_term
      ! Internal subroutines for adding a given object type to the Brinkman
      ! source term
 
+     procedure, pass(this) :: add_object
      procedure, pass(this) :: add_boundary_mesh
      procedure, pass(this) :: add_point_zone
      procedure, pass(this) :: add_file
@@ -125,15 +166,15 @@ contains
     type(coef_t), intent(in), target :: coef
     character(len=*), intent(in) :: variable_name
     real(kind=rp) :: start_time, end_time
-    character(len=LOG_SIZE) :: error_msg
 
-    character(len=:), allocatable :: filter_type
     real(kind=rp), dimension(:), allocatable :: brinkman_limits
     real(kind=rp) :: brinkman_penalty
 
-    character(len=:), allocatable :: object_type
-    type(json_file) :: object_settings, filter_settings
+    type(json_file) :: object_settings
     integer :: n_objects, i
+    logical :: any_object_filter
+    type(field_t), pointer :: object_field, filtered_field
+    integer :: object_idx, filtered_idx
 
     type(file_t) :: output
     type(field_list_t) :: output_fields
@@ -165,6 +206,10 @@ contains
        call neko_error('brinkman_limits must be a 2 element array of reals')
     end if
 
+    if (brinkman_penalty .lt. 0.0_rp) then
+       call neko_error('The Brinkman penalty must be non-negative')
+    end if
+
     if (output_path(len_trim(output_path):len_trim(output_path)) .ne. '/') then
        output_path = trim(output_path) // '/'
     end if
@@ -182,61 +227,80 @@ contains
     this%brinkman => neko_registry%get_field('brinkman_permeability')
 
     ! ------------------------------------------------------------------------ !
-    ! Select which constructor should be called
+    ! Add the objects without a filter of their own to the indicator field
 
     call json%info('objects', n_children = n_objects)
+    allocate(this%object_filters(n_objects))
+    any_object_filter = .false.
 
+    ! The filters of the other objects are only set up here, and applied
+    ! below. A PDE filter takes its preconditioner from the state of the SEM
+    ! coefficients when it is set up, and applying a PDE filter changes that
+    ! state, so all filters are set up before any of them is applied.
     do i = 1, n_objects
        call json_extract_item(json, "objects", i, object_settings)
-       call json_get(object_settings, 'type', object_type)
 
-       select case (object_type)
-       case ('boundary_mesh')
-          call this%add_boundary_mesh(object_settings)
-       case ('point_zone')
-          call this%add_point_zone(object_settings)
-       case ('field')
-          call this%add_field(object_settings)
-       case ('file')
-          call this%add_file(object_settings)
-
-       case default
-          write(error_msg, '(A,I0,A,A)') 'Brinkman object: ', i, &
-               ' unknown type: ', trim(object_type)
-          call neko_error(trim(error_msg))
-       end select
-
+       if (object_settings%valid_path('filter')) then
+          call init_filter(this%object_filters(i)%filter, object_settings, &
+               coef)
+          any_object_filter = any_object_filter .or. &
+               allocated(this%object_filters(i)%filter)
+       else
+          call this%add_object(object_settings, i, this%indicator)
+       end if
     end do
 
     ! ------------------------------------------------------------------------ !
-    ! Filter the indicator field
+    ! Filter the indicator field with the top-level filter
 
-    call json_get_or_default(json, 'filter.type', filter_type, 'none')
-    select case (filter_type)
-    case ('PDE')
+    call init_filter(this%filter, json, coef)
 
+    if (allocated(this%filter) .or. any_object_filter) then
        ! Copy the current indicator to unfiltered (essentially a rename)
        call neko_registry%add_field(coef%dof, 'brinkman_unfiltered', .true.)
        this%unfiltered => neko_registry%get_field('brinkman_unfiltered')
        call field_copy(this%unfiltered, this%indicator)
+    end if
 
-       ! Allocate a PDE filter
-       allocate(PDE_filter_t::this%filter)
-       call json_get(json, 'filter', filter_settings)
-       call this%filter%init(filter_settings, coef)
+    if (allocated(this%filter)) then
        call this%filter%apply(this%indicator, this%unfiltered)
+    end if
 
-    case ('none')
-       ! Do nothing
-    case default
-       call neko_error('Brinkman source term unknown filter type')
-    end select
+    ! ------------------------------------------------------------------------ !
+    ! Add the objects with a filter of their own, each filtered separately.
+    ! The unfiltered indicator gets the unfiltered object.
+
+    do i = 1, n_objects
+       call json_extract_item(json, "objects", i, object_settings)
+       if (.not. object_settings%valid_path('filter')) cycle
+
+       call neko_scratch_registry%request_field(object_field, object_idx, &
+            .true.)
+       call this%add_object(object_settings, i, object_field)
+
+       if (associated(this%unfiltered)) then
+          call field_pwmax2(this%unfiltered, object_field)
+       end if
+
+       if (allocated(this%object_filters(i)%filter)) then
+          call neko_scratch_registry%request_field(filtered_field, &
+               filtered_idx, .false.)
+          call this%object_filters(i)%filter%apply(filtered_field, &
+               object_field)
+          call field_pwmax2(this%indicator, filtered_field)
+          call neko_scratch_registry%relinquish(filtered_idx)
+       else
+          call field_pwmax2(this%indicator, object_field)
+       end if
+
+       call neko_scratch_registry%relinquish(object_idx)
+    end do
 
     ! ------------------------------------------------------------------------ !
     ! Compute the permeability field
 
     this%brinkman = this%indicator
-    call permeability_field(this%brinkman, &
+    call ramp_field(this%brinkman, &
          brinkman_limits(1), brinkman_limits(2), brinkman_penalty)
 
     ! ------------------------------------------------------------------------ !
@@ -292,17 +356,100 @@ contains
     call neko_log%end_section()
   end subroutine brinkman_source_term_init_from_json
 
+  !> The constructor from an external permeability field.
+  !! @details The force is \f$ f_i = -\chi u_i \f$ for the permeability
+  !! field \f$ \chi \f$ and the velocity fields \f$ u_i \f$ given here;
+  !! \f$ \chi \f$ is the field the user guide calls \f$ B \f$. The
+  !! term keeps pointers to them, owns none of them, and neither maps nor
+  !! filters @a chi. If @a coef_GL, @a GLL_to_GL and @a scratch_GL are given,
+  !! the force is over-integrated: it is computed as
+  !! \f$ P^T (B_{GL} \, P\chi \, P u_i) / B \f$, where \f$ P \f$ interpolates
+  !! to the Gauss-Legendre space and \f$ B \f$ is the mass matrix of @a coef,
+  !! by which the source term handler multiplies the result.
+  !! @param fields The list of fields the force is added to.
+  !! @param coef The SEM coefficients.
+  !! @param chi The permeability field.
+  !! @param u The x-velocity the force acts on.
+  !! @param v The y-velocity the force acts on.
+  !! @param w The z-velocity the force acts on.
+  !! @param start_time When to start adding the force, 0 if absent.
+  !! @param end_time When to stop adding the force, `huge(0.0_rp)` if absent.
+  !! @param coef_GL The SEM coefficients on the Gauss-Legendre space.
+  !! @param GLL_to_GL Interpolator between the spaces of @a coef and
+  !! @a coef_GL.
+  !! @param scratch_GL Scratch registry of fields on the space of @a coef_GL;
+  !! the term takes up to three fields from it at a time.
+  !! @note The three over-integration arguments are given together or not
+  !! at all, and @a coef_GL must be on the mesh of @a coef.
+  subroutine brinkman_source_term_init_from_components(this, fields, coef, &
+       chi, u, v, w, start_time, end_time, coef_GL, GLL_to_GL, scratch_GL)
+    class(brinkman_source_term_t), intent(inout) :: this
+    type(field_list_t), intent(in), target :: fields
+    type(coef_t), intent(in), target :: coef
+    type(field_t), intent(in), target :: chi
+    type(field_t), intent(in), target :: u, v, w
+    real(kind=rp), intent(in), optional :: start_time, end_time
+    type(coef_t), intent(in), target, optional :: coef_GL
+    type(interpolator_t), intent(in), target, optional :: GLL_to_GL
+    type(scratch_registry_t), intent(in), target, optional :: scratch_GL
+    real(kind=rp) :: t_start, t_end
+    integer :: n_GL
+
+    n_GL = count([present(coef_GL), present(GLL_to_GL), present(scratch_GL)])
+    if (n_GL .ne. 0 .and. n_GL .ne. 3) then
+       call neko_error('Brinkman: give coef_GL, GLL_to_GL, scratch_GL or none')
+    end if
+    if (n_GL .eq. 3) then
+       if (coef_GL%msh%nelv .ne. coef%msh%nelv) then
+          call neko_error('Brinkman: coef_GL and coef are on different meshes')
+       end if
+    end if
+
+    t_start = 0.0_rp
+    if (present(start_time)) t_start = start_time
+    t_end = huge(0.0_rp)
+    if (present(end_time)) t_end = end_time
+
+    call this%free()
+    call this%init_base(fields, coef, t_start, t_end)
+
+    this%brinkman => chi
+    this%u => u
+    this%v => v
+    this%w => w
+
+    if (n_GL .eq. 3) then
+       this%coef_GL => coef_GL
+       this%GLL_to_GL => GLL_to_GL
+       this%scratch_GL => scratch_GL
+    end if
+
+  end subroutine brinkman_source_term_init_from_components
+
   !> Destructor.
   subroutine brinkman_source_term_free(this)
     class(brinkman_source_term_t), intent(inout) :: this
+    integer :: i
 
     if (associated(this%indicator)) nullify(this%indicator)
     if (associated(this%unfiltered)) nullify(this%unfiltered)
     if (associated(this%brinkman)) nullify(this%brinkman)
+    nullify(this%u, this%v, this%w)
+    nullify(this%coef_GL, this%GLL_to_GL, this%scratch_GL)
 
     if (allocated(this%filter)) then
        call this%filter%free()
        deallocate(this%filter)
+    end if
+
+    if (allocated(this%object_filters)) then
+       do i = 1, size(this%object_filters)
+          if (allocated(this%object_filters(i)%filter)) then
+             call this%object_filters(i)%filter%free()
+             deallocate(this%object_filters(i)%filter)
+          end if
+       end do
+       deallocate(this%object_filters)
     end if
     call this%free_base()
 
@@ -318,17 +465,27 @@ contains
 
     n = this%fields%item_size(1)
 
-    u => neko_registry%get_field('u')
-    v => neko_registry%get_field('v')
-    w => neko_registry%get_field('w')
+    if (associated(this%u)) then
+       u => this%u
+       v => this%v
+       w => this%w
+    else
+       u => neko_registry%get_field('u')
+       v => neko_registry%get_field('v')
+       w => neko_registry%get_field('w')
+    end if
 
     fu => this%fields%get(1)
     fv => this%fields%get(2)
     fw => this%fields%get(3)
 
-    call field_subcol3(fu, u, this%brinkman, n)
-    call field_subcol3(fv, v, this%brinkman, n)
-    call field_subcol3(fw, w, this%brinkman, n)
+    if (associated(this%coef_GL)) then
+       call compute_over_integrated(this, fu, fv, fw, u, v, w)
+    else
+       call field_subcol3(fu, u, this%brinkman, n)
+       call field_subcol3(fv, v, this%brinkman, n)
+       call field_subcol3(fw, w, this%brinkman, n)
+    end if
 
     nullify(u, v, w, fu, fv, fw)
 
@@ -337,15 +494,144 @@ contains
   ! ========================================================================== !
   ! Private methods
 
-  !> Initializes the source term from a boundary mesh.
-  subroutine add_boundary_mesh(this, json)
+  !> Subtracts the over-integrated force from the fields @a fu, @a fv and
+  !! @a fw, divided by the mass matrix, which the source term handler
+  !! multiplies the result by.
+  !! @param this The source term, built with the over-integration arguments.
+  !! @param fu The field the x-component of the force is added to.
+  !! @param fv The field the y-component of the force is added to.
+  !! @param fw The field the z-component of the force is added to.
+  !! @param u The x-velocity.
+  !! @param v The y-velocity.
+  !! @param w The z-velocity.
+  subroutine compute_over_integrated(this, fu, fv, fw, u, v, w)
+    class(brinkman_source_term_t), intent(inout) :: this
+    type(field_t), intent(inout) :: fu, fv, fw
+    type(field_t), intent(in) :: u, v, w
+    type(field_t), pointer :: chi_GL
+    integer :: chi_idx, nel
+
+    nel = this%coef%msh%nelv
+    call this%scratch_GL%request_field(chi_GL, chi_idx, .false.)
+    call this%GLL_to_GL%map(chi_GL%x, this%brinkman%x, nel, this%coef_GL%Xh)
+
+    call subtract_over_integrated(this, fu, u, chi_GL)
+    call subtract_over_integrated(this, fv, v, chi_GL)
+    call subtract_over_integrated(this, fw, w, chi_GL)
+
+    call this%scratch_GL%relinquish_field(chi_idx)
+    nullify(chi_GL)
+
+  end subroutine compute_over_integrated
+
+  !> Subtracts one component of the over-integrated force,
+  !! \f$ P^T (B_{GL} \, P\chi \, P u) / B \f$, from @a f.
+  !! @param this The source term, built with the over-integration arguments.
+  !! @param f The field the force component is added to.
+  !! @param vel The velocity component.
+  !! @param chi_GL The permeability on the Gauss-Legendre space.
+  subroutine subtract_over_integrated(this, f, vel, chi_GL)
+    class(brinkman_source_term_t), intent(inout) :: this
+    type(field_t), intent(inout) :: f
+    type(field_t), intent(in) :: vel
+    type(field_t), intent(in) :: chi_GL
+    type(field_t), pointer :: work, acc_GL, vel_GL
+    integer :: work_idx, idx_GL(2), nel, n_GL
+
+    nel = this%coef%msh%nelv
+    n_GL = nel * this%coef_GL%Xh%lxyz
+
+    call neko_scratch_registry%request_field(work, work_idx, .false.)
+    call this%scratch_GL%request_field(acc_GL, idx_GL(1), .false.)
+    call this%scratch_GL%request_field(vel_GL, idx_GL(2), .false.)
+
+    call this%GLL_to_GL%map(vel_GL%x, vel%x, nel, this%coef_GL%Xh)
+    call field_col3(acc_GL, chi_GL, vel_GL)
+    if (NEKO_BCKND_DEVICE .eq. 1) then
+       call device_col2(acc_GL%x_d, this%coef_GL%B_d, n_GL)
+       call this%GLL_to_GL%map(work%x, acc_GL%x, nel, this%coef%Xh)
+       call device_invcol2(work%x_d, this%coef%B_d, work%size())
+    else
+       call col2(acc_GL%x, this%coef_GL%B, n_GL)
+       call this%GLL_to_GL%map(work%x, acc_GL%x, nel, this%coef%Xh)
+       call invcol2(work%x, this%coef%B, work%size())
+    end if
+    call field_sub2(f, work)
+
+    call this%scratch_GL%relinquish_field(idx_GL)
+    call neko_scratch_registry%relinquish_field(work_idx)
+    nullify(work, acc_GL, vel_GL)
+
+  end subroutine subtract_over_integrated
+
+  !> Sets up the filter given by the `filter` object of a JSON object.
+  !! @param filter The filter, left unallocated for the filter type `none`.
+  !! @param json The JSON object holding the `filter` object.
+  !! @param coef The SEM coefficients.
+  subroutine init_filter(filter, json, coef)
+    class(filter_t), allocatable, intent(inout) :: filter
+    type(json_file), intent(inout) :: json
+    type(coef_t), intent(in), target :: coef
+    character(len=:), allocatable :: filter_type
+    type(json_file) :: filter_settings
+
+    call json_get_or_default(json, 'filter.type', filter_type, 'none')
+    select case (filter_type)
+    case ('PDE')
+       allocate(PDE_filter_t::filter)
+       call json_get(json, 'filter', filter_settings)
+       call filter%init(filter_settings, coef)
+    case ('none')
+       ! Do nothing
+    case default
+       call neko_error('Brinkman source term unknown filter type')
+    end select
+
+  end subroutine init_filter
+
+  !> Adds an object to an indicator field by a point-wise max operator.
+  !! @param json The JSON object of the object.
+  !! @param i The index of the object in the `objects` array.
+  !! @param indicator The indicator field to add the object to.
+  subroutine add_object(this, json, i, indicator)
     class(brinkman_source_term_t), intent(inout) :: this
     type(json_file), intent(inout) :: json
+    integer, intent(in) :: i
+    type(field_t), intent(inout) :: indicator
+    character(len=:), allocatable :: object_type
+    character(len=LOG_SIZE) :: error_msg
+
+    call json_get(json, 'type', object_type)
+
+    select case (object_type)
+    case ('boundary_mesh')
+       call this%add_boundary_mesh(json, indicator)
+    case ('point_zone')
+       call this%add_point_zone(json, indicator)
+    case ('field')
+       call this%add_field(json, indicator)
+    case ('file')
+       call this%add_file(json, indicator)
+
+    case default
+       write(error_msg, '(A,I0)') 'Brinkman object: ', i
+       call neko_error(trim(error_msg) // ' unknown type: ' // &
+            trim(object_type))
+    end select
+
+  end subroutine add_object
+
+  !> Initializes the source term from a boundary mesh.
+  !! @param json The JSON object of the boundary mesh.
+  !! @param indicator The indicator field to add the boundary mesh to.
+  subroutine add_boundary_mesh(this, json, indicator)
+    class(brinkman_source_term_t), intent(inout) :: this
+    type(json_file), intent(inout) :: json
+    type(field_t), intent(inout) :: indicator
 
     ! Options
     character(len=:), allocatable :: mesh_file_name
     character(len=:), allocatable :: distance_transform
-    character(len=:), allocatable :: filter_type
     character(len=:), allocatable :: mesh_transform
 
     ! Read the options for the boundary mesh
@@ -416,8 +702,8 @@ contains
              call cache_data%import_fields(p = temp_field)
           end if
 
-          ! Update the global indicator field by max operator
-          call field_pwmax2(this%indicator, temp_field)
+          ! Update the indicator field by max operator
+          call field_pwmax2(indicator, temp_field)
 
           ! Clean up
           call neko_scratch_registry%relinquish(temp_idx)
@@ -533,17 +819,20 @@ contains
        call cache_output%free()
     end if
 
-    ! Update the global indicator field by max operator
-    call field_pwmax2(this%indicator, temp_field)
+    ! Update the indicator field by max operator
+    call field_pwmax2(indicator, temp_field)
 
     call neko_scratch_registry%relinquish(temp_idx)
 
   end subroutine add_boundary_mesh
 
   !> Initializes the source term from a point zone.
-  subroutine add_point_zone(this, json)
+  !! @param json The JSON object of the point zone.
+  !! @param indicator The indicator field to add the point zone to.
+  subroutine add_point_zone(this, json, indicator)
     class(brinkman_source_term_t), intent(inout) :: this
     type(json_file), intent(inout) :: json
+    type(field_t), intent(inout) :: indicator
 
     ! Options
     character(len=:), allocatable :: zone_name
@@ -570,16 +859,19 @@ contains
             zone%mask%get(), zone%size)
     end if
 
-    ! Update the global indicator field by max operator
-    call field_pwmax2(this%indicator, temp_field)
+    ! Update the indicator field by max operator
+    call field_pwmax2(indicator, temp_field)
 
     call neko_scratch_registry%relinquish(temp_idx)
   end subroutine add_point_zone
 
   !> Initializes the source term from a file.
-  subroutine add_file(this, json)
+  !! @param json The JSON object of the file.
+  !! @param indicator The indicator field to add the file to.
+  subroutine add_file(this, json, indicator)
     class(brinkman_source_term_t), intent(inout) :: this
     type(json_file), intent(inout) :: json
+    type(field_t), intent(inout) :: indicator
     type(file_t) :: file
     type(field_t), pointer :: temp_field
     character(len=:), allocatable :: file_name, field_name, tmp_str
@@ -596,7 +888,7 @@ contains
        call json_get_or_default(json, 'field_name', field_name, &
             'brinkman_indicator')
     end if
-    call json_get_or_default(json, 'file_index', file_idx, 0)
+    call json_get_or_lookup_or_default(json, 'file_index', file_idx, 0)
 
     call neko_scratch_registry%request_field(temp_field, temp_idx, .true.)
 
@@ -664,8 +956,8 @@ contains
        call neko_error("Brinkman cannot read file: " // trim(file_name))
     end select
 
-    ! Update the global indicator field by max operator
-    call field_pwmax2(this%indicator, temp_field)
+    ! Update the indicator field by max operator
+    call field_pwmax2(indicator, temp_field)
 
     call neko_scratch_registry%relinquish(temp_idx)
     call file%free()
@@ -673,9 +965,12 @@ contains
   end subroutine add_file
 
   !> Initializes the source term from a field.
-  subroutine add_field(this, json)
+  !! @param json The JSON object of the field.
+  !! @param indicator The indicator field to add the field to.
+  subroutine add_field(this, json, indicator)
     class(brinkman_source_term_t), intent(inout) :: this
     type(json_file), intent(inout) :: json
+    type(field_t), intent(inout) :: indicator
     character(len=:), allocatable :: field_name
     type(field_t), pointer :: temp_field
 
@@ -683,8 +978,8 @@ contains
     call json_get(json, 'name', field_name)
     temp_field => neko_registry%get_field(field_name)
 
-    ! Update the global indicator field by max operator
-    call field_pwmax2(this%indicator, temp_field)
+    ! Update the indicator field by max operator
+    call field_pwmax2(indicator, temp_field)
 
     if (associated(temp_field)) nullify(temp_field)
 

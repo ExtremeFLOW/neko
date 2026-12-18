@@ -34,7 +34,7 @@
 
 /**
  * Metal host-side dispatch for the design-field mapping functions
- * (smooth step, step, inverse permeability) used by the Brinkman term.
+ * (smooth step, step, RAMP) used by the Brinkman term.
  *
  * @note Apple GPUs do not support FP64. This backend operates in FP32.
  */
@@ -99,7 +99,7 @@ static void mappings_dispatch(id<MTLComputePipelineState> pso,
 /* Cached pipeline states */
 static id<MTLComputePipelineState> pso_smooth_step = nil;
 static id<MTLComputePipelineState> pso_step = nil;
-static id<MTLComputePipelineState> pso_permeability = nil;
+static id<MTLComputePipelineState> pso_ramp = nil;
 
 /**
  * Apply a second order smooth step function to a scalar field.
@@ -139,20 +139,20 @@ void metal_step_function(void *x, real *edge, real *left, real *right, int *n) {
 }
 
 /**
- * Apply the inverse permeability mapping to a scalar field.
+ * Apply the RAMP interpolation to a scalar field.
  */
-void metal_permeability(void *x, real *k_0, real *k_1, real *q, int *n) {
-  if (pso_permeability == nil)
-    pso_permeability = get_mappings_pipeline("permeability_kernel");
+void metal_ramp(void *x, real *f_min, real *f_max, real *q, int *n) {
+  if (pso_ramp == nil)
+    pso_ramp = get_mappings_pipeline("ramp_kernel");
 
-  float fk0 = *k_0, fk1 = *k_1, fq = *q;
+  float fmin_v = *f_min, fmax_v = *f_max, fq = *q;
   int fn = *n;
-  mappings_dispatch(pso_permeability,
+  mappings_dispatch(pso_ramp,
       ^(id<MTLComputeCommandEncoder> enc) {
         [enc setBuffer:(__bridge id<MTLBuffer>)x offset:0 atIndex:0];
-        [enc setBytes:&fk0 length:sizeof(float) atIndex:1];
-        [enc setBytes:&fk1 length:sizeof(float) atIndex:2];
-        [enc setBytes:&fq  length:sizeof(float) atIndex:3];
-        [enc setBytes:&fn  length:sizeof(int)   atIndex:4];
+        [enc setBytes:&fmin_v length:sizeof(float) atIndex:1];
+        [enc setBytes:&fmax_v length:sizeof(float) atIndex:2];
+        [enc setBytes:&fq     length:sizeof(float) atIndex:3];
+        [enc setBytes:&fn     length:sizeof(int)   atIndex:4];
       }, *n);
 }

@@ -73,6 +73,22 @@
   their parameters, so `fluid%params` and `scalar%params` are removed. Their
   `set_initial_condition` and the scalars' `set_initial_conditions` instead
   take the parameters as the first argument after `this`.
+- `checkneko` and the source-term schema now reject keys that a Brinkman
+  source term never reads but used to ignore: `distance_transform`, `cache`,
+  `cache_file` and `mesh_transform` on `point_zone`, `field` and `file`, and
+  `file_name`, `field_name` and `file_index` on `boundary_mesh`, `point_zone`
+  and `field`. Remove these keys from cases that fail validation.
+- The `brinkman` source term maps its indicator `xi` to the permeability with
+  the RAMP interpolation `k0 + (k1 - k0) * xi / (1 + q * (1 - xi))`, as
+  Neko-TOP does, instead of `k0 + (k1 - k0) * xi * (q + 1) / (q + xi)`, where
+  `[k0, k1]` are the `limits` and `q` is the `penalty`. The same `penalty`
+  therefore gives a different permeability wherever the indicator is between
+  0 and 1: with a `smooth_step` distance transform, a PDE filter, or `field`
+  and `file` objects. For a positive `penalty`, indicators that are exactly 0
+  or 1 give the same permeability as before, to rounding. `penalty` must now
+  be non-negative, so the old curve cannot be reproduced.
+  `permeability_field` of the `mappings` module, and its backend routines, are
+  replaced by `ramp_field` and its backend routines.
 
 ## Develop
 

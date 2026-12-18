@@ -1,0 +1,849 @@
+! Tests how the Brinkman source term filters its objects: an object with a
+! `filter` of its own is filtered with that filter alone, and the objects
+! without one are combined and filtered with the top-level `filter`.
+!
+! The source term is set up from JSON, as a case file does, on two unit hex
+! elements side by side along x, so x is in [0, 2]. It has two objects of
+! type field: object A is 1 for x < 0.5 and object B is 1 for x > 1.5, and
+! both are 0 elsewhere. Each test builds the expected indicator from the same
+! objects, combining them by a point-wise max and filtering them with PDE
+! filters of its own.
+!
+! A PDE filter takes its Jacobi preconditioner from the state of the SEM
+! coefficients when it is set up, and applying a PDE filter changes that
+! state. The source term sets up all its filters before applying any, so the
+! tests set up their own filters before the source term. Then every filter
+! starts from the same state, the filter solves are the same, and the
+! indicators agree to the last bit.
+!
+! The tests of the source term built from components give it a permeability
+! field and velocity fields of their own, and check the force it adds to the
+! right-hand side fields, with and without over-integration.
+module test_brinkman
+  use mpi
+  use pfunit
+  use, intrinsic :: ieee_arithmetic, only : ieee_is_nan, ieee_value, &
+       ieee_quiet_nan
+  use num_types, only : rp
+  use pfunit_comm_utils, only : comm_init_test, comm_free_test
+  use device, only : device_init, device_finalize, HOST_TO_DEVICE, &
+       DEVICE_TO_HOST
+  use neko_config, only : NEKO_BCKND_DEVICE
+  use neko_mpi_types, only : neko_mpi_types_init, neko_mpi_types_free
+  use mesh_fixture, only : two_adjacent_unit_hex_mesh, single_unit_hex_mesh
+  use error_redirection, only : redirect_errors, restore_errors
+  use mesh, only : mesh_t
+  use space, only : space_t, GLL, GL
+  use dofmap, only : dofmap_t
+  use gather_scatter, only : gs_t
+  use coefs, only : coef_t
+  use field, only : field_t
+  use field_list, only : field_list_t
+  use filter, only : filter_t
+  use PDE_filter, only : PDE_filter_t
+  use mappings, only : ramp_field
+  use registry, only : neko_registry
+  use scratch_registry, only : neko_scratch_registry
+  use scratch_registry, only : scratch_registry_t
+  use interpolation, only : interpolator_t
+  use math, only : col2, invcol2
+  use device_math, only : device_col2, device_invcol2
+  use field_math, only : field_col3, field_sub2
+  use source_term, only : source_term_t
+  use time_state, only : time_state_t
+  use brinkman_source_term, only : brinkman_source_term_t
+  use json_module, only : json_file
+  implicit none
+
+  !> Number of GLL points in each direction of an element.
+  integer, parameter :: LX = 6
+
+  !> A PDE filter, used both in the source term and by the tests.
+  character(len=*), parameter :: pde_filter_json = &
+       '{"type": "PDE", "radius": 0.5}'
+
+  !> The mesh.
+  type(mesh_t), target :: msh
+  !> The function space.
+  type(space_t), target :: Xh
+  !> The dofmap.
+  type(dofmap_t), target :: dof
+  !> The gather-scatter handle.
+  type(gs_t), target :: gs
+  !> The SEM coefficients.
+  type(coef_t), target :: coef
+  !> The fields the source term is added to.
+  type(field_t), target :: fu, fv, fw
+  !> The list of fu, fv and fw.
+  type(field_list_t), target :: rhs
+  !> The values of object A and object B.
+  real(kind=rp), allocatable :: a(:,:,:,:), b(:,:,:,:)
+
+  @TestCase
+  type, extends(MPITestCase) :: test_brinkman_case
+   contains
+     procedure :: setUp
+     procedure :: tearDown
+  end type test_brinkman_case
+
+contains
+
+  subroutine setUp(this)
+    class(test_brinkman_case), intent(inout) :: this
+
+    call comm_init_test(this%getMpiCommunicator())
+    if (NEKO_BCKND_DEVICE .eq. 1) then
+       call device_init
+    end if
+    call neko_mpi_types_init()
+    ! An error raised by the source term becomes a pFUnit exception, which
+    ! fails the test unless the test expects it, in place of stopping the
+    ! suite.
+    call redirect_errors()
+
+    call two_adjacent_unit_hex_mesh(msh)
+    call Xh%init(GLL, LX, LX, LX)
+    call dof%init(msh, Xh)
+    call gs%init(dof)
+    call coef%init(gs)
+    call neko_registry%init()
+    call neko_scratch_registry%init(dof = dof)
+
+    call fu%init(dof, 'fu')
+    call fv%init(dof, 'fv')
+    call fw%init(dof, 'fw')
+    call rhs%init(3)
+    call rhs%assign_to_field(1, fu)
+    call rhs%assign_to_field(2, fv)
+    call rhs%assign_to_field(3, fw)
+
+    a = merge(1.0_rp, 0.0_rp, dof%x%x .lt. 0.5_rp)
+    b = merge(1.0_rp, 0.0_rp, dof%x%x .gt. 1.5_rp)
+    call add_object_field('brinkman_test_a', a)
+    call add_object_field('brinkman_test_b', b)
+  end subroutine setUp
+
+  subroutine tearDown(this)
+    class(test_brinkman_case), intent(inout) :: this
+
+    deallocate(a, b)
+    call rhs%free()
+    call fu%free()
+    call fv%free()
+    call fw%free()
+    call neko_scratch_registry%free()
+    call neko_registry%free()
+    call coef%free()
+    call gs%free()
+    call dof%free()
+    call Xh%free()
+    call msh%free()
+
+    call restore_errors()
+    if (NEKO_BCKND_DEVICE .eq. 1) then
+       call device_finalize
+    end if
+    call neko_mpi_types_free()
+    call comm_free_test()
+  end subroutine tearDown
+
+  !> Register a field for an object of type field.
+  !! @param name The name of the field.
+  !! @param x The values of the field.
+  subroutine add_object_field(name, x)
+    character(len=*), intent(in) :: name
+    real(kind=rp), intent(in) :: x(:,:,:,:)
+    type(field_t), pointer :: f
+
+    call neko_registry%add_field(dof, name)
+    f => neko_registry%get_field(name)
+    f%x = x
+    call f%copy_from(HOST_TO_DEVICE, sync = .true.)
+  end subroutine add_object_field
+
+  !> The JSON object of a Brinkman source term with the objects A and B.
+  !! @param a_filter The `filter` object of object A, none if absent.
+  !! @param top_filter The top-level `filter` object, none if absent.
+  !! @param penalty The value of `penalty`, 1.0 if absent.
+  !! @return The JSON object.
+  function brinkman_json(a_filter, top_filter, penalty) result(str)
+    character(len=*), intent(in), optional :: a_filter, top_filter, penalty
+    character(len=:), allocatable :: str
+
+    str = '{"type": "brinkman", "limits": [0.0, 100.0], "penalty": '
+    if (present(penalty)) then
+       str = str // penalty
+    else
+       str = str // '1.0'
+    end if
+    str = str // ', "objects": [{"type": "field", "name": "brinkman_test_a"'
+    if (present(a_filter)) str = str // ', "filter": ' // a_filter
+    str = str // '}, {"type": "field", "name": "brinkman_test_b"}]'
+    if (present(top_filter)) str = str // ', "filter": ' // top_filter
+    str = str // '}'
+  end function brinkman_json
+
+  !> Set up a Brinkman source term from JSON.
+  !! @param brinkman The source term.
+  !! @param str The JSON object of the source term.
+  subroutine init_brinkman(brinkman, str)
+    type(brinkman_source_term_t), intent(inout) :: brinkman
+    character(len=*), intent(in) :: str
+    type(json_file) :: json
+
+    call json%initialize()
+    call json%load_from_string(str)
+    call brinkman%init(json, rhs, coef, 'fluid')
+    call json%destroy()
+  end subroutine init_brinkman
+
+  !> Set up a PDE filter from pde_filter_json.
+  !! @param pde_filter The filter.
+  subroutine init_pde_filter(pde_filter)
+    type(PDE_filter_t), intent(inout) :: pde_filter
+    type(json_file) :: json
+
+    call json%initialize()
+    call json%load_from_string(pde_filter_json)
+    call pde_filter%init(json, coef)
+    call json%destroy()
+  end subroutine init_pde_filter
+
+  !> Apply a filter to the values @a x.
+  !! @param flt The filter.
+  !! @param x The values to filter.
+  !! @return The filtered values.
+  function filtered(flt, x) result(y)
+    class(filter_t), intent(inout) :: flt
+    real(kind=rp), intent(in) :: x(:,:,:,:)
+    real(kind=rp), allocatable :: y(:,:,:,:)
+    type(field_t) :: f_in, f_out
+
+    call f_in%init(dof, 'f_in')
+    call f_out%init(dof, 'f_out')
+    f_in%x = x
+    call f_in%copy_from(HOST_TO_DEVICE, sync = .true.)
+    call flt%apply(f_out, f_in)
+    call f_out%copy_from(DEVICE_TO_HOST, sync = .true.)
+    y = f_out%x
+    call f_in%free()
+    call f_out%free()
+  end function filtered
+
+  !> The values of a field in the registry.
+  !! @param name The name of the field.
+  !! @return The values of the field.
+  function registry_values(name) result(x)
+    character(len=*), intent(in) :: name
+    real(kind=rp), allocatable :: x(:,:,:,:)
+    type(field_t), pointer :: f
+
+    f => neko_registry%get_field(name)
+    call f%copy_from(DEVICE_TO_HOST, sync = .true.)
+    x = f%x
+  end function registry_values
+
+  !> The permeability for the indicator values @a x, as the source term
+  !! computes it for its limits [0, 100] and penalty 1.
+  !! @param x The indicator values.
+  !! @return The permeability values.
+  function permeability(x) result(y)
+    real(kind=rp), intent(in) :: x(:,:,:,:)
+    real(kind=rp), allocatable :: y(:,:,:,:)
+    type(field_t) :: f
+
+    call f%init(dof, 'f')
+    f%x = x
+    call f%copy_from(HOST_TO_DEVICE, sync = .true.)
+    call ramp_field(f, 0.0_rp, 100.0_rp, 1.0_rp)
+    call f%copy_from(DEVICE_TO_HOST, sync = .true.)
+    y = f%x
+    call f%free()
+  end function permeability
+
+  !> Initialise a field and set its values.
+  !! @param f The field.
+  !! @param name The name of the field.
+  !! @param x The values of the field.
+  subroutine init_field(f, name, x)
+    type(field_t), intent(inout) :: f
+    character(len=*), intent(in) :: name
+    real(kind=rp), intent(in) :: x(:,:,:,:)
+
+    call f%init(dof, name)
+    call set_values(f, x)
+  end subroutine init_field
+
+  !> Set the values of a field, on the host and on the device.
+  !! @param f The field.
+  !! @param x The values of the field.
+  subroutine set_values(f, x)
+    type(field_t), intent(inout) :: f
+    real(kind=rp), intent(in) :: x(:,:,:,:)
+
+    f%x = x
+    call f%copy_from(HOST_TO_DEVICE, sync = .true.)
+  end subroutine set_values
+
+  !> The values of a field, copied from the device.
+  !! @param f The field.
+  !! @return The values of the field.
+  function values(f) result(x)
+    type(field_t), intent(inout) :: f
+    real(kind=rp), allocatable :: x(:,:,:,:)
+
+    call f%copy_from(DEVICE_TO_HOST, sync = .true.)
+    x = f%x
+  end function values
+
+  !> Set fu, fv and fw to values of their own, which the force is added to.
+  subroutine set_rhs()
+    call set_values(fu, 0.5_rp + dof%y%x)
+    call set_values(fv, -0.25_rp + dof%z%x)
+    call set_values(fw, 2.0_rp - dof%x%x)
+  end subroutine set_rhs
+
+  !> The largest difference between the values of fu, fv and fw and the
+  !! values they had from set_rhs minus @a chi times @a u, @a v and @a w,
+  !! relative to the size of the terms at each point unless @a absolute.
+  !! @param chi The permeability values.
+  !! @param u The x-velocity values.
+  !! @param v The y-velocity values.
+  !! @param w The z-velocity values.
+  !! @param absolute Whether the difference is absolute, false if absent.
+  !! @return The largest difference.
+  function pointwise_force_error(chi, u, v, w, absolute) result(err)
+    real(kind=rp), intent(in) :: chi(:,:,:,:)
+    real(kind=rp), intent(in) :: u(:,:,:,:), v(:,:,:,:), w(:,:,:,:)
+    logical, intent(in), optional :: absolute
+    real(kind=rp) :: err
+
+    err = nan_max([ &
+         force_error(values(fu), 0.5_rp + dof%y%x, chi * u, absolute), &
+         force_error(values(fv), -0.25_rp + dof%z%x, chi * v, absolute), &
+         force_error(values(fw), 2.0_rp - dof%x%x, chi * w, absolute)])
+  end function pointwise_force_error
+
+  !> The largest difference between @a f and @a r minus @a p, relative to
+  !! the size of @a r and @a p at each point unless @a absolute, or NaN if
+  !! any difference is NaN. Where both are zero, @a r minus @a p is zero,
+  !! and so is @a f if it is right.
+  !! @param f The values computed by the source term.
+  !! @param r The right-hand side values before the force is added.
+  !! @param p The force values subtracted from @a r.
+  !! @param absolute Whether the difference is absolute, false if absent.
+  !! @return The largest difference.
+  function force_error(f, r, p, absolute) result(err)
+    real(kind=rp), intent(in) :: f(:,:,:,:), r(:,:,:,:), p(:,:,:,:)
+    logical, intent(in), optional :: absolute
+    real(kind=rp) :: err
+    real(kind=rp), allocatable :: scale(:,:,:,:)
+
+    scale = max(abs(r) + abs(p), tiny(1.0_rp))
+    if (present(absolute)) then
+       if (absolute) scale = 1.0_rp
+    end if
+    err = nan_max(pack(abs(f - (r - p)) / scale, .true.))
+  end function force_error
+
+  !> The largest of the values @a x, or NaN if any of them is NaN. Both
+  !! maxval and max skip a NaN, so a term that writes NaN would pass a
+  !! comparison of their result with a tolerance.
+  !! @param x The values.
+  !! @return The largest value, or NaN.
+  function nan_max(x) result(m)
+    real(kind=rp), intent(in) :: x(:)
+    real(kind=rp) :: m
+
+    if (any(ieee_is_nan(x))) then
+       m = ieee_value(m, ieee_quiet_nan)
+    else
+       m = maxval(x)
+    end if
+  end function nan_max
+
+  !> The tolerance of pointwise_force_error, for a force computed on the
+  !! host from the same permeability, velocity and right-hand side values as
+  !! the source term uses. Both compute \f$ r - p \f$ with
+  !! \f$ p = \chi u \f$, either with a rounded product and a rounded
+  !! subtraction or, as a device may, with one fused operation. In the same
+  !! order the same inputs give the same result to the last bit. Otherwise,
+  !! with \f$ |\delta_i| \le \epsilon/2 \f$, the fused result is
+  !! \f$ (r - p)(1 + \delta_1) \f$ and the other is
+  !! \f$ (r - p)(1 + \delta_3) - p \delta_2 (1 + \delta_3) \f$, so the two
+  !! differ by at most \f$ \epsilon |r - p| + (\epsilon/2) |p| \f$ plus a
+  !! term of order \f$ \epsilon^2 \f$, and
+  !! \f$ \epsilon |r - p| + (\epsilon/2) |p| \le 1.5 \epsilon (|r| + |p|) \f$.
+  !! The tolerance of \f$ 2 \epsilon \f$ leaves \f$ 0.5 \epsilon \f$ for
+  !! the second-order term and the rounding of the relative difference
+  !! itself. The bound is relative because \f$ |\chi u| \f$ reaches several
+  !! hundred where the permeability is at its upper limit, and a fused
+  !! operation there differs from the host by one unit in the last place of
+  !! that size.
+  !! @return The tolerance.
+  function round_off() result(tol)
+    real(kind=rp) :: tol
+
+    tol = 2.0_rp * epsilon(1.0_rp)
+  end function round_off
+
+  !> Verify that without any filter the indicator is the point-wise max of
+  !! the objects, and that no unfiltered indicator is registered.
+  @test(npes=[1])
+  subroutine test_no_filter_combines_by_max(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    real(kind=rp) :: err
+
+    call init_brinkman(brinkman, brinkman_json())
+
+    err = maxval(abs(registry_values('brinkman_indicator') - max(a, b)))
+    @assertEqual(0.0_rp, err)
+    @assertFalse(neko_registry%field_exists('brinkman_unfiltered'))
+
+    call brinkman%free()
+  end subroutine test_no_filter_combines_by_max
+
+  !> Verify that with only a top-level filter the objects are combined first
+  !! and the combination is filtered once, and that the unfiltered indicator
+  !! is the combination.
+  @test(npes=[1])
+  subroutine test_top_level_filter_only(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(PDE_filter_t) :: top_filter
+    real(kind=rp), allocatable :: expected(:,:,:,:)
+    real(kind=rp) :: err
+
+    call init_pde_filter(top_filter)
+    call init_brinkman(brinkman, brinkman_json(top_filter = pde_filter_json))
+    expected = filtered(top_filter, max(a, b))
+
+    err = maxval(abs(registry_values('brinkman_indicator') - expected))
+    @assertEqual(0.0_rp, err)
+    @assertTrue(neko_registry%field_exists('brinkman_unfiltered'))
+    err = maxval(abs(registry_values('brinkman_unfiltered') - max(a, b)))
+    @assertEqual(0.0_rp, err)
+
+    call top_filter%free()
+    call brinkman%free()
+  end subroutine test_top_level_filter_only
+
+  !> Verify that an object filter of type none keeps the object out of the
+  !! top-level filter: object A stays unfiltered, at 1 in all its region,
+  !! while object B is filtered by the top-level filter alone.
+  @test(npes=[1])
+  subroutine test_object_none_overrides_top_level(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(PDE_filter_t) :: top_filter
+    real(kind=rp), allocatable :: indicator(:,:,:,:), expected(:,:,:,:)
+    real(kind=rp) :: err
+
+    call init_pde_filter(top_filter)
+    call init_brinkman(brinkman, brinkman_json(a_filter = '{"type": "none"}', &
+         top_filter = pde_filter_json))
+    indicator = registry_values('brinkman_indicator')
+    expected = max(filtered(top_filter, b), a)
+
+    @assertEqual(1.0_rp, minval(indicator, mask = a .gt. 0.5_rp))
+    err = maxval(abs(indicator - expected))
+    @assertEqual(0.0_rp, err)
+    @assertTrue(neko_registry%field_exists('brinkman_unfiltered'))
+    err = maxval(abs(registry_values('brinkman_unfiltered') - max(a, b)))
+    @assertEqual(0.0_rp, err)
+
+    call top_filter%free()
+    call brinkman%free()
+  end subroutine test_object_none_overrides_top_level
+
+  !> Verify that a PDE filter of an object filters that object alone when
+  !! there is no top-level filter, that the unfiltered indicator holds both
+  !! objects unfiltered, and that the permeability follows the indicator.
+  @test(npes=[1])
+  subroutine test_object_pde_filter_alone(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(PDE_filter_t) :: a_filter
+    real(kind=rp), allocatable :: expected(:,:,:,:)
+    real(kind=rp) :: err
+
+    call init_pde_filter(a_filter)
+    call init_brinkman(brinkman, brinkman_json(a_filter = pde_filter_json))
+    expected = max(filtered(a_filter, a), b)
+
+    err = maxval(abs(registry_values('brinkman_indicator') - expected))
+    @assertEqual(0.0_rp, err)
+    @assertTrue(neko_registry%field_exists('brinkman_unfiltered'))
+    err = maxval(abs(registry_values('brinkman_unfiltered') - max(a, b)))
+    @assertEqual(0.0_rp, err)
+    err = maxval(abs(registry_values('brinkman_permeability') - &
+         permeability(expected)))
+    @assertEqual(0.0_rp, err)
+
+    call a_filter%free()
+    call brinkman%free()
+  end subroutine test_object_pde_filter_alone
+
+  !> Verify that an object filter of an unknown type is an error, as it is
+  !! for the top-level filter.
+  @test(npes=[1])
+  subroutine test_unknown_object_filter_raises(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+
+    call init_brinkman(brinkman, brinkman_json(a_filter = '{"type": "box"}'))
+    @assertExceptionRaised()
+
+    call brinkman%free()
+  end subroutine test_unknown_object_filter_raises
+
+  !> Verify that a negative penalty is an error.
+  @test(npes=[1])
+  subroutine test_negative_penalty_raises(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+
+    call init_brinkman(brinkman, brinkman_json(penalty = '-0.5'))
+    @assertExceptionRaised()
+
+    call brinkman%free()
+  end subroutine test_negative_penalty_raises
+
+  !> Verify that a zero penalty is accepted and makes the permeability
+  !! linear in the indicator. The top-level filter gives the indicator values
+  !! between 0 and 1, where the penalty matters.
+  @test(npes=[1])
+  subroutine test_zero_penalty_is_linear(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    real(kind=rp), allocatable :: indicator(:,:,:,:)
+    real(kind=rp) :: err
+
+    call init_brinkman(brinkman, brinkman_json(top_filter = pde_filter_json, &
+         penalty = '0.0'))
+    indicator = registry_values('brinkman_indicator')
+
+    @assertTrue(any(indicator .gt. 0.1_rp .and. indicator .lt. 0.9_rp))
+    err = maxval(abs(registry_values('brinkman_permeability') - &
+         100.0_rp * indicator))
+    @assertEqual(0.0_rp, err)
+
+    call brinkman%free()
+  end subroutine test_zero_penalty_is_linear
+
+  !> Verify that the source term set up from JSON subtracts the permeability
+  !! times the registry velocity from the right-hand side fields.
+  @test(npes=[1])
+  subroutine test_json_force_uses_registry_velocity(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(time_state_t) :: time
+    real(kind=rp), allocatable :: chi(:,:,:,:), u(:,:,:,:), v(:,:,:,:), &
+         w(:,:,:,:)
+    real(kind=rp) :: err
+
+    u = 1.0_rp + dof%x%x
+    v = 2.0_rp - dof%y%x
+    w = dof%z%x
+    call add_object_field('u', u)
+    call add_object_field('v', v)
+    call add_object_field('w', w)
+
+    call init_brinkman(brinkman, brinkman_json())
+    ! The same ramp_field call as in the source term, on the same indicator,
+    ! so chi agrees with the permeability of the source term to the last bit.
+    chi = permeability(max(a, b))
+    call set_rhs()
+    call brinkman%compute(time)
+
+    err = pointwise_force_error(chi, u, v, w)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+
+    call brinkman%free()
+  end subroutine test_json_force_uses_registry_velocity
+
+  !> Verify that the source term built from components subtracts the
+  !! permeability it is given times the velocity it is given, and that it
+  !! creates no fields in the registry. No velocity is registered, so a
+  !! lookup of the registry velocity is an error.
+  @test(npes=[1])
+  subroutine test_components_pointwise_force(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(field_t), target :: chi, u, v, w
+    type(time_state_t) :: time
+    real(kind=rp) :: err
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x * dof%y%x)
+    call init_field(u, 'u_test', sin(dof%x%x) + dof%z%x)
+    call init_field(v, 'v_test', cos(dof%y%x))
+    call init_field(w, 'w_test', dof%x%x * dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w)
+    call set_rhs()
+    call brinkman%compute(time)
+
+    err = pointwise_force_error(chi%x, u%x, v%x, w%x)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+    @assertFalse(neko_registry%field_exists('brinkman_indicator'))
+    @assertFalse(neko_registry%field_exists('brinkman_permeability'))
+
+    call brinkman%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+  end subroutine test_components_pointwise_force
+
+  !> Verify that the source term built from components reads the
+  !! permeability on every call, so a change made to it in place is seen,
+  !! both by the term and by a copy of it held as a source term handler holds
+  !! one.
+  @test(npes=[1])
+  subroutine test_components_permeability_updated_in_place(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    class(source_term_t), allocatable :: held
+    type(field_t), target :: chi, u, v, w
+    type(time_state_t) :: time
+    real(kind=rp) :: err
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x * dof%y%x)
+    call init_field(u, 'u_test', sin(dof%x%x) + dof%z%x)
+    call init_field(v, 'v_test', cos(dof%y%x))
+    call init_field(w, 'w_test', dof%x%x * dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w)
+    held = brinkman
+
+    call set_values(chi, 1.0_rp + dof%z%x**2)
+    call set_rhs()
+    call brinkman%compute(time)
+    err = pointwise_force_error(chi%x, u%x, v%x, w%x)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+
+    call set_values(chi, 5.0_rp - dof%y%x)
+    call set_rhs()
+    call held%compute(time)
+    err = pointwise_force_error(chi%x, u%x, v%x, w%x)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+
+    call held%free()
+    deallocate(held)
+    call brinkman%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+  end subroutine test_components_permeability_updated_in_place
+
+  !> Verify that the source term built from components acts on the velocity
+  !! it is given, here one other than the registry velocity, as for the
+  !! adjoint velocity.
+  @test(npes=[1])
+  subroutine test_components_other_velocity(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(field_t), target :: chi, u_adj, v_adj, w_adj
+    type(time_state_t) :: time
+    real(kind=rp) :: err
+
+    call add_object_field('u', 1.0_rp + dof%x%x)
+    call add_object_field('v', 2.0_rp - dof%y%x)
+    call add_object_field('w', dof%z%x)
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x * dof%y%x)
+    call init_field(u_adj, 'u_adj', -dof%y%x**2)
+    call init_field(v_adj, 'v_adj', 0.5_rp * dof%x%x)
+    call init_field(w_adj, 'w_adj', 1.0_rp - dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u_adj, v_adj, w_adj)
+    call set_rhs()
+    call brinkman%compute(time)
+
+    err = pointwise_force_error(chi%x, u_adj%x, v_adj%x, w_adj%x)
+    @assertEqual(0.0_rp, err, tolerance = round_off())
+
+    call brinkman%free()
+    call chi%free()
+    call u_adj%free()
+    call v_adj%free()
+    call w_adj%free()
+  end subroutine test_components_other_velocity
+
+  !> Verify that the source term built from components with an
+  !! over-integration space subtracts P^T (B_GL P chi P u) / B, computed here
+  !! by the same calls in the same order, so the results agree to the last
+  !! bit, and that this differs from the point-wise force.
+  @test(npes=[1])
+  subroutine test_components_over_integrated(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(space_t), target :: Xh_GL
+    type(dofmap_t), target :: dof_GL
+    type(gs_t), target :: gs_GL
+    type(coef_t), target :: coef_GL
+    type(interpolator_t), target :: GLL_to_GL
+    type(scratch_registry_t), target :: scratch_GL
+    type(field_t), target :: chi, u, v, w
+    type(field_t), target :: work, accumulate, fld_GL, chi_GL
+    type(field_list_t) :: vel
+    type(time_state_t) :: time
+    real(kind=rp) :: err, errs(3)
+    integer :: lxd, nel, n_GL, i
+
+    lxd = (3 * (LX + 1)) / 2
+    call Xh_GL%init(GL, lxd, lxd, lxd)
+    call dof_GL%init(msh, Xh_GL)
+    call gs_GL%init(dof_GL)
+    call coef_GL%init(gs_GL)
+    call GLL_to_GL%init(Xh_GL, Xh)
+    call scratch_GL%init(5, 2, dof_GL)
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x * dof%y%x)
+    call init_field(u, 'u_test', sin(dof%x%x) + dof%z%x)
+    call init_field(v, 'v_test', cos(dof%y%x))
+    call init_field(w, 'w_test', dof%x%x * dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w, &
+         coef_GL = coef_GL, GLL_to_GL = GLL_to_GL, scratch_GL = scratch_GL)
+    call set_rhs()
+    call brinkman%compute(time)
+
+    ! The reference, by the arithmetic of Neko-TOP's simple Brinkman term.
+    nel = msh%nelv
+    n_GL = nel * Xh_GL%lxyz
+    call work%init(dof, 'work')
+    call accumulate%init(dof_GL, 'accumulate')
+    call fld_GL%init(dof_GL, 'fld_GL')
+    call chi_GL%init(dof_GL, 'chi_GL')
+    call vel%init(3)
+    call vel%assign_to_field(1, u)
+    call vel%assign_to_field(2, v)
+    call vel%assign_to_field(3, w)
+
+    call GLL_to_GL%map(chi_GL%x, chi%x, nel, Xh_GL)
+    do i = 1, 3
+       call GLL_to_GL%map(fld_GL%x, vel%x(i), nel, Xh_GL)
+       call field_col3(accumulate, chi_GL, fld_GL)
+       if (NEKO_BCKND_DEVICE .eq. 1) then
+          call device_col2(accumulate%x_d, coef_GL%B_d, n_GL)
+          call GLL_to_GL%map(work%x, accumulate%x, nel, Xh)
+          call device_invcol2(work%x_d, coef%B_d, work%size())
+       else
+          call col2(accumulate%x, coef_GL%B, n_GL)
+          call GLL_to_GL%map(work%x, accumulate%x, nel, Xh)
+          call invcol2(work%x, coef%B, work%size())
+       end if
+       select case (i)
+       case (1)
+          errs(i) = force_error(values(fu), 0.5_rp + dof%y%x, values(work), &
+               absolute = .true.)
+       case (2)
+          errs(i) = force_error(values(fv), -0.25_rp + dof%z%x, &
+               values(work), absolute = .true.)
+       case (3)
+          errs(i) = force_error(values(fw), 2.0_rp - dof%x%x, values(work), &
+               absolute = .true.)
+       end select
+    end do
+    err = nan_max(errs)
+    @assertEqual(0.0_rp, err)
+
+    ! Over-integration makes a difference for these fields.
+    err = pointwise_force_error(chi%x, u%x, v%x, w%x, absolute = .true.)
+    @assertGreaterThan(err, 1.0e-4_rp)
+
+    call brinkman%free()
+    call vel%free()
+    call work%free()
+    call accumulate%free()
+    call fld_GL%free()
+    call chi_GL%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+    call scratch_GL%free()
+    call GLL_to_GL%free()
+    call coef_GL%free()
+    call gs_GL%free()
+    call dof_GL%free()
+    call Xh_GL%free()
+  end subroutine test_components_over_integrated
+
+  !> Verify that the over-integration arguments are given together or not
+  !! at all.
+  @test(npes=[1])
+  subroutine test_components_partial_over_integration_raises(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(interpolator_t), target :: GLL_to_GL
+    type(field_t), target :: chi, u, v, w
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x)
+    call init_field(u, 'u_test', dof%x%x)
+    call init_field(v, 'v_test', dof%y%x)
+    call init_field(w, 'w_test', dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w, &
+         GLL_to_GL = GLL_to_GL)
+    @assertExceptionRaised()
+
+    call brinkman%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+  end subroutine test_components_partial_over_integration_raises
+
+  !> Verify that an over-integration space on a mesh with a different number
+  !! of elements from that of the SEM coefficients raises an error.
+  @test(npes=[1])
+  subroutine test_components_over_integration_other_mesh_raises(this)
+    class(test_brinkman_case), intent(inout) :: this
+    type(brinkman_source_term_t) :: brinkman
+    type(mesh_t), target :: msh_GL
+    type(space_t), target :: Xh_GL
+    type(dofmap_t), target :: dof_GL
+    type(gs_t), target :: gs_GL
+    type(coef_t), target :: coef_GL
+    type(interpolator_t), target :: GLL_to_GL
+    type(scratch_registry_t), target :: scratch_GL
+    type(field_t), target :: chi, u, v, w
+    integer :: lxd
+
+    lxd = (3 * (LX + 1)) / 2
+    call single_unit_hex_mesh(msh_GL)
+    call Xh_GL%init(GL, lxd, lxd, lxd)
+    call dof_GL%init(msh_GL, Xh_GL)
+    call gs_GL%init(dof_GL)
+    call coef_GL%init(gs_GL)
+    call GLL_to_GL%init(Xh_GL, Xh)
+    call scratch_GL%init(5, 2, dof_GL)
+
+    call init_field(chi, 'chi', 3.0_rp + dof%x%x)
+    call init_field(u, 'u_test', dof%x%x)
+    call init_field(v, 'v_test', dof%y%x)
+    call init_field(w, 'w_test', dof%z%x)
+
+    call brinkman%init_from_components(rhs, coef, chi, u, v, w, &
+         coef_GL = coef_GL, GLL_to_GL = GLL_to_GL, scratch_GL = scratch_GL)
+    @assertExceptionRaised()
+
+    call brinkman%free()
+    call chi%free()
+    call u%free()
+    call v%free()
+    call w%free()
+    call scratch_GL%free()
+    call GLL_to_GL%free()
+    call coef_GL%free()
+    call gs_GL%free()
+    call dof_GL%free()
+    call Xh_GL%free()
+    call msh_GL%free()
+  end subroutine test_components_over_integration_other_mesh_raises
+
+end module test_brinkman

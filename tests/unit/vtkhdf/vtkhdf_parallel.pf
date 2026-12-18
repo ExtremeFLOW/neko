@@ -14,7 +14,7 @@ module vtkhdf_parallel
   use num_types, only : rp, dp
   use device, only : device_init, device_finalize, HOST_TO_DEVICE
   use dofmap, only : dofmap_t
-  use comm, only : NEKO_COMM, pe_rank, pe_size
+  use comm, only : NEKO_COMM, pe_rank, pe_size, MPI_REAL_PRECISION
   use pfunit_comm_utils, only : comm_init_test, comm_free_test
   use neko_config, only : NEKO_BCKND_DEVICE
   use hdf5, only : h5open_f, h5close_f, h5fopen_f, h5fclose_f, &
@@ -22,7 +22,8 @@ module vtkhdf_parallel
        h5dopen_f, h5dclose_f, h5dget_space_f, h5dread_f, &
        h5dcreate_f, h5dwrite_f, h5screate_simple_f, h5ldelete_f, &
        h5sget_simple_extent_dims_f, h5sget_simple_extent_ndims_f, &
-       h5sclose_f, h5lexists_f, h5kind_to_type, &
+       h5sclose_f, h5lexists_f, h5kind_to_type, h5screate_f, &
+       h5acreate_f, h5aexists_by_name_f, H5S_SCALAR_F, &
        hid_t, hsize_t, H5F_ACC_RDONLY_F, H5F_ACC_RDWR_F, &
        H5_INTEGER_KIND, H5_REAL_KIND, H5T_NATIVE_INTEGER, H5T_NATIVE_DOUBLE
   implicit none
@@ -2042,5 +2043,597 @@ contains
     call Xh%free()
 
   end subroutine test_vtkhdf_read_inline_velocity
+
+  !> Remove a VTKHDF file and its external per-step data directory, if
+  !! present, from rank 0, and wait for every rank.
+  !! @param rfname On-disk main file name (the "_0"-suffixed one).
+  subroutine test_vtkhdf_remove(rfname)
+    character(len=*), intent(in) :: rfname
+    integer :: unit, ierr, dot
+    logical :: exists
+
+    inquire(file=trim(rfname), exist=exists)
+    if (exists .and. pe_rank .eq. 0) then
+       open(newunit=unit, file=trim(rfname))
+       close(unit, status='delete')
+       dot = index(rfname, '.vtkhdf')
+       call execute_command_line('rm -rf ' // rfname(1:dot-1) // '.data')
+    end if
+    call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
+
+  end subroutine test_vtkhdf_remove
+
+  !> Largest value of @a x over all ranks. A test asserts it rather than a
+  !! value of its own rank, so that a failed assertion returns from the test
+  !! on every rank, instead of on one while the others wait in the next
+  !! collective call.
+  !! @param x Value on this rank.
+  function test_vtkhdf_max(x) result(x_max)
+    real(kind=rp), intent(in) :: x
+    real(kind=rp) :: x_max
+    integer :: ierr
+
+    call MPI_Allreduce(x, x_max, 1, MPI_REAL_PRECISION%mpi_val, MPI_MAX, &
+         NEKO_COMM%mpi_val, ierr)
+
+  end function test_vtkhdf_max
+
+  !> Fill @a f with the cubic x**3 - 2xyz + z**2 + 1, plus @a shift. On the
+  !! affine elements of test_vtkhdf_gen_msh it is a polynomial of degree 3
+  !! in each direction, so GLL interpolation between lx = 4 and lx = 6
+  !! reproduces it to round-off.
+  !! @param f Field to fill, on the host and on the device.
+  !! @param shift Constant added to the cubic.
+  subroutine test_vtkhdf_fill_cubic(f, shift)
+    type(field_t), intent(inout) :: f
+    real(kind=rp), intent(in) :: shift
+
+    associate(x => f%dof%x%x, y => f%dof%y%x, z => f%dof%z%x)
+      f%x = x**3 - 2.0_rp * x * y * z + z**2 + 1.0_rp + shift
+    end associate
+    call f%copy_from(HOST_TO_DEVICE, sync = .true.)
+
+  end subroutine test_vtkhdf_fill_cubic
+
+  !> Mesh of test_vtkhdf_gen_msh with only its first element, so a file
+  !! written on that mesh holds twice as many elements as this one.
+  !! @param msh Mesh to create.
+  subroutine test_vtkhdf_gen_msh_single(msh)
+    type(mesh_t), intent(inout) :: msh
+    type(point_t) :: p(8)
+
+    call p(1)%init(0.0_dp, 0.0_dp, 0.0_dp)
+    call p(1)%set_id(1)
+    call p(2)%init(1.0_dp, 0.0_dp, 0.0_dp)
+    call p(2)%set_id(2)
+    call p(3)%init(0.0_dp, 1.0_dp, 0.0_dp)
+    call p(3)%set_id(4)
+    call p(4)%init(1.0_dp, 1.0_dp, 0.0_dp)
+    call p(4)%set_id(3)
+    call p(5)%init(0.0_dp, 0.0_dp, 1.0_dp)
+    call p(5)%set_id(7)
+    call p(6)%init(1.0_dp, 0.0_dp, 1.0_dp)
+    call p(6)%set_id(8)
+    call p(7)%init(1.0_dp, 1.0_dp, 1.0_dp)
+    call p(7)%set_id(9)
+    call p(8)%init(0.0_dp, 1.0_dp, 1.0_dp)
+    call p(8)%set_id(10)
+
+    call msh%init(3, 1)
+    call msh%add_element(1, 1, p(1), p(2), p(4), p(3), &
+         p(5), p(6), p(7), p(8))
+    call msh%generate_conn()
+
+  end subroutine test_vtkhdf_gen_msh_single
+
+  ! A non-temporal file written at lx = 6 and read into an lx = 4 field
+  ! must be interpolated element by element, as for fld files. The reader
+  ! used to read the first lx = 4 sized block of values, so almost every
+  ! value came from another node or element.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_lower_order(this)
+    class (test_vtkhdf), intent(inout) :: this
+    type(space_t) :: Xh_f, Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, s, s2
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+    real(kind=rp) :: mag, err
+
+    rfname = "test_read_lo_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh_f%init(GLL, 6, 6, 6)
+    call Xh%init(GLL, 4, 4, 4)
+    call s_f%init(msh, Xh_f, 's')
+    call s%init(msh, Xh, 's')
+    call s2%init(msh, Xh, 's')
+
+    call test_vtkhdf_fill_cubic(s_f, 0.0_rp)
+    call file%init("test_read_lo.vtkhdf")
+    call file%write(s_f)
+    call file%free()
+
+    call test_vtkhdf_fill_cubic(s, 0.0_rp)
+    mag = test_vtkhdf_max(maxval(abs(s%x)))
+    message = "Expected field magnitude must be non-trivial"
+    @assertGreaterThan(mag, 0.0_rp, message = message)
+
+    s2%x = -999.0_rp
+    call file%init(rfname)
+    call file%read(s2)
+    call file%free()
+
+    err = test_vtkhdf_max(maxval(abs(s2%x - s%x)))
+    message = "An lx = 6 file must be interpolated onto an lx = 4 field"
+    @assertLessThanOrEqual(err, 100.0_rp * NEKO_EPS * mag, message = message)
+
+    call s_f%free(); call s%free(); call s2%free()
+    call msh%free()
+    call Xh_f%free(); call Xh%free()
+
+  end subroutine test_vtkhdf_read_lower_order
+
+  ! A temporal (VDS) file written at lx = 4 and read into an lx = 6 field,
+  ! for the u component of the grouped Velocity dataset at step 1. The
+  ! reader used to ask for more values than the step holds, and stopped
+  ! with an HDF5 read error.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_higher_order(this)
+    class (test_vtkhdf), intent(inout) :: this
+    type(space_t) :: Xh_f, Xh
+    type(mesh_t) :: msh
+    type(field_t) :: u_f, v_f, w_f, u, u2
+    type(field_list_t) :: fl
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+    integer :: step
+    real(kind=rp) :: mag, err
+
+    rfname = "test_read_hi_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh_f%init(GLL, 4, 4, 4)
+    call Xh%init(GLL, 6, 6, 6)
+    call u_f%init(msh, Xh_f, 'u')
+    call v_f%init(msh, Xh_f, 'v')
+    call w_f%init(msh, Xh_f, 'w')
+    call u%init(msh, Xh, 'u')
+    call u2%init(msh, Xh, 'u')
+
+    call fl%init(3)
+    call fl%assign_to_field(1, u_f)
+    call fl%assign_to_field(2, v_f)
+    call fl%assign_to_field(3, w_f)
+
+    call file%init("test_read_hi.vtkhdf")
+    do step = 0, 1
+       call test_vtkhdf_fill_cubic(u_f, 10.0_rp * real(step, rp))
+       v_f%x = 10.0_rp * u_f%x
+       w_f%x = 100.0_rp * u_f%x
+       call v_f%copy_from(HOST_TO_DEVICE, sync = .false.)
+       call w_f%copy_from(HOST_TO_DEVICE, sync = .true.)
+       call file%write(fl, real(step, dp))
+    end do
+    call file%free()
+    call fl%free()
+
+    call test_vtkhdf_fill_cubic(u, 10.0_rp)
+    mag = test_vtkhdf_max(maxval(abs(u%x)))
+    message = "Expected step-1 field magnitude must be non-trivial"
+    @assertGreaterThan(mag, 0.0_rp, message = message)
+
+    u2%x = -999.0_rp
+    call file%init(rfname)
+    call file%set_counter(1)
+    call file%read(u2)
+    call file%free()
+
+    err = test_vtkhdf_max(maxval(abs(u2%x - u%x)))
+    message = "An lx = 4 Velocity file must be interpolated onto lx = 6"
+    @assertLessThanOrEqual(err, 100.0_rp * NEKO_EPS * mag, message = message)
+
+    call u_f%free(); call v_f%free(); call w_f%free()
+    call u%free(); call u2%free()
+    call msh%free()
+    call Xh_f%free(); call Xh%free()
+
+  end subroutine test_vtkhdf_read_higher_order
+
+  ! An inline temporal file (all steps in one PointData dataset) written
+  ! at lx = 6 and read at step 1 into an lx = 4 field. The rows of the
+  ! step start at an offset sized by the file's order, not the case's.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_inline_other_order(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: NSTEPS = 3
+    type(space_t) :: Xh_f, Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, s, s2
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=16) :: field_names(1)
+    character(len=:), allocatable :: message
+    integer :: step, npts, ierr
+    real(kind=rp) :: mag, err
+
+    rfname = "test_read_io_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh_f%init(GLL, 6, 6, 6)
+    call Xh%init(GLL, 4, 4, 4)
+    call s_f%init(msh, Xh_f, 's')
+    call s%init(msh, Xh, 's')
+    call s2%init(msh, Xh, 's')
+    npts = s_f%dof%global_size()
+
+    call file%init("test_read_io.vtkhdf")
+    do step = 0, NSTEPS - 1
+       call test_vtkhdf_fill_cubic(s_f, 10.0_rp * real(step, rp))
+       call file%write(s_f, real(step, dp))
+    end do
+    call file%free()
+
+    call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
+    if (pe_rank .eq. 0) then
+       field_names(1) = "s"
+       call test_vtkhdf_inline_temporal(rfname, "test_read_io_0.data", &
+            field_names, NSTEPS, npts)
+    end if
+    call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
+
+    call test_vtkhdf_fill_cubic(s, 10.0_rp)
+    mag = test_vtkhdf_max(maxval(abs(s%x)))
+    message = "Expected step-1 field magnitude must be non-trivial"
+    @assertGreaterThan(mag, 0.0_rp, message = message)
+
+    s2%x = -999.0_rp
+    call file%init(rfname)
+    call file%set_counter(1)
+    call file%read(s2)
+    call file%free()
+
+    err = test_vtkhdf_max(maxval(abs(s2%x - s%x)))
+    message = "Step 1 of an inline lx = 6 file must be interpolated to lx = 4"
+    @assertLessThanOrEqual(err, 100.0_rp * NEKO_EPS * mag, message = message)
+
+    call s_f%free(); call s%free(); call s2%free()
+    call msh%free()
+    call Xh_f%free(); call Xh%free()
+
+  end subroutine test_vtkhdf_read_inline_other_order
+
+  ! A file written on a mesh with twice as many elements must not be read
+  ! into a smaller mesh. The reader used to read the first part of the
+  ! file without any error.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_element_mismatch(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: LX = 4
+    type(space_t) :: Xh
+    type(mesh_t) :: msh, msh_single
+    type(field_t) :: s_f, s, s2
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+    real(kind=rp) :: err
+
+    rfname = "test_read_em_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call test_vtkhdf_gen_msh_single(msh_single)
+    call Xh%init(GLL, LX, LX, LX)
+    call s_f%init(msh, Xh, 's')
+    call s2%init(msh, Xh, 's')
+    call s%init(msh_single, Xh, 's')
+
+    call test_vtkhdf_fill_cubic(s_f, 0.0_rp)
+    call file%init("test_read_em.vtkhdf")
+    call file%write(s_f)
+    call file%free()
+
+    ! The file itself is valid: it reads into the mesh it was written on.
+    ! The mesh is then the only cause of the error below.
+    s2%x = -999.0_rp
+    call file%init(rfname)
+    call file%read(s2)
+    call file%free()
+    message = "The file must read back into the mesh it was written on"
+    err = test_vtkhdf_max(maxval(abs(s2%x - s_f%x)))
+    @assertEqual(0.0_rp, err, message = message)
+
+    call file%init(rfname)
+    call file%read(s)
+    @assertExceptionRaised()
+    call file%free()
+
+    call s_f%free(); call s%free(); call s2%free()
+    call msh%free(); call msh_single%free()
+    call Xh%free()
+
+  end subroutine test_vtkhdf_read_element_mismatch
+
+  ! A file without time steps that one file object writes twice holds one
+  ! step, the last one written. The writer used to keep the field values of
+  ! the first write, and to append the point and cell counts of every
+  ! write, so the file seemed to hold twice the elements of its mesh.
+  @test(npes=[2])
+  subroutine test_vtkhdf_rewrite_nontemporal(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: LX = 4
+    type(space_t) :: Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, s
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+    real(kind=rp) :: err
+
+    rfname = "test_read_rewrite_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh%init(GLL, LX, LX, LX)
+    call s_f%init(msh, Xh, 's')
+    call s%init(msh, Xh, 's')
+
+    call file%init("test_read_rewrite.vtkhdf")
+    call test_vtkhdf_fill_cubic(s_f, 0.0_rp)
+    call file%write(s_f)
+    call test_vtkhdf_fill_cubic(s_f, 10.0_rp)
+    call file%write(s_f)
+    call file%free()
+
+    s%x = -999.0_rp
+    call file%init(rfname)
+    call file%read(s)
+    call file%free()
+
+    message = "A rewritten file without time steps must hold the last write"
+    err = test_vtkhdf_max(maxval(abs(s%x - s_f%x)))
+    @assertEqual(0.0_rp, err, message = message)
+
+    call s_f%free(); call s%free()
+    call msh%free()
+    call Xh%free()
+
+  end subroutine test_vtkhdf_rewrite_nontemporal
+
+  ! A file without time steps that one file object writes at one order and
+  ! then at another must hold the datasets of the last write, at their
+  ! extent. The writer used to reuse the datasets of the first write, so a
+  ! larger write ran into the storage of the next dataset and a smaller one
+  ! left stale values behind its own, and the points kept their first
+  ! coordinates. A write at the order of the one before it must overwrite
+  ! the datasets in place, which keeps an attribute set on them.
+  @test(npes=[2])
+  subroutine test_vtkhdf_rewrite_nontemporal_order(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: LX_WRITE(4) = [4, 6, 6, 4]
+    character(len=*), parameter :: DSETS(3) = [character(len=25) :: &
+         "VTKHDF/PointData/s", "VTKHDF/PointData/Velocity", "VTKHDF/Points"]
+    character(len=*), parameter :: MARKER = "test_marker"
+    type(space_t) :: Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, u_f, v_f, w_f, s, w
+    type(field_list_t) :: fl
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+    integer :: i, k, lx, npts, local_points, point_offset, ierr, hdferr
+    integer :: extent(3)
+    integer(hid_t) :: file_id, dset_id, filespace, space_id, attr_id
+    integer(hsize_t), dimension(2) :: h5dims, h5maxdims
+    real(kind=dp), allocatable :: coords(:,:)
+    real(kind=dp) :: err
+    real(kind=rp) :: err_s, err_w
+    logical :: kept(3), keep
+
+    rfname = "test_write_order_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+    call test_vtkhdf_gen_msh(msh)
+
+    call file%init("test_write_order.vtkhdf")
+    do k = 1, size(LX_WRITE)
+       lx = LX_WRITE(k)
+       call Xh%init(GLL, lx, lx, lx)
+       call s_f%init(msh, Xh, 's')
+       call u_f%init(msh, Xh, 'u')
+       call v_f%init(msh, Xh, 'v')
+       call w_f%init(msh, Xh, 'w')
+       call s%init(msh, Xh, 's')
+       call w%init(msh, Xh, 'w')
+       npts = s_f%dof%global_size()
+       local_points = s_f%dof%size()
+
+       call test_vtkhdf_fill_cubic(s_f, 10.0_rp * real(k, rp))
+       call test_vtkhdf_fill_cubic(u_f, 100.0_rp * real(k, rp))
+       v_f%x = 2.0_rp * u_f%x
+       w_f%x = 3.0_rp * u_f%x
+       call v_f%copy_from(HOST_TO_DEVICE, sync = .false.)
+       call w_f%copy_from(HOST_TO_DEVICE, sync = .true.)
+
+       ! Velocity is written after s, so a larger write of s runs into it
+       call fl%init(4)
+       call fl%assign_to_field(1, s_f)
+       call fl%assign_to_field(2, u_f)
+       call fl%assign_to_field(3, v_f)
+       call fl%assign_to_field(4, w_f)
+       call file%write(fl)
+       call fl%free()
+       call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
+
+       ! The extents, the markers and the points of this write. Every rank
+       ! reads them from the same file, and the file is closed before any
+       ! assertion.
+       call MPI_Exscan(local_points, point_offset, 1, MPI_INTEGER, MPI_SUM, &
+            NEKO_COMM%mpi_val, ierr)
+       if (pe_rank .eq. 0) point_offset = 0
+       call h5open_f(hdferr)
+       call h5fopen_f(trim(rfname), H5F_ACC_RDONLY_F, file_id, hdferr)
+       h5dims = 0_hsize_t
+       do i = 1, size(DSETS)
+          call h5dopen_f(file_id, trim(DSETS(i)), dset_id, hdferr)
+          call h5dget_space_f(dset_id, filespace, hdferr)
+          if (i .eq. 1) then
+             call h5sget_simple_extent_dims_f(filespace, h5dims(1:1), &
+                  h5maxdims(1:1), hdferr)
+             extent(i) = int(h5dims(1))
+          else
+             call h5sget_simple_extent_dims_f(filespace, h5dims, h5maxdims, &
+                  hdferr)
+             extent(i) = int(h5dims(2))
+          end if
+          call h5sclose_f(filespace, hdferr)
+          call h5aexists_by_name_f(file_id, trim(DSETS(i)), MARKER, &
+               kept(i), hdferr)
+          if (i .eq. 3) then
+             allocate(coords(3, h5dims(2)))
+             call h5dread_f(dset_id, H5T_NATIVE_DOUBLE, coords, h5dims, &
+                  hdferr)
+          end if
+          call h5dclose_f(dset_id, hdferr)
+       end do
+       call h5fclose_f(file_id, hdferr)
+       call h5close_f(hdferr)
+
+       err = huge(1.0_dp)
+       if (extent(3) .eq. npts) then
+          associate(c => coords(:, point_offset + 1: &
+               point_offset + local_points))
+            err = max( &
+                 maxval(abs(c(1, :) - &
+                 real(reshape(s_f%dof%x%x, [local_points]), dp))), &
+                 maxval(abs(c(2, :) - &
+                 real(reshape(s_f%dof%y%x, [local_points]), dp))), &
+                 maxval(abs(c(3, :) - &
+                 real(reshape(s_f%dof%z%x, [local_points]), dp))))
+          end associate
+       end if
+       deallocate(coords)
+       call MPI_Allreduce(MPI_IN_PLACE, err, 1, MPI_DOUBLE_PRECISION, &
+            MPI_MAX, NEKO_COMM%mpi_val, ierr)
+
+       do i = 1, size(DSETS)
+          message = trim(DSETS(i)) // " must hold the points of the last write"
+          @assertEqual(npts, extent(i), message = message)
+       end do
+       message = "Points must hold the coordinates of the last write"
+       @assertEqual(0.0_dp, err, message = message)
+       if (k .gt. 1) then
+          keep = lx .eq. LX_WRITE(k - 1)
+          do i = 1, size(DSETS)
+             if (keep) then
+                message = trim(DSETS(i)) // " must be kept at the same order"
+             else
+                message = trim(DSETS(i)) // &
+                     " must be created again at another order"
+             end if
+             @assertTrue(kept(i) .eqv. keep, message = message)
+          end do
+       end if
+
+       ! The fields read back at the order they were written in
+       s%x = -999.0_rp
+       w%x = -999.0_rp
+       block
+         type(file_t) :: rfile
+         call rfile%init(rfname)
+         call rfile%read(s)
+         call rfile%read(w)
+         call rfile%free()
+       end block
+       err_s = test_vtkhdf_max(maxval(abs(s%x - s_f%x)))
+       err_w = test_vtkhdf_max(maxval(abs(w%x - w_f%x)))
+       message = "A rewritten file without time steps must hold the last s"
+       @assertEqual(0.0_rp, err_s, message = message)
+       message = "A rewritten file without time steps must hold the last w"
+       @assertEqual(0.0_rp, err_w, message = message)
+
+       ! Mark the datasets of this write, to tell whether the next write
+       ! keeps them
+       if (pe_rank .eq. 0) then
+          call h5open_f(hdferr)
+          call h5fopen_f(trim(rfname), H5F_ACC_RDWR_F, file_id, hdferr)
+          call h5screate_f(H5S_SCALAR_F, space_id, hdferr)
+          do i = 1, size(DSETS)
+             call h5dopen_f(file_id, trim(DSETS(i)), dset_id, hdferr)
+             call h5acreate_f(dset_id, MARKER, H5T_NATIVE_INTEGER, space_id, &
+                  attr_id, hdferr)
+             call h5aclose_f(attr_id, hdferr)
+             call h5dclose_f(dset_id, hdferr)
+          end do
+          call h5sclose_f(space_id, hdferr)
+          call h5fclose_f(file_id, hdferr)
+          call h5close_f(hdferr)
+       end if
+       call MPI_Barrier(NEKO_COMM%mpi_val, ierr)
+
+       call s_f%free(); call u_f%free(); call v_f%free(); call w_f%free()
+       call s%free(); call w%free()
+       call Xh%free()
+    end do
+    call file%free()
+
+    call msh%free()
+
+  end subroutine test_vtkhdf_rewrite_nontemporal_order
+
+  ! A file without time steps holds step 0 only, so reading a later step
+  ! must stop with an error, as it does for fld files and temporal VTKHDF
+  ! files. The reader used to return step 0 instead.
+  @test(npes=[2])
+  subroutine test_vtkhdf_read_nontemporal_counter(this)
+    class (test_vtkhdf), intent(inout) :: this
+    integer, parameter :: LX = 4
+    type(space_t) :: Xh
+    type(mesh_t) :: msh
+    type(field_t) :: s_f, s
+    type(file_t) :: file
+    character(len=80) :: rfname
+    character(len=:), allocatable :: message
+    real(kind=rp) :: err
+
+    rfname = "test_read_ntc_0.vtkhdf"
+    call test_vtkhdf_remove(rfname)
+
+    call test_vtkhdf_gen_msh(msh)
+    call Xh%init(GLL, LX, LX, LX)
+    call s_f%init(msh, Xh, 's')
+    call s%init(msh, Xh, 's')
+
+    call test_vtkhdf_fill_cubic(s_f, 0.0_rp)
+    call file%init("test_read_ntc.vtkhdf")
+    call file%write(s_f)
+    call file%free()
+
+    ! Step 0 reads
+    s%x = -999.0_rp
+    call file%init(rfname)
+    call file%set_counter(0)
+    call file%read(s)
+    call file%free()
+    message = "Step 0 of a file without time steps must read"
+    err = test_vtkhdf_max(maxval(abs(s%x - s_f%x)))
+    @assertEqual(0.0_rp, err, message = message)
+
+    ! Step 1 does not exist
+    call file%init(rfname)
+    call file%set_counter(1)
+    call file%read(s)
+    @assertExceptionRaised()
+    call file%free()
+
+    call s_f%free(); call s%free()
+    call msh%free()
+    call Xh%free()
+
+  end subroutine test_vtkhdf_read_nontemporal_counter
 
 end module vtkhdf_parallel
