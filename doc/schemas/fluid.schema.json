@@ -206,7 +206,7 @@
           "type": "object",
           "required": ["type", "zone_indices"],
           "properties": {
-            "type": {"enum": ["no_slip", "symmetry", "outflow", "normal_outflow"]},
+            "type": {"enum": ["no_slip", "slip", "symmetry", "outflow", "normal_outflow"]},
             "zone_indices": {"$ref": "urn:neko:schema:common#/$defs/integerArrayOrRef"},
             "name": {"$ref": "urn:neko:schema:common#/$defs/nonEmptyString"}
           },
@@ -516,6 +516,53 @@
         },
         "gamma": {
           "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+        },
+        "euler_idp": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "low_order_only": {
+              "type": "boolean"
+            },
+            "relax_density_bounds": {
+              "type": "boolean"
+            },
+            "density_bound_relaxation_factor": {
+              "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+            },
+            "limit_internal_energy": {
+              "type": "boolean"
+            },
+            "limit_entropy": {
+              "type": "boolean"
+            },
+            "internal_energy_floor": {
+              "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+            },
+            "correction_tolerance": {
+              "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+            },
+            "diagnostics_level": {
+              "type": "string",
+              "enum": [
+                "off",
+                "safety",
+                "full"
+              ]
+            },
+            "diagnostics_interval": {
+              "$ref": "urn:neko:schema:common#/$defs/positiveIntegerOrRef"
+            },
+            "relax_entropy_bounds": {
+              "type": "boolean"
+            },
+            "entropy_bound_relaxation_factor": {
+              "$ref": "urn:neko:schema:common#/$defs/positiveNumberOrRef"
+            }
+          },
+          "additionalProperties": false
         },
         "freeze": {
           "type": "boolean"
