@@ -88,7 +88,8 @@ module mesh
 
      type(point_t), allocatable :: points(:) !< list of points
      type(mesh_element_t), allocatable :: elements(:) !< List of elements
-     logical, allocatable :: dfrmd_el(:) !< List of elements
+     !> Whether each element is deformed, i.e. has cross terms in its metric
+     logical, allocatable :: dfrmd_el(:)
 
      !> Table of unique points (global->local)
      !! @details Construction-only scratch: it is what deduplicates points as
@@ -97,6 +98,14 @@ module mesh
      !! @a allocated(htp) is therefore the test for "the mesh is still
      !! being built".
      type(htable_i4_t), private, allocatable :: htp
+
+     !> Entry in @a points of each element's points \f$ (point, element) \f$
+     !! @details Construction-only scratch, released together with @a htp.
+     !! The elements point into @a points, so a point whose id is changed by
+     !! @a apply_periodic_facet keeps its entry, and a new id is registered
+     !! against that entry.
+     integer, private, allocatable :: pt_slot(:,:)
+
      type(htable_i4_t) :: htel !< Table of unique elements (global->local)
 
      !> Local point id of each element's points \f$ (point, element) \f$
@@ -197,7 +206,7 @@ module mesh
      end subroutine mesh_deform
   end interface
 
-  public :: mesh_deform, parallelepiped_signed_volume
+  public :: mesh_deform, parallelepiped_signed_volume, mesh_generate_flags
 
 
 contains
@@ -326,6 +335,7 @@ contains
 
     allocate(this%htp)
     call this%htp%init(this%npts*this%nelv, i)
+    allocate(this%pt_slot(this%npts, this%nelv))
     call this%htel%init(this%nelv, i)
 
     call this%periodic%init(this%nelv)
@@ -357,6 +367,11 @@ contains
        call this%htp%free()
        deallocate(this%htp)
     end if
+
+    if (allocated(this%pt_slot)) then
+       deallocate(this%pt_slot)
+    end if
+
     call this%htel%free()
     call this%ddata%free()
     call this%curve%free()
@@ -449,6 +464,9 @@ contains
     class(mesh_t), target, intent(inout) :: this
     integer :: i
 
+    ! The flags need the curved elements, which are only listed once the
+    ! curve data is finalized
+    call this%curve%finalize()
     call mesh_generate_flags(this)
     call mesh_generate_conn(this)
 
@@ -456,17 +474,23 @@ contains
     do i = 1, NEKO_MSH_MAX_ZLBLS
        call this%labeled_zones(i)%finalize()
     end do
-    call this%curve%finalize()
 
     ! Due to a bug, right handedness check disabled for the time being.
     !call this%check_right_handedness()
 
   end subroutine mesh_finalize
 
+  !> Flag the elements whose metric has cross terms as deformed
+  !! @details The cross terms G12, G13 and G23 of the metric of a hex vanish
+  !! everywhere only if its tangent vectors are mutually orthogonal
+  !! everywhere, which for a trilinear hex means that it is a rectangular
+  !! box, in any orientation. A hex is such a box exactly when the three
+  !! edges at each of its eight vertices are mutually orthogonal, so every
+  !! vertex is checked. Curved elements are flagged whatever their vertices.
   subroutine mesh_generate_flags(this)
     type(mesh_t), intent(inout) :: this
-    real(kind=dp) :: u(3), v(3), w(3), temp
-    integer :: e
+    real(kind=dp) :: u(3), v(3), w(3), temp, x(3, NEKO_HEX_NPTS)
+    integer :: e, i, c
 
     do e = 1, this%nelv
        if (this%gdim .eq. 2) then
@@ -476,23 +500,30 @@ contains
           temp = u(1)*v(1) + u(2)*v(2)
           if(.not. abscmp(temp, 0d0)) this%dfrmd_el(e) = .true.
        else
+          do i = 1, NEKO_HEX_NPTS
+             x(:, i) = this%elements(e)%e%pts(i)%p%x
+          end do
+
+          ! Vertex c + 1 has the bits of c as its r, s and t indices, so its
+          ! neighbours along r, s and t are those of the flipped bits
           this%dfrmd_el(e) = .false.
-          u = this%elements(e)%e%pts(2)%p%x - this%elements(e)%e%pts(1)%p%x
-          v = this%elements(e)%e%pts(3)%p%x - this%elements(e)%e%pts(1)%p%x
-          w = this%elements(e)%e%pts(5)%p%x - this%elements(e)%e%pts(1)%p%x
-          temp = u(1)*v(1) + u(2)*v(2) + u(3)*v(3)
-          if(.not. abscmp(temp, 0d0)) this%dfrmd_el(e) = .true.
-          temp = u(1)*w(1) + u(2)*w(2) + u(3)*w(3)
-          if(.not. abscmp(temp, 0d0)) this%dfrmd_el(e) = .true.
-          u = this%elements(e)%e%pts(7)%p%x - this%elements(e)%e%pts(8)%p%x
-          v = this%elements(e)%e%pts(6)%p%x - this%elements(e)%e%pts(8)%p%x
-          w = this%elements(e)%e%pts(4)%p%x - this%elements(e)%e%pts(8)%p%x
-          temp = u(1)*v(1) + u(2)*v(2) + u(3)*v(3)
-          if(.not. abscmp(temp, 0d0)) this%dfrmd_el(e) = .true.
-          temp = u(1)*w(1) + u(2)*w(2) + u(3)*w(3)
-          if(.not. abscmp(temp, 0d0)) this%dfrmd_el(e) = .true.
+          do c = 0, NEKO_HEX_NPTS - 1
+             u = x(:, ieor(c, 1) + 1) - x(:, c + 1)
+             v = x(:, ieor(c, 2) + 1) - x(:, c + 1)
+             w = x(:, ieor(c, 4) + 1) - x(:, c + 1)
+             if (.not. (abscmp(dot_product(u, v), 0.0_dp) .and. &
+                  abscmp(dot_product(u, w), 0.0_dp) .and. &
+                  abscmp(dot_product(v, w), 0.0_dp))) then
+                this%dfrmd_el(e) = .true.
+             end if
+          end do
        end if
     end do
+
+    do i = 1, this%curve%size
+       this%dfrmd_el(this%curve%curve_el(i)%el_idx) = .true.
+    end do
+
   end subroutine mesh_generate_flags
 
   !> Set all elements as if they are deformed
@@ -554,6 +585,7 @@ contains
 
     if (this%gdim .eq. 3) then
        call mesh_generate_face_lid(this)
+       call mesh_check_single_element_periodicity(this)
     end if
 
 
@@ -697,6 +729,9 @@ contains
        this%neigh_order = 1
     end if
 
+    ! Every element around each point, local or remote, is known from here
+    call mesh_check_two_element_periodicity(this)
+
     !
     ! Find all internal/extenral edge connections
     ! (Note it needs to be called after external point connections has
@@ -720,10 +755,76 @@ contains
     ! needed from here on is in pt_lid, edge_lid and face_lid
     call this%htp%free()
     deallocate(this%htp)
+    deallocate(this%pt_slot)
 
     this%lconn = .true.
 
   end subroutine mesh_generate_conn
+
+  !> Stop with an error if a periodic direction has exactly 2 elements
+  !! @details Edges and faces are identified by the ids of their points. With
+  !! 2 elements in a periodic direction, the two elements of each periodic
+  !! column share both of their faces across that direction, so they have
+  !! the same points, and distinct edges and faces of theirs get the same
+  !! ids and are joined. This is detected as an element all of whose points
+  !! belong to one other element. A single element in a periodic direction,
+  !! the element then being its own neighbour, is not flagged. On a mesh
+  !! without periodic zones only duplicated elements, or a loop closed by 2
+  !! elements, can trip the check, and both are joined in the same way.
+  !! @attention Requires the point to element table, @a point_neigh, to list
+  !! every element around each point, also those on other ranks
+  subroutine mesh_check_two_element_periodicity(this)
+    type(mesh_t), target, intent(inout) :: this
+    integer, contiguous, pointer :: neigh(:), other(:)
+    integer :: el, i, j, k, n_neigh, el_glb, el_bad, el_other, glb_bad, ierr
+    logical :: same_points
+    character(len=160) :: error_msg
+
+    el_bad = 0
+    el_other = 0
+    do el = 1, this%nelv
+       el_glb = this%elements(el)%e%id()
+       n_neigh = this%point_neigh(this%pt_lid(1, el))%size()
+       neigh => this%point_neigh(this%pt_lid(1, el))%array()
+       ! Remote elements are listed with their global id negated. On a
+       ! periodic boundary an element can also come back from the exchange
+       ! with the other ranks as a remote one, hence the absolute value
+       do i = 1, n_neigh
+          if (abs(neigh(i)) .eq. el_glb) cycle
+          same_points = .true.
+          do j = 2, this%npts
+             k = this%pt_lid(j, el)
+             other => this%point_neigh(k)%array()
+             if (.not. any(other(1:this%point_neigh(k)%size()) .eq. &
+                  neigh(i))) then
+                same_points = .false.
+                exit
+             end if
+          end do
+          if (same_points) then
+             el_bad = el_glb
+             el_other = abs(neigh(i))
+             exit
+          end if
+       end do
+       if (el_bad .gt. 0) exit
+    end do
+
+    ! Report the same pair of elements on every rank
+    call MPI_Allreduce(el_bad, glb_bad, 1, &
+         MPI_INTEGER, MPI_MAX, NEKO_COMM, ierr)
+    if (glb_bad .eq. 0) return
+    if (el_bad .ne. glb_bad) el_other = 0
+    call MPI_Allreduce(MPI_IN_PLACE, el_other, 1, &
+         MPI_INTEGER, MPI_MAX, NEKO_COMM, ierr)
+
+    write(error_msg, '(A,A,I0,A,I0,A)') 'A periodic direction with 2 ', &
+         'elements is not supported, use at least 3: elements ', &
+         min(glb_bad, el_other), ' and ', max(glb_bad, el_other), &
+         ' have the same vertices'
+    call neko_error(trim(error_msg))
+
+  end subroutine mesh_check_two_element_periodicity
 
   !> Enumerate the unique edges of the local mesh
   !! @details Assigns a local id to each distinct edge, stored per element
@@ -817,6 +918,41 @@ contains
     deallocate(head)
 
   end subroutine mesh_generate_face_lid
+
+  !> Warn if two or more periodic directions have a single element
+  !! @details An element that is alone in a periodic direction is its own
+  !! neighbour across it, and its two faces normal to that direction are the
+  !! same face, as in pseudo-2D meshes. With a single element in two or three
+  !! periodic directions, faces normal to different directions also have the
+  !! same points, and so the same id, as do the edges along these directions.
+  !! These faces and edges are then joined, which is only correct for fields
+  !! that are uniform in these directions and have no vector component along
+  !! them.
+  !! @attention Requires the local facet ids, @a face_lid
+  subroutine mesh_check_single_element_periodicity(this)
+    type(mesh_t), intent(in) :: this
+    integer :: el, i, j, joined, ierr
+
+    ! Faces 2 * d - 1 and 2 * d are the two faces normal to direction d
+    joined = 0
+    do el = 1, this%nelv
+       do i = 1, NEKO_HEX_NFCS
+          do j = i + 1, NEKO_HEX_NFCS
+             if ((j + 1) / 2 .eq. (i + 1) / 2) cycle
+             if (this%face_lid(i, el) .eq. this%face_lid(j, el)) joined = 1
+          end do
+       end do
+    end do
+
+    call MPI_Allreduce(MPI_IN_PLACE, joined, 1, &
+         MPI_INTEGER, MPI_MAX, NEKO_COMM, ierr)
+    if (joined .gt. 0 .and. pe_rank .eq. 0) then
+       call neko_warning('Two or more periodic directions with a single ' // &
+            'element: only fields uniform in those directions, and with ' // &
+            'no vector component along them, are handled correctly')
+    end if
+
+  end subroutine mesh_check_single_element_periodicity
 
   !> Generate element-element connectivity via facets between PEs
   subroutine mesh_generate_external_facet_conn(this)
@@ -1673,6 +1809,7 @@ contains
     class default
        call neko_error('Invalid element type')
     end select
+    this%pt_slot(:, el) = p
 
   end subroutine mesh_add_quad
 
@@ -1713,14 +1850,19 @@ contains
     class default
        call neko_error('Invalid element type')
     end select
+    this%pt_slot(:, el) = p
 
   end subroutine mesh_add_hex
 
   !> Add a unique point to the mesh
-  subroutine mesh_add_point(this, p, idx)
+  !! @details Returns the local id of @a p in @a idx. A point whose id has
+  !! not been seen before is stored as a new entry of @a points, unless it
+  !! already is the entry @a slot, in which case only its id is registered.
+  subroutine mesh_add_point(this, p, idx, slot)
     class(mesh_t), intent(inout) :: this
-    type(point_t), intent(inout) :: p
-    integer, intent(inout) :: idx
+    type(point_t), intent(inout) :: p !< Point to add
+    integer, intent(inout) :: idx !< Local id of the point
+    integer, optional, intent(in) :: slot !< Entry in points holding @a p
     integer :: tmp
 
     tmp = p%id()
@@ -1732,10 +1874,18 @@ contains
     end if
 
     if (this%htp%get(tmp, idx) .gt. 0) then
-       this%mpts = this%mpts + 1
-       call this%htp%set(tmp, this%mpts)
-       this%points(this%mpts) = p
-       idx = this%mpts
+       if (present(slot)) then
+          idx = slot
+       else
+          ! The elements point into points, so it cannot be enlarged
+          if (this%mpts .ge. size(this%points)) then
+             call neko_error("Too many unique points for the mesh")
+          end if
+          this%mpts = this%mpts + 1
+          this%points(this%mpts) = p
+          idx = this%mpts
+       end if
+       call this%htp%set(tmp, idx)
     end if
 
   end subroutine mesh_add_point
@@ -2058,9 +2208,12 @@ contains
           call pi%set_id(pids(i))
           ! Only register the point while the mesh is being built; once the
           ! connectivity is generated the periodic ids are already known and
-          ! the global->local table has been released
+          ! the global->local table has been released. The point stays the
+          ! entry of points that every element sharing it points to, so an
+          ! id new to this rank is registered against that entry: points
+          ! has no room for a copy
           if (allocated(this%htp)) then
-             call this%add_point(pi, id)
+             call this%add_point(pi, id, this%pt_slot(face_nodes(i,f), e))
           end if
        end do
     end select
