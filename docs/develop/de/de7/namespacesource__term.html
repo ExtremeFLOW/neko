@@ -131,6 +131,10 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a0f32448da7ef4b5dfda1f30b5e515a69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor for the <span class="tt"><a class="el" href="../../d9/d5a/structsource__term_1_1source__term__wrapper__t.html" title="A helper type that is needed to have an array of polymorphic objects.">source_term_wrapper_t</a></span> type.  <br /></td></tr>
 <tr class="memitem:a224ca7b6fa3d4cb5c4f502cf0958e066" id="r_a224ca7b6fa3d4cb5c4f502cf0958e066"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a224ca7b6fa3d4cb5c4f502cf0958e066">source_term_compute_wrapper</a> (this, time)</td></tr>
 <tr class="memdesc:a224ca7b6fa3d4cb5c4f502cf0958e066"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executes <span class="tt">compute_</span> based on time conditions.  <br /></td></tr>
+<tr class="memitem:a712a9b2ad55badde94b9ccde3fc8484f" id="r_a712a9b2ad55badde94b9ccde3fc8484f"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a712a9b2ad55badde94b9ccde3fc8484f">source_term_compute_implicit_coefficient_wrapper</a> (this, a, time)</td></tr>
+<tr class="memdesc:a712a9b2ad55badde94b9ccde3fc8484f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executes <span class="tt">compute_implicit_coefficient_</span> based on time conditions.  <br /></td></tr>
+<tr class="memitem:ae16f4fcbb115f4fecad7f4e28855180c" id="r_ae16f4fcbb115f4fecad7f4e28855180c"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae16f4fcbb115f4fecad7f4e28855180c">source_term_compute_implicit_coefficient</a> (this, a, time)</td></tr>
+<tr class="memdesc:ae16f4fcbb115f4fecad7f4e28855180c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default for source terms without an implicitly treated part.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -140,6 +144,92 @@ Variables</h2></td></tr>
 <tr class="memdesc:ae13ca72d8f4cf55766cea4366537c1ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of the <span class="tt"><a class="el" href="#a38420452cbb2c37e291a0a5e9b1af840" title="Registry of source term allocators for user-defined types.">source_term_registry</a></span>.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
+<a id="ae16f4fcbb115f4fecad7f4e28855180c" name="ae16f4fcbb115f4fecad7f4e28855180c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae16f4fcbb115f4fecad7f4e28855180c">&#9670;&#160;</a></span>source_term_compute_implicit_coefficient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine source_term::source_term_compute_implicit_coefficient </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html">source_term_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d90/structfield__list_1_1field__list__t.html">field_list_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d7/d90/structtime__state_1_1time__state__t.html">time_state_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>time</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>The fields to which the coefficients are added, one for each component of the unknown. </td></tr>
+    <tr><td class="paramname">time</td><td>Time state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00284">284</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+
+</div>
+</div>
+<a id="a712a9b2ad55badde94b9ccde3fc8484f" name="a712a9b2ad55badde94b9ccde3fc8484f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a712a9b2ad55badde94b9ccde3fc8484f">&#9670;&#160;</a></span>source_term_compute_implicit_coefficient_wrapper()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine source_term::source_term_compute_implicit_coefficient_wrapper </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html">source_term_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d90/structfield__list_1_1field__list__t.html">field_list_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d7/d90/structtime__state_1_1time__state__t.html">time_state_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>time</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>The fields to which the coefficients are added, one for each component of the unknown. </td></tr>
+    <tr><td class="paramname">time</td><td>Time state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00266">266</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+
+</div>
+</div>
 <a id="a224ca7b6fa3d4cb5c4f502cf0958e066" name="a224ca7b6fa3d4cb5c4f502cf0958e066"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a224ca7b6fa3d4cb5c4f502cf0958e066">&#9670;&#160;</a></span>source_term_compute_wrapper()</h2>
 
@@ -173,7 +263,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00236">236</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00249">249</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -200,7 +290,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00215">215</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00227">227</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -255,7 +345,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00192">192</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00204">204</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -282,7 +372,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00224">224</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00237">237</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -299,7 +389,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00176">176</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00188">188</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -323,7 +413,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00179">179</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00191">191</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>

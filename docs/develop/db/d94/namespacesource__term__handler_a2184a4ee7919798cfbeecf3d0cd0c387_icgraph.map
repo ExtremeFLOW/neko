@@ -1,0 +1,7 @@
+<map id="source_term_handler::source_term_handler_count_implicit" name="source_term_handler::source_term_handler_count_implicit">
+<area shape="rect" id="Node000001" title="Count the source terms with an implicitly treated part." alt="" coords="235,48,401,110"/>
+<area shape="rect" id="Node000002" href="$db/d94/namespacesource__term__handler.html#ad34a0fc0bc6529303009b5492bf9fb87" title="Read from the json file and initialize the source terms." alt="" coords="5,5,187,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,60,187,56,187,51,222,59"/>
+<area shape="rect" id="Node000003" href="$db/d94/namespacesource__term__handler.html#ae377433d10ad5c802bb3888db110ff68" title="Add new source term to the list." alt="" coords="13,91,179,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,98,180,108,179,103,222,97"/>
+</map>

@@ -3,6 +3,8 @@ var structuser__source__term_1_1user__source__term__t =
     [ "compute", "db/da2/structuser__source__term_1_1user__source__term__t.html#a09a69aae607fc8ac1f617a73743b19db", null ],
     [ "compute_", "db/da2/structuser__source__term_1_1user__source__term__t.html#ad8b8d2a80107edb53b2d57054c608079", null ],
     [ "compute_", "db/da2/structuser__source__term_1_1user__source__term__t.html#aa818c2de6ef4a5d1ed11fa46ce47b7b0", null ],
+    [ "compute_implicit_coefficient", "db/da2/structuser__source__term_1_1user__source__term__t.html#ad2f1290db32f9cfc651229b41d58106b", null ],
+    [ "compute_implicit_coefficient_", "db/da2/structuser__source__term_1_1user__source__term__t.html#acb9f29a9990401a0788beff03751bef1", null ],
     [ "free", "db/da2/structuser__source__term_1_1user__source__term__t.html#a17f03549a1a6ff88e0332fedf5aebbf2", null ],
     [ "free", "db/da2/structuser__source__term_1_1user__source__term__t.html#aaa731925f20808b744516768fe9d8c7d", null ],
     [ "free_base", "db/da2/structuser__source__term_1_1user__source__term__t.html#a6e55d83aed38229cc670287de0ef0ff4", null ],
@@ -16,6 +18,7 @@ var structuser__source__term_1_1user__source__term__t =
     [ "end_time", "db/da2/structuser__source__term_1_1user__source__term__t.html#a2fa44c29c3d13f3ef0bb08560db851a8", null ],
     [ "extrapolate", "db/da2/structuser__source__term_1_1user__source__term__t.html#a2f81050c15948b866c2e2b53ba32a559", null ],
     [ "fields", "db/da2/structuser__source__term_1_1user__source__term__t.html#aef4203c049e709cbc855edca89fa298e", null ],
+    [ "has_implicit_coefficient", "db/da2/structuser__source__term_1_1user__source__term__t.html#a7ffc10bf98d781916482f2fd14dd9470", null ],
     [ "scheme_name", "db/da2/structuser__source__term_1_1user__source__term__t.html#a53da6f29d00e51f965d3c88b88d332e2", null ],
     [ "start_time", "db/da2/structuser__source__term_1_1user__source__term__t.html#a27443e3344440dfb4d645750f885ccce", null ],
     [ "user_fields", "db/da2/structuser__source__term_1_1user__source__term__t.html#a16f8a77468a8ed54adfaec4b4b6295ed", null ]

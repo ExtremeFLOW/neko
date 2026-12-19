@@ -49,13 +49,14 @@ var searchData=
   ['tools_46',['Tools',['../dd/d61/global-interpolation.html#autotoc_md117',1,'Interpolation Tools'],['../da/db6/code-style.html#autotoc_md39',1,'Tools']]],
   ['torque_20calculation_20for_20moving_20bodies_47',['Torque calculation for moving bodies',['../d3/d84/simcomps.html#autotoc_md185',1,'']]],
   ['transfer_48',['Data transfer',['../de/d06/accelerators.html#accelerators_data-transfer',1,'']]],
-  ['tuning_49',['SEM operator auto-tuning',['../dc/d3c/performance.html#performance-operator-autotuning',1,'']]],
-  ['tuning_20details_50',['SEM operator auto-tuning details',['../da/dd6/appendices.html#autotoc_md0',1,'']]],
-  ['turbulence_20modelling_51',['Turbulence modelling',['../d6/dcf/case-file_fluid.html#autotoc_md80',1,'Turbulence modelling'],['../d9/d6d/case-file_scalar.html#autotoc_md100',1,'Turbulence modelling']]],
-  ['type_52',['type',['../df/d4a/filter.html#filter_base_type',1,'Filter base type'],['../dd/d61/global-interpolation.html#autotoc_md111',1,'The global interpolation type']]],
-  ['type_20numbering_20in_20the_20output_5fboundary_20field_53',['Boundary type numbering in the &quot;output_boundary&quot; field',['../dd/d33/case-file.html#autotoc_md73',1,'']]],
-  ['type_20polymorphism_54',['Device-based type polymorphism',['../d1/d5a/contributing.html#autotoc_md51',1,'']]],
-  ['type_20templates_55',['User-type templates',['../dir_39c8a76219c38196bcb91cd152dab53f.html#autotoc_md208',1,'']]],
-  ['types_56',['types',['../dir_385db79e6f7b56731a21812b19c444c1.html#autotoc_md207',1,'Adding custom run-time-selectable types'],['../d3/d40/important_types.html#important_types_array-containers',1,'Array container types'],['../da/db6/code-style.html#autotoc_md37',1,'Data types'],['../d1/d5a/contributing.html#autotoc_md44',1,'Data types'],['../d3/d40/important_types.html#important_types_solvers',1,'Governing equation solvers and related types'],['../d3/d40/important_types.html',1,'Important types'],['../d5/d5f/rts_types.html',1,'Run-time selectable types'],['../d3/d40/important_types.html#important_types_sem-foundation',1,'SEM foundation types'],['../d3/d84/simcomps.html#autotoc_md183',1,'Supported types']]],
-  ['types_20and_20portability_57',['Data types and portability',['../d0/d5b/nmsh-format.html#autotoc_md21',1,'']]]
+  ['treatment_20of_20linear_20sources_49',['Implicit treatment of linear sources',['../d9/d6d/case-file_scalar.html#case-file_scalar-implicit-source',1,'']]],
+  ['tuning_50',['SEM operator auto-tuning',['../dc/d3c/performance.html#performance-operator-autotuning',1,'']]],
+  ['tuning_20details_51',['SEM operator auto-tuning details',['../da/dd6/appendices.html#autotoc_md0',1,'']]],
+  ['turbulence_20modelling_52',['Turbulence modelling',['../d6/dcf/case-file_fluid.html#autotoc_md80',1,'Turbulence modelling'],['../d9/d6d/case-file_scalar.html#autotoc_md100',1,'Turbulence modelling']]],
+  ['type_53',['type',['../df/d4a/filter.html#filter_base_type',1,'Filter base type'],['../dd/d61/global-interpolation.html#autotoc_md111',1,'The global interpolation type']]],
+  ['type_20numbering_20in_20the_20output_5fboundary_20field_54',['Boundary type numbering in the &quot;output_boundary&quot; field',['../dd/d33/case-file.html#autotoc_md73',1,'']]],
+  ['type_20polymorphism_55',['Device-based type polymorphism',['../d1/d5a/contributing.html#autotoc_md51',1,'']]],
+  ['type_20templates_56',['User-type templates',['../dir_39c8a76219c38196bcb91cd152dab53f.html#autotoc_md208',1,'']]],
+  ['types_57',['types',['../dir_385db79e6f7b56731a21812b19c444c1.html#autotoc_md207',1,'Adding custom run-time-selectable types'],['../d3/d40/important_types.html#important_types_array-containers',1,'Array container types'],['../da/db6/code-style.html#autotoc_md37',1,'Data types'],['../d1/d5a/contributing.html#autotoc_md44',1,'Data types'],['../d3/d40/important_types.html#important_types_solvers',1,'Governing equation solvers and related types'],['../d3/d40/important_types.html',1,'Important types'],['../d5/d5f/rts_types.html',1,'Run-time selectable types'],['../d3/d40/important_types.html#important_types_sem-foundation',1,'SEM foundation types'],['../d3/d84/simcomps.html#autotoc_md183',1,'Supported types']]],
+  ['types_20and_20portability_58',['Data types and portability',['../d0/d5b/nmsh-format.html#autotoc_md21',1,'']]]
 ];

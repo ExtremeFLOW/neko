@@ -111,12 +111,12 @@ Data Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
-<tr class="memitem:a54bb20451bbcbc064b1ad19f386c96b8" id="r_a54bb20451bbcbc064b1ad19f386c96b8"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54bb20451bbcbc064b1ad19f386c96b8">scalar_residual_cpu_compute</a> (ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, bd, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
-<tr class="memdesc:a54bb20451bbcbc064b1ad19f386c96b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the residual.  <br /></td></tr>
+<tr class="memitem:a263e1b2bab293489c8c3ef687aa484f3" id="r_a263e1b2bab293489c8c3ef687aa484f3"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a263e1b2bab293489c8c3ef687aa484f3">scalar_residual_cpu_compute</a> (ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, implicit_coef, bd, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memdesc:a263e1b2bab293489c8c3ef687aa484f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the residual.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
-<a id="a54bb20451bbcbc064b1ad19f386c96b8" name="a54bb20451bbcbc064b1ad19f386c96b8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a54bb20451bbcbc064b1ad19f386c96b8">&#9670;&#160;</a></span>scalar_residual_cpu_compute()</h2>
+<a id="a263e1b2bab293489c8c3ef687aa484f3" name="a263e1b2bab293489c8c3ef687aa484f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a263e1b2bab293489c8c3ef687aa484f3">&#9670;&#160;</a></span>scalar_residual_cpu_compute()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -169,6 +169,11 @@ Functions/Subroutines</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>implicit_coef</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bd</em></span>, </td>
         </tr>
         <tr>
@@ -194,6 +199,7 @@ Functions/Subroutines</h2></td></tr>
     <tr><td class="paramname">Xh</td><td>The SEM function space. </td></tr>
     <tr><td class="paramname">lambda</td><td>The thermal conductivity. </td></tr>
     <tr><td class="paramname">rho_cp</td><td>The density multiplied by the specific heat capacity. </td></tr>
+    <tr><td class="paramname">implicit_coef</td><td>Coefficient \( a \) of the source part \( a s \) treated implicitly, per unit \( \rho c_p \). Zero if there is none. </td></tr>
     <tr><td class="paramname">bd</td><td>The coefficeints from the BDF differencing scheme. </td></tr>
     <tr><td class="paramname">dt</td><td>The timestep. </td></tr>
     <tr><td class="paramname">n</td><td>The total number of degrees of freedom. </td></tr>
@@ -201,7 +207,7 @@ Functions/Subroutines</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d3/d48/scalar__residual__cpu_8f90_source.html#l00040">40</a> of file <a class="el" href="../../d3/d48/scalar__residual__cpu_8f90_source.html">scalar_residual_cpu.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d3/d48/scalar__residual__cpu_8f90_source.html#l00042">42</a> of file <a class="el" href="../../d3/d48/scalar__residual__cpu_8f90_source.html">scalar_residual_cpu.f90</a>.</p>
 
 </div>
 </div>

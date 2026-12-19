@@ -3,6 +3,8 @@ var structboussinesq__source__term_1_1boussinesq__source__term__t =
     [ "compute", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#a09a69aae607fc8ac1f617a73743b19db", null ],
     [ "compute_", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#adb39c96b0439638a3f28a7c3feeb1cc0", null ],
     [ "compute_", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#ad8b8d2a80107edb53b2d57054c608079", null ],
+    [ "compute_implicit_coefficient", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#ad2f1290db32f9cfc651229b41d58106b", null ],
+    [ "compute_implicit_coefficient_", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#acb9f29a9990401a0788beff03751bef1", null ],
     [ "free", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#aaf9a580a5872965dbf678e657d135ee8", null ],
     [ "free", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#a17f03549a1a6ff88e0332fedf5aebbf2", null ],
     [ "free_base", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#a6e55d83aed38229cc670287de0ef0ff4", null ],
@@ -16,6 +18,7 @@ var structboussinesq__source__term_1_1boussinesq__source__term__t =
     [ "extrapolate", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#a2f81050c15948b866c2e2b53ba32a559", null ],
     [ "fields", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#aef4203c049e709cbc855edca89fa298e", null ],
     [ "g", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#ab308f3a1161a4d76af0130ea7f3a7d7c", null ],
+    [ "has_implicit_coefficient", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#a7ffc10bf98d781916482f2fd14dd9470", null ],
     [ "ref_value", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#a7e886b260fcfb2ce2ac25623d407d8a4", null ],
     [ "s", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#a67b7f64a584278bbf4be7767f35137ff", null ],
     [ "start_time", "d1/d30/structboussinesq__source__term_1_1boussinesq__source__term__t.html#a27443e3344440dfb4d645750f885ccce", null ]

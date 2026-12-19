@@ -1,5 +1,7 @@
 <map id="source_term_handler::source_term_handler_add_source_term" name="source_term_handler::source_term_handler_add_source_term">
-<area shape="rect" id="Node000001" title="Add new source term to the list." alt="" coords="5,5,172,67"/>
-<area shape="rect" id="Node000002" href="$db/d94/namespacesource__term__handler.html#ad8ef12c196f30f0b2a63ed534376de57" title="Count the source terms that are not extrapolated in time." alt="" coords="220,5,390,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,34,207,36,201,36,172,39"/>
+<area shape="rect" id="Node000001" title="Add new source term to the list." alt="" coords="5,48,172,110"/>
+<area shape="rect" id="Node000002" href="$db/d94/namespacesource__term__handler.html#a2184a4ee7919798cfbeecf3d0cd0c387" title="Count the source terms with an implicitly treated part." alt="" coords="222,5,388,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,60,209,55,204,57,173,65"/>
+<area shape="rect" id="Node000003" href="$db/d94/namespacesource__term__handler.html#ad8ef12c196f30f0b2a63ed534376de57" title="Count the source terms that are not extrapolated in time." alt="" coords="220,91,390,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,93,207,101,202,102,172,98"/>
 </map>

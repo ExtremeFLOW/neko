@@ -3,6 +3,8 @@ var structhpfrt__source__term_1_1hpfrt__source__term__t =
     [ "compute", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#a09a69aae607fc8ac1f617a73743b19db", null ],
     [ "compute_", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#a8ad14f7c933a9364336c7667aba134b0", null ],
     [ "compute_", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#ad8b8d2a80107edb53b2d57054c608079", null ],
+    [ "compute_implicit_coefficient", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#ad2f1290db32f9cfc651229b41d58106b", null ],
+    [ "compute_implicit_coefficient_", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#acb9f29a9990401a0788beff03751bef1", null ],
     [ "free", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#acf5a6a36d513b0b222d4670e0ed872e6", null ],
     [ "free", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#a17f03549a1a6ff88e0332fedf5aebbf2", null ],
     [ "free_base", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#a6e55d83aed38229cc670287de0ef0ff4", null ],
@@ -17,6 +19,7 @@ var structhpfrt__source__term_1_1hpfrt__source__term__t =
     [ "fields", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#aef4203c049e709cbc855edca89fa298e", null ],
     [ "filter", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#a2ce23f97dbf2db337d4e9c25f745d6e1", null ],
     [ "filter_modes", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#add65d197b97893379033342fe3e6f8f4", null ],
+    [ "has_implicit_coefficient", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#a7ffc10bf98d781916482f2fd14dd9470", null ],
     [ "source_fields", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#a70ba93f07a65d0adf08a16f8eeb40264", null ],
     [ "start_time", "dc/dd6/structhpfrt__source__term_1_1hpfrt__source__term__t.html#a27443e3344440dfb4d645750f885ccce", null ]
 ];

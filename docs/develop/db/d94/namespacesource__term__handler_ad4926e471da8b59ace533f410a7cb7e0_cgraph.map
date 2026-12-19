@@ -1,0 +1,9 @@
+<map id="source_term_handler::source_term_handler_compute_implicit_coefficient" name="source_term_handler::source_term_handler_compute_implicit_coefficient">
+<area shape="rect" id="Node000001" title="Sum the coefficients of the implicitly treated source parts." alt="" coords="5,28,222,89"/>
+<area shape="rect" id="Node000002" href="$d5/de6/namespacefield__math.html#a6d9ee36a5c455ef8e5d73ebe6424f4f6" title="Zero a real vector." alt="" coords="270,44,436,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,56,257,58,251,59,222,61"/>
+<area shape="rect" id="Node000003" href="$d2/d73/namespacedevice__math.html#a532c70f5951b4896c7a9814057aec268" title="Zero a real vector." alt="" coords="484,5,640,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="436,43,466,42,471,41,437,49"/>
+<area shape="rect" id="Node000004" href="$dd/d47/namespacemath.html#accd3b06fc22b453552cc46d0fbf80677" title="Zero a real vector." alt="" coords="514,74,610,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="437,67,501,79,496,79,436,73"/>
+</map>

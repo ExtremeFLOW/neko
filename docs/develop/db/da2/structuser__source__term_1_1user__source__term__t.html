@@ -231,6 +231,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6e55d83aed38229cc670287de0ef0ff4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor for the <a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html" title="Base abstract type for source terms.">source_term_t</a> (base) type.  <br /></td></tr>
 <tr class="memitem:a09a69aae607fc8ac1f617a73743b19db" id="r_a09a69aae607fc8ac1f617a73743b19db"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#a09a69aae607fc8ac1f617a73743b19db">compute</a> (this, time)</td></tr>
 <tr class="memdesc:a09a69aae607fc8ac1f617a73743b19db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executes <span class="tt"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#ad8b8d2a80107edb53b2d57054c608079" title="Computes the source term and adds the result to fields.">compute_</a></span> based on time conditions.  <br /></td></tr>
+<tr class="memitem:ad2f1290db32f9cfc651229b41d58106b" id="r_ad2f1290db32f9cfc651229b41d58106b"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#ad2f1290db32f9cfc651229b41d58106b">compute_implicit_coefficient</a> (this, a, time)</td></tr>
+<tr class="memdesc:ad2f1290db32f9cfc651229b41d58106b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executes <span class="tt"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#acb9f29a9990401a0788beff03751bef1" title="Adds the coefficients of the implicitly treated part to a list of fields. Unsupported by default.">compute_implicit_coefficient_</a></span> based on time conditions.  <br /></td></tr>
+<tr class="memitem:acb9f29a9990401a0788beff03751bef1" id="r_acb9f29a9990401a0788beff03751bef1"><td class="memItemLeft" align="right" valign="top">procedure, pass(this)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#acb9f29a9990401a0788beff03751bef1">compute_implicit_coefficient_</a> (this, a, time)</td></tr>
+<tr class="memdesc:acb9f29a9990401a0788beff03751bef1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the coefficients of the implicitly treated part to a list of fields. Unsupported by default.  <br /></td></tr>
 <tr class="memitem:a91ec695d5ec89245a05f4f29205653a4" id="r_a91ec695d5ec89245a05f4f29205653a4"><td class="memItemLeft" align="right" valign="top">procedure(source_term_init), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#a91ec695d5ec89245a05f4f29205653a4">init</a> (this, json, <a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#aef4203c049e709cbc855edca89fa298e">fields</a>, <a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#a762808ffdb2bd97f7067516a7db72c88">coef</a>, variable_name)</td></tr>
 <tr class="memdesc:a91ec695d5ec89245a05f4f29205653a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The common constructor using a JSON object.  <br /></td></tr>
 <tr class="memitem:a17f03549a1a6ff88e0332fedf5aebbf2" id="r_a17f03549a1a6ff88e0332fedf5aebbf2"><td class="memItemLeft" align="right" valign="top">procedure(source_term_free), deferred, pass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#a17f03549a1a6ff88e0332fedf5aebbf2">free</a> (this)</td></tr>
@@ -256,6 +260,8 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a2fa44c29c3d13f3ef0bb08560db851a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">End time for adding the source term.  <br /></td></tr>
 <tr class="memitem:a2f81050c15948b866c2e2b53ba32a559" id="r_a2f81050c15948b866c2e2b53ba32a559"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#a2f81050c15948b866c2e2b53ba32a559">extrapolate</a> = .true.</td></tr>
 <tr class="memdesc:a2f81050c15948b866c2e2b53ba32a559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the owning scheme may extrapolate this term in time together with its other explicit terms.  <br /></td></tr>
+<tr class="memitem:a7ffc10bf98d781916482f2fd14dd9470" id="r_a7ffc10bf98d781916482f2fd14dd9470"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#a7ffc10bf98d781916482f2fd14dd9470">has_implicit_coefficient</a> = .false.</td></tr>
+<tr class="memdesc:a7ffc10bf98d781916482f2fd14dd9470"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the term has a part \( a_i u_i \), linear in each component \( u_i \) of the unknown, whose coefficients \( a_i \) are supplied by <span class="tt"><a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html#acb9f29a9990401a0788beff03751bef1" title="Adds the coefficients of the implicitly treated part to a list of fields. Unsupported by default.">compute_implicit_coefficient_</a></span> and treated implicitly by the scheme.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -300,7 +306,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00063">63</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00068">68</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -331,7 +337,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00069">69</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00081">81</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -364,6 +370,92 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ad2f1290db32f9cfc651229b41d58106b" name="ad2f1290db32f9cfc651229b41d58106b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2f1290db32f9cfc651229b41d58106b">&#9670;&#160;</a></span>compute_implicit_coefficient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass(this) source_term::source_term_t::compute_implicit_coefficient </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html">source_term_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d90/structfield__list_1_1field__list__t.html">field_list_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d7/d90/structtime__state_1_1time__state__t.html">time_state_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>time</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>The fields to which the coefficients are added, one for each component of the unknown. </td></tr>
+    <tr><td class="paramname">time</td><td>Time state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00070">70</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+
+</div>
+</div>
+<a id="acb9f29a9990401a0788beff03751bef1" name="acb9f29a9990401a0788beff03751bef1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb9f29a9990401a0788beff03751bef1">&#9670;&#160;</a></span>compute_implicit_coefficient_()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure, pass(this) source_term::source_term_t::compute_implicit_coefficient_ </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="../../d8/d03/structsource__term_1_1source__term__t.html">source_term_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d90/structfield__list_1_1field__list__t.html">field_list_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d7/d90/structtime__state_1_1time__state__t.html">time_state_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>time</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>The fields to which the coefficients are added, one for each component of the unknown. </td></tr>
+    <tr><td class="paramname">time</td><td>Time state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00074">74</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+
+</div>
+</div>
 <a id="a17f03549a1a6ff88e0332fedf5aebbf2" name="a17f03549a1a6ff88e0332fedf5aebbf2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a17f03549a1a6ff88e0332fedf5aebbf2">&#9670;&#160;</a></span>free() <span class="overload">[1/2]</span></h2>
 
@@ -387,7 +479,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00067">67</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00079">79</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -433,7 +525,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00061">61</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00066">66</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -479,7 +571,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00065">65</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00077">77</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -573,7 +665,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00059">59</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00064">64</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>
@@ -758,6 +850,30 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00047">47</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
+
+</div>
+</div>
+<a id="a7ffc10bf98d781916482f2fd14dd9470" name="a7ffc10bf98d781916482f2fd14dd9470"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ffc10bf98d781916482f2fd14dd9470">&#9670;&#160;</a></span>has_implicit_coefficient</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">logical source_term::source_term_t::has_implicit_coefficient = .false.</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../df/d69/source__term_8f90_source.html#l00061">61</a> of file <a class="el" href="../../df/d69/source__term_8f90_source.html">source_term.f90</a>.</p>
 
 </div>
 </div>

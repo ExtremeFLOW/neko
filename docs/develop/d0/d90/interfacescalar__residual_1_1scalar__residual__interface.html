@@ -106,7 +106,7 @@ $(function(){initNavTree('d0/d90/interfacescalar__residual_1_1scalar__residual__
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a8f952ec38c1e795a986f77feffe18f99" id="r_a8f952ec38c1e795a986f77feffe18f99"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f952ec38c1e795a986f77feffe18f99">scalar_residual_interface</a> (ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, bd, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:afe8c8335d2ac9ab76d986407b56c756a" id="r_afe8c8335d2ac9ab76d986407b56c756a"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe8c8335d2ac9ab76d986407b56c756a">scalar_residual_interface</a> (ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, implicit_coef, bd, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><dl class="params"><dt>Parameters</dt><dd>
@@ -120,6 +120,7 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">Xh</td><td>The SEM function space. </td></tr>
     <tr><td class="paramname">lambda</td><td>The thermal conductivity. </td></tr>
     <tr><td class="paramname">rho_cp</td><td>The density multiplied by the specific heat capacity. </td></tr>
+    <tr><td class="paramname">implicit_coef</td><td>Coefficient \( a \) of the source part \( a s \) treated implicitly, per unit \( \rho c_p \). Zero if there is none. </td></tr>
     <tr><td class="paramname">bd</td><td>The coefficeints from the BDF differencing scheme. </td></tr>
     <tr><td class="paramname">dt</td><td>The timestep. </td></tr>
     <tr><td class="paramname">n</td><td>The total number of degrees of freedom. </td></tr>
@@ -127,10 +128,10 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../da/d30/scalar__residual_8f90_source.html#l00066">66</a> of file <a class="el" href="../../da/d30/scalar__residual_8f90_source.html">scalar_residual.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/d30/scalar__residual_8f90_source.html#l00069">69</a> of file <a class="el" href="../../da/d30/scalar__residual_8f90_source.html">scalar_residual.f90</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a8f952ec38c1e795a986f77feffe18f99" name="a8f952ec38c1e795a986f77feffe18f99"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8f952ec38c1e795a986f77feffe18f99">&#9670;&#160;</a></span>scalar_residual_interface()</h2>
+<a id="afe8c8335d2ac9ab76d986407b56c756a" name="afe8c8335d2ac9ab76d986407b56c756a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe8c8335d2ac9ab76d986407b56c756a">&#9670;&#160;</a></span>scalar_residual_interface()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -186,6 +187,11 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>implicit_coef</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bd</em></span>, </td>
         </tr>
         <tr>
@@ -206,7 +212,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../da/d30/scalar__residual_8f90_source.html#l00066">66</a> of file <a class="el" href="../../da/d30/scalar__residual_8f90_source.html">scalar_residual.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../da/d30/scalar__residual_8f90_source.html#l00069">69</a> of file <a class="el" href="../../da/d30/scalar__residual_8f90_source.html">scalar_residual.f90</a>.</p>
 
 </div>
 </div>

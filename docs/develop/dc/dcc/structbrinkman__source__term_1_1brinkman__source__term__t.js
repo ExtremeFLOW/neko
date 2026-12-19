@@ -7,6 +7,8 @@ var structbrinkman__source__term_1_1brinkman__source__term__t =
     [ "compute", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#a09a69aae607fc8ac1f617a73743b19db", null ],
     [ "compute_", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#a5e647a4c416df314ca12ea1f72b49968", null ],
     [ "compute_", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#ad8b8d2a80107edb53b2d57054c608079", null ],
+    [ "compute_implicit_coefficient", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#ad2f1290db32f9cfc651229b41d58106b", null ],
+    [ "compute_implicit_coefficient_", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#acb9f29a9990401a0788beff03751bef1", null ],
     [ "free", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#a5adb44414aefb8bf27dc07b0ec5cf04f", null ],
     [ "free", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#a17f03549a1a6ff88e0332fedf5aebbf2", null ],
     [ "free_base", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#a6e55d83aed38229cc670287de0ef0ff4", null ],
@@ -19,6 +21,7 @@ var structbrinkman__source__term_1_1brinkman__source__term__t =
     [ "extrapolate", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#a2f81050c15948b866c2e2b53ba32a559", null ],
     [ "fields", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#aef4203c049e709cbc855edca89fa298e", null ],
     [ "filter", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#add1804a3cda91932ce71c8d4cbbd7973", null ],
+    [ "has_implicit_coefficient", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#a7ffc10bf98d781916482f2fd14dd9470", null ],
     [ "indicator", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#af7a8ed193e3fce5658c3e52b9b5f9aee", null ],
     [ "start_time", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#a27443e3344440dfb4d645750f885ccce", null ],
     [ "unfiltered", "dc/dcc/structbrinkman__source__term_1_1brinkman__source__term__t.html#aef9c81073b40ee915c99e0e0f705581c", null ]

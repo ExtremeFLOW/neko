@@ -115,7 +115,7 @@ $(function(){initNavTree('d3/d48/scalar__residual__cpu_8f90_source.html','../../
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../db/d3c/structscalar__residual__cpu_1_1scalar__residual__cpu__t.html">   19</a></span>  <span class="keyword">type</span>, <span class="keyword">public</span>, <span class="keyword">extends</span>(<a class="code hl_struct" href="../../de/de3/structscalar__residual_1_1scalar__residual__t.html">scalar_residual_t</a>) :: <a class="code hl_struct" href="../../db/d3c/structscalar__residual__cpu_1_1scalar__residual__cpu__t.html">scalar_residual_cpu_t</a></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>   <span class="keyword">contains</span><span class="comment"></span></div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">     !&gt; Compute the residual.</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../db/d3c/structscalar__residual__cpu_1_1scalar__residual__cpu__t.html#a79290e8f7e1d70b99c9855a5c99bb174">   22</a></span>     <span class="keywordtype">procedure</span>, <span class="keywordtype">nopass</span> :: compute =&gt; <a class="code hl_function" href="../../da/d78/namespacescalar__residual__cpu.html#a54bb20451bbcbc064b1ad19f386c96b8">scalar_residual_cpu_compute</a></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../db/d3c/structscalar__residual__cpu_1_1scalar__residual__cpu__t.html#a9d27d26590b5497420db0ac18888c35a">   22</a></span>     <span class="keywordtype">procedure</span>, <span class="keywordtype">nopass</span> :: compute =&gt; <a class="code hl_function" href="../../da/d78/namespacescalar__residual__cpu.html#a263e1b2bab293489c8c3ef687aa484f3">scalar_residual_cpu_compute</a></div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keyword">end type </span><a class="code hl_struct" href="../../db/d3c/structscalar__residual__cpu_1_1scalar__residual__cpu__t.html">scalar_residual_cpu_t</a></div>
 </div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
@@ -131,54 +131,57 @@ $(function(){initNavTree('d3/d48/scalar__residual__cpu_8f90_source.html','../../
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">  !! @param Xh The SEM function space.</span></div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">  !! @param lambda The thermal conductivity.</span></div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">  !! @param rho_cp The density multiplied by the specific heat capacity.</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">  !! @param bd The coefficeints from the BDF differencing scheme.</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">  !! @param dt The timestep.</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">  !! @param n The total number of degrees of freedom.</span></div>
-<div class="foldopen" id="foldopen00040" data-start="" data-end="">
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="../../da/d78/namespacescalar__residual__cpu.html#a54bb20451bbcbc064b1ad19f386c96b8">   40</a></span>  <span class="keyword">subroutine </span><a class="code hl_function" href="../../da/d78/namespacescalar__residual__cpu.html#a54bb20451bbcbc064b1ad19f386c96b8">scalar_residual_cpu_compute</a>(Ax, s, s_res, f_Xh, c_Xh, msh, Xh, &amp;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>       lambda, rho_cp, bd, dt, n)</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">class</span>(<a class="code hl_struct" href="../../d3/d2c/structax__product_1_1ax__t.html">ax_t</a>), <span class="keywordtype">intent(in)</span> :: Ax</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d7/d28/structmesh_1_1mesh__t.html">mesh_t</a>), <span class="keywordtype">intent(inout)</span> :: msh</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../da/d99/structspace_1_1space__t.html">space_t</a>), <span class="keywordtype">intent(inout)</span> :: Xh</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), <span class="keywordtype">intent(inout)</span> :: s</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), <span class="keywordtype">intent(inout)</span> :: s_res</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), <span class="keywordtype">intent(in)</span> :: f_Xh</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d0/dea/structcoefs_1_1coef__t.html">coef_t</a>), <span class="keywordtype">intent(inout)</span> :: c_Xh</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), <span class="keywordtype">intent(in)</span> :: lambda, rho_cp</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keywordtype">    real</span>(kind=<a class="code hl_variable" href="../../df/d48/namespacenum__types.html#ae2be59b6de7b874ce5c12fd87f9e8b5e">rp</a>), <span class="keywordtype">intent(in)</span> :: bd</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keywordtype">    real</span>(kind=<a class="code hl_variable" href="../../df/d48/namespacenum__types.html#ae2be59b6de7b874ce5c12fd87f9e8b5e">rp</a>), <span class="keywordtype">intent(in)</span> :: dt</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">integer</span>, <span class="keywordtype">intent(in)</span> :: n</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">integer</span> :: i</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="comment">!OCL NORECURRENCE, NOVREC, NOALIAS</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="comment">!DIR$ CONCURRENT</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="comment">!DIR$ IVDEP</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="comment">!GCC$ ivdep</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="comment">!$omp parallel do</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">do</span> i = 1, n</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>       c_xh%h1(i,1,1,1) = lambda%x(i,1,1,1)</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>       c_xh%h2(i,1,1,1) = rho_cp%x(i,1,1,1) * bd / dt</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keywordflow">    end do</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="comment">!$omp end parallel do</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    c_xh%ifh2 = .true.</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">call </span>ax%compute(s_res%x, s%x, c_xh, msh, xh)</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="comment">!OCL NORECURRENCE, NOVREC, NOALIAS</span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="comment">!DIR$ CONCURRENT</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="comment">!DIR$ IVDEP</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="comment">!GCC$ ivdep</span></div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="comment">!$omp parallel do</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordflow">do</span> i = 1, n</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>       s_res%x(i,1,1,1) = (-s_res%x(i,1,1,1)) + f_xh%x(i,1,1,1)</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keywordflow">    end do</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="comment">!$omp end parallel do</span></div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">  !! @param implicit_coef Coefficient \f$ a \f$ of the source part \f$ a s \f$</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">  !! treated implicitly, per unit \f$ \rho c_p \f$. Zero if there is none.</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">  !! @param bd The coefficeints from the BDF differencing scheme.</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">  !! @param dt The timestep.</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">  !! @param n The total number of degrees of freedom.</span></div>
+<div class="foldopen" id="foldopen00042" data-start="" data-end="">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="../../da/d78/namespacescalar__residual__cpu.html#a263e1b2bab293489c8c3ef687aa484f3">   42</a></span>  <span class="keyword">subroutine </span><a class="code hl_function" href="../../da/d78/namespacescalar__residual__cpu.html#a263e1b2bab293489c8c3ef687aa484f3">scalar_residual_cpu_compute</a>(Ax, s, s_res, f_Xh, c_Xh, msh, Xh, &amp;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>       lambda, rho_cp, implicit_coef, bd, dt, n)</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">class</span>(<a class="code hl_struct" href="../../d3/d2c/structax__product_1_1ax__t.html">ax_t</a>), <span class="keywordtype">intent(in)</span> :: Ax</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d7/d28/structmesh_1_1mesh__t.html">mesh_t</a>), <span class="keywordtype">intent(inout)</span> :: msh</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../da/d99/structspace_1_1space__t.html">space_t</a>), <span class="keywordtype">intent(inout)</span> :: Xh</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), <span class="keywordtype">intent(inout)</span> :: s</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), <span class="keywordtype">intent(inout)</span> :: s_res</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), <span class="keywordtype">intent(in)</span> :: f_Xh</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d0/dea/structcoefs_1_1coef__t.html">coef_t</a>), <span class="keywordtype">intent(inout)</span> :: c_Xh</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">type</span>(<a class="code hl_struct" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), <span class="keywordtype">intent(in)</span> :: lambda, rho_cp, implicit_coef</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keywordtype">    real</span>(kind=<a class="code hl_variable" href="../../df/d48/namespacenum__types.html#ae2be59b6de7b874ce5c12fd87f9e8b5e">rp</a>), <span class="keywordtype">intent(in)</span> :: bd</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keywordtype">    real</span>(kind=<a class="code hl_variable" href="../../df/d48/namespacenum__types.html#ae2be59b6de7b874ce5c12fd87f9e8b5e">rp</a>), <span class="keywordtype">intent(in)</span> :: dt</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">integer</span>, <span class="keywordtype">intent(in)</span> :: n</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">integer</span> :: i</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="comment">!OCL NORECURRENCE, NOVREC, NOALIAS</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="comment">!DIR$ CONCURRENT</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="comment">!DIR$ IVDEP</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="comment">!GCC$ ivdep</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="comment">!$omp parallel do</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">do</span> i = 1, n</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>       c_xh%h1(i,1,1,1) = lambda%x(i,1,1,1)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>       c_xh%h2(i,1,1,1) = rho_cp%x(i,1,1,1) * bd / dt - &amp;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            rho_cp%x(i,1,1,1) * implicit_coef%x(i,1,1,1)</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keywordflow">    end do</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="comment">!$omp end parallel do</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    c_xh%ifh2 = .true.</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">call </span>ax%compute(s_res%x, s%x, c_xh, msh, xh)</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="comment">!OCL NORECURRENCE, NOVREC, NOALIAS</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="comment">!DIR$ CONCURRENT</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="comment">!DIR$ IVDEP</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="comment">!GCC$ ivdep</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="comment">!$omp parallel do</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">do</span> i = 1, n</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>       s_res%x(i,1,1,1) = (-s_res%x(i,1,1,1)) + f_xh%x(i,1,1,1)</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keywordflow">    end do</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="comment">!$omp end parallel do</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
 </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="keyword">end subroutine </span><a class="code hl_function" href="../../da/d78/namespacescalar__residual__cpu.html#a54bb20451bbcbc064b1ad19f386c96b8">scalar_residual_cpu_compute</a></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="keyword">end module </span><a class="code hl_namespace" href="../../da/d78/namespacescalar__residual__cpu.html">scalar_residual_cpu</a></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="keyword">end subroutine </span><a class="code hl_function" href="../../da/d78/namespacescalar__residual__cpu.html#a263e1b2bab293489c8c3ef687aa484f3">scalar_residual_cpu_compute</a></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keyword">end module </span><a class="code hl_namespace" href="../../da/d78/namespacescalar__residual__cpu.html">scalar_residual_cpu</a></div>
 <div class="ttc" id="anamespaceax__product_html"><div class="ttname"><a href="../../d2/dd1/namespaceax__product.html">ax_product</a></div><div class="ttdoc">Defines a Matrix-vector product.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/dd6/ax_8f90_source.html#l00034">ax.f90:34</a></div></div>
 <div class="ttc" id="anamespacecoefs_html"><div class="ttname"><a href="../../d6/dbe/namespacecoefs.html">coefs</a></div><div class="ttdoc">Coefficients.</div><div class="ttdef"><b>Definition</b> <a href="../../db/d85/coef_8f90_source.html#l00034">coef.f90:34</a></div></div>
 <div class="ttc" id="anamespacefield_html"><div class="ttname"><a href="../../dc/da9/namespacefield.html">field</a></div><div class="ttdoc">Defines a field.</div><div class="ttdef"><b>Definition</b> <a href="../../d3/dc1/field_8f90_source.html#l00034">field.f90:34</a></div></div>
@@ -186,7 +189,7 @@ $(function(){initNavTree('d3/d48/scalar__residual__cpu_8f90_source.html','../../
 <div class="ttc" id="anamespacenum__types_html"><div class="ttname"><a href="../../df/d48/namespacenum__types.html">num_types</a></div><div class="ttdef"><b>Definition</b> <a href="../../dc/d99/num__types_8f90_source.html#l00001">num_types.f90:1</a></div></div>
 <div class="ttc" id="anamespacenum__types_html_ae2be59b6de7b874ce5c12fd87f9e8b5e"><div class="ttname"><a href="../../df/d48/namespacenum__types.html#ae2be59b6de7b874ce5c12fd87f9e8b5e">num_types::rp</a></div><div class="ttdeci">integer, parameter, public rp</div><div class="ttdoc">Global precision used in computations.</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d99/num__types_8f90_source.html#l00014">num_types.f90:14</a></div></div>
 <div class="ttc" id="anamespacescalar__residual__cpu_html"><div class="ttname"><a href="../../da/d78/namespacescalar__residual__cpu.html">scalar_residual_cpu</a></div><div class="ttdoc">Residuals in the scalar equation (CPU version).</div><div class="ttdef"><b>Definition</b> <a href="#l00002">scalar_residual_cpu.f90:2</a></div></div>
-<div class="ttc" id="anamespacescalar__residual__cpu_html_a54bb20451bbcbc064b1ad19f386c96b8"><div class="ttname"><a href="../../da/d78/namespacescalar__residual__cpu.html#a54bb20451bbcbc064b1ad19f386c96b8">scalar_residual_cpu::scalar_residual_cpu_compute</a></div><div class="ttdeci">subroutine scalar_residual_cpu_compute(ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, bd, dt, n)</div><div class="ttdoc">Compute the residual.</div><div class="ttdef"><b>Definition</b> <a href="#l00040">scalar_residual_cpu.f90:42</a></div></div>
+<div class="ttc" id="anamespacescalar__residual__cpu_html_a263e1b2bab293489c8c3ef687aa484f3"><div class="ttname"><a href="../../da/d78/namespacescalar__residual__cpu.html#a263e1b2bab293489c8c3ef687aa484f3">scalar_residual_cpu::scalar_residual_cpu_compute</a></div><div class="ttdeci">subroutine scalar_residual_cpu_compute(ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, implicit_coef, bd, dt, n)</div><div class="ttdoc">Compute the residual.</div><div class="ttdef"><b>Definition</b> <a href="#l00042">scalar_residual_cpu.f90:44</a></div></div>
 <div class="ttc" id="anamespacescalar__residual_html"><div class="ttname"><a href="../../dc/de7/namespacescalar__residual.html">scalar_residual</a></div><div class="ttdoc">Defines the residual for the scalar transport equation.</div><div class="ttdef"><b>Definition</b> <a href="../../da/d30/scalar__residual_8f90_source.html#l00034">scalar_residual.f90:34</a></div></div>
 <div class="ttc" id="anamespacespace_html"><div class="ttname"><a href="../../d5/d0d/namespacespace.html">space</a></div><div class="ttdoc">Defines a function space.</div><div class="ttdef"><b>Definition</b> <a href="../../d0/da4/space_8f90_source.html#l00034">space.f90:34</a></div></div>
 <div class="ttc" id="astructax__product_1_1ax__t_html"><div class="ttname"><a href="../../d3/d2c/structax__product_1_1ax__t.html">ax_product::ax_t</a></div><div class="ttdoc">Base type for a matrix-vector product providing .</div><div class="ttdef"><b>Definition</b> <a href="../../dc/dd6/ax_8f90_source.html#l00044">ax.f90:44</a></div></div>

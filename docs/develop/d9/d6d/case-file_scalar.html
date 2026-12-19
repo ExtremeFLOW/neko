@@ -189,8 +189,19 @@ Initial conditions</h1>
 </ol>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
 Source terms</h1>
-<p>The configuration of source terms is the same as for the fluid. A demonstration of using source terms for the scalar can be found in the <span class="tt">scalar_mms</span> example.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+<p>The configuration of source terms is the same as for the <a class="el" href="../../d6/dcf/case-file_fluid.html#case-file_fluid-source-term">fluid</a>. A demonstration of using source terms for the scalar can be found in the <span class="tt">scalar_mms</span> example.</p>
+<h2 class="doxsection"><a class="anchor" id="case-file_scalar-implicit-source"></a>
+Implicit treatment of linear sources</h2>
+<p>A part of the source that is linear in the scalar \( s \) can be treated implicitly with the <span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span> source term. The keyword <span class="tt">implicit_coefficient_field_names</span> names a field \( a \) in the <span class="tt">neko_registry</span>, and the source becomes \( b + a s \), where \( b \) is the field in <span class="tt">field_names</span>. Like <span class="tt">field_names</span>, it is an array with one entry for each component, so for the scalar it holds a single name. The term \( a s \) is moved into the Helmholtz operator of the scalar, using \( a \) as given and the new value of \( s \), whereas \( b \) is extrapolated in time like other explicit terms. Both \( a \) and \( b \) are per unit \( \rho c_p \). A negative \( a \), a sink, makes the system more diagonally dominant and removes the time-step restriction of the explicit treatment.</p>
+<p>Leave <span class="tt">solver.projection_space_size</span> at its default of <span class="tt">0</span> for any scalar with an implicit source. A change in the coefficient changes the Helmholtz operator and invalidates the stored projection data. Therefore, a positive projection space size is treated as a setup error when implicit sources are present in the case file.</p>
+<div class="fragment"><div class="line">&quot;source_terms&quot;: [</div>
+<div class="line">   {</div>
+<div class="line">      &quot;type&quot;: &quot;field&quot;,</div>
+<div class="line">      &quot;field_names&quot;: [&quot;source_b&quot;],</div>
+<div class="line">      &quot;implicit_coefficient_field_names&quot;: [&quot;source_a&quot;]</div>
+<div class="line">   }</div>
+<div class="line">]</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 Linear solver configuration</h1>
 <p>Should be provided as an object under the <span class="tt">solver</span> keyword. For available configuration options, see the corresponding documentation for the fliud. A standard choice would be <span class="tt">"type": "<a class="el" href="../../d9/df6/namespacecg.html" title="Defines various Conjugate Gradient methods.">cg</a>"</span> and <span class="tt">"preconditioner": "<a class="el" href="../../dd/d49/namespacejacobi.html" title="Jacobi preconditioner.">jacobi</a>"</span>.</p>
 <p>As for the fluid, the solver can be configured with strict convergence criteria, by setting the <span class="tt">strict_convergence</span> keyword of the scalar to <span class="tt">true</span>. If the solver does not converge to the specified tolerance within the specified number of iterations, the simulation will then be terminated, rather than only reporting it in the log. Unlike the fluid, a scalar has no <span class="tt">allow_stabilization</span> keyword, so a strict scalar terminates the simulation at its first solve that does not converge, including at the start of the run. The keyword belongs to each scalar, so with several scalars under <span class="tt">case.scalars</span> it is set for each of them separately. The <span class="tt">case.fluid.strict_convergence</span> keyword does not apply to the scalars.</p>

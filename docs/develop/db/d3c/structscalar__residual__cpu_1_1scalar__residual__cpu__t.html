@@ -126,15 +126,15 @@ Collaboration diagram for scalar_residual_cpu::scalar_residual_cpu_t:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a79290e8f7e1d70b99c9855a5c99bb174" id="r_a79290e8f7e1d70b99c9855a5c99bb174"><td class="memItemLeft" align="right" valign="top">procedure, nopass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79290e8f7e1d70b99c9855a5c99bb174">compute</a> (ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, bd, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
-<tr class="memdesc:a79290e8f7e1d70b99c9855a5c99bb174"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the residual.  <br /></td></tr>
+<tr class="memitem:a9d27d26590b5497420db0ac18888c35a" id="r_a9d27d26590b5497420db0ac18888c35a"><td class="memItemLeft" align="right" valign="top">procedure, nopass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d27d26590b5497420db0ac18888c35a">compute</a> (ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, implicit_coef, bd, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memdesc:a9d27d26590b5497420db0ac18888c35a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the residual.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
 <p class="definition">Definition at line <a class="el" href="../../d3/d48/scalar__residual__cpu_8f90_source.html#l00019">19</a> of file <a class="el" href="../../d3/d48/scalar__residual__cpu_8f90_source.html">scalar_residual_cpu.f90</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function/Subroutine Documentation</h2>
-<a id="a79290e8f7e1d70b99c9855a5c99bb174" name="a79290e8f7e1d70b99c9855a5c99bb174"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a79290e8f7e1d70b99c9855a5c99bb174">&#9670;&#160;</a></span>compute()</h2>
+<a id="a9d27d26590b5497420db0ac18888c35a" name="a9d27d26590b5497420db0ac18888c35a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d27d26590b5497420db0ac18888c35a">&#9670;&#160;</a></span>compute()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -190,6 +190,11 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>implicit_coef</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bd</em></span>, </td>
         </tr>
         <tr>
@@ -220,6 +225,7 @@ Static Public Member Functions</h2></td></tr>
     <tr><td class="paramname">Xh</td><td>The SEM function space. </td></tr>
     <tr><td class="paramname">lambda</td><td>The thermal conductivity. </td></tr>
     <tr><td class="paramname">rho_cp</td><td>The density multiplied by the specific heat capacity. </td></tr>
+    <tr><td class="paramname">implicit_coef</td><td>Coefficient \( a \) of the source part \( a s \) treated implicitly, per unit \( \rho c_p \). Zero if there is none. </td></tr>
     <tr><td class="paramname">bd</td><td>The coefficeints from the BDF differencing scheme. </td></tr>
     <tr><td class="paramname">dt</td><td>The timestep. </td></tr>
     <tr><td class="paramname">n</td><td>The total number of degrees of freedom. </td></tr>
@@ -227,7 +233,7 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="../../de/de3/structscalar__residual_1_1scalar__residual__t.html#ad1fdacf494947f29e9b4abfb0cfae4fa">scalar_residual::scalar_residual_t</a>.</p>
+<p>Implements <a class="el" href="../../de/de3/structscalar__residual_1_1scalar__residual__t.html#a96bbe9334b57c31599c95aba57c26b0e">scalar_residual::scalar_residual_t</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="../../d3/d48/scalar__residual__cpu_8f90_source.html#l00022">22</a> of file <a class="el" href="../../d3/d48/scalar__residual__cpu_8f90_source.html">scalar_residual_cpu.f90</a>.</p>
 

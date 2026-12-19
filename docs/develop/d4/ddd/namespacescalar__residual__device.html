@@ -108,11 +108,11 @@ Data Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
-<tr class="memitem:a4e7135b5eb06b0a88b85b4cc565f0830" id="r_a4e7135b5eb06b0a88b85b4cc565f0830"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e7135b5eb06b0a88b85b4cc565f0830">scalar_residual_device_compute</a> (ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, bd, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
+<tr class="memitem:aff35e915df8a4acf883cc6dba06152b3" id="r_aff35e915df8a4acf883cc6dba06152b3"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff35e915df8a4acf883cc6dba06152b3">scalar_residual_device_compute</a> (ax, s, s_res, f_xh, c_xh, msh, xh, lambda, rho_cp, implicit_coef, bd, <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a>, <a class="el" href="../../d7/d7f/cuda_2dynamic__smagorinsky__nut__kernel_8h.html#ab5601dfbb67d40420d16cc4bf72423af">n</a>)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
-<a id="a4e7135b5eb06b0a88b85b4cc565f0830" name="a4e7135b5eb06b0a88b85b4cc565f0830"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4e7135b5eb06b0a88b85b4cc565f0830">&#9670;&#160;</a></span>scalar_residual_device_compute()</h2>
+<a id="aff35e915df8a4acf883cc6dba06152b3" name="aff35e915df8a4acf883cc6dba06152b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff35e915df8a4acf883cc6dba06152b3">&#9670;&#160;</a></span>scalar_residual_device_compute()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -168,6 +168,11 @@ Functions/Subroutines</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>implicit_coef</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bd</em></span>, </td>
         </tr>
         <tr>
@@ -192,21 +197,23 @@ Functions/Subroutines</h2></td></tr>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="../../d4/ddd/namespacescalar__residual__device_a4e7135b5eb06b0a88b85b4cc565f0830_cgraph.png" border="0" usemap="#ad4/ddd/namespacescalar__residual__device_a4e7135b5eb06b0a88b85b4cc565f0830_cgraph" loading="lazy" alt=""/></div>
-<map name="ad4/ddd/namespacescalar__residual__device_a4e7135b5eb06b0a88b85b4cc565f0830_cgraph" id="ad4/ddd/namespacescalar__residual__device_a4e7135b5eb06b0a88b85b4cc565f0830_cgraph">
-<area shape="rect" title=" " alt="" coords="5,84,183,145"/>
+<div class="center"><img src="../../d4/ddd/namespacescalar__residual__device_aff35e915df8a4acf883cc6dba06152b3_cgraph.png" border="0" usemap="#ad4/ddd/namespacescalar__residual__device_aff35e915df8a4acf883cc6dba06152b3_cgraph" loading="lazy" alt=""/></div>
+<map name="ad4/ddd/namespacescalar__residual__device_aff35e915df8a4acf883cc6dba06152b3_cgraph" id="ad4/ddd/namespacescalar__residual__device_aff35e915df8a4acf883cc6dba06152b3_cgraph">
+<area shape="rect" title=" " alt="" coords="5,117,183,178"/>
 <area shape="rect" href="../../d2/d73/namespacedevice__math.html#a5bc420eefcedaedd955663f62d9e5e89" title="Multiplication by constant c ." alt="" coords="257,5,414,50"/>
-<area shape="poly" title=" " alt="" coords="174,81,230,60,252,54,248,57,232,65,176,85"/>
+<area shape="poly" title=" " alt="" coords="137,114,181,86,229,60,247,55,242,58,232,65,184,91,141,118"/>
 <area shape="rect" href="../../d2/d73/namespacedevice__math.html#a855e85405a5eb63227e1970691aa2a5a" title="Copy a vector ." alt="" coords="238,74,432,102"/>
-<area shape="poly" title=" " alt="" coords="182,102,225,99,220,101,184,107"/>
-<area shape="rect" href="../../d6/d2e/scalar__residual_8cu.html#a4a8e1c9711a0d75cbf7d00b71d9e742f" title=" " alt="" coords="231,126,440,154"/>
-<area shape="poly" title=" " alt="" coords="183,121,218,126,212,128,184,126"/>
-<area shape="rect" href="../../d7/d46/scalar__residual_8c.html#a601e0ff5fa599043701f6ac2066733f6" title=" " alt="" coords="250,177,421,222"/>
-<area shape="poly" title=" " alt="" coords="178,143,232,162,253,172,247,172,230,168,178,148"/>
-<area shape="rect" href="../../d7/da7/cuda_2scalar__residual__update__kernel_8h.html#a05bc0dfe8ee405ae83ffa9e191351ce8" title=" " alt="" coords="488,117,659,162"/>
-<area shape="poly" title=" " alt="" coords="440,137,475,139,470,140,441,142"/>
-<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="508,186,639,214"/>
-<area shape="poly" title=" " alt="" coords="421,197,495,200,490,200,421,202"/>
+<area shape="poly" title=" " alt="" coords="182,123,230,110,262,105,257,107,231,116,184,127"/>
+<area shape="rect" href="../../d2/d73/namespacedevice__math.html#aa2bae1e5f8437356c3c44335559bc98c" title="Returns ." alt="" coords="257,125,414,170"/>
+<area shape="poly" title=" " alt="" coords="183,145,244,147,239,149,184,150"/>
+<area shape="rect" href="../../d6/d2e/scalar__residual_8cu.html#a4a8e1c9711a0d75cbf7d00b71d9e742f" title=" " alt="" coords="231,194,440,222"/>
+<area shape="poly" title=" " alt="" coords="183,168,231,180,262,189,257,190,230,185,183,173"/>
+<area shape="rect" href="../../d7/d46/scalar__residual_8c.html#a601e0ff5fa599043701f6ac2066733f6" title=" " alt="" coords="250,245,421,290"/>
+<area shape="poly" title=" " alt="" coords="139,176,184,205,232,231,247,239,242,239,229,235,181,209,138,182"/>
+<area shape="rect" href="../../d7/da7/cuda_2scalar__residual__update__kernel_8h.html#a05bc0dfe8ee405ae83ffa9e191351ce8" title=" " alt="" coords="488,185,659,230"/>
+<area shape="poly" title=" " alt="" coords="440,205,475,207,470,208,441,210"/>
+<area shape="rect" href="../../d6/df3/jit_8c.html#a7f4d1566adfd93b0565147e32387abf6" title=" " alt="" coords="508,254,639,282"/>
+<area shape="poly" title=" " alt="" coords="421,265,495,268,490,268,421,270"/>
 </map>
 </div>
 

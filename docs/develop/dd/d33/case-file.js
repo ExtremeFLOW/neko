@@ -66,7 +66,9 @@ var case_file =
       [ "Turbulence modelling", "d9/d6d/case-file_scalar.html#autotoc_md100", null ],
       [ "Boundary conditions", "d9/d6d/case-file_scalar.html#case-file_scalar-boundary-conditions", null ],
       [ "Initial conditions", "d9/d6d/case-file_scalar.html#autotoc_md101", null ],
-      [ "Source terms", "d9/d6d/case-file_scalar.html#autotoc_md102", null ],
+      [ "Source terms", "d9/d6d/case-file_scalar.html#autotoc_md102", [
+        [ "Implicit treatment of linear sources", "d9/d6d/case-file_scalar.html#case-file_scalar-implicit-source", null ]
+      ] ],
       [ "Linear solver configuration", "d9/d6d/case-file_scalar.html#autotoc_md103", null ],
       [ "Full parameter table", "d9/d6d/case-file_scalar.html#autotoc_md104", null ]
     ] ]

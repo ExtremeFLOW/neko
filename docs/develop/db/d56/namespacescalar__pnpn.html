@@ -121,6 +121,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a5bc7c6cbc66ce116d725461cc7aff9de" id="r_a5bc7c6cbc66ce116d725461cc7aff9de"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bc7c6cbc66ce116d725461cc7aff9de">scalar_pnpn_restart</a> (this, chkp)</td></tr>
 <tr class="memitem:ae9cb374a82558fd2a9518313a098672b" id="r_ae9cb374a82558fd2a9518313a098672b"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9cb374a82558fd2a9518313a098672b">scalar_pnpn_free</a> (this)</td></tr>
 <tr class="memitem:a02dec199dcccfda5a426be5e11a59322" id="r_a02dec199dcccfda5a426be5e11a59322"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02dec199dcccfda5a426be5e11a59322">scalar_pnpn_step</a> (this, time, ext_bdf, dt_controller, ksp_results)</td></tr>
+<tr class="memitem:a96f9d9d3273250ad090dbba4045d357c" id="r_a96f9d9d3273250ad090dbba4045d357c"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96f9d9d3273250ad090dbba4045d357c">compute_implicit_coef</a> (this, time, implicit_coef)</td></tr>
+<tr class="memdesc:a96f9d9d3273250ad090dbba4045d357c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the coefficient of the source parts that are linear in the scalar and treated implicitly.  <br /></td></tr>
 <tr class="memitem:ad0f0e5d3f3bacefca090315ad14e8716" id="r_ad0f0e5d3f3bacefca090315ad14e8716"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0f0e5d3f3bacefca090315ad14e8716">print_debug</a> (this)</td></tr>
 <tr class="memitem:a7ed67f486d36d106867f3195e9fbaf24" id="r_a7ed67f486d36d106867f3195e9fbaf24"><td class="memItemLeft" align="right" valign="top">subroutine&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ed67f486d36d106867f3195e9fbaf24">scalar_pnpn_setup_bcs_</a> (this, <a class="el" href="../../dc/d44/namespaceuser.html">user</a>, params)</td></tr>
 <tr class="memdesc:a7ed67f486d36d106867f3195e9fbaf24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize boundary conditions.  <br /></td></tr>
@@ -135,6 +137,49 @@ Variables</h2></td></tr>
 <tr class="memdesc:a171378f49b95a037ab91cca3f698476c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The size of <span class="tt"><a class="el" href="#a3188e9c7595c46483c3ffc10200c7221" title="Registry of scalar Pn/Pn boundary condition allocators.">scalar_pnpn_bc_registry</a></span>.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
+<a id="a96f9d9d3273250ad090dbba4045d357c" name="a96f9d9d3273250ad090dbba4045d357c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96f9d9d3273250ad090dbba4045d357c">&#9670;&#160;</a></span>compute_implicit_coef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine scalar_pnpn::compute_implicit_coef </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="../../d9/dfd/structscalar__pnpn_1_1scalar__pnpn__t.html">scalar_pnpn_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d7/d90/structtime__state_1_1time__state__t.html">time_state_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>), intent(inout), target</td>          <td class="paramname"><span class="paramname"><em>implicit_coef</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">time</td><td>The time state. </td></tr>
+    <tr><td class="paramname">implicit_coef</td><td>The coefficient, per unit \( \rho c_p \). Zero if no source term has such a part. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00617">617</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+
+</div>
+</div>
 <a id="ad0f0e5d3f3bacefca090315ad14e8716" name="ad0f0e5d3f3bacefca090315ad14e8716"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad0f0e5d3f3bacefca090315ad14e8716">&#9670;&#160;</a></span>print_debug()</h2>
 
@@ -158,7 +203,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00599">599</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00633">633</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -185,7 +230,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00413">413</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00421">421</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -287,7 +332,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00223">223</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00224">224</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -318,7 +363,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00328">328</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00336">336</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -349,7 +394,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00342">342</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00350">350</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -392,7 +437,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00620">620</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00654">654</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -439,7 +484,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Apply strong boundary conditions.</p>
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00464">464</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00472">472</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -476,7 +521,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00717">717</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00751">751</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -501,7 +546,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00200">200</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00201">201</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -525,7 +570,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00204">204</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html#l00205">205</a> of file <a class="el" href="../../d0/dc1/scalar__pnpn_8f90_source.html">scalar_pnpn.f90</a>.</p>
 
 </div>
 </div>
