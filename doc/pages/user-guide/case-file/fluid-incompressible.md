@@ -21,7 +21,8 @@ As an alternative to providing material properties in the case file, it is
 possible to do that in a special routine in the user file. This is demonstrated
 in the `rayleigh_benard_cylinder` example. Ultimately, both `rho` and `mu` have
 to be set in the subroutine.  Additionally, this allows to change the material
-properties in time. Yet another options is to directly manipulate the case file
+properties in time or space, which must then be declared with
+`material_properties_variation`, see below. Yet another options is to directly manipulate the case file
 programmatically in the `user_startup` routine and inject the material
 properties there. This is demonstrated in the `rayleigh_benard` example.
 
@@ -34,6 +35,45 @@ stress tensor requires solving the 3 equations for the velocity components in a
 coupled manner, which requires an appropriate linear solver. By default, Neko
 will use the simplified form of the tensor, and the full one must be selected
 by the user by setting `full_stress_formulation` to true.
+
+### Variation of the material properties
+How the density and the viscosity vary is declared with
+`material_properties_variation`, which applies to both and takes one of the
+following values.
+
+- `constant`: uniform in space and constant in time. This is the default. If
+  the material properties are set in the user file, the routine is only called
+  for the fluid at initialization. Scalars still call it every time step, with
+  their own `scheme_name`.
+- `time_dependent`: uniform in space, but changing in time. The user routine is
+  called every time step, and must fill each field with a single value. The
+  solver uses the first value of the field, without checking the others.
+- `field`: varying in space, and possibly in time. The user routine is called
+  every time step. This requires `full_stress_formulation` to be true.
+
+If only one of the properties varies, select the value that describes that one.
+
+Properties that are not `constant` must be set in the user file. The user
+routine must then set all the material properties, also those that do not vary,
+because the values in the case file are not used. Unless `field` is selected,
+the properties are checked to be uniform when the simulation starts.
+
+The turbulent viscosity given by `nut_field` is accounted for separately, and
+does not require changing `material_properties_variation`.
+
+On device backends, the solver uses the values on the device. The host values of
+the density and viscosity fields are filled at initialization, but not updated
+afterwards. Copy them from the device before reading them on the host.
+
+There are some limitations for properties that are not `constant`.
+
+- If the flow rate is forced, the base flow used to adjust it is recomputed when
+  a uniform property changes, but not when a property varying in space does.
+  With `nut_field`, the total viscosity varies in space, so a change in the
+  viscosity alone does not trigger it either.
+- If the mesh is moving, the user routine is called before the mesh is moved to
+  the new time. Properties given as a function of the coordinates therefore lag
+  behind the mesh by one time step.
 
 ## Spectral vanishing viscosity {#case-file-svv}
 
@@ -1866,6 +1906,7 @@ concisely directly in the table.
 | `Re`                                               | The Reynolds number.                                                                              | Positive real                                               | -             |
 | `rho`                                              | The density of the fluid.                                                                         | Positive real                                               | -             |
 | `mu`                                               | The dynamic viscosity of the fluid.                                                               | Positive real                                               | -             |
+| `material_properties_variation`                    | How the density and viscosity vary, see [Material properties](#case-file_fluid).                  | `constant`, `time_dependent`, `field`                       | `constant`    |
 | `nut_field`                                        | The name of the turbulent viscosity field.                                                        | String                                                      | -             |
 | `output_control`                                   | Defines the interpretation of `output_value` to define the frequency of writing checkpoint files. | `nsamples`, `simulationtime`, `tsteps`, `never`             | -             |
 | `output_value`                                     | The frequency of sampling in terms of `output_control`.                                           | Positive real or integer                                    | -             |

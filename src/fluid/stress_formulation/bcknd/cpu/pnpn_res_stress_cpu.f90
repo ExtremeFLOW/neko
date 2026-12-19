@@ -11,6 +11,7 @@ module pnpn_res_stress_cpu
   use mesh, only : mesh_t
   use num_types, only : rp
   use space, only : space_t
+  use material_property, only : material_property_t
   use math, only : rzero, col2, copy, invers2, cmult2
   use, intrinsic :: iso_c_binding, only : c_ptr
   implicit none
@@ -46,8 +47,8 @@ contains
     class(Ax_t), intent(inout) :: Ax
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     type(c_ptr), intent(inout) :: event
     real(kind=rp) :: dtbd
     real(kind=rp) :: w1, w2, w3
@@ -78,7 +79,7 @@ contains
 
     n = c_Xh%dof%size()
 
-    call invers2(c_Xh%h1, rho%x, n)
+    call invers2(c_Xh%h1, rho%f%x, n)
     call rzero(c_Xh%h2, n)
     c_Xh%ifh2 = .false.
 
@@ -86,9 +87,9 @@ contains
     call curl(ta1, ta2, ta3, u_e, v_e, w_e, work1, work2, c_Xh)
     call curl(wa1, wa2, wa3, ta1, ta2, ta3, work1, work2, c_Xh)
 
-    call col2(wa1%x, mu%x, n)
-    call col2(wa2%x, mu%x, n)
-    call col2(wa3%x, mu%x, n)
+    call col2(wa1%x, mu%f%x, n)
+    call col2(wa2%x, mu%f%x, n)
+    call col2(wa3%x, mu%f%x, n)
 
 
     ! The strain rate tensor
@@ -97,9 +98,9 @@ contains
 
 
     ! Gradient of viscosity
-    call dudxyz(ta1%x, mu%x, c_Xh%drdx, c_Xh%dsdx, c_Xh%dtdx, c_Xh)
-    call dudxyz(ta2%x, mu%x, c_Xh%drdy, c_Xh%dsdy, c_Xh%dtdy, c_Xh)
-    call dudxyz(ta3%x, mu%x, c_Xh%drdz, c_Xh%dsdz, c_Xh%dtdz, c_Xh)
+    call dudxyz(ta1%x, mu%f%x, c_Xh%drdx, c_Xh%dsdx, c_Xh%dtdx, c_Xh)
+    call dudxyz(ta2%x, mu%f%x, c_Xh%drdy, c_Xh%dsdy, c_Xh%dtdy, c_Xh)
+    call dudxyz(ta3%x, mu%f%x, c_Xh%drdz, c_Xh%dsdz, c_Xh%dtdz, c_Xh)
 
     ! Subtract the two terms of the viscous stress to get
     ! \nabla x \nabla u - S^T \nabla \mu, and form
@@ -126,12 +127,12 @@ contains
             + ta2%x(i,1,1,1) * s23%x(i,1,1,1) &
             + ta3%x(i,1,1,1) * s33%x(i,1,1,1))
 
-       ta1%x(i,1,1,1) = f_x%x(i,1,1,1) / rho%x(i,1,1,1) &
-            - ((w1 / rho%x(i,1,1,1)) * c_Xh%B(i,1,1,1))
-       ta2%x(i,1,1,1) = f_y%x(i,1,1,1) / rho%x(i,1,1,1) &
-            - ((w2 / rho%x(i,1,1,1)) * c_Xh%B(i,1,1,1))
-       ta3%x(i,1,1,1) = f_z%x(i,1,1,1) / rho%x(i,1,1,1) &
-            - ((w3 / rho%x(i,1,1,1)) * c_Xh%B(i,1,1,1))
+       ta1%x(i,1,1,1) = f_x%x(i,1,1,1) / rho%f%x(i,1,1,1) &
+            - ((w1 / rho%f%x(i,1,1,1)) * c_Xh%B(i,1,1,1))
+       ta2%x(i,1,1,1) = f_y%x(i,1,1,1) / rho%f%x(i,1,1,1) &
+            - ((w2 / rho%f%x(i,1,1,1)) * c_Xh%B(i,1,1,1))
+       ta3%x(i,1,1,1) = f_z%x(i,1,1,1) / rho%f%x(i,1,1,1) &
+            - ((w3 / rho%f%x(i,1,1,1)) * c_Xh%B(i,1,1,1))
     end do
     !$omp end parallel do
 
@@ -230,8 +231,8 @@ contains
     type(field_t), intent(inout) :: u_res, v_res, w_res
     type(field_t), intent(in) :: f_x, f_y, f_z
     type(coef_t), intent(inout) :: c_Xh
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
     integer :: temp_indices(3)
@@ -239,8 +240,8 @@ contains
     integer, intent(in) :: n
     integer :: i
 
-    call copy(c_Xh%h1, mu%x, n)
-    call cmult2(c_Xh%h2, rho%x, bd / dt, n)
+    call copy(c_Xh%h1, mu%f%x, n)
+    call cmult2(c_Xh%h2, rho%f%x, bd / dt, n)
     c_Xh%ifh2 = .true.
 
     ! Viscous stresses

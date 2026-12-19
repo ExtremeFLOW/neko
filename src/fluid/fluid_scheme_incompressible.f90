@@ -60,8 +60,10 @@ module fluid_scheme_incompressible
   use user_intf, only : user_t, dummy_user_material_properties, &
        user_material_properties_intf
   use utils, only : neko_error
-  use field_math, only : field_cfill, field_addcol3, field_copy, field_sub3
-  use device, only : glb_cmd_event, DEVICE_TO_HOST, device_memcpy
+  use field_math, only : field_addcol3, field_copy, field_glmin, field_sub3
+  use device, only : glb_cmd_event, DEVICE_TO_HOST
+  use material_property, only : material_property_t, MP_CONSTANT, &
+       MP_TIME_DEPENDENT, MP_FIELD, material_property_variation_from_name
   use time_state, only : time_state_t
   use spectral_vanishing_viscosity, only : svv_t
   use flow_ic, only : set_flow_ic_user_incompressible
@@ -99,12 +101,13 @@ module fluid_scheme_incompressible
      !> The turbulent kinematic viscosity field name
      character(len=:), allocatable :: nut_field_name
 
-     ! The total viscosity field
-     type(field_t), pointer :: mu_tot => null()
-
-     !> Whether a user routine re-evaluates the material properties every
-     !! time-step, in which case their host values have to be refreshed.
-     logical :: variable_material_properties = .false.
+     !> The density, with its variation in space and time.
+     type(material_property_t) :: rho
+     !> The dynamic viscosity, with its variation in space and time.
+     type(material_property_t) :: mu
+     !> The total dynamic viscosity, including the turbulent viscosity, with
+     !! its variation in space and time.
+     type(material_property_t) :: mu_tot
 
      !> Global number of GLL points for the fluid (not unique)
      integer(kind=i8) :: glb_n_points
@@ -375,7 +378,7 @@ contains
              end if
           end if
           allocate(this%svv)
-          call this%svv%init(params, this%c_Xh, this%rho)
+          call this%svv%init(params, this%c_Xh, this%rho%f)
        end if
     end if
 
@@ -471,9 +474,9 @@ contains
     nullify(this%f_x)
     nullify(this%f_y)
     nullify(this%f_z)
-    nullify(this%rho)
-    nullify(this%mu)
-    nullify(this%mu_tot)
+    call this%rho%free()
+    call this%mu%free()
+    call this%mu_tot%free()
 
     call this%dm_Xh%free()
     call this%Xh%free()
@@ -654,36 +657,39 @@ contains
   end function fluid_compute_cfl
 
 
-  !> Call user material properties routine and update the values of `mu`
-  !! if necessary.
-  !! @param t Time value.
-  !! @param tstep Current time step.
+  !> Update the material properties that vary in time.
+  !! @details The user routine is only called when the properties are not
+  !! constant. The values of time-dependent properties are then taken from the
+  !! first point of their fields. The total viscosity is the viscosity plus,
+  !! if `nut_field` is set, the turbulent contribution.
+  !! @param time The time state.
   subroutine fluid_scheme_update_material_properties(this, time)
     class(fluid_scheme_incompressible_t), intent(inout) :: this
     type(time_state_t), intent(in) :: time
     type(field_t), pointer :: nut
 
-    call this%user_material_properties(this%name, this%material_properties, &
-         time)
+    ! The density and the viscosity have the same variation
+    if (.not. this%rho%is_constant()) then
+       call this%user_material_properties(this%name, &
+            this%material_properties, time)
 
-    if (len(trim(this%nut_field_name)) > 0) then
-       nut => neko_registry%get_field(this%nut_field_name)
-       ! Copy material property
-       call field_copy(this%mu_tot, this%mu)
-       ! Add turbulent contribution
-       call field_addcol3(this%mu_tot, nut, this%rho)
+       if (this%rho%is_uniform()) then
+          call this%rho%value_from_field()
+          call this%mu%value_from_field()
+       end if
     end if
 
-    ! Since mu, rho is a field_t, and we use the %x(1,1,1,1)
-    ! host array data to pass constant density and viscosity
-    ! to some routines, we need to make sure that the host
-    ! values are also filled. Without a user routine the properties
-    ! do not change after initialisation, where the host values were
-    ! filled, so there is nothing to copy.
-    if (NEKO_BCKND_DEVICE .eq. 1 .and. &
-         this%variable_material_properties) then
-       call this%rho%copy_from(DEVICE_TO_HOST, sync = .false.)
-    end if
+    select case (this%mu_tot%variation)
+    case (MP_FIELD)
+       call field_copy(this%mu_tot%f, this%mu%f)
+       if (len_trim(this%nut_field_name) .gt. 0) then
+          nut => neko_registry%get_field(this%nut_field_name)
+          call field_addcol3(this%mu_tot%f, nut, this%rho%f)
+       end if
+    case (MP_TIME_DEPENDENT)
+       call this%mu_tot%set_value(this%mu%value)
+    end select
+
   end subroutine fluid_scheme_update_material_properties
 
   !> Sets rho and mu
@@ -700,6 +706,9 @@ contains
     real(kind=rp) :: dummy_lambda, dummy_cp
     real(kind=rp) :: const_mu, const_rho
     type(time_state_t) :: dummy_time_state
+    character(len=:), allocatable :: variation_name
+    integer :: variation
+    type(field_t), pointer :: rho, mu, mu_tot
 
 
     dummy_mp_ptr => dummy_user_material_properties
@@ -707,28 +716,54 @@ contains
     call neko_registry%add_field(this%dm_Xh, this%name // "_mu")
     call neko_registry%add_field(this%dm_Xh, this%name // "_mu_tot")
     call neko_registry%add_field(this%dm_Xh, this%name // "_rho")
-    this%mu => neko_registry%get_field(this%name // "_mu")
-    this%mu_tot => neko_registry%get_field(this%name // "_mu_tot")
-    this%rho => neko_registry%get_field(this%name // "_rho")
+    mu => neko_registry%get_field(this%name // "_mu")
+    mu_tot => neko_registry%get_field(this%name // "_mu_tot")
+    rho => neko_registry%get_field(this%name // "_rho")
+
+    ! How the properties vary. This is the same for both, since they are set
+    ! together by the user routine.
+    call json_get_or_default(params, 'material_properties_variation', &
+         variation_name, 'constant')
+    variation = material_property_variation_from_name(variation_name)
+
+    if (associated(user%material_properties, dummy_mp_ptr) .and. &
+         variation .ne. MP_CONSTANT) then
+       call neko_error("Material properties that are not constant must be " // &
+            "set by the material_properties routine in the user file.")
+    end if
+
+    call this%rho%init(rho, variation)
+    call this%mu%init(mu, variation)
+
+    ! The turbulent viscosity makes the total viscosity vary in space
+    if (params%valid_path('nut_field')) then
+       call json_get(params, 'nut_field', this%nut_field_name)
+    else
+       this%nut_field_name = ""
+    end if
+
+    if (len_trim(this%nut_field_name) .gt. 0) then
+       call this%mu_tot%init(mu_tot, MP_FIELD)
+    else
+       call this%mu_tot%init(mu_tot, variation)
+    end if
 
     call this%material_properties%init(2)
-    call this%material_properties%assign(1, this%rho)
-    call this%material_properties%assign(2, this%mu)
+    call this%material_properties%assign(1, rho)
+    call this%material_properties%assign(2, mu)
 
     if (.not. associated(user%material_properties, dummy_mp_ptr)) then
 
-       write(log_buf, '(A)') 'Material properties must be set in the user' // &
-            ' file!'
-       call neko_log%message(log_buf)
+       call neko_log%warning('All material properties (rho and mu) ' // &
+            'must be set in the user routine.')
+       call neko_log%warning('Values given in the case file are not used.')
        this%user_material_properties => user%material_properties
-       this%variable_material_properties = .true.
 
        call user%material_properties(this%name, this%material_properties, &
             dummy_time_state)
 
     else
        this%user_material_properties => dummy_user_material_properties
-       this%variable_material_properties = .false.
        ! Incorrect user input
        if (params%valid_path('Re') .and. &
             (params%valid_path('mu') .or. &
@@ -763,35 +798,59 @@ contains
        end if
     end if
 
-    ! We need to fill the fields based on the parsed const values
-    ! if the user routine is not used.
     if (associated(user%material_properties, dummy_mp_ptr)) then
        ! Fill mu and rho field with the physical value
-       call field_cfill(this%mu, const_mu)
-       call field_cfill(this%mu_tot, const_mu)
-       call field_cfill(this%rho, const_rho)
-
+       call this%rho%set_value(const_rho)
+       call this%mu%set_value(const_mu)
 
        write(log_buf, '(A,ES13.6)') 'rho        :', const_rho
        call neko_log%message(log_buf)
        write(log_buf, '(A,ES13.6)') 'mu         :', const_mu
        call neko_log%message(log_buf)
+    else
+       ! The user routine has filled the fields. Take the values of the
+       ! properties declared uniform from them, checking that they are.
+       if (this%rho%is_uniform()) then
+          call this%rho%value_from_field(check = .true., name = 'rho')
+          write(log_buf, '(A,ES13.6)') 'rho        :', this%rho%value
+          call neko_log%message(log_buf)
+       end if
+       if (this%mu%is_uniform()) then
+          call this%mu%value_from_field(check = .true., name = 'mu')
+          write(log_buf, '(A,ES13.6)') 'mu         :', this%mu%value
+          call neko_log%message(log_buf)
+       end if
     end if
 
-    ! Copy over material property to the total one
-    call field_copy(this%mu_tot, this%mu)
+    ! Also catches a user routine that does not set the density
+    if (.not. field_glmin(this%rho%f) .gt. 0.0_rp) then
+       call neko_error("The density must be positive everywhere. If the " // &
+            "material properties are set in the user file, make sure that " // &
+            "the routine sets rho.")
+    end if
 
-    ! Since mu, rho is a field_t, and we use the %x(1,1,1,1)
-    ! host array data to pass constant density and viscosity
-    ! to some routines, we need to make sure that the host
-    ! values are also filled
+    write(log_buf, '(A,A)') 'Variation  : ', variation_name
+    call neko_log%message(log_buf)
+    if (.not. associated(user%material_properties, dummy_mp_ptr) .and. &
+         variation .eq. MP_CONSTANT) then
+       call neko_log%message('The material properties are constant, so ' // &
+            'the fluid only uses the user routine at initialization.')
+    end if
+    if (allocated(variation_name)) deallocate(variation_name)
+
+    ! Copy over material property to the total one
+    if (this%mu_tot%is_uniform()) then
+       call this%mu_tot%set_value(this%mu%value)
+    else
+       call field_copy(this%mu_tot%f, this%mu%f)
+    end if
+
+    ! The solver only uses the values on the device. Fill the host values here,
+    ! since user code may read them, but do not keep them up to date.
     if (NEKO_BCKND_DEVICE .eq. 1) then
-       call device_memcpy(this%rho%x, this%rho%x_d, this%rho%size(), &
-            DEVICE_TO_HOST, sync = .false.)
-       call device_memcpy(this%mu%x, this%mu%x_d, this%mu%size(), &
-            DEVICE_TO_HOST, sync = .false.)
-       call device_memcpy(this%mu_tot%x, this%mu_tot%x_d, this%mu%size(), &
-            DEVICE_TO_HOST, sync = .false.)
+       call this%rho%f%copy_from(DEVICE_TO_HOST, sync = .false.)
+       call this%mu%f%copy_from(DEVICE_TO_HOST, sync = .false.)
+       call this%mu_tot%f%copy_from(DEVICE_TO_HOST, sync = .true.)
     end if
   end subroutine fluid_scheme_set_material_properties
 

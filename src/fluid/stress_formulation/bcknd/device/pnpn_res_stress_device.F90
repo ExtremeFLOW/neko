@@ -11,6 +11,7 @@ module pnpn_res_stress_device
   use mesh, only : mesh_t
   use num_types, only : rp, c_rp
   use space, only : space_t
+  use material_property, only : material_property_t
   use, intrinsic :: iso_c_binding, only : c_ptr, c_int
   use device_mathops, only : device_opcolv
   use device_math, only : device_rzero, device_cmult, &
@@ -271,8 +272,8 @@ contains
     class(Ax_t), intent(inout) :: Ax
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     type(c_ptr), intent(inout) :: event
     real(kind=rp) :: dtbd
     integer :: n, nelv, lxyz, gdim
@@ -305,7 +306,7 @@ contains
     nelv = c_Xh%msh%nelv
     gdim = c_Xh%msh%gdim
 
-    call device_copy(c_Xh%h1_d, rho%x_d, n)
+    call device_copy(c_Xh%h1_d, rho%f%x_d, n)
     call device_invcol1(c_Xh%h1_d, n)
     call device_rzero(c_Xh%h2_d, n)
     c_Xh%ifh2 = .false.
@@ -314,9 +315,9 @@ contains
     call curl(ta1, ta2, ta3, u_e, v_e, w_e, work1, work2, c_Xh, event)
     call curl(wa1, wa2, wa3, ta1, ta2, ta3, work1, work2, c_Xh, event)
 
-    call device_col2(wa1%x_d, mu%x_d, n)
-    call device_col2(wa2%x_d, mu%x_d, n)
-    call device_col2(wa3%x_d, mu%x_d, n)
+    call device_col2(wa1%x_d, mu%f%x_d, n)
+    call device_col2(wa2%x_d, mu%f%x_d, n)
+    call device_col2(wa3%x_d, mu%f%x_d, n)
 
 
     ! The strain rate tensor
@@ -325,35 +326,35 @@ contains
 
 
     ! Gradient of viscosity * 2
-    !call opgrad(ta1%x, ta2%x, ta3%x, mu%x, c_Xh)
-    call dudxyz(ta1%x_d, mu%x_d, c_Xh%drdx_d, c_Xh%dsdx_d, c_Xh%dtdx_d, c_Xh)
-    call dudxyz(ta2%x_d, mu%x_d, c_Xh%drdy_d, c_Xh%dsdy_d, c_Xh%dtdy_d, c_Xh)
-    call dudxyz(ta3%x_d, mu%x_d, c_Xh%drdz_d, c_Xh%dsdz_d, c_Xh%dtdz_d, c_Xh)
+    !call opgrad(ta1%x, ta2%x, ta3%x, mu%f%x, c_Xh)
+    call dudxyz(ta1%x_d, mu%f%x_d, c_Xh%drdx_d, c_Xh%dsdx_d, c_Xh%dtdx_d, c_Xh)
+    call dudxyz(ta2%x_d, mu%f%x_d, c_Xh%drdy_d, c_Xh%dsdy_d, c_Xh%dtdy_d, c_Xh)
+    call dudxyz(ta3%x_d, mu%f%x_d, c_Xh%drdz_d, c_Xh%dsdz_d, c_Xh%dtdz_d, c_Xh)
 
 #ifdef HAVE_HIP
     call pnpn_prs_stress_res_part1_hip(ta1%x_d, ta2%x_d, ta3%x_d, &
          wa1%x_d, wa2%x_d, wa3%x_d, &
          s11%x_d, s22%x_d, s33%x_d, s12%x_d, s13%x_d, s23%x_d, &
          f_x%x_d, f_y%x_d, f_z%x_d, &
-         c_Xh%B_d, c_Xh%h1_d, rho%x_d, n)
+         c_Xh%B_d, c_Xh%h1_d, rho%f%x_d, n)
 #elif HAVE_CUDA
     call pnpn_prs_stress_res_part1_cuda(ta1%x_d, ta2%x_d, ta3%x_d, &
          wa1%x_d, wa2%x_d, wa3%x_d, &
          s11%x_d, s22%x_d, s33%x_d, s12%x_d, s13%x_d, s23%x_d, &
          f_x%x_d, f_y%x_d, f_z%x_d, &
-         c_Xh%B_d, c_Xh%h1_d, rho%x_d, n)
+         c_Xh%B_d, c_Xh%h1_d, rho%f%x_d, n)
 #elif HAVE_OPENCL
     call pnpn_prs_stress_res_part1_opencl(ta1%x_d, ta2%x_d, ta3%x_d, &
          wa1%x_d, wa2%x_d, wa3%x_d, &
          s11%x_d, s22%x_d, s33%x_d, s12%x_d, s13%x_d, s23%x_d, &
          f_x%x_d, f_y%x_d, f_z%x_d, &
-         c_Xh%B_d, c_Xh%h1_d, rho%x_d, n)
+         c_Xh%B_d, c_Xh%h1_d, rho%f%x_d, n)
 #elif HAVE_METAL
     call pnpn_prs_stress_res_part1_metal(ta1%x_d, ta2%x_d, ta3%x_d, &
          wa1%x_d, wa2%x_d, wa3%x_d, &
          s11%x_d, s22%x_d, s33%x_d, s12%x_d, s13%x_d, s23%x_d, &
          f_x%x_d, f_y%x_d, f_z%x_d, &
-         c_Xh%B_d, c_Xh%h1_d, rho%x_d, n)
+         c_Xh%B_d, c_Xh%h1_d, rho%f%x_d, n)
 #endif
 
     call rotate_cyc(ta1%x_d, ta2%x_d, ta3%x_d, 1, c_Xh)
@@ -425,8 +426,8 @@ contains
     type(field_t), intent(inout) :: u_res, v_res, w_res
     type(field_t), intent(in) :: f_x, f_y, f_z
     type(coef_t), intent(inout) :: c_Xh
-    type(field_t), intent(in) :: mu
-    type(field_t), intent(in) :: rho
+    type(material_property_t), intent(in) :: mu
+    type(material_property_t), intent(in) :: rho
     real(kind=rp), intent(in) :: bd
     real(kind=rp), intent(in) :: dt
     real(kind=rp) :: bddt
@@ -435,8 +436,8 @@ contains
     integer, intent(in) :: n
     integer :: i
 
-    call device_copy(c_Xh%h1_d, mu%x_d, n)
-    call device_copy(c_Xh%h2_d, rho%x_d, n)
+    call device_copy(c_Xh%h1_d, mu%f%x_d, n)
+    call device_copy(c_Xh%h2_d, rho%f%x_d, n)
 
     bddt = bd / dt
     call device_cmult(c_Xh%h2_d, bddt, n)

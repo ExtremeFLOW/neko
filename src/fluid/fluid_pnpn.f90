@@ -79,9 +79,10 @@ module fluid_pnpn
   use mathops, only : opadd2cm, opcolv
   use math, only : rzero
   use zero_dirichlet, only : zero_dirichlet_t
-  use utils, only : neko_error, neko_type_error, NEKO_TYPENAME_LEN
-  use field_math, only : field_add2, field_copy
-  use field_mathops, only : field_opcolv
+  use utils, only : neko_error, neko_warning, neko_type_error, &
+       NEKO_TYPENAME_LEN
+  use field_math, only : field_add2, field_copy, field_rzero
+  use field_mathops, only : field_opcolv, field_opadd2col
   use bc, only : bc_t, BC_DIRICHLET
   use mixed_bc, only : mixed_bc_t
   use scalar_bc_projector, only : scalar_bc_projector_t
@@ -190,6 +191,11 @@ module fluid_pnpn
 
      !> Whether to use the full formulation of the viscous stress term
      logical :: full_stress_formulation = .false.
+
+     !> Whether the material properties have been evaluated at the time of the
+     !! current solution. Not the case before the first step, also after a
+     !! restart.
+     logical :: material_properties_current = .false.
 
    contains
      !> Constructor.
@@ -442,15 +448,18 @@ contains
     ! Initialize the velocity bc projector
     call this%bcs_vel_projector%init(this%c_Xh)
 
-    if (params%valid_path('nut_field')) then
-       if (.not. this%full_stress_formulation) then
-          call neko_error("You need to set full_stress_formulation to " // &
-               "true for the fluid to have a spatially varying " // &
-               "viscocity field.")
+    ! The residuals of the standard formulation take the material properties
+    ! as single values.
+    if (.not. this%full_stress_formulation) then
+       if (.not. this%rho%is_uniform()) then
+          call neko_error("A density that varies in space requires " // &
+               "full_stress_formulation to be true.")
        end if
-       call json_get(params, 'nut_field', this%nut_field_name)
-    else
-       this%nut_field_name = ""
+       if (.not. this%mu_tot%is_uniform()) then
+          call neko_error("A viscosity that varies in space, e.g. because " // &
+               "nut_field is set, requires full_stress_formulation to be " // &
+               "true.")
+       end if
     end if
 
     ! Setup Ax for the pressure
@@ -520,6 +529,13 @@ contains
     call json_get_or_default(numerics_params, 'oifs', this%oifs, .false.)
     if (params%valid_path('flow_rate_force')) then
        call this%vol_flow%init(this%dm_Xh, params)
+       if (.not. this%rho%is_uniform() .or. &
+            .not. this%mu_tot%is_uniform()) then
+          call neko_warning("The flow rate is forced with material " // &
+               "properties that vary in space. The base flow used to " // &
+               "adjust the flow rate is only recomputed when the time " // &
+               "step changes, not when the properties do.")
+       end if
     end if
 
     ! Setup pressure solver
@@ -759,6 +775,10 @@ contains
 
     nullify(bc_i)
 
+    ! The material properties are re-evaluated at the restart time before the
+    ! next step.
+    this%material_properties_current = .false.
+
     ! The OIFS convecting field series is not in the checkpoint, rebuild it
     ! from the restored velocity lags.
     select type (adv => this%adv)
@@ -885,6 +905,8 @@ contains
 
     call this%vol_flow%free()
 
+    this%material_properties_current = .false.
+
   end subroutine fluid_pnpn_free
 
   !> Advance fluid simulation in time.
@@ -925,12 +947,19 @@ contains
 
   !> Assemble the explicit part of the right-hand side and extrapolate the
   !! velocity.
+  !! @details Also updates the material properties to the new time level. On
+  !! entry, they are at the time level of the current solution, which is what
+  !! the terms extrapolated in time need.
   !! @param time The time state.
   subroutine fluid_pnpn_assemble_rhs(this, time)
     class(fluid_pnpn_t), target, intent(inout) :: this
     type(time_state_t), intent(in) :: time
+    type(time_state_t) :: previous_time
     ! number of degrees of freedom
     integer :: n
+    ! Scratch fields for the BDF or OIFS terms with a density field
+    type(field_t), pointer :: tx, ty, tz
+    integer :: tmp_idx(3)
 
     n = this%dm_Xh%size()
 
@@ -947,6 +976,18 @@ contains
          dt => time%dt, &
          ext_bdf => this%ext_bdf, &
          ale => this%ale)
+
+      ! Initialization does not evaluate the material properties at the starting
+      ! time of the simulation, so it is done here before the first step.
+      if (.not. this%material_properties_current) then
+         if (.not. rho%is_constant()) then
+            previous_time = time
+            previous_time%t = time%tlag(1)
+            previous_time%tstep = time%tstep - 1
+            call this%update_material_properties(previous_time)
+         end if
+         this%material_properties_current = .true.
+      end if
 
       ! Extrapolate the velocity if it's not done in nut_field estimation
       call sumab%compute_fluid(u_e, v_e, w_e, u, v, w, &
@@ -981,7 +1022,7 @@ contains
 
       ! The source and advection terms are per unit mass, so they are
       ! multiplied by the density.
-      call field_opcolv(f_x, f_y, f_z, rho, this%msh%gdim, n)
+      call field_opcolv(f_x, f_y, f_z, rho%f, this%msh%gdim, n)
 
       ! Add the Neumann bc contributions, which are tractions, to the RHS.
       call this%bcs_vel%apply_vector(f_x%x, f_y%x, f_z%x, n, time, &
@@ -995,26 +1036,58 @@ contains
            f_x%x, f_y%x, f_z%x, &
            ext_bdf%advection_coeffs%x, n)
 
-      if (oifs) then
-         ! Add the velocity advected by OIFS to the RHS.
-         call makeoifs%compute_fluid(this%advx%x, this%advy%x, this%advz%x, &
-              f_x%x, f_y%x, f_z%x, &
-              rho%x(1,1,1,1), real(dt, kind=rp), n)
+      ! The terms above belong to the previous time step and are multiplied by
+      ! the density at that time. Everything from here on, including the
+      ! solve, needs the material properties at the new time level.
+      call this%update_material_properties(time)
+
+      ! Add the time-derivative terms of the previous time steps, which are
+      ! multiplied by the density. The kernels take the density as a single
+      ! value, so with a density field they are computed for a unit density
+      ! and then multiplied by the field.
+      if (rho%is_uniform()) then
+         if (oifs) then
+            ! Add the velocity advected by OIFS to the RHS.
+            call makeoifs%compute_fluid(this%advx%x, this%advy%x, &
+                 this%advz%x, f_x%x, f_y%x, f_z%x, &
+                 rho%value, real(dt, kind=rp), n)
+         else
+            ! Add the RHS contributions coming from the BDF scheme.
+            ! Blag and Blaglag are history of B matrices, mainly used for
+            ! ALE. For a normal simulation (no moving mesh), Blag and Blaglag
+            ! are just the initial B matrix, filled at initialization.
+            call makebdf%compute_fluid(ulag, vlag, wlag, f_x%x, f_y%x, &
+                 f_z%x, u, v, w, c_Xh%B, c_Xh%Blag, c_Xh%Blaglag, &
+                 rho%value, real(dt, kind=rp), &
+                 ext_bdf%diffusion_coeffs%x, ext_bdf%ndiff, n)
+         end if
       else
-         ! Add the RHS contributions coming from the BDF scheme.
-         ! Blag and Blaglag are history of B matrices, mainly used for ALE.
-         ! For a normal simulation (no moving mesh), Blag and Blaglag
-         ! are just the initial B matrix, filled at initialization.
-         call makebdf%compute_fluid(ulag, vlag, wlag, f_x%x, f_y%x, f_z%x, &
-              u, v, w, c_Xh%B, c_Xh%Blag, c_Xh%Blaglag, rho%x(1,1,1,1), &
-              real(dt, kind=rp), &
-              ext_bdf%diffusion_coeffs%x, ext_bdf%ndiff, n)
+         call neko_scratch_registry%request_field(tx, tmp_idx(1), .false.)
+         call neko_scratch_registry%request_field(ty, tmp_idx(2), .false.)
+         call neko_scratch_registry%request_field(tz, tmp_idx(3), .false.)
+         call field_rzero(tx, n)
+         call field_rzero(ty, n)
+         call field_rzero(tz, n)
+         if (oifs) then
+            call makeoifs%compute_fluid(this%advx%x, this%advy%x, &
+                 this%advz%x, tx%x, ty%x, tz%x, &
+                 1.0_rp, real(dt, kind=rp), n)
+         else
+            call makebdf%compute_fluid(ulag, vlag, wlag, tx%x, ty%x, tz%x, &
+                 u, v, w, c_Xh%B, c_Xh%Blag, c_Xh%Blaglag, 1.0_rp, &
+                 real(dt, kind=rp), &
+                 ext_bdf%diffusion_coeffs%x, ext_bdf%ndiff, n)
+         end if
+         call field_opadd2col(f_x, f_y, f_z, tx, ty, tz, rho%f, &
+              this%msh%gdim, n)
+         call neko_scratch_registry%relinquish_field(tmp_idx)
       end if
 
       ! Source terms that must not be extrapolated in time are added as
       ! computed, weighted by the mass matrix and the density like the
       ! extrapolated terms above.
-      call this%source_term%compute(time, extrapolate = .false., scale = rho)
+      call this%source_term%compute(time, extrapolate = .false., &
+           scale = rho%f)
 
     end associate
   end subroutine fluid_pnpn_assemble_rhs
@@ -1081,12 +1154,9 @@ contains
          tstep => time%tstep, dt => time%dt, &
          ext_bdf => this%ext_bdf, event => glb_cmd_event)
 
-      ! Update material properties if necessary
-      call this%update_material_properties(time)
-
       ! Update the SVV coefficient if necessary
       if (this%svv_enabled) then
-         call this%svv%update(rho, tstep)
+         call this%svv%update(rho%f, tstep)
       end if
 
       do iter = 1, 1 + this%schwarz_iterations
@@ -1218,9 +1288,8 @@ contains
       end do
 
       if (this%forced_flow_rate) then
-         ! Horrible mu hack?!
          call this%vol_flow%adjust( u, v, w, p, u_res, v_res, w_res, p_res, &
-              c_Xh, gs_Xh, ext_bdf, rho%x(1,1,1,1), mu_tot, &
+              c_Xh, gs_Xh, ext_bdf, rho, mu_tot, &
               real(dt, kind=rp), time, this%bcs_prs_projector, &
               this%bcs_vel_projector, Ax_vel, Ax_prs, this%ksp_prs, &
               this%ksp_vel, this%pc_prs, this%pc_vel, this%ksp_prs%max_iter, &
