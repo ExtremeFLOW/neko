@@ -35,7 +35,7 @@ var searchData=
   ['jit_2ec_32',['jit.c',['../d6/df3/jit_8c.html',1,'']]],
   ['jit_2eh_33',['jit.h',['../d4/d0f/jit_8h.html',1,'']]],
   ['jl_34',['Julia (Neko.jl)',['../d8/daa/api.html#autotoc_md68',1,'']]],
-  ['jl_20a_20julia_20interface_20to_20neko_35',['Neko.jl -- A Julia interface to Neko',['../dir_84345e6a21a44c3675b280fb4ef99503.html#autotoc_md211',1,'']]],
+  ['jl_20a_20julia_20interface_20to_20neko_35',['Neko.jl -- A Julia interface to Neko',['../dir_84345e6a21a44c3675b280fb4ef99503.html#autotoc_md212',1,'']]],
   ['job_5finfo_36',['job_info',['../de/dc2/namespacepyneko_1_1intf.html#a4cb81ba03fe0d65330b187e343e21560',1,'pyneko::intf']]],
   ['jobctrl_37',['jobctrl',['../d7/d06/namespacejobctrl.html',1,'']]],
   ['jobctrl_2ef90_38',['jobctrl.f90',['../d1/d37/jobctrl_8f90.html',1,'']]],
@@ -46,8 +46,8 @@ var searchData=
   ['jobctrl_5fset_5ftime_5flimit_5fstr_43',['jobctrl_set_time_limit_str',['../da/d39/interfacejobctrl_1_1jobctrl__set__time__limit.html#a465891abbe5d2c56c25d58e0afc0309a',1,'jobctrl::jobctrl_set_time_limit::jobctrl_set_time_limit_str()'],['../d7/d06/namespacejobctrl.html#a288823dde72b2464cf502906b6bf40da',1,'jobctrl::jobctrl_set_time_limit_str(limit_str)']]],
   ['jobctrl_5ftime_5flimit_44',['jobctrl_time_limit',['../d7/d06/namespacejobctrl.html#a668d576b7980c2488dece4c06fcbb41b',1,'jobctrl']]],
   ['joblimit_45',['Restarts and joblimit',['../dd/d33/case-file.html#autotoc_md72',1,'']]],
-  ['json_20case_20file_46',['Runtime interaction with the JSON case file',['../dir_385db79e6f7b56731a21812b19c444c1.html#autotoc_md203',1,'']]],
-  ['json_20fortran_47',['Building JSON Fortran',['../d5/dfc/installation.html#autotoc_md139',1,'']]],
+  ['json_20case_20file_46',['Runtime interaction with the JSON case file',['../dir_385db79e6f7b56731a21812b19c444c1.html#autotoc_md204',1,'']]],
+  ['json_20fortran_47',['Building JSON Fortran',['../d5/dfc/installation.html#autotoc_md140',1,'']]],
   ['json_5fextract_5fitem_48',['json_extract_item',['../d9/d2b/interfacejson__utils_1_1json__extract__item.html',1,'json_utils']]],
   ['json_5fextract_5fitem_5ffrom_5farray_49',['json_extract_item_from_array',['../d9/d2b/interfacejson__utils_1_1json__extract__item.html#ab330d9a6e89188c14e71e3e8d18ca09e',1,'json_utils::json_extract_item::json_extract_item_from_array()'],['../d8/da8/namespacejson__utils.html#a676fe75290b2ea73d99971cb8dbdb729',1,'json_utils::json_extract_item_from_array()']]],
   ['json_5fextract_5fitem_5ffrom_5fname_50',['json_extract_item_from_name',['../d9/d2b/interfacejson__utils_1_1json__extract__item.html#a5a0bda3e5eb109df3afb266a428fb5e9',1,'json_utils::json_extract_item::json_extract_item_from_name()'],['../d8/da8/namespacejson__utils.html#a1fc9296024e5aece2174f714c31c2f50',1,'json_utils::json_extract_item_from_name(json, name, i, item)']]],
@@ -84,7 +84,7 @@ var searchData=
   ['json_5fno_5fdefaults_81',['json_no_defaults',['../d8/da8/namespacejson__utils.html#ae50ee70ea52a9e122a7b06f9ed23db69',1,'json_utils']]],
   ['json_5futils_82',['json_utils',['../d8/da8/namespacejson__utils.html',1,'']]],
   ['json_5futils_2ef90_83',['json_utils.f90',['../d6/d44/json__utils_8f90.html',1,'']]],
-  ['julia_20interface_20to_20neko_84',['Neko.jl -- A Julia interface to Neko',['../dir_84345e6a21a44c3675b280fb4ef99503.html#autotoc_md211',1,'']]],
+  ['julia_20interface_20to_20neko_84',['Neko.jl -- A Julia interface to Neko',['../dir_84345e6a21a44c3675b280fb4ef99503.html#autotoc_md212',1,'']]],
   ['julia_20neko_20jl_85',['Julia (Neko.jl)',['../d8/daa/api.html#autotoc_md68',1,'']]],
-  ['jump_20penalty_86',['Gradient Jump Penalty',['../d6/dcf/case-file_fluid.html#autotoc_md85',1,'']]]
+  ['jump_20penalty_86',['Gradient Jump Penalty',['../d6/dcf/case-file_fluid.html#autotoc_md86',1,'']]]
 ];

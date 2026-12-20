@@ -108,13 +108,13 @@ $(function(){initNavTree('d5/dfc/installation.html','../../',''); });
 <li>Use Docker if you are a fan of containers.</li>
 <li>Build from source if you want full control over the build parameters and environment and don't want to use a package manager.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
 Building from source</h1>
 <p>To build Neko, you will need a Fortran compiler supporting the Fortran-08 standard, autotools, libtool, pkg-config, a working MPI installation supporting the Fortran 2008 bindings (<span class="tt">mpi_f08</span>), BLAS/LAPACK and JSON-Fortran. Optional dependencies are PFunit, HDF5 and ParMETIS.</p>
 <p>Follow the steps below to install the less common dependencies (e.g. JSON-Fortran).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
 Dependencies</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
 Building JSON Fortran</h3>
 <p>Download and compile, at least version 0.7.1 of JSON Fortran from the main repository. </p><dl class="section note"><dt>Note</dt><dd>Neko requires JSON Fortran to be configured with <span class="tt">USE_GNU_INSTALL_CONVENTION</span>.</dd></dl>
 <div class="fragment"><div class="line">git clone --depth=1 https://github.com/jacobwilliams/json-fortran.git</div>
@@ -124,7 +124,7 @@ Building JSON Fortran</h3>
 </div><!-- fragment --><p> Now ad the installation path to <span class="tt">PKG_CONFIG_PATH</span> (and if needed <span class="tt">LD_LIBRARY_PATH</span>). </p><dl class="section note"><dt>Note</dt><dd>On certain systems <span class="tt">lib</span> should be substituted with <span class="tt">lib64</span></dd></dl>
 <div class="fragment"><div class="line">export PKG_CONFIG_PATH=/path/to/installation/lib/pkgconfig:$PKG_CONFIG_PATH</div>
 <div class="line">export LD_LIBRARY_PATH=/path/to/installation/lib:$LD_LIBRARY_PATH</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
 Building HDF5 (optional, but highly recommended)</h3>
 <p>Download and compile at least version 1.14 of HDF5, with Fortran and MPI support. Note that you may need to adjust the compilers depending on you machine (for example, on Cray supercomputers <span class="tt">mpifort</span> is usually replaced with <span class="tt">ftn</span>, and so on).</p>
 <div class="fragment"><div class="line">wget https://github.com/HDFGroup/hdf5/archive/refs/tags/hdf5_1.14.6.tar.gz</div>
@@ -141,7 +141,7 @@ FORTRAN</span> to identify issues.</p>
 <p>Similar to <span class="tt">json-fortran</span>, populate relevant environmental variables. </p><div class="fragment"><div class="line">export PATH=:/path/to/installation/bin:$PATH</div>
 <div class="line">export PKG_CONFIG_PATH=/path/to/installation/lib/pkgconfig:$PKG_CONFIG_PATH</div>
 <div class="line">export LD_LIBRARY_PATH=/path/to/installation/lib:$LD_LIBRARY_PATH</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md141"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md142"></a>
 Building ParMETIS (optional)</h3>
 <p>The following steps is an example on how to build and install ParMETIS</p>
 <div class="fragment"><div class="line"> shell</div>
@@ -149,7 +149,7 @@ Building ParMETIS (optional)</h3>
 <div class="line">$ wget https://github.com/mfem/tpls/raw/refs/heads/gh-pages/parmetis-4.0.3.tar.gz</div>
 <div class="line">$ tar xzf parmetis-4.0.3.tar.gz &amp;&amp; cd parmetis-4.0.3 &amp;&amp; make config prefix=${PARMETIS_INSTALL} &amp;&amp; make install</div>
 <div class="line">$ cd metis &amp;&amp; make config prefix=${PARMETIS_INSTALL} &amp;&amp; make install &amp;&amp; cd ../..</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md142"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md143"></a>
 Bulding PFunit (optional)</h3>
 <p>To build the PFunit testing framework, please refers to the <a class="el" href="../../d5/d75/testing.html">Testing</a> page</p>
 <h3 class="doxsection"><a class="anchor" id="deps-python"></a>
@@ -291,12 +291,12 @@ Communication backends</h3>
 <span class="tt">CAF</span> needs the coarray images to map one-to-one onto the MPI ranks. Compilers that accept coarrays but build a single-image program (for example gfortran without an <span class="tt">-fcoarray=lib</span> runtime) pass the configure check yet cannot run the backend, so it is left out of the startup benchmark unless asked for with <span class="tt">NEKO_GS_TUNE=+CAF</span>, and <span class="tt">NEKO_GS_COMM=CAF</span> aborts with an error on such a build.</dd>
 <dd>
 <span class="tt">UTOFU</span> targets the native Tofu interconnect (Tofu-D, e.g. Fugaku) and requires the <span class="tt">libtofucom</span> library; it is a host (CPU) backend. The number of Tofu network interfaces used for injection is set with <span class="tt">NEKO_GS_UTOFU_NTNI</span> (default <span class="tt">1</span>).</dd></dl>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md143"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md144"></a>
 Compiling Neko for CPU or SX-Aurora</h3>
 <p>For a standard CPU or SX-Aurora build of Neko, simply run the <span class="tt">configure</span> script as given above, using appropriate compilers and compiler flags, e.g:</p>
 <div class="fragment"><div class="line">$ ./configure FC=gfortran FCFLAGS=&quot;-O2 -pedantic -std=f2008&quot; --prefix=/opt/pkg/neko</div>
 <div class="line">$ make &amp;&amp; make install</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md144"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md145"></a>
 Compiling Neko for NVIDIA GPUs</h3>
 <p>To compile Neko for NVIDIA GPUs</p><ul>
 <li>Make sure you have the CUDA Toolkit installed (e.g. <span class="tt">nvidia-cuda-toolkit</span>)</li>
@@ -307,7 +307,7 @@ Compiling Neko for NVIDIA GPUs</h3>
 <li>If <span class="tt">--enable-device-mpi</span> is also given, <span class="tt">CUDA_ARCH</span> is <b>required</b>: <span class="tt">configure</span> will error out rather than guess an architecture, since targeting the wrong one silently hurts performance instead of failing to build, and Neko is often cross-compiled on a host with no GPU present to detect against. Find the right value for the target GPU with e.g. <span class="tt">nvidia-smi --query-gpu=compute_cap --format=csv,noheader</span> on the target machine, or the vendor's published compute capability for the target cluster's GPUs when cross-compiling.</li>
 <li>Build using <span class="tt">make &amp;&amp; make install</span></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md145"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md146"></a>
 Compiling Neko for AMD GPUs</h3>
 <p>To compile Neko for AMD GPUs</p><ul>
 <li>Make sure you have the ROCm Toolkit installed</li>
@@ -320,7 +320,7 @@ Compiling Neko for AMD GPUs</h3>
 width</span> rather than guessing; pin it explicitly in that case, e.g. <span class="tt">HIP_HIPCC_FLAGS=-DNEKO_WAVE_SIZE=64</span> for CDNA and GCN, or <span class="tt">-DNEKO_WAVE_SIZE=32</span> for RDNA.</dd></dl>
 <dl class="section attention"><dt>Attention</dt><dd>The HIP backend is developed and tested on CDNA (AMD Instinct MI250X, MI300A). RDNA (wave32) wavefront widths are handled correctly, but no part of the backend is regularly tested on RDNA hardware. Note also that RDNA executes double precision at a small fraction of its single precision rate, so a default <span class="tt">dp</span> build will be very slow there irrespective of correctness.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>On APUs with unified physical memory (e.g. AMD Instinct MI300A) and XNACK enabled (<span class="tt">HSA_XNACK=1</span>), Neko can map arrays zero-copy: host and device share a single allocation instead of keeping replicated copies, and host-device transfers become no-ops. This roughly halves the memory footprint of mapped data, but is currently slower per step than replicated buffers on MI300A, so it is <b>off by default</b> and is intended as an opt-in capacity mode for running larger cases. Enable it at runtime by setting the environment variable <span class="tt">NEKO_HIP_ZEROCOPY=1</span>; it then activates only on a supported APU with XNACK (discrete GPUs such as MI250X always use replicated buffers, and requesting it there prints a warning and falls back). Since host and device share one allocation under zero-copy, host code (e.g. user routines) must not write to a mapped array while device work touching it may be in flight; synchronize with <span class="tt">device_sync</span> first.</dd></dl>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md146"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
 Compiling Neko for Apple Silicon GPUs</h3>
 <p>To compile Neko for Apple Silicon GPUs (macOS only)</p><ul>
 <li>Make sure you have Xcode with the Metal shader compiler installed (since Xcode 26 the Metal toolchain is a separate download, install via <span class="tt">xcodebuild -downloadComponent MetalToolchain</span>)</li>
@@ -334,17 +334,17 @@ Compiling Neko for Apple Silicon GPUs</h3>
 On devices with unified memory (Apple Silicon), the Metal backend maps arrays zero-copy: host and device share a single allocation instead of keeping replicated copies, and host-device transfers become no-ops. This roughly halves the memory footprint of mapped data. Zero-copy mapping can be disabled at runtime by setting the environment variable <span class="tt">NEKO_METAL_ZEROCOPY=0</span>, which restores fully replicated buffers. On GPUs without unified memory (e.g. AMD GPUs in Intel-based Macs), buffers are always replicated.</dd>
 <dd>
 More examples, and instructions for specific machines can be found on Neko's <a href="https://github.com/ExtremeFLOW/neko/discussions">user discussions</a> pages.</dd></dl>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md147"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
 Compiling Neko with a collective communications library</h3>
 <p>To compile Neko to use a collective communcations library on GPUs</p><ul>
 <li>Configure Neko to use NCCL (on NVIDIA GPUs) using the <span class="tt">--with-nccl=/path/to/nccl</span> argument to <span class="tt">configure</span></li>
 <li>Configure Neko to use RCCL (on AMD GPUs) using the <span class="tt">--with-rccl=/path/to/rccl</span> argument to <span class="tt">configure</span></li>
 </ul>
 <dl class="section note"><dt>Note</dt><dd>This will change all collective communications (reductions etc) during a simulation step to use NCCL/RCCL, while gather-scatter operations still uses MPI.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md148"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
 Installing via Spack</h1>
 <p>Neko is distributed as part of the package manager Spack as <span class="tt"><a class="el" href="../../dd/d62/namespaceneko.html" title="Master module.">neko</a></span>. The package can install releases of Neko as well as the latest commit to the <span class="tt">develop</span> branch, for most of Neko's supported backends. For a list of all supported variants, see <span class="tt">spack info <a class="el" href="../../dd/d62/namespaceneko.html" title="Master module.">neko</a></span></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md149"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
 Quick start guide with Spack</h2>
 <p>To install a CPU build of Neko using Spack, follow the steps below:</p>
 <div class="fragment"><div class="line"> shell</div>
@@ -356,7 +356,7 @@ Quick start guide with Spack</h2>
 <div class="fragment"><div class="line"> shell</div>
 <div class="line">$ spack install neko+cuda</div>
 </div><!-- fragment --><p>For a more detailed guide on getting started with Spack, please refer to the offical documentation: <a href="https://spack.readthedocs.io/en/latest/getting_started.html">https://spack.readthedocs.io/en/latest/getting_started.html</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md150"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
 Installing using pixi</h1>
 <p>Pixi is a package managment tool using conda under the hood. It is very easy to install. For more information see (pixi.sh)[pixi.sh].</p>
 <div class="fragment"><div class="line">curl -fsSL https://pixi.sh/install.sh | sh</div>
@@ -371,13 +371,13 @@ Installing using pixi</h1>
 <p>Pixi also provides the option to create a Python environment, which is just an ordinary <span class="tt">conda</span> environment underneath. This can be convenient because Neko's unit and integration tests, some post-processing in examples, and developer tools like <span class="tt">flinter</span> require Python.</p>
 <p>Running </p><div class="fragment"><div class="line">pixi shell -e python</div>
 </div><!-- fragment --><p> will drop into a shell, which, in addition to Neko, has a Python interpreter with <span class="tt">pytest</span>, <span class="tt">findent</span>, and <span class="tt">flinter</span> installed. Additional packages can be installed manually.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md151"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
 Installing via FreeBSD ports</h1>
 <p>Neko is available in the FreeBSD ports collection under <span class="tt">science/neko</span>. The port tracks Neko releases and pulls in all required dependencies (MPI, BLAS/LAPACK, JSON-Fortran, etc.) automatically.</p>
 <p>To install from the ports tree:</p>
 <div class="fragment"><div class="line">cd /usr/ports/science/neko</div>
 <div class="line">make install clean</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md152"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md153"></a>
 Using a Docker container</h1>
 <p>Perhaps the easiest way to quickly give Neko a try is using a Docker container. Below we assume that you have Docker up and running on your system. The released container images can be found here: <a href="https://gitlab.com/ExtremeFLOW/neko/container_registry">https://gitlab.com/ExtremeFLOW/neko/container_registry</a>. Select the image with the release you want to use. Here we will use version 0.6.1, but in most cases you will want to simply pick up the latest version available. To the left of every image there is a button with three dots. Click on it to get the full path to the image in the correct format for Docker. For our release this is <span class="tt">registry.gitlab.com/extremeflow/neko/release-0.6.1-ubunut20.04-x86_64-gcc-12.3</span>. To get the image on you machine use <span class="tt">docker pull</span>:</p>
 <div class="fragment"><div class="line">docker pull registry.gitlab.com/extremeflow/neko/release-0.6.1-ubunut20.04-x86_64-gcc-12.3</div>

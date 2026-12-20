@@ -101,16 +101,16 @@ $(function(){initNavTree('dd/d61/global-interpolation.html','../../',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_pages_2user-guide_2global__interpolation"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
 Overview</h1>
 <p>The <span class="tt"><a class="el" href="../../dd/de1/namespaceglobal__interpolation.html" title="Implements global_interpolation given a dofmap.">global_interpolation</a></span> module in Neko provides functionality for interpolating arbitrary points within a computational domain. It is designed to handle distributed parallel environments, enabling interpolation across multiple processes. This module is particularly useful for applications requiring interpolation of fields or data points in spectral element simulations.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
 The global interpolation module</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 Description</h2>
 <p>The <span class="tt"><a class="el" href="../../dd/de1/namespaceglobal__interpolation.html" title="Implements global_interpolation given a dofmap.">global_interpolation</a></span> module implements global interpolation for arbitrary points in the domain. It supports distributed parallelism using MPI and provides tools for finding process owners, element candidates, and local coordinates (<span class="tt">rst</span>) for interpolation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Features</h2>
 <ul>
 <li><b>Distributed Interpolation</b>: Handles interpolation across multiple processes using MPI.</li>
@@ -120,14 +120,14 @@ Features</h2>
 <li><b>Error Handling</b>: Includes mechanisms to validate points and ensure interpolation accuracy.</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
 The global interpolation type</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
 Description</h2>
 <p>The <span class="tt">global_interpolation_t</span> type encapsulates the functionality for global interpolation. It manages the data structures, processes, and algorithms required for interpolation in a distributed environment.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
 Attributes</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
 Domain and Space Information</h3>
 <ul>
 <li><span class="tt">gdim</span>: Geometric dimension of the simulation.</li>
@@ -135,7 +135,7 @@ Domain and Space Information</h3>
 <li><span class="tt">glb_nelv</span>: Global number of elements across all processes.</li>
 <li><span class="tt">Xh</span>: Spectral space used for interpolation.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
 Point Management</h3>
 <ul>
 <li><span class="tt">n_points</span>: Total number of points to interpolate.</li>
@@ -144,7 +144,7 @@ Point Management</h3>
 <li><span class="tt">pe_owner</span>: List of owning processes for each point.</li>
 <li><span class="tt">el_owner0</span>: List of owning elements for each point (0-indexed).</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
 Local Points</h3>
 <ul>
 <li><span class="tt">n_points_local</span>: Number of points local to the current process.</li>
@@ -152,30 +152,30 @@ Local Points</h3>
 <li><span class="tt">rst_local</span>: Local <span class="tt">rst</span> coordinates for points (shape: <span class="tt">3 <a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a> n_points_local</span>).</li>
 <li><span class="tt">el_owner0_local</span>: Owning elements for local points.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
 Interpolation Tools</h3>
 <ul>
 <li><span class="tt">local_interp</span>: Instance of <span class="tt">local_interpolator_t</span> for local interpolation.</li>
 <li><span class="tt">rst_finder</span>: Object for finding <span class="tt">rst</span> coordinates (<span class="tt">legendre_rst_finder_t</span>).</li>
 <li><span class="tt"><a class="el" href="../../d6/d7c/namespacegs__comm.html" title="Defines a gather-scatter communication method.">gs_comm</a></span>: Gather-scatter communication object for distributed interpolation.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
 Parallelism</h3>
 <ul>
 <li><span class="tt"><a class="el" href="../../d3/d8f/namespacecomm.html">comm</a></span>: MPI communicator for distributed interpolation.</li>
 <li><span class="tt">pe_rank</span>: Rank of the current process in <span class="tt"><a class="el" href="../../d3/d8f/namespacecomm.html">comm</a></span>.</li>
 <li><span class="tt">pe_size</span>: Total number of processes in <span class="tt"><a class="el" href="../../d3/d8f/namespacecomm.html">comm</a></span>.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
 Configuration</h3>
 <ul>
 <li><span class="tt">tol</span>: Tolerance for Newton iterations to find <span class="tt">rst</span> coordinates.</li>
 <li><span class="tt">padding</span>: Padding for bounding boxes used in element and process finding.</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
 Methods</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
 Initialization</h3>
 <ul>
 <li><span class="tt">init_xyz(x, y, z, gdim, nelv, Xh, comm, tol, pad)</span>: Initializes the global interpolation object using coordinates and mesh information.</li>
@@ -183,24 +183,24 @@ Initialization</h3>
 <li><span class="tt">init_json_xyz(x, y, z, gdim, nelv, Xh, params_subdict, comm)</span>: Initializes the global interpolation object using coordinates and mesh information, and a JSON subdict for parameters.</li>
 <li><span class="tt">init_json_dof(dofmap, params_subdict, comm, mask)</span>: Initializes the object using a <span class="tt">dofmap_t</span> instance, a JSON subdict for parameters, and an optional mask.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
 Point Management</h3>
 <ul>
 <li><span class="tt">find_points_coords(x, y, z)</span>: Finds process owners, elements, and <span class="tt">rst</span> coordinates for given points.</li>
 <li><span class="tt">find_points_coords1d(x, y, z)</span>: Similar to <span class="tt">find_points_coords</span>, but for 1D arrays.</li>
 <li><span class="tt">find_points_and_redist()</span>: Finds points and redistributes them to their respective owners, changes the points this process has.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
 Interpolation</h3>
 <ul>
 <li><span class="tt">evaluate(interp_values, field, on_host)</span>: Evaluates interpolated values at the points using a given field.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
 Validation</h3>
 <ul>
 <li><span class="tt">check_points(x, y, z)</span>: Validates the points to ensure interpolation accuracy.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 Memory Management</h3>
 <ul>
 <li><span class="tt">free()</span>: Frees all allocated resources.</li>
@@ -208,9 +208,9 @@ Memory Management</h3>
 <li><span class="tt">free_points_local()</span>: Frees resources related to local points.</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
 Example Usage</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
 Initialization</h3>
 <div class="fragment"><div class="line"><span class="keywordtype">type</span>(global_interpolation_t) :: glob_interp</div>
 <div class="line"><span class="keywordtype">type</span>(space_t) :: Xh</div>
@@ -218,7 +218,7 @@ Initialization</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">! Initialize global interpolation object</span></div>
 <div class="line"><span class="keyword">call </span>glob_interp%init_dof(dof, neko_comm, tol=1e-6, pad=1e-2)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 Finding Points</h3>
 <div class="fragment"><div class="line"><span class="keywordtype">real</span>(kind=rp), <span class="keywordtype">allocatable</span> :: x(:), y(:), z(:)</div>
 <div class="line"><span class="keywordtype">integer</span> :: n_points</div>
@@ -232,7 +232,7 @@ Finding Points</h3>
 <div class="line"> </div>
 <div class="line"><span class="comment">! Find points and their owners</span></div>
 <div class="line"><span class="keyword">call </span>glob_interp%find_points_coords(x, y, z)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
 Interpolation</h3>
 <div class="fragment"><div class="line"><span class="keywordtype">real</span>(kind=rp), <span class="keywordtype">allocatable</span> :: interp_values(:)</div>
 <div class="line"><span class="keywordtype">real</span>(kind=rp), <span class="keywordtype">allocatable</span> :: <a class="code hl_namespace" href="../../dc/da9/namespacefield.html">field</a>(:)</div>
@@ -247,18 +247,18 @@ Interpolation</h3>
 <div class="line"><span class="keyword">call </span>glob_interp%evaluate(interp_values, <a class="code hl_namespace" href="../../dc/da9/namespacefield.html">field</a>, on_host)</div>
 <div class="ttc" id="anamespacefield_html"><div class="ttname"><a href="../../dc/da9/namespacefield.html">field</a></div><div class="ttdoc">Defines a field.</div><div class="ttdef"><b>Definition</b> <a href="../../d3/dc1/field_8f90_source.html#l00034">field.f90:34</a></div></div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
 Notes</h2>
 <ul>
 <li><b>Device Support</b>: If <span class="tt">NEKO_BCKND_DEVICE</span> is enabled, the module uses GPU memory for computations.</li>
 <li><b>Error Handling</b>: Ensure <span class="tt">tol</span> and <span class="tt">pad</span> are appropriately set for accurate interpolation.</li>
 <li><b>Parallelism</b>: The module relies on MPI for distributed computations. Ensure MPI is properly initialized.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
 Environment variables</h2>
 <p>This module depends on the environemnt variables <span class="tt">NEKO_GLOBAL_INTERP_PE_FINDER</span> and <span class="tt">NEKO_GLOBAL_INTERP_EL_FINDER</span>. Unless these are specified to AABB (using Axis aligned bounding boxes to find PEs and elements), the global interpolation object will make use of a structured cartesian grid for this. This grid is distributed among all processes for finding the PEs and local for each PE to find the element candidates. This is in general a lot faster than the AABB trees, but if you run into issues try specifying these environment variables to AABB.</p>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
 Related Modules</h2>
 <ul>
 <li><span class="tt"><a class="el" href="../../da/d80/namespacelocal__interpolation.html" title="Routines to obtain interpolated values on a set of points with known rst coordinates in elements loca...">local_interpolation</a></span>: Provides local interpolation functionality.</li>

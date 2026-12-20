@@ -12,7 +12,9 @@ var structfluid__volflow_1_1fluid__volflow__t =
     [ "flow_dir", "d5/db8/structfluid__volflow_1_1fluid__volflow__t.html#a609d3cbe49a6d5a1a5b03fbc82f85f8b", null ],
     [ "flow_rate", "d5/db8/structfluid__volflow_1_1fluid__volflow__t.html#aa3a65ba9dd43ce4784c56f71eda4501a", null ],
     [ "log", "d5/db8/structfluid__volflow_1_1fluid__volflow__t.html#aee8418c6718b9578cc09e0ede526a8aa", null ],
+    [ "mulag", "d5/db8/structfluid__volflow_1_1fluid__volflow__t.html#a69d1ed74524775e16b7ac5bf0affef9e", null ],
     [ "p_vol", "d5/db8/structfluid__volflow_1_1fluid__volflow__t.html#a37580765ccb454cd426178eca21b68d7", null ],
+    [ "rholag", "d5/db8/structfluid__volflow_1_1fluid__volflow__t.html#a8b1b3cd8b5a4855093033654960cabe8", null ],
     [ "u_vol", "d5/db8/structfluid__volflow_1_1fluid__volflow__t.html#aa8fc24881ffffbae915242b9fdc839d9", null ],
     [ "v_vol", "d5/db8/structfluid__volflow_1_1fluid__volflow__t.html#a118ddde773b37e5664ea677673b7eed6", null ],
     [ "w_vol", "d5/db8/structfluid__volflow_1_1fluid__volflow__t.html#a5e9bf5e47d5e5aa5aebf0a1cbf10d9a3", null ]

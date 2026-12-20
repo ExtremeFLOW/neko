@@ -14,6 +14,6 @@
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="282,92,231,90,230,84,287,90"/>
 <area shape="rect" id="Node000006" href="$d3/d66/namespacefluid__scheme__compressible.html#aead24bdf8d441e371475ee0191f2d0f4" title="Validate field initialization and compute derived quantities." alt="" coords="15,126,225,188"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="271,158,226,160,224,154,276,156"/>
-<area shape="rect" id="Node000007" href="$d7/dff/namespacefluid__scheme__incompressible.html#a10bd65597fdbf95e50f22222c9699bfd" title="Call user material properties routine and update the values of mu if necessary." alt="" coords="5,212,235,273"/>
+<area shape="rect" id="Node000007" href="$d7/dff/namespacefluid__scheme__incompressible.html#a10bd65597fdbf95e50f22222c9699bfd" title="Update the material properties that vary in time." alt="" coords="5,212,235,273"/>
 <area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="304,176,284,185,206,213,204,208,282,180,309,174"/>
 </map>

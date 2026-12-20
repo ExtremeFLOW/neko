@@ -201,6 +201,10 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a910702cc1e182feff1c9d7106892e85d" id="r_a910702cc1e182feff1c9d7106892e85d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a910702cc1e182feff1c9d7106892e85d">dtlag</a> = 0d0</td></tr>
 <tr class="memitem:ae636cf50a00506f799480988ac898d64" id="r_ae636cf50a00506f799480988ac898d64"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae636cf50a00506f799480988ac898d64">bdlag</a> = 0d0</td></tr>
 <tr class="memdesc:ae636cf50a00506f799480988ac898d64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointless since we do not vary the timestep.  <br /></td></tr>
+<tr class="memitem:a8b1b3cd8b5a4855093033654960cabe8" id="r_a8b1b3cd8b5a4855093033654960cabe8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b1b3cd8b5a4855093033654960cabe8">rholag</a> = 0.0_rp</td></tr>
+<tr class="memdesc:a8b1b3cd8b5a4855093033654960cabe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Density used for the base flow, when it is uniform.  <br /></td></tr>
+<tr class="memitem:a69d1ed74524775e16b7ac5bf0affef9e" id="r_a69d1ed74524775e16b7ac5bf0affef9e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69d1ed74524775e16b7ac5bf0affef9e">mulag</a> = 0.0_rp</td></tr>
+<tr class="memdesc:a69d1ed74524775e16b7ac5bf0affef9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Viscosity used for the base flow, when it is uniform.  <br /></td></tr>
 <tr class="memitem:aa8fc24881ffffbae915242b9fdc839d9" id="r_aa8fc24881ffffbae915242b9fdc839d9"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8fc24881ffffbae915242b9fdc839d9">u_vol</a></td></tr>
 <tr class="memitem:a118ddde773b37e5664ea677673b7eed6" id="r_a118ddde773b37e5664ea677673b7eed6"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a118ddde773b37e5664ea677673b7eed6">v_vol</a></td></tr>
 <tr class="memitem:a5e9bf5e47d5e5aa5aebf0a1cbf10d9a3" id="r_a5e9bf5e47d5e5aa5aebf0a1cbf10d9a3"><td class="memItemLeft" align="right" valign="top">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e9bf5e47d5e5aa5aebf0a1cbf10d9a3">w_vol</a></td></tr>
@@ -215,7 +219,7 @@ Private Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00091">91</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00094">94</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function/Subroutine Documentation</h2>
 <a id="a7831d29aeb2a6865f70247ffa6f27187" name="a7831d29aeb2a6865f70247ffa6f27187"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7831d29aeb2a6865f70247ffa6f27187">&#9670;&#160;</a></span>adjust()</h2>
@@ -286,12 +290,12 @@ Private Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="../../d6/d08/structmaterial__property_1_1material__property__t.html">material_property_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>)</td>          <td class="paramname"><span class="paramname"><em>mu</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="../../d6/d08/structmaterial__property_1_1material__property__t.html">material_property_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>mu</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -358,7 +362,7 @@ Private Member Functions</h2></td></tr>
 <p>Adjust flow volume at end of time step to keep flow rate fixed by adding an appropriate multiple of the linear solution to the Stokes problem arising from a unit forcing in the X-direction. This assumes that the flow rate in the X-direction is to be fixed (as opposed to Y- or Z-) <em>and</em> that the periodic boundary conditions in the X-direction occur at the extreme left and right ends of the mesh.</p>
 <p>pff 6/28/98 </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00103">103</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00110">110</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -414,12 +418,12 @@ Private Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="../../d6/d08/structmaterial__property_1_1material__property__t.html">material_property_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="../../d3/d5f/structfield_1_1field__t.html">field_t</a>)</td>          <td class="paramname"><span class="paramname"><em>mu</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="../../d6/d08/structmaterial__property_1_1material__property__t.html">material_property_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>mu</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -490,7 +494,7 @@ Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Compute pressure and velocity using fractional step method. (Tombo splitting scheme). </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00104">104</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00111">111</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -509,7 +513,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00102">102</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00109">109</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -537,7 +541,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00101">101</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00108">108</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -554,7 +558,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00093">93</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00096">96</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -570,7 +574,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00099">99</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00106">106</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -586,7 +590,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00097">97</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00100">100</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -602,7 +606,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00099">99</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00106">106</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -618,7 +622,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00096">96</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00099">99</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -634,7 +638,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00092">92</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00095">95</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -650,7 +654,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00095">95</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00098">98</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -666,7 +670,23 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00094">94</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00097">97</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+
+</div>
+</div>
+<a id="a69d1ed74524775e16b7ac5bf0affef9e" name="a69d1ed74524775e16b7ac5bf0affef9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69d1ed74524775e16b7ac5bf0affef9e">&#9670;&#160;</a></span>mulag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp) fluid_volflow::fluid_volflow_t::mulag = 0.0_rp</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00104">104</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -682,7 +702,23 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00098">98</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00105">105</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+
+</div>
+</div>
+<a id="a8b1b3cd8b5a4855093033654960cabe8" name="a8b1b3cd8b5a4855093033654960cabe8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b1b3cd8b5a4855093033654960cabe8">&#9670;&#160;</a></span>rholag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d8/dc8/device__config_8h.html#a11d147c64891830c9e79b3315b1b2e21">real</a>(kind=rp) fluid_volflow::fluid_volflow_t::rholag = 0.0_rp</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00102">102</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -698,7 +734,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00098">98</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00105">105</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -714,7 +750,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00098">98</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00105">105</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>
@@ -730,7 +766,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00098">98</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html#l00105">105</a> of file <a class="el" href="../../dd/d8d/fluid__volflow_8f90_source.html">fluid_volflow.f90</a>.</p>
 
 </div>
 </div>

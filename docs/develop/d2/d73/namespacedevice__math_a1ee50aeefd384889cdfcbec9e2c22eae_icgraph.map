@@ -1,13 +1,15 @@
 <map id="device_math::device_glmax" name="device_math::device_glmax">
-<area shape="rect" id="Node000001" title="Max of a vector of length n." alt="" coords="461,114,617,158"/>
-<area shape="rect" id="Node000002" href="$dd/d61/namespaceentropy__viscosity.html#a7c66cb381c6418f63ea5d9b8e9191df7" title="Compute and limit the entropy viscosity coefficient." alt="" coords="213,5,413,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,107,412,83,385,70,385,65,414,78,476,107"/>
-<area shape="rect" id="Node000003" href="$d5/de6/namespacefield__math.html#a668616d38a8bc5c5f732edcca70d6be3" title="Global maximum of all elements in a field ." alt="" coords="226,92,400,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="443,124,401,120,400,115,449,123"/>
-<area shape="rect" id="Node000004" href="$dc/d12/namespacematrix__math.html#a0d31fef5fc2197fff35a09c6cc5a8ed0" title="Global maximum of all elements in a matrix ." alt="" coords="235,143,391,188"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="443,149,392,158,391,153,449,148"/>
-<area shape="rect" id="Node000005" href="$d3/d0d/namespacevector__math.html#ac65a6beac86fbbb6fdd9620d3ab26bca" title="Global maximum of all elements in a vector ." alt="" coords="237,212,389,257"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="486,165,414,203,384,215,382,209,412,198,481,167"/>
-<area shape="rect" id="Node000006" href="$df/d21/namespaceboundary__operation.html#af93337275d76664b10544bc13755b90f" title="Compute and optionally output the requested boundary operations." alt="" coords="5,204,165,266"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="219,235,165,237,165,232,224,234"/>
+<area shape="rect" id="Node000001" title="Max of a vector of length n." alt="" coords="483,114,639,158"/>
+<area shape="rect" id="Node000002" href="$dd/d61/namespaceentropy__viscosity.html#a7c66cb381c6418f63ea5d9b8e9191df7" title="Compute and limit the entropy viscosity coefficient." alt="" coords="235,5,435,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="492,107,434,83,407,70,407,65,436,78,498,107"/>
+<area shape="rect" id="Node000003" href="$d5/de6/namespacefield__math.html#a668616d38a8bc5c5f732edcca70d6be3" title="Global maximum of all elements in a field ." alt="" coords="248,92,422,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="465,124,423,120,422,115,471,123"/>
+<area shape="rect" id="Node000005" href="$dc/d12/namespacematrix__math.html#a0d31fef5fc2197fff35a09c6cc5a8ed0" title="Global maximum of all elements in a matrix ." alt="" coords="257,143,413,188"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="465,149,414,158,413,153,471,148"/>
+<area shape="rect" id="Node000006" href="$d3/d0d/namespacevector__math.html#ac65a6beac86fbbb6fdd9620d3ab26bca" title="Global maximum of all elements in a vector ." alt="" coords="259,212,411,257"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="508,165,436,203,406,215,405,209,434,198,503,167"/>
+<area shape="rect" id="Node000004" href="$d7/d53/namespacematerial__property.html#ad9efa22b55fbf69fb9d5ba97d28b619a" title="Set the uniform value from the field, e.g. after a user routine has filled the field." alt="" coords="5,75,187,136"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="230,107,188,108,187,103,234,104"/>
+<area shape="rect" id="Node000007" href="$df/d21/namespaceboundary__operation.html#af93337275d76664b10544bc13755b90f" title="Compute and optionally output the requested boundary operations." alt="" coords="16,204,176,266"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="240,235,176,237,176,232,246,234"/>
 </map>

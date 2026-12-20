@@ -1,29 +1,29 @@
 var installation =
 [
-    [ "Building from source", "d5/dfc/installation.html#autotoc_md137", [
-      [ "Dependencies", "d5/dfc/installation.html#autotoc_md138", [
-        [ "Building JSON Fortran", "d5/dfc/installation.html#autotoc_md139", null ],
-        [ "Building HDF5 (optional, but highly recommended)", "d5/dfc/installation.html#autotoc_md140", null ],
-        [ "Building ParMETIS (optional)", "d5/dfc/installation.html#autotoc_md141", null ],
-        [ "Bulding PFunit (optional)", "d5/dfc/installation.html#autotoc_md142", null ],
+    [ "Building from source", "d5/dfc/installation.html#autotoc_md138", [
+      [ "Dependencies", "d5/dfc/installation.html#autotoc_md139", [
+        [ "Building JSON Fortran", "d5/dfc/installation.html#autotoc_md140", null ],
+        [ "Building HDF5 (optional, but highly recommended)", "d5/dfc/installation.html#autotoc_md141", null ],
+        [ "Building ParMETIS (optional)", "d5/dfc/installation.html#autotoc_md142", null ],
+        [ "Bulding PFunit (optional)", "d5/dfc/installation.html#autotoc_md143", null ],
         [ "Python (optional)", "d5/dfc/installation.html#deps-python", null ]
       ] ],
       [ "Building Neko", "d5/dfc/installation.html#building-neko", [
         [ "Compute backends and support tiers", "d5/dfc/installation.html#compute-backends", null ],
         [ "Communication backends", "d5/dfc/installation.html#communication-backends", null ],
-        [ "Compiling Neko for CPU or SX-Aurora", "d5/dfc/installation.html#autotoc_md143", null ],
-        [ "Compiling Neko for NVIDIA GPUs", "d5/dfc/installation.html#autotoc_md144", null ],
-        [ "Compiling Neko for AMD GPUs", "d5/dfc/installation.html#autotoc_md145", null ],
-        [ "Compiling Neko for Apple Silicon GPUs", "d5/dfc/installation.html#autotoc_md146", null ],
-        [ "Compiling Neko with a collective communications library", "d5/dfc/installation.html#autotoc_md147", null ]
+        [ "Compiling Neko for CPU or SX-Aurora", "d5/dfc/installation.html#autotoc_md144", null ],
+        [ "Compiling Neko for NVIDIA GPUs", "d5/dfc/installation.html#autotoc_md145", null ],
+        [ "Compiling Neko for AMD GPUs", "d5/dfc/installation.html#autotoc_md146", null ],
+        [ "Compiling Neko for Apple Silicon GPUs", "d5/dfc/installation.html#autotoc_md147", null ],
+        [ "Compiling Neko with a collective communications library", "d5/dfc/installation.html#autotoc_md148", null ]
       ] ]
     ] ],
-    [ "Installing via Spack", "d5/dfc/installation.html#autotoc_md148", [
-      [ "Quick start guide with Spack", "d5/dfc/installation.html#autotoc_md149", null ]
+    [ "Installing via Spack", "d5/dfc/installation.html#autotoc_md149", [
+      [ "Quick start guide with Spack", "d5/dfc/installation.html#autotoc_md150", null ]
     ] ],
-    [ "Installing using pixi", "d5/dfc/installation.html#autotoc_md150", null ],
-    [ "Installing via FreeBSD ports", "d5/dfc/installation.html#autotoc_md151", null ],
-    [ "Using a Docker container", "d5/dfc/installation.html#autotoc_md152", null ],
+    [ "Installing using pixi", "d5/dfc/installation.html#autotoc_md151", null ],
+    [ "Installing via FreeBSD ports", "d5/dfc/installation.html#autotoc_md152", null ],
+    [ "Using a Docker container", "d5/dfc/installation.html#autotoc_md153", null ],
     [ "Testing", "d5/d75/testing.html", [
       [ "Installing pFUnit", "d5/d75/testing.html#testing-pfunit-install", null ],
       [ "Configuring Neko", "d5/d75/testing.html#testing-configure", null ],

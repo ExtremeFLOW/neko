@@ -22,7 +22,7 @@
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="284,81,207,82,204,77,288,78"/>
 <area shape="rect" id="Node000007" href="$d3/d66/namespacefluid__scheme__compressible.html#aead24bdf8d441e371475ee0191f2d0f4" title="Validate field initialization and compute derived quantities." alt="" coords="15,126,225,187"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="297,236,282,231,257,217,233,202,211,191,209,185,236,197,260,212,284,226,302,234"/>
-<area shape="rect" id="Node000008" href="$d7/dff/namespacefluid__scheme__incompressible.html#a10bd65597fdbf95e50f22222c9699bfd" title="Call user material properties routine and update the values of mu if necessary." alt="" coords="5,211,235,273"/>
+<area shape="rect" id="Node000008" href="$d7/dff/namespacefluid__scheme__incompressible.html#a10bd65597fdbf95e50f22222c9699bfd" title="Update the material properties that vary in time." alt="" coords="5,211,235,273"/>
 <area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="271,250,236,250,234,245,275,248"/>
 <area shape="rect" id="Node000010" href="$dd/d49/namespacejacobi.html#a56e91db799eedee758ccb3d06140ece1" title=" " alt="" coords="47,297,193,342"/>
 <area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="283,317,194,320,193,315,288,313"/>

@@ -1,0 +1,7 @@
+<map id="field_math::field_glmin" name="field_math::field_glmin">
+<area shape="rect" id="Node000001" title="Global minimum of all elements in a field ." alt="" coords="267,65,437,93"/>
+<area shape="rect" id="Node000002" href="$d7/dff/namespacefluid__scheme__incompressible.html#a052a68c343e9896c679cece6f6d400f5" title="Sets rho and mu." alt="" coords="5,5,219,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="253,62,219,58,219,53,258,61"/>
+<area shape="rect" id="Node000003" href="$d7/d53/namespacematerial__property.html#ad9efa22b55fbf69fb9d5ba97d28b619a" title="Set the uniform value from the field, e.g. after a user routine has filled the field." alt="" coords="21,91,203,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,97,203,108,202,103,258,95"/>
+</map>

@@ -792,6 +792,7 @@ var hierarchy =
     [ "map_2d::map_2d_t", "d0/d18/structmap__2d_1_1map__2d__t.html", null ],
     [ "map::map_t", "da/d40/structmap_1_1map__t.html", null ],
     [ "mask::mask_t", "d2/df5/structmask_1_1mask__t.html", null ],
+    [ "material_property::material_property_t", "d6/d08/structmaterial__property_1_1material__property__t.html", null ],
     [ "matrix::matrix_ptr_t", "dd/da3/structmatrix_1_1matrix__ptr__t.html", null ],
     [ "matrix::matrix_t", "da/d95/structmatrix_1_1matrix__t.html", null ],
     [ "aabb::merge", "d9/dd5/interfaceaabb_1_1merge.html", null ],

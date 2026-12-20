@@ -1194,6 +1194,9 @@ var annotated_dup =
     [ "mask", "d3/d17/namespacemask.html", [
       [ "mask_t", "d2/df5/structmask_1_1mask__t.html", "d2/df5/structmask_1_1mask__t" ]
     ] ],
+    [ "material_property", "d7/d53/namespacematerial__property.html", [
+      [ "material_property_t", "d6/d08/structmaterial__property_1_1material__property__t.html", "d6/d08/structmaterial__property_1_1material__property__t" ]
+    ] ],
     [ "math", "dd/d47/namespacemath.html", [
       [ "abscmp", "de/d34/interfacemath_1_1abscmp.html", "de/d34/interfacemath_1_1abscmp" ],
       [ "sort", "d1/dc3/interfacemath_1_1sort.html", "d1/dc3/interfacemath_1_1sort" ],

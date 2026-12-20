@@ -1,0 +1,7 @@
+<map id="fluid_pnpn::fluid_pnpn_init" name="fluid_pnpn::fluid_pnpn_init">
+<area shape="rect" id="Node000001" title="Initialize the Pn/Pn fluid scheme." alt="" coords="5,14,197,42"/>
+<area shape="rect" id="Node000002" href="$d6/d84/namespaceutils.html#a8de91e60607d8bf98d265d9e9a90f88f" title="Reports a warning to standard output." alt="" coords="245,14,392,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,25,232,27,226,28,197,30"/>
+<area shape="rect" id="Node000003" href="$d6/d84/namespaceutils.html#a9d0e38f6ffcd4c728be74f8b39b9ffc1" title="Default throw method for warnings. Does nothing." alt="" coords="440,5,587,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="392,25,427,28,421,28,393,30"/>
+</map>

@@ -139,7 +139,7 @@ Output filenames and restarts</h1>
 Fluid Statistics</h1>
 <p>In the fluid statistics in Neko, various averages of the different velocity components, derivatives and pressure are computed. In total, 44 "raw 
 statistics" are computed that are required to compute the Reynolds stress budgets, mean fields, and the different terms in the turbulent kinetic energy equation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md186"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md187"></a>
 Using statistics</h2>
 <p>Statistics are enabled in the case file as a simcomp with the added argument <span class="tt">avg_direction</span>, <span class="tt">set_of_stats</span>, and <span class="tt">start_time</span>:</p>
 <table class="markdownTable">
@@ -176,7 +176,7 @@ Using statistics</h2>
 <p>The argument "avg_direction" is optional and if ignored we output 3d fields. The statistics are saved in a fld file according to the following in 2D and 3D. Observe that in 2D the mean Z-velocity is stored in a last scalar field. All other fields are kept the same. This is due to a limitation of the fld file format.</p>
 <p>For 1D statistics a CSV file is outputted. The first column is the time at which the statistics are collected, the second column the spatial coordinate, and the rest of the data is stored in the order below. In this case all statistics are kept in the same order as in 3D. The name for these files are <span class="tt">fluid_statsR.csv</span>, using the run index described in <a class="el" href="#statistics-output-filenames">Output filenames and restarts</a>.</p>
 <p>The statistics fields created by this simcomp are accessible from the neko registry and retrievable under the following naming convention: <span class="tt">name_in_registry = name_of_simcomp + "/mean_" + name_of_field</span>. Unless specified, the name of the simcomp will default to <span class="tt"><a class="el" href="../../d9/d7d/namespacefluid__stats.html" title="Computes various statistics for the fluid fields. We use the Reynolds decomposition for a field u =  ...">fluid_stats</a></span>. For example, if <span class="tt">"fields": ["s", "my_field"]</span> and <span class="tt">"name": "my_stats"</span> then the fields <span class="tt">"my_stats/mean_s"</span> and <span class="tt">"my_stats/mean_my_field"</span> will be added to the registry.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md187"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md188"></a>
 List of fields in output files</h2>
 <p>When only the basic set of stats is enabled, only stats 1-11 are computed. When 2D stats are enabled \( \langle w \rangle \) is stored in s7 for basic stats and in s40 for the full set of statistics.</p>
 <table class="markdownTable">
@@ -284,7 +284,7 @@ e23 &amp;= \frac{\partial v}{\partial x}  \frac{\partial w}{\partial x} + \frac{
 \end{aligned}
 \]
 </p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md188"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md189"></a>
 Postprocessing</h1>
 <p>These statistics are only the "raw statistics" in the sense that in general we are not interested in \( \langle uu\rangle \), but rather say \( \langle u&#39;u&#39;\rangle\). For this we need to postprocess the statistics.</p>
 <p>There is some rudimentary postprocessing to compute the spatial averages of fld files and also to combine the statistics collected from several runs (compute average in time) and also compute both the mean velocity gradient and the Reynolds stresses available in the contrib scripts. By running the contrib scripts without any arguments one gets a hint on their usage, (e.g. by running <span class="tt">./average_fields_in_time</span> will give the options).</p>
@@ -292,7 +292,7 @@ Postprocessing</h1>
 <h1 class="doxsection"><a class="anchor" id="scalar-statistics"></a>
 Scalar Statistics</h1>
 <p>In the scalar statistics in Neko, various averages of a given scalar and the different velocity components, derivatives and pressure are computed, in a similar fashion to the fluid statistics. In total, 42 "raw statistics" are computed that are required to compute the mean scalar transport equation, skewness and kurtosis, as well as the scalar variance budget, and turbulent scalar flux budgets. In order to compute the final budgets, some terms are required from the fluid statistics, namely the mean velocities and Reynolds stresses. The user is responsible for collecting these statistics separately using the <span class="tt"><a class="el" href="../../d9/d7d/namespacefluid__stats.html" title="Computes various statistics for the fluid fields. We use the Reynolds decomposition for a field u =  ...">fluid_stats</a></span> simulation component (see <a class="el" href="#fluid-statistics">Fluid Statistics</a>).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md189"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md190"></a>
 Using statistics</h2>
 <p>Similar to fluid statistics, scalar statistics are enabled in the case file as a simcomp with an additional argument <span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span> for the name of the scalar field to be averaged, which will be appended to the default prefix of the <span class="tt"><a class="el" href="../../dc/d5e/namespacescalar__stats.html" title="Computes various statistics for the scalar fields. We use the Reynolds decomposition for a field u = ...">scalar_stats</a></span> field registry entries as <span class="tt">scalar_stats_{<a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a>}/*</span>:</p>
 <table class="markdownTable">
@@ -327,7 +327,7 @@ Using statistics</h2>
 <div class="line">      &quot;set_of_stats&quot;:&quot;basic&quot;</div>
 <div class="line">    }</div>
 <div class="line">  ]</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md190"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md191"></a>
 List of fields in output files</h2>
 <p>When only the basic set of stats is enabled, only stats 1-5 are computed. When averaging across a single spatial direction, <span class="tt">&lt;ws&gt;</span> is put into <span class="tt">s1</span> for the basic set and <span class="tt">s38</span> for the full set.</p>
 <table class="markdownTable">
@@ -432,7 +432,7 @@ e_{ws} &amp;= \frac{\partial w}{\partial x}  \frac{\partial s}{\partial x} + \fr
 <h1 class="doxsection"><a class="anchor" id="fluid-sgs-statistics"></a>
 Fluid Subgrid-Scale (SGS) Statistics</h1>
 <p>In the fluid SGS statistics in Neko, subgrid-scale (SGS) contribution to the anisotropic part of the Reynolds stresses are computed, in a similar fashion to the fluid statistics. In total, 7 statistical quantities are computed.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md191"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md192"></a>
 Using statistics</h2>
 <p>Similar to fluid statistics, fluid SGS statistics are enabled in the case file as a simcomp with an additional argument <span class="tt">nut_field</span> for the name of the eddy viscosity field:</p>
 <table class="markdownTable">
@@ -464,7 +464,7 @@ Using statistics</h2>
 <div class="line">      &quot;avg_direction&quot;:&quot;xz&quot;,</div>
 <div class="line">    }</div>
 <div class="line">  ]</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md192"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md193"></a>
 List of fields in output files</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -487,7 +487,7 @@ List of fields in output files</h2>
 <h1 class="doxsection"><a class="anchor" id="scalar-sgs-statistics"></a>
 Scalar Subgrid-Scale (SGS) Statistics</h1>
 <p>In the scalar SGS statistics in Neko, subgrid-scale (SGS) contribution to the scalar fluxes are computed, in a similar fashion to the fluid statistics. In total, 4 statistical quantities are computed.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md193"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md194"></a>
 Using statistics</h2>
 <p>Similar to fluid statistics, scalar SGS statistics are enabled in the case file as a simcomp with two additional arguments <span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span> and <span class="tt">alphat</span>, where the latter is a JSON sub-dictionary:</p>
 <table class="markdownTable">
@@ -550,7 +550,7 @@ Using statistics</h2>
 <div class="line">      &quot;avg_direction&quot;:&quot;xz&quot;,</div>
 <div class="line">    }</div>
 <div class="line">  ]</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md194"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md195"></a>
 List of fields in output files</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">

@@ -116,7 +116,7 @@
 <area shape="poly" id="edge30_Node000026_Node000029" title=" " alt="" coords="796,1066,777,1060,753,1047,729,1034,704,1022,702,1018,732,1029,755,1043,779,1055,801,1064"/>
 <area shape="rect" id="Node000030" href="$d7/dff/namespacefluid__scheme__incompressible.html#a052a68c343e9896c679cece6f6d400f5" title="Sets rho and mu." alt="" coords="500,1043,713,1105"/>
 <area shape="poly" id="edge31_Node000026_Node000030" title=" " alt="" coords="792,1081,715,1080,712,1075,796,1078"/>
-<area shape="rect" id="Node000031" href="$d7/dff/namespacefluid__scheme__incompressible.html#a10bd65597fdbf95e50f22222c9699bfd" title="Call user material properties routine and update the values of mu if necessary." alt="" coords="492,1128,721,1190"/>
+<area shape="rect" id="Node000031" href="$d7/dff/namespacefluid__scheme__incompressible.html#a10bd65597fdbf95e50f22222c9699bfd" title="Update the material properties that vary in time." alt="" coords="492,1128,721,1190"/>
 <area shape="poly" id="edge32_Node000026_Node000031" title=" " alt="" coords="811,1103,779,1112,715,1130,712,1126,778,1107,815,1099"/>
 <area shape="rect" id="Node000032" href="$d8/da5/namespacepde__filter.html#aed804b27a5deacc75f58d30f5b2bd65d" title="Apply the filter." alt="" coords="531,1214,682,1259"/>
 <area shape="poly" id="edge33_Node000026_Node000032" title=" " alt="" coords="794,1101,780,1112,769,1122,763,1133,757,1156,750,1180,732,1204,709,1218,684,1228,681,1224,706,1214,729,1200,745,1178,752,1155,758,1131,765,1119,777,1108,797,1097"/>

@@ -107,8 +107,25 @@ Material properties</h1>
 <p>As per the governing equations, Neko requires the value of the density and dynamic viscosity to define the flow problem. These can be provided as <span class="tt"><a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a></span> and <span class="tt">mu</span> in the case file.</p>
 <p>Alternatively, one may opt to provide the Reynolds number, <span class="tt">Re</span>, which corresponds to a non-dimensional formulation of the Navier-Stokes equations. This formulation can effectively be obtained by setting \( \rho = 1 \) and  \(\mu = 1/Re \). This is exactly what Neko does under the hood, when <span class="tt">Re</span> is provided in the case file.</p>
 <p>Note that if both <span class="tt">Re</span> and any of the dimensional material properties are provided, the simulation will issue an error.</p>
-<p>As an alternative to providing material properties in the case file, it is possible to do that in a special routine in the user file. This is demonstrated in the <span class="tt">rayleigh_benard_cylinder</span> example. Ultimately, both <span class="tt"><a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a></span> and <span class="tt">mu</span> have to be set in the subroutine. Additionally, this allows to change the material properties in time. Yet another options is to directly manipulate the case file programmatically in the <span class="tt">user_startup</span> routine and inject the material properties there. This is demonstrated in the <span class="tt">rayleigh_benard</span> example.</p>
+<p>As an alternative to providing material properties in the case file, it is possible to do that in a special routine in the user file. This is demonstrated in the <span class="tt">rayleigh_benard_cylinder</span> example. Ultimately, both <span class="tt"><a class="el" href="../../d5/d8b/cuda_2compressible__res__kernel_8h.html#ac51c8437cdac0ab6b0bbcfff998a17b7">rho</a></span> and <span class="tt">mu</span> have to be set in the subroutine. Additionally, this allows to change the material properties in time or space, which must then be declared with <span class="tt">material_properties_variation</span>, see below. Yet another options is to directly manipulate the case file programmatically in the <span class="tt">user_startup</span> routine and inject the material properties there. This is demonstrated in the <span class="tt">rayleigh_benard</span> example.</p>
 <p>When material properties are constant or only vary in time, one can use the simplified form of the viscous stress tensor in the governing equations. However, when there are spatial variations, it is necessary to use the general (full) form. The variation may come, for example, due to a turbulence model, the modifications in the above-mentioned user routine. The general form of the stress tensor requires solving the 3 equations for the velocity components in a coupled manner, which requires an appropriate linear solver. By default, Neko will use the simplified form of the tensor, and the full one must be selected by the user by setting <span class="tt">full_stress_formulation</span> to true.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+Variation of the material properties</h2>
+<p>How the density and the viscosity vary is declared with <span class="tt">material_properties_variation</span>, which applies to both and takes one of the following values.</p>
+<ul>
+<li><span class="tt">constant</span>: uniform in space and constant in time. This is the default. If the material properties are set in the user file, the routine is only called for the fluid at initialization. Scalars still call it every time step, with their own <span class="tt">scheme_name</span>.</li>
+<li><span class="tt">time_dependent</span>: uniform in space, but changing in time. The user routine is called every time step, and must fill each field with a single value. The solver uses the first value of the field, without checking the others.</li>
+<li><span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span>: varying in space, and possibly in time. The user routine is called every time step. This requires <span class="tt">full_stress_formulation</span> to be true.</li>
+</ul>
+<p>If only one of the properties varies, select the value that describes that one.</p>
+<p>Properties that are not <span class="tt">constant</span> must be set in the user file. The user routine must then set all the material properties, also those that do not vary, because the values in the case file are not used. Unless <span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span> is selected, the properties are checked to be uniform when the simulation starts.</p>
+<p>The turbulent viscosity given by <span class="tt">nut_field</span> is accounted for separately, and does not require changing <span class="tt">material_properties_variation</span>.</p>
+<p>On device backends, the solver uses the values on the device. The host values of the density and viscosity fields are filled at initialization, but not updated afterwards. Copy them from the device before reading them on the host.</p>
+<p>There are some limitations for properties that are not <span class="tt">constant</span>.</p>
+<ul>
+<li>If the flow rate is forced, the base flow used to adjust it is recomputed when a uniform property changes, but not when a property varying in space does. With <span class="tt">nut_field</span>, the total viscosity varies in space, so a change in the viscosity alone does not trigger it either.</li>
+<li>If the mesh is moving, the user routine is called before the mesh is moved to the new time. Properties given as a function of the coordinates therefore lag behind the mesh by one time step.</li>
+</ul>
 <h1 class="doxsection"><a class="anchor" id="case-file-svv"></a>
 Spectral vanishing viscosity</h1>
 <p>Spectral vanishing viscosity (SVV) selectively adds dissipation to the high-frequency content of the solution. It was first proposed by Tadmor (1989) and later introduced to the spectral element method (SEM) community by Kirby and Sherwin (2006). Neko supports both the <span class="tt">one-sided</span> and <span class="tt">factorized</span> formulations. The one-sided formulation applies the high-pass operator to the trial-function gradient in physical space (i.e., to gradients in the x, y, and z directions). The factorized formulation proposed by Xu and Pasquetti (2004) applies a square-root high-pass operator to both the test- and trial-function derivatives. The full-stress formulation is also supported for velocity and requires <span class="tt">coupled_cg</span> (or <span class="tt">fused_coupled_cg</span> on CUDA/HIP). For fluid solves, SVV is available with the implicit <span class="tt">pnpn</span> scheme.</p>
@@ -158,11 +175,11 @@ Spectral vanishing viscosity</h1>
 </ul>
 <p></p>
 </details>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
 Turbulence modelling</h1>
 <p>Neko currently provides several LES models via the <span class="tt"><a class="el" href="../../dd/dfc/namespaceles__model.html" title="Implements les_model_t.">les_model</a></span> simulation component. The simcomp computes the viscosity and stores in the field registry under the name selected in the case file. For more details, see the documentation of the simcomp. To enable LES in the fluid solver, one simply has to add the <span class="tt">nut_field</span> keyword to the configuration and set it to the name of the field generated by the <span class="tt"><a class="el" href="../../dd/dfc/namespaceles__model.html" title="Implements les_model_t.">les_model</a></span> simcomp. This will automatically change the governing equations to feature the full viscous stress tensor, as required for a variable viscosity field.</p>
 <p>Note that the full viscous stress tensor requires the equations for the 3 velocity components to be solved in a coupled manner. Therefore, <span class="tt">coupled_bicgstab</span>, <span class="tt">coupled_cg</span>, or <span class="tt">fused_coupled_cg</span> should be used for velocity. The <span class="tt">coupled_bicgstab</span> solver is currently available on CPUs only.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
 Schwarz iterations</h1>
 <p>This feature is enabled by setting the <span class="tt">schwarz_iterations</span> keyword inside the <span class="tt">fluid</span> group to an integer larger than zero. In this case, each fluid timestep solves for velocity and pressure multiple times.</p>
 <p>The total number of passes is <span class="tt">1 + schwarz_iterations</span>. This feature is often needed to increase the stability of solutions when using <span class="tt"><a class="el" href="../../d1/da5/namespaceoverset__interface.html" title="Defines overset interface scalar boundary conditions.">overset_interface</a></span> boundary conditions, i.e., when there are multiple coupled simulations running in tandem.</p>
@@ -170,14 +187,14 @@ Schwarz iterations</h1>
 <h1 class="doxsection"><a class="anchor" id="case-file_fluid-boundary-conditions"></a>
 Boundary conditions</h1>
 <p>The optional <span class="tt">boundary_conditions</span> keyword can be used to specify boundary conditions. The reason for it being optional, is that periodic boundary conditions are built into the definition of the mesh, so for a periodic box nothings needs to be added to the case file. The TGV example is such a case, for instance. The value of the keyword is an array of JSON objects, each specifying a single boundary condition.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 Specifying the boundaries</h2>
 <p>In Neko we usually refer to boundaries as "zones", which in this case are face zones, i.e. a collection of element faces. Which zones the boundary condition is applied to is controlled by the <span class="tt">zone_indices</span> keyword, which takes an array of integers. It is up to the user whether to apply a single condition to multiple zones or specify several conditions applied to one zone each. For example, if you have two zones, which should be no-slip walls, you can either create two <span class="tt"><a class="el" href="../../d1/da7/namespaceno__slip.html" title="Defines no-slip boundary condition (extends zero_dirichlet).">no_slip</a></span> conditions, one for each zone, or just create a single condition and apply it to both.</p>
 <p>The indices your boundaries have is determined by the mesh. To check them, you can use the <span class="tt">mesh_checker</span> utility with the optional <span class="tt">--write_zone_indices</span> argument. This will output a <span class="tt">zone_indices0.f00000</span> file that you can inspect in Paraview, and the boundaries will be marked by their index value.</p>
 <p>Recall that periodic conditions are built into the mesh, since they are topological in nature. This means that you must not specify any conditions for the corresponding zones. For example, in the <span class="tt">turb_pipe</span> example, which is a periodic pipe simulation, two periodic zones comprise the boundary conditions in the streamwise direction. Only one condition, corresponding to zone index 3 (the wall) is the specified in the case file.</p>
 <p>It is possible to assign specific names to the boundary conditions through the <span class="tt">name</span> keyword. Boundary conditions can then be retireved in the code by using the name or the <span class="tt">zone_index</span> where it is applied.</p>
 <p>The default name of the boundary conditions is given by the <span class="tt">&lt;variable&gt;_bc_&lt;zone_index&gt;</span> pattern. i.e., the pressure boundary condition that applies in zone index 5 can be retrieved by the <span class="tt">pressure_bc_5</span> name.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
 Available conditions</h2>
 <p>The conditions to apply are specified by the <span class="tt">type</span> keyword inside each of the JSON objects. Each type sets both the velocity and the pressure condition on the zone, and the table below lists what each type corresponds to. An empty entry means the natural condition of the scheme for that field: a homogeneous Neumann condition for the velocity, or a Neumann condition for the pressure with the normal gradient given by the momentum equation. These combinations cover the standard cases. It is also possible to set the velocity and the pressure condition separately, see <a class="el" href="#case-file_fluid-split-boundary-conditions">below</a>.</p>
 <table class="markdownTable">
@@ -667,7 +684,7 @@ Source terms</h1>
 <p class="startli">Note that in this case, we still solve for the absolute velocity, not the relative one. It is simply advection that is affected. Useful to perform simulations on domains that are moving on a periodic direction.</p>
 </li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
 Brinkman</h2>
 <p>The Brinkman source term introduces regions of resistance in the fluid domain. The volume force \( f_i \) applied in the selected regions are proportional to the fluid velocity component \( u_i \).</p>
 <p class="formulaDsp">
@@ -748,7 +765,7 @@ Brinkman</h2>
 <div class="line">      }</div>
 <div class="line">   }</div>
 <div class="line">]</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
 Gradient Jump Penalty</h2>
 <p>The optional <span class="tt"><a class="el" href="../../d6/def/namespacegradient__jump__penalty.html" title="Implements gradient_jump_penalty_t.">gradient_jump_penalty</a></span> object can be used to perform gradient jump penalty as an continuous interior penalty option. The penalty term is performed on the weak form equation of quantity \( T \) (could either be velocity or scalar) as a right hand side term</p>
 <p>\( - &lt; \tau |u \cdot n| h^2_{\Omega ^e} G(T) \phi_{t1} \phi_{t2} \frac{\partial \phi_{n}}{\partial n}&gt;\),</p>
@@ -764,7 +781,7 @@ Gradient Jump Penalty</h2>
 <li><span class="tt">scaling_factor</span>, the scaling parameter \( a \) for \( P &gt; 1 \), default to be <span class="tt">0.8</span>.</li>
 <li><span class="tt">scaling_exponent</span>, the scaling parameter \( b \) for \( P &gt; 1 \), default to be <span class="tt">4.0</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
 Sponge</h2>
 <p>The sponge source term adds a term to each of the momentum equations of the form</p>
 <p>\( \mathbf{\lambda} f(\mathbf{x}) ( \mathbf{u}^{bf} - \mathbf{u}) \)</p>
@@ -1104,7 +1121,7 @@ Solver</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><span class="tt">import_base_shape</span>  </td><td class="markdownTableBodyLeft">Whether to import \( \phi \) fields from file  </td><td class="markdownTableBodyLeft"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyLeft"><span class="tt">false</span>  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
 Output Files and Diagnostics</h3>
 <p>If the output flags are enabled, Neko will generate <span class="tt">.fld</span> files during the initialization phase. These files are highly useful for verifying that the mesh deformation fields and stiffness regions are configured correctly before running the simulation:</p>
 <ul>
@@ -1115,7 +1132,7 @@ Output Files and Diagnostics</h3>
 <dl class="section note"><dt>Note</dt><dd>Due to the linearity and the maximum principle of the Laplace equation, the combined base shape field \( \phi_{total} \) is guaranteed to be strictly bounded between 0 and 1 everywhere in the domain, provided that the solver's <span class="tt">absolute_tolerance</span> is set appropriately.</dd></dl>
 <dl class="section attention"><dt>Attention</dt><dd>It is also possible to provide a custom base shape \( \phi \) using a <span class="tt">user_ale_base_shapes</span> user subroutine. In this case, the internal Laplace solver is bypassed entirely, even if the custom subroutine is only used for one of the ALE bodies. It is thus up to the user to ensure the validity of the base shape. Setting <span class="tt">"output_base_shape": true</span> will still write your custom user shapes to <span class="tt">.fld</span> files, allowing you to easily visualize and debug your custom implementations. More details about implementing this user subroutine can be found here.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>If the option <span class="tt">import_base_shape</span> is set to <span class="tt">true</span>, the Laplace solve will be skipped entirely, and the \( \phi \) fields are instead loaded from previously computed <span class="tt">.fld</span> files. When this feature is enabled, the file to be loaded for each body must be specified using the <span class="tt">base_shape_import_file</span> keyword within the <span class="tt">"bodies"</span> block.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
 Mesh preview</h2>
 <p>One of the available features in the Neko ALE module is the Mesh Preview. This allows users to investigate mesh quality over time <b>without</b> running an expensive full fluid simulation. The preview applies the exact same prescribed motion configured by the user, ensuring the visualized mesh motion perfectly mirrors what will happen during the actual simulation. Enabling this feature generates <span class="tt">.fld</span> files named <span class="tt">mesh_preview0.f*****</span>, which contain the deformed mesh and the mass matrix.</p>
 <p>The <span class="tt">"mesh_preview"</span> block accepts the following keywords:</p>
@@ -1136,7 +1153,7 @@ Mesh preview</h2>
 <dl class="section attention"><dt>Attention</dt><dd>The <span class="tt">"mesh_preview"</span> feature is strictly a pre-processing step. Once the preview completes, whether successfully or due to a failure, the Neko run will terminate and output a corresponding success or failure message. To proceed with the actual fluid simulation, the user <b>must</b> set <span class="tt">"mesh_preview.enabled: false"</span> in order for the actual simulation to run. Additionally, if the solver detects an inverted mesh element during the preview phase, it will save the exact time step at which the Jacobian becomes negative to assist with debugging.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>The <span class="tt">"mesh_preview"</span> feature uses the same time integration order as defined in <span class="tt">"case.numerics.time_order"</span>. However, the <span class="tt">start_time</span>, <span class="tt">end_time</span>, constant <span class="tt"><a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#ad519bd443b2b8cced1f8ec5408b28fdf">dt</a></span>, and <span class="tt">output_freq</span> parameters must be explicitly defined within the <span class="tt">"mesh_preview"</span> block itself.</dd></dl>
 <dl class="section attention"><dt>Attention</dt><dd>When the ALE module is <span class="tt">enabled</span>, Neko will <b>always</b> save the mesh in the <span class="tt">.fld</span> files at every output step.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
 Bodies</h2>
 <p>The <span class="tt">"bodies"</span> block defines an array of objects, where each object represents an individually controlled ALE body. Each body must map to corresponding physical boundary zone using <span class="tt">"bodies.zone_indices"</span>.</p>
 <p>Each individual body object accepts the following general keywords and base kinematics:</p>
@@ -1161,7 +1178,7 @@ Bodies</h2>
 <dl class="section note"><dt>Note</dt><dd>The body_ID for ALE bodies is defined based on the order in which they are added to the <span class="tt">"bodies"</span> array, not based on their <span class="tt">"zone_indices"</span>.</dd></dl>
 <dl class="section attention"><dt>Attention</dt><dd>If multiple moving <span class="tt"><a class="el" href="../../d1/da7/namespaceno__slip.html" title="Defines no-slip boundary condition (extends zero_dirichlet).">no_slip</a></span> zone IDs are assigned to <span class="tt">"zone_indices"</span> of a single ALE body, the code will treat all those boundaries as a unified rigid body.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>The <span class="tt">base_shape_import_file</span> keyword is only mandatory if the solver option <span class="tt">"ale.solver.import_base_shape"</span> is set to <span class="tt">true</span>. In this case, this keyword should be provided for <b>every</b> single registered body.</dd></dl>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 Oscillation</h3>
 <p>The <span class="tt">"oscillation"</span> sub-object defines the harmonic translational motion of the body. It takes the following mandatory keywords:</p>
 <table class="markdownTable">
@@ -1180,7 +1197,7 @@ Oscillation</h3>
 \end{eqnarray*}
 </p>
 <p>where \( A_i \) is the <span class="tt">oscillation.amplitude</span> and \( f_i \) is the <span class="tt">oscillation.frequency</span> for that specific direction.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
 Rotation</h3>
 <p>If the body undergoes rotational motion, the <span class="tt">"rotation"</span> sub-object can be configured. Depending on the <span class="tt">rotation.type</span>, different parameters become applicable:</p>
 <table class="markdownTable">
@@ -1299,7 +1316,7 @@ Mesh Stiffness</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><span class="tt">stiff_geom.stiff_dist</span>  </td><td class="markdownTableBodyLeft">Distance to maintain stiffness <em>(only for </em><span class="tt">cheap_dist</span><em>)</em>  </td><td class="markdownTableBodyLeft">Positive real  </td><td class="markdownTableBodyLeft">-  </td></tr>
 </table>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 Local stiffness</h4>
 <p>The local stiffness contribution from a body, \( \text{Stiffness}_b(\mathbf{x}) \), is evaluated based on the chosen <span class="tt">decay_profile</span>. These profiles depend on a raw distance \( r \) (detailed in the next section) and a characteristic decay length \( d \), which is defined as:</p>
 <ul>
@@ -1317,7 +1334,7 @@ Local stiffness</h4>
 \begin{eqnarray*} \text{Stiffness}_b(\mathbf{x}) = \text{gain} \cdot \left[ 1 - \tanh\left( \frac{r}{d} \cdot \text{cutoff_coef} \right) \right].
 \end{eqnarray*}
 </p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 Distance Calculation</h4>
 <p>For a given coordinate \( \mathbf{x} = (x, y, z) \), the raw distance \( r \) used in the stiffness formulas above is calculated based on the selected <span class="tt">stiff_geom.type</span> and the body's stiffness center \( C = (c_x, c_y, c_z) \):</p>
 <ul>
@@ -1347,7 +1364,7 @@ Restarting ALE simulations</h2>
 <li><b>Different Mesh:</b> Restarting ALE simulations from a different mesh is not yet supported.</li>
 </ul>
 <dl class="section attention"><dt>Attention</dt><dd>A checkpoint generated by a static simulation, with <span class="tt">"ale.enabled": false</span>, cannot be used as <span class="tt">restart_file</span> for an ALE simulation. However, its output field can be loaded as an <span class="tt">initial_condition</span> for a subsequent ALE simulation. Saving that field in double precision is recommended.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 Linear solver configuration</h1>
 <p>The mandatory <span class="tt">velocity_solver</span> and <span class="tt">pressure_solver</span> objects are used to configure the solvers for the momentum and pressure-Poisson equation. The following keywords are used, with the corresponding options.</p>
 <ul>
@@ -1379,7 +1396,7 @@ Linear solver configuration</h1>
 <li><span class="tt">monitor</span>, monitoring of residuals. If set to true, the residuals will be printed for each iteration.</li>
 </ul>
 <p>In addition to the above settings, the solvers can be configured with strict convergence criteria. This is done by setting the <span class="tt">case.fluid.strict_convergence</span> keyword to <span class="tt">true</span>. This will force the solver to converge to the specified tolerance within the specified number of iterations. If the solver does not converge, the simulation will be terminated. This can in some situations cause issues if the initial condition is far from a valid solution. Therefore a user can allow an initial stabilization phase by setting the <span class="tt">case.fluid.allow_stabilization</span> keyword to <span class="tt">true</span>. In this case, the strict convergence will be ignored untill all components of the velocity field converge within the specified tolerance. After this initial stabilization phase, strict convergence will be enforced for the rest of the simulation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
 Multilevel preconditioners</h2>
 <p>The multilevel preconditioners, <span class="tt"><a class="el" href="../../dd/dd1/namespacehsmg.html" title="Krylov preconditioner.">hsmg</a></span> and <span class="tt"><a class="el" href="../../d1/d38/namespacephmg.html" title="Hybrid ph-multigrid preconditioner.">phmg</a></span>, come with an additional set of parameters related to the solution of the coarse grid problem. These parameters are specified as a <span class="tt">coarse_grid</span> block under <span class="tt">preconditioner</span>.</p>
 <p>For <span class="tt"><a class="el" href="../../dd/dd1/namespacehsmg.html" title="Krylov preconditioner.">hsmg</a></span>, the following keywords are used:</p>
@@ -1418,7 +1435,7 @@ Multilevel preconditioners</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">coarse_grid.cheby_degree</span>  </td><td class="markdownTableBodyNone">Degree of the Chebyshev based AMG smoother  </td><td class="markdownTableBodyNone">An integer  </td><td class="markdownTableBodyNone">4  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 Updating phmg when the mesh changes</h3>
 <p>The coarse levels of <span class="tt"><a class="el" href="../../d1/d38/namespacephmg.html" title="Hybrid ph-multigrid preconditioner.">phmg</a></span> are built once, and are otherwise left at the geometry they were built from. If the mesh changes during the simulation, they can be updated with an <span class="tt">update</span> block under <span class="tt">preconditioner</span>.</p>
 <table class="markdownTable">
@@ -1438,7 +1455,7 @@ Updating phmg when the mesh changes</h3>
 <p>The geometry and the smoother are updated on every mesh change. The <span class="tt">eigs</span> keywords only control the eigenvalue re-estimation, which is the expensive part.</p>
 <p>The smoother accelerator is only rebuilt for <span class="tt">smoother_cheby_acc</span> set to <span class="tt"><a class="el" href="../../dd/d49/namespacejacobi.html" title="Jacobi preconditioner.">jacobi</a></span>, where the Jacobi diagonal is recomputed from the new geometry. With <span class="tt"><a class="el" href="../../d2/d37/namespaceschwarz.html" title="Overlapping schwarz solves.">schwarz</a></span> the local solves are left at the initial geometry. The coarse geometry and the eigenvalues are updated either way.</p>
 <p>The PHMG update (as for now) also assumes that the mesh connectivity does not change.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 Flow rate forcing</h1>
 <p>The optional <span class="tt">flow_rate_force</span> object can be used to force a particular flow rate through the domain. Useful for channel and pipe flows. The configuration uses the following parameters:</p>
 <ul>
@@ -1447,7 +1464,7 @@ Flow rate forcing</h1>
 <li><span class="tt">use_averaged_flow</span>, whether <span class="tt">value</span> specifies the domain-averaged (bulk) velocity or the volume flow rate.</li>
 <li><span class="tt">log</span>, whether to print the flow-rate forcing log message each time the forcing is adjusted. Defaults to <span class="tt">true</span>.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
 Full parameter table</h1>
 <p>All the parameters are summarized in the table below. This includes all the subobjects discussed above, as well as keyword parameters that can be described concisely directly in the table.</p>
 <table class="markdownTable">
@@ -1464,102 +1481,104 @@ Full parameter table</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">mu</span>  </td><td class="markdownTableBodyNone">The dynamic viscosity of the fluid.  </td><td class="markdownTableBodyNone">Positive real  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">material_properties_variation</span>  </td><td class="markdownTableBodyNone">How the density and viscosity vary, see <a class="el" href="../../d6/dcf/case-file_fluid.html">Material properties</a>.  </td><td class="markdownTableBodyNone"><span class="tt">constant</span>, <span class="tt">time_dependent</span>, <span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">constant</span>  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">nut_field</span>  </td><td class="markdownTableBodyNone">The name of the turbulent viscosity field.  </td><td class="markdownTableBodyNone">String  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">output_control</span>  </td><td class="markdownTableBodyNone">Defines the interpretation of <span class="tt">output_value</span> to define the frequency of writing checkpoint files.  </td><td class="markdownTableBodyNone"><span class="tt">nsamples</span>, <span class="tt">simulationtime</span>, <span class="tt">tsteps</span>, <span class="tt">never</span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">output_value</span>  </td><td class="markdownTableBodyNone">The frequency of sampling in terms of <span class="tt">output_control</span>.  </td><td class="markdownTableBodyNone">Positive real or integer  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">output_format</span>  </td><td class="markdownTableBodyNone">The file format of field data.  </td><td class="markdownTableBodyNone"><span class="tt">nek5000</span>, <span class="tt">adios2</span>, or <span class="tt">vtkhdf</span>  </td><td class="markdownTableBodyNone"><span class="tt">nek5000</span>  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">output_mesh_in_all_files</span>  </td><td class="markdownTableBodyNone">Indicates if the mesh should be written in every output fld file.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">output_filename</span>  </td><td class="markdownTableBodyNone">The output filename.  </td><td class="markdownTableBodyNone">String  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span>  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">output_subdivide</span>  </td><td class="markdownTableBodyNone">Whether to subdivide spectral elements into linear sub-cells for VTKHDF output.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">inflow_condition.type</span>  </td><td class="markdownTableBodyNone">Velocity inflow condition type.  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../dc/d44/namespaceuser.html">user</a></span>, <span class="tt">uniform</span>, <span class="tt"><a class="el" href="../../de/da4/namespaceblasius.html" title="Defines a Blasius profile dirichlet condition.">blasius</a></span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">inflow_condition.value</span>  </td><td class="markdownTableBodyNone">Value of the inflow velocity.  </td><td class="markdownTableBodyNone">Vector of 3 reals  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">initial_condition.type</span>  </td><td class="markdownTableBodyNone">Initial condition type.  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../dc/d44/namespaceuser.html">user</a></span>, <span class="tt">uniform</span>, <span class="tt"><a class="el" href="../../df/d95/namespaceexpression.html" title="Evaluation of mathematical expressions given as strings in the case file.">expression</a></span>, <span class="tt"><a class="el" href="../../de/da4/namespaceblasius.html" title="Defines a Blasius profile dirichlet condition.">blasius</a></span>, <span class="tt"><a class="el" href="../../dc/d5f/namespacepoint__zone.html">point_zone</a></span>, <span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">initial_condition.value</span>  </td><td class="markdownTableBodyNone">Value of the velocity initial condition.  </td><td class="markdownTableBodyNone">Vector of 3 reals, or of 3 strings if <span class="tt">"type" = "<a class="el" href="../../df/d95/namespaceexpression.html" title="Evaluation of mathematical expressions given as strings in the case file.">expression</a>"</span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">initial_condition.file_name</span>  </td><td class="markdownTableBodyNone">If <span class="tt">"type"="<a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a>"</span>, the name of the field file to use (e.g. <span class="tt">myfield0.f00034</span>).  </td><td class="markdownTableBodyNone">String ending with <span class="tt">f*****</span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">initial_condition.interpolate</span>  </td><td class="markdownTableBodyNone">If <span class="tt">"type"="<a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a>"</span>, whether to enable interpolation on the current mesh.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">initial_condition.mesh_file_name</span>  </td><td class="markdownTableBodyNone">If <span class="tt">"type"="<a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a>"</span> and interpolation is enabled, the name of the field file that contains the mesh coordinates.  </td><td class="markdownTableBodyNone">Strings ending with <span class="tt">f*****</span>  </td><td class="markdownTableBodyNone"><span class="tt">file_name</span>  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">initial_condition.interpolation.tolerance</span>  </td><td class="markdownTableBodyNone">If <span class="tt">"type"="<a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a>"</span> and interpolation is enabled, the tolerance for the point search.  </td><td class="markdownTableBodyNone">Positive real.  </td><td class="markdownTableBodyNone"><span class="tt">NEKO_EPS*1e3</span>  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">initial_condition.interpolation.padding</span>  </td><td class="markdownTableBodyNone">If <span class="tt">"type"="<a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a>"</span> and interpolation is enabled, the padding for the point search.  </td><td class="markdownTableBodyNone">Positive real.  </td><td class="markdownTableBodyNone"><span class="tt">1e-2</span>  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">blasius.delta</span>  </td><td class="markdownTableBodyNone">Boundary layer thickness in the Blasius profile.  </td><td class="markdownTableBodyNone">Positive real  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">blasius.freestream_velocity</span>  </td><td class="markdownTableBodyNone">Free-stream velocity in the Blasius profile.  </td><td class="markdownTableBodyNone">Vector of 3 reals  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">blasius.approximation</span>  </td><td class="markdownTableBodyNone">Numerical approximation of the Blasius profile.  </td><td class="markdownTableBodyNone"><span class="tt">linear</span>, <span class="tt">quadratic</span>, <span class="tt">cubic</span>, <span class="tt">quartic</span>, <span class="tt">sin</span>, <span class="tt">tanh</span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">shear_stress.value</span>  </td><td class="markdownTableBodyNone">The shear stress vector value for <span class="tt"><a class="el" href="../../db/da1/cuda_2ax__helm__compr__kernel_8h.html#a23126ad1f5d555606a8dbd1fd5de792c">sh</a></span> boundaries  </td><td class="markdownTableBodyNone">Vector of 3 reals  </td><td class="markdownTableBodyNone"><span class="tt">[0, 0, 0]</span>  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">wall_modelling.type</span>  </td><td class="markdownTableBodyNone">The wall model type for <span class="tt">wm</span> boundaries. See documentation for additional config parameters.  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d7/d0f/namespacerough__log__law.html" title="Implements rough_log_law_t.">rough_log_law</a></span>, <span class="tt"><a class="el" href="../../d5/d90/namespacespalding.html" title="Implements spalding_t.">spalding</a></span>, <span class="tt"><a class="el" href="../../da/daf/namespacereichardt.html" title="Implements reichardt_t.">reichardt</a></span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">source_terms</span>  </td><td class="markdownTableBodyNone">Array of JSON objects, defining additional source terms.  </td><td class="markdownTableBodyNone">See list of source terms above  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">boundary_types</span>  </td><td class="markdownTableBodyNone">Boundary types/conditions labels.  </td><td class="markdownTableBodyNone">Array of strings  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">velocity_solver.type</span>  </td><td class="markdownTableBodyNone">Linear solver for the momentum equation.  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d9/df6/namespacecg.html" title="Defines various Conjugate Gradient methods.">cg</a></span>, <span class="tt"><a class="el" href="../../de/d49/namespacepipecg.html" title="Defines a pipelined Conjugate Gradient methods.">pipecg</a></span>, <span class="tt"><a class="el" href="../../dd/d2f/namespacebicgstab.html" title="Provides a CPU implementation of the BiCGStab method.">bicgstab</a></span>, <span class="tt">coupled_bicgstab</span>, <span class="tt">coupled_cg</span>, <span class="tt"><a class="el" href="../../d2/d10/namespacecacg.html" title="Defines a communication avoiding Conjugate Gradient method.">cacg</a></span>, <span class="tt"><a class="el" href="../../dc/d48/namespacegmres.html" title="Implements gmres_t.">gmres</a></span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">velocity_solver.preconditioner.type</span>  </td><td class="markdownTableBodyNone">Linear solver preconditioner for the momentum equation.  </td><td class="markdownTableBodyNone"><span class="tt">ident</span>, <span class="tt"><a class="el" href="../../dd/dd1/namespacehsmg.html" title="Krylov preconditioner.">hsmg</a></span>, <span class="tt"><a class="el" href="../../dd/d49/namespacejacobi.html" title="Jacobi preconditioner.">jacobi</a></span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">velocity_solver.absolute_tolerance</span>  </td><td class="markdownTableBodyNone">Linear solver convergence criterion for the momentum equation.  </td><td class="markdownTableBodyNone">Positive real  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">velocity_solver.max_iterations</span>  </td><td class="markdownTableBodyNone">Linear solver max iteration count for the momentum equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">1000  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">velocity_solver.space_size</span>  </td><td class="markdownTableBodyNone">Krylov space size of <span class="tt"><a class="el" href="../../dc/d48/namespacegmres.html" title="Implements gmres_t.">gmres</a></span> for the momentum equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">30  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">velocity_solver.projection_space_size</span>  </td><td class="markdownTableBodyNone">Projection space size for the momentum equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">0  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">velocity_solver.projection_hold_steps</span>  </td><td class="markdownTableBodyNone">Holding steps of the projection for the momentum equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">5  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">velocity_solver.monitor</span>  </td><td class="markdownTableBodyNone">Monitor residuals in the linear solver for the momentum equation.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">pressure_solver.type</span>  </td><td class="markdownTableBodyNone">Linear solver for the pressure equation.  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d9/df6/namespacecg.html" title="Defines various Conjugate Gradient methods.">cg</a></span>, <span class="tt"><a class="el" href="../../de/d49/namespacepipecg.html" title="Defines a pipelined Conjugate Gradient methods.">pipecg</a></span>, <span class="tt"><a class="el" href="../../dd/d2f/namespacebicgstab.html" title="Provides a CPU implementation of the BiCGStab method.">bicgstab</a></span>, <span class="tt"><a class="el" href="../../d2/d10/namespacecacg.html" title="Defines a communication avoiding Conjugate Gradient method.">cacg</a></span>, <span class="tt"><a class="el" href="../../dc/d48/namespacegmres.html" title="Implements gmres_t.">gmres</a></span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">pressure_solver.preconditioner.type</span>  </td><td class="markdownTableBodyNone">Linear solver preconditioner for the pressure equation.  </td><td class="markdownTableBodyNone"><span class="tt">ident</span>, <span class="tt"><a class="el" href="../../dd/dd1/namespacehsmg.html" title="Krylov preconditioner.">hsmg</a></span>, <span class="tt"><a class="el" href="../../dd/d49/namespacejacobi.html" title="Jacobi preconditioner.">jacobi</a></span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">pressure_solver.absolute_tolerance</span>  </td><td class="markdownTableBodyNone">Linear solver convergence criterion for the pressure equation.  </td><td class="markdownTableBodyNone">Positive real  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">pressure_solver.max_iterations</span>  </td><td class="markdownTableBodyNone">Linear solver max iteration count for the pressure equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">1000  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">pressure_solver.space_size</span>  </td><td class="markdownTableBodyNone">Krylov space size of <span class="tt"><a class="el" href="../../dc/d48/namespacegmres.html" title="Implements gmres_t.">gmres</a></span> for the pressure equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">30  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">pressure_solver.projection_space_size</span>  </td><td class="markdownTableBodyNone">Projection space size for the pressure equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">0  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">pressure_solver.projection_hold_steps</span>  </td><td class="markdownTableBodyNone">Holding steps of the projection for the pressure equation.  </td><td class="markdownTableBodyNone">Positive integer  </td><td class="markdownTableBodyNone">5  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">pressure_solver.projection_reorthogonalize_basis</span>  </td><td class="markdownTableBodyNone">Whether to enable pressure projection basis reorthogonalization.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">pressure_solver.monitor</span>  </td><td class="markdownTableBodyNone">Monitor residuals in the linear solver for the pressure equation.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">flow_rate_force.direction</span>  </td><td class="markdownTableBodyNone">Direction of the forced flow.  </td><td class="markdownTableBodyNone">0, 1, 2  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">flow_rate_force.value</span>  </td><td class="markdownTableBodyNone">Bulk velocity or volumetric flow rate.  </td><td class="markdownTableBodyNone">Positive real  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">flow_rate_force.use_averaged_flow</span>  </td><td class="markdownTableBodyNone">Whether bulk velocity or volumetric flow rate is given by the <span class="tt">value</span> parameter.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone">-  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">flow_rate_force.log</span>  </td><td class="markdownTableBodyNone">Whether to print the flow-rate forcing log message during the volume-flow adjustment.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">true</span>  </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">freeze</span>  </td><td class="markdownTableBodyNone">Whether to fix the velocity field at initial conditions.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">strict_convergence</span>  </td><td class="markdownTableBodyNone">Whether to enforce strict convergence in the linear solvers.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">allow_stabilization</span>  </td><td class="markdownTableBodyNone">Whether to allow an initial stabilization phase before enforcing strict convergence.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d3/d69/namespaceadvection.html" title="Subroutines to add advection terms to the RHS of a transport equation.">advection</a></span>  </td><td class="markdownTableBodyNone">Whether to compute the advection term.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">true</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">allow_stabilization</span>  </td><td class="markdownTableBodyNone">Whether to allow an initial stabilization phase before enforcing strict convergence.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="../../d3/d69/namespaceadvection.html" title="Subroutines to add advection terms to the RHS of a transport equation.">advection</a></span>  </td><td class="markdownTableBodyNone">Whether to compute the advection term.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">true</span>  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">full_stress_formulation</span>  </td><td class="markdownTableBodyNone">Whether to use the full form of the visous stress tensor term.  </td><td class="markdownTableBodyNone"><span class="tt">true</span> or <span class="tt">false</span>  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 </table>
 </div></div><!-- contents -->

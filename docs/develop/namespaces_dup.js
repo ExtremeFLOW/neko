@@ -479,6 +479,7 @@ var namespaces_dup =
       [ "step_function_device", "da/d74/namespacemappings__device.html#a427c6154a591c33d0b52e19e6206dcf4", null ]
     ] ],
     [ "mask", "d3/d17/namespacemask.html", "d3/d17/namespacemask" ],
+    [ "material_property", "d7/d53/namespacematerial__property.html", "d7/d53/namespacematerial__property" ],
     [ "math", "dd/d47/namespacemath.html", "dd/d47/namespacemath" ],
     [ "mathops", "d2/dd4/namespacemathops.html", [
       [ "opadd2cm", "d2/dd4/namespacemathops.html#a84b6bac8aefd25c9f6eca96ed0c17aff", null ],

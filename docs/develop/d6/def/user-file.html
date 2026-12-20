@@ -103,7 +103,7 @@ $(function(){initNavTree('d6/def/user-file.html','../../',''); });
 <div class="textblock"><p><a class="anchor" id="md_pages_2user-guide_2user-file"></a></p>
 <p>The user file is a fortran file where the user can implement their own functions to extend the capabilities of the default Neko executable. The user file can be used for setting advanced initial/boundary conditions, source terms, I/O operations, and interactions with the Neko framework.</p>
 <p>This section will provide a written explanation of the user file, its structure, and how to compile and run it. For a more hands-on approach, see the examples section, which contains several user file examples that demonstrate various aspects of programming with Neko.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md195"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md196"></a>
 Compiling and running</h1>
 <p>The user file is a regular Fortran <span class="tt">.f90</span> file that needs to be compiled with <span class="tt">makeneko</span>, located in the <span class="tt">bin</span> folder of your neko installation. To compile a user file <span class="tt">user.f90</span>, run:</p>
 <div class="fragment"><div class="line">makeneko user.f90</div>
@@ -119,7 +119,7 @@ Compiling and running</h1>
 <div class="fragment"><div class="line">./neko user.case</div>
 </div><!-- fragment --><p>Or in parallel using MPI:</p>
 <div class="fragment"><div class="line">mpirun -n 8 ./neko user.case</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md196"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md197"></a>
 High-level structure</h1>
 <p>The current high-level structure of the user file is shown below.</p>
 <div class="fragment"><div class="line"><span class="keyword">module</span> <a class="code hl_namespace" href="../../dc/d44/namespaceuser.html">user</a></div>
@@ -141,7 +141,7 @@ High-level structure</h1>
 <div class="ttc" id="anamespaceuser_html_a34728c151f0dbb7521a84b18b09cbd9d"><div class="ttname"><a href="../../dc/d44/namespaceuser.html#a34728c151f0dbb7521a84b18b09cbd9d">user::user_setup</a></div><div class="ttdeci">subroutine user_setup(user)</div><div class="ttdef"><b>Definition</b> <a href="../../d3/d6f/fields__vectors__math_8f90_source.html#l00034">fields_vectors_math.f90:35</a></div></div>
 </div><!-- fragment --><p>The user file implements the <span class="tt"><a class="el" href="../../dc/d44/namespaceuser.html">user</a></span> module. This modules contains a subroutine named <span class="tt">user_setup</span>, which we use to interface the internal procedures defined in <span class="tt"><a class="el" href="../../d7/d30/user__intf_8f90.html">src/common/user_intf.f90</a></span> with the subroutines that you will implement in your user file. Each user subroutine should be implemented under the <span class="tt">contains</span> statement, below <span class="tt">user_setup</span>.</p>
 <dl class="section note"><dt>Note</dt><dd>The above code snippet is the most basic code structure for the user file. Compiling it and running it would be equivalent to running the "vanilla" neko executable <span class="tt">bin/neko</span> in your local neko installation folder.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md197"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md198"></a>
 Default user functions</h1>
 <p>The following user functions, if defined in the user file, will always be executed, regardless of what is set in the case file:</p>
 <ul>
@@ -246,7 +246,7 @@ Runtime mesh deformation</h2>
 <div class="line"><span class="keyword">end subroutine </span>user_mesh_scale</div>
 </div><!-- fragment --><p>The registering of the above function in <span class="tt">user_setup</span> should then be done as follows:</p>
 <div class="fragment"><div class="line">u%mesh_setup =&gt; user_mesh_scale</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md198"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md199"></a>
 Case-specific user functions</h1>
 <h2 class="doxsection"><a class="anchor" id="user-file_wall-sampling"></a>
 User wall sampling</h2>

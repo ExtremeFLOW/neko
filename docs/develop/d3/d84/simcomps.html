@@ -101,15 +101,15 @@ $(function(){initNavTree('d3/d84/simcomps.html','../../',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_pages_2user-guide_2simcomps"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md177"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md178"></a>
 What are simulation components?</h1>
 <p>Simulation components, or simcomps for short, encapsulate additional functionalities that may be useful for certain cases but not necessary to run the solver. This can include computation and output of additional fields, in-situ post-processing operations, data sampling, etc.</p>
 <p>By design, simulation components can tap into every aspect of the simulation, so they can be quite powerful. As the code grows, we expect to add more and more simcomps to the code.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md178"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md179"></a>
 Adding simulation components to the case</h1>
 <p>Each simcomp is defined as a single JSON object at are added to an array of objects called <span class="tt">simulation_components</span>, which resides directly under the <span class="tt"><a class="el" href="../../dd/da8/namespacecase.html" title="Defines a simulation case.">case</a></span> object.</p>
 <p>All simcomps support a <span class="tt">name</span> keyword in their JSON object. When ommitted, a default <span class="tt">name</span>, which as a rule coincided with its <span class="tt">type</span>. For completness, these default names are provided for each simcomp in the documentation below. However, each simcomp's name must be unique, so if two or more simcomps of the same type are present in case, a unique <span class="tt">name</span> for each must be provided manually.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md179"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md180"></a>
 List of simulation components</h1>
 <p>The following is a list of simulation components that are currently available in Neko. The list will be updated as new simcomps are added.</p>
 <ul>
@@ -142,7 +142,7 @@ List of simulation components</h1>
 <li>Sub-sampling of fields by changing polynomial order and masking by point zones <a class="el" href="#simcomp_field_subsampler">Field subsampler</a></li>
 <li>Computation of the viscous coefficient in artificial viscosity method (AVM) via a particular model <a class="el" href="#simcomp_avm">artificial_viscosity_model</a></li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md180"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md181"></a>
 Controlling execution and file output</h1>
 <p>Each simulation component is, by default, executed once per time step to perform associated computations and output. However, this can be modified by using the <span class="tt">compute_control</span> and <span class="tt">compute_value</span> parameters for the computation and the <span class="tt">output_control</span> and <span class="tt">output_value</span> for the output to disk. The parameters for the <span class="tt">_control</span> values are the same as for the fluid and checkpointing. Additionally, one can set <span class="tt">output_control</span> to <span class="tt">global</span> and <span class="tt">never</span>. The former will sync the <span class="tt">output_</span> parameter to that of the fluid. For most components, choosing <span class="tt">never</span> suppresses output altogether. If no <span class="tt">output_</span> parameters are provided, they are set to be the same as for <span class="tt">compute_</span>. In order to simplify the configuration, the <span class="tt">compute_control</span> can be set to <span class="tt"><a class="el" href="../../d6/d60/namespacefluid__output.html" title="Defines an output for a fluid.">fluid_output</a></span> to sync the computation to the fluid output. All <span class="tt">_value</span> keywords can also be strings pointing to an entry under <span class="tt">constants.scalars</span>.</p>
 <p>The <a class="el" href="#simcomp_probes_sampling_output">probes component</a> writes every computed sample immediately. Its <span class="tt">output_</span> parameters control HDF5 file rotation and do not suppress samples or control CSV output. Use <span class="tt">compute_control: "never"</span> to disable probe sampling.</p>
@@ -155,7 +155,7 @@ Controlling execution and file output</h1>
 <div class="line">  &quot;compute_control&quot;: &quot;tsteps&quot;,</div>
 <div class="line">  &quot;compute_value&quot;: 50</div>
 <div class="line">}</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md181"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md182"></a>
 Differential operators</h2>
 <p>There is a set of simcomps that allow one to apply various differential operators on registered fields. They share common configuration traits. The field or fields that the operators is applied to us controlled, respectively, by the <span class="tt"><a class="el" href="../../dc/da9/namespacefield.html" title="Defines a field.">field</a></span> or <span class="tt">feilds</span> keyword. The produced fields are also added to the registry, and each operator provides a default name. However, it can be overriden using the <span class="tt">computed_field</span> keyword. Operators that output a vector field will register three fields, adding <span class="tt">_x</span>, <span class="tt">_y</span>, and <span class="tt">_z</span> to the base of the name.</p>
 <p>All of these simcomps also support saving the result to <span class="tt">.fld</span> files. The <a class="el" href="#simcomp_field_writer">field_writer</a> simcomp is used for that under the hood, so the associated JSON keywords can be found in its documentation (<span class="tt">output_filename</span>, <span class="tt">output_precision</span>).</p>
@@ -277,7 +277,7 @@ boundary_data_writer</h2>
 <div class="line">  &quot;output_value&quot;: 50</div>
 <div class="line">}</div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>Each boundary quadrature point is written once per facet, so points shared between facets appear more than once. This is intended: <span class="tt">area</span> is the per-facet quadrature weight.</dd></dl>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md182"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md183"></a>
 Output files</h3>
 <p>The geometry (coordinates, plus the optional normals and <span class="tt">area</span>) is written differently for a static and a moving mesh, so that it is stored only where it is actually needed.</p>
 <p>On a <b>static mesh</b>, the geometry is constant and is written once to a companion file, while the main file holds only <span class="tt">time</span> and the sampled fields:</p><ul>
@@ -328,7 +328,7 @@ Sampling and output</h3>
 <div class="line">}</div>
 </div><!-- fragment --><p>Changing <span class="tt">output_file</span> to <span class="tt">probes.csv</span> writes the same samples every 10 time steps to one CSV file; the output schedule has no effect on those samples.</p>
 <p>The <span class="tt">output_control</span> is meant to be used for fault-tolerance, to avoid losing all probes on node failure, since HDF5 files might be unrecoverable if not closed properly. THe default is, however, to simply use one file per run.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md183"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md184"></a>
 Supported types</h3>
 <ul>
 <li><span class="tt"><a class="el" href="../../da/d16/namespacefile.html" title="Module for file I/O operations.">file</a></span>: Reads a list of points from a CSV file. The name of the file is provided with the <span class="tt">file_name</span> keyword. The CSV file should have the following format: <div class="fragment"><div class="line">x_0, y_0, z_0</div>
@@ -368,7 +368,7 @@ Supported types</h3>
 <div class="line">0.0, -1.0, 0.0</div>
 </div><!-- fragment --></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md184"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md185"></a>
 Example usage</h3>
 <div class="fragment"><div class="line">{</div>
 <div class="line">  &quot;type&quot;: &quot;probes&quot;,</div>
@@ -531,7 +531,7 @@ force_torque</h2>
 <div class="line">  &quot;compute_control&quot; : &quot;tsteps&quot;,</div>
 <div class="line">  &quot;compute_value&quot; : 10</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md185"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md186"></a>
 Torque calculation for moving bodies</h3>
 <p>When an object undergoes translational or rotational movement, it is often necessary to calculate the torque around its dynamic center of rotation, or around another specific reference point that moves rigidly with the body. The <span class="tt">center_type</span> parameter enables accurate torque computation for these scenarios by dictating how the tracking point behaves:</p>
 <ul>

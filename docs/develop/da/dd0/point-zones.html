@@ -101,13 +101,13 @@ $(function(){initNavTree('da/dd0/point-zones.html','../../',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_pages_2user-guide_2point-zones"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md167"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md168"></a>
 What are point zones?</h1>
 <p>Point zones are subsections of the computational domain which are selected based on a given geometrical criterion. A point zone is defined by the <span class="tt">point_zone_t</span> abstract type. Each <span class="tt">point_zone_t</span> object has a unique <span class="tt">name</span> attribute, and a <span class="tt"><a class="el" href="../../d3/d17/namespacemask.html" title="Object for handling masks in Neko.">mask</a></span> containing a list of linear indices referring to the GLL points whose coordinates verify the above-mentioned geometrical criterion. Zones can then be used for different purposes, an example being applying a localized source term or probing a particular zone of interest.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md168"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md169"></a>
 Predefined geometrical shapes</h1>
 <p>There are three predefined shapes from which to initialize a point zone in the case file: boxes, spheres and cylinders. Each shape is described by its own subtype <span class="tt">box_point_zone_t</span>, <span class="tt">sphere_point_zone_t</span> and <span class="tt">cylinder_point_zone_t</span>, extending the abstract class <span class="tt">point_zone_t</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md169"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md170"></a>
 Box</h2>
 <p>A box is defined from its <span class="tt"><a class="el" href="../../d3/dd9/cuda_2cdtp__kernel_8h.html#a892a4ba8dea47d2d4a9d3051fe899cd9">x</a>,y</span> and <span class="tt">z</span> boundaries.</p>
 <div class="fragment"><div class="line">[</div>
@@ -119,7 +119,7 @@ Box</h2>
 <div class="line">        &quot;z_bounds&quot;: [-1.0, 1.0]</div>
 <div class="line">    }</div>
 <div class="line">]</div>
-</div><!-- fragment --> <h2 class="doxsection"><a class="anchor" id="autotoc_md170"></a>
+</div><!-- fragment --> <h2 class="doxsection"><a class="anchor" id="autotoc_md171"></a>
 Sphere</h2>
 <p>A sphere is defined by its center and its radius.</p>
 <div class="fragment"><div class="line">[</div>
@@ -130,7 +130,7 @@ Sphere</h2>
 <div class="line">        &quot;radius&quot;: 0.01</div>
 <div class="line">    },</div>
 <div class="line">]</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md171"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md172"></a>
 Cylinder</h2>
 <p>A cylinder is defined by its end points and its radius.</p>
 <div class="fragment"><div class="line">[</div>
@@ -142,9 +142,9 @@ Cylinder</h2>
 <div class="line">        &quot;radius&quot;: 0.01</div>
 <div class="line">    },</div>
 <div class="line">]</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md172"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md173"></a>
 Operations on point zones</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md173"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md174"></a>
 Inversion</h2>
 <p>By setting the keyword <span class="tt">invert</span> to <span class="tt">true</span>, you can indicate that you want to select all the points <b>but</b> those inside the point zone.</p>
 <div class="fragment"><div class="line">[</div>
@@ -157,7 +157,7 @@ Inversion</h2>
 <div class="line">        &quot;invert&quot;: true,</div>
 <div class="line">    },</div>
 <div class="line">]</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md174"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md175"></a>
 Combination</h2>
 <p>It is possible to combine predefined shapes into a single point zone. This is achieved by the <span class="tt">combine_point_zone_t</span> type which can construct a point zone based on the geometrical parameters of each sub point zone or refer to already existing point zones. The mask of a combined point zone will not contain any duplicate points in case the subset point zones overlap.</p>
 <p>Specifying which point zones to combine is done through the <span class="tt">subsets</span> array. In that array, you can specify:</p><ul>
@@ -215,11 +215,11 @@ Combination</h2>
 <div class="line">    },</div>
 <div class="line"> </div>
 <div class="line">]</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md175"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md176"></a>
 Including full element data</h2>
 <p>By setting the keyword <span class="tt">full_elements</span> to <span class="tt">true</span>, you can indicate that you want to select all the points in an element if even 1 of them meets the <span class="tt">criterion</span>.</p>
 <p>Useful to perform full element operation on just certain parts of the domain.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md176"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md177"></a>
 User-defined geometrical shapes</h1>
 <p>The current version of Neko does not support user-defined shapes from the case file. That said, shapes can be defined manually into new types by extending <span class="tt">point_zone_t</span> and implementing the abstract <span class="tt">criterion</span> interface.</p>
 <h1 class="doxsection"><a class="anchor" id="point-zones_using-point-zones"></a>

@@ -1,0 +1,17 @@
+<map id="material_property::material_property_value_from_field" name="material_property::material_property_value_from_field">
+<area shape="rect" id="Node000001" title="Set the uniform value from the field, e.g. after a user routine has filled the field." alt="" coords="5,112,187,173"/>
+<area shape="rect" id="Node000002" href="$d5/de6/namespacefield__math.html#a668616d38a8bc5c5f732edcca70d6be3" title="Global maximum of all elements in a field ." alt="" coords="235,98,409,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,128,222,124,217,127,188,133"/>
+<area shape="rect" id="Node000005" href="$d5/de6/namespacefield__math.html#a4834e5276a24cac92bb9169deca61c8b" title="Global minimum of all elements in a field ." alt="" coords="237,158,407,186"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="186,151,224,158,219,159,187,157"/>
+<area shape="rect" id="Node000003" href="$d2/d73/namespacedevice__math.html#a1ee50aeefd384889cdfcbec9e2c22eae" title="Max of a vector of length n." alt="" coords="457,5,613,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="358,95,465,55,460,57,360,100"/>
+<area shape="rect" id="Node000004" href="$dd/d47/namespacemath.html#aa96bddc7b993fc15b1fa1263b875044d" title="Max of a vector of length n." alt="" coords="483,98,587,126"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="409,109,470,111,465,112,410,114"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="498,96,493,89,497,79,512,73,535,71,560,74,575,83,570,82,559,79,535,76,513,78,501,83,498,89,503,98"/>
+<area shape="rect" id="Node000006" href="$d2/d73/namespacedevice__math.html#af00b600598c7ff6b471bd19815e11d1c" title="Min of a vector of length n." alt="" coords="457,149,613,194"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="407,169,444,171,439,172,408,174"/>
+<area shape="rect" id="Node000007" href="$dd/d47/namespacemath.html#aee45fd2307691bcc94e2986af286775e" title="Min of a vector of length n." alt="" coords="485,242,585,270"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="360,183,486,236,481,236,359,189"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="498,240,493,233,497,223,512,217,535,215,560,218,575,227,570,226,559,223,535,220,513,222,501,227,498,233,503,242"/>
+</map>
