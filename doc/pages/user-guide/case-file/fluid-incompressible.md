@@ -123,9 +123,10 @@ The `direction` selects the reference-element directions
 in which the modal filter is applied and defaults to `rst`.
 Other options such as `r` or `rs` is applicable but only designated for
 cases where the solution needs not regularization in certain directions.
-The SVV viscosity `nu` is multiplied by density internally and may be
-either a constant `value` or a registered `field`. A field configuration uses
-`field_name`:
+The SVV viscosity `nu` is a diffusivity. For the fluid, it is multiplied
+internally by the density, and for a scalar by the product of the density and
+`cp`. It may be either a constant `value` or a registered `field`. A field
+configuration uses `field_name`:
 
 ```json
 {
@@ -148,6 +149,10 @@ either a constant `value` or a registered `field`. A field configuration uses
 
 For a field-valued viscosity, the optional `time_variable` entry controls
 whether the field is refreshed at every time step and defaults to `true`.
+The multiplication by the density (and `cp`) is redone only when the
+viscosity is refreshed. With a constant `value`, or with `time_variable` set
+to `false`, it uses the material properties at initialisation, so time-varying
+properties are not followed.
 
 The SVV operator, including its full-stress variant, is implemented for
 CPU, CUDA, and HIP backends. It is not currently available with the SX, XSMM,

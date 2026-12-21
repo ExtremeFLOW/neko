@@ -94,10 +94,7 @@ contains
     call C%user%initialize(C%time)
 
     ! Evaluate the material properties before the time loop.
-    call C%fluid%update_material_properties(C%time)
-    if (allocated(C%scalars)) then
-       call C%scalars%update_material_properties(C%time)
-    end if
+    call simulation_update_material_properties(C)
 
     ! With a variable time step, set the first step before the initial
     ! output.
@@ -333,7 +330,23 @@ contains
     ! Restart the simulation components
     call neko_simcomps%restart(C%time)
 
+    ! Evaluate the material properties at the restart time, since the
+    ! solvers expect them at the time level of the current solution.
+    call simulation_update_material_properties(C)
+
   end subroutine case_restart_from_checkpoint
+
+  !> Evaluate the material properties of the fluid and the scalars at the
+  !! current time of case @a C.
+  subroutine simulation_update_material_properties(C)
+    type(case_t), intent(inout) :: C
+
+    call C%fluid%update_material_properties(C%time)
+    if (allocated(C%scalars)) then
+       call C%scalars%update_material_properties(C%time)
+    end if
+
+  end subroutine simulation_update_material_properties
 
   !> Write a checkpoint at joblimit
   subroutine simulation_joblimit_chkp(C, t)

@@ -54,6 +54,9 @@ user could set it up by the following manner to include an eddy diffusivity fiel
 }
 ```
 
+In both cases, the eddy diffusivity is multiplied by the density and `cp` and
+added to `lambda`.
+
 ## Boundary conditions {#case-file_scalar-boundary-conditions}
 
 The boundary conditions for the scalar are specified through the

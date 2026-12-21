@@ -938,8 +938,8 @@ contains
   !! velocity.
   !! @details Also updates the material properties to the new time level. On
   !! entry, they are at the time level of the current solution, which is what
-  !! the terms extrapolated in time need. Before the first step,
-  !! `simulation_init` evaluates them at the starting time.
+  !! the terms extrapolated in time need. Before the first step and after a
+  !! restart, `simulation.f90` evaluates them at the current time.
   !! @param time The time state.
   subroutine fluid_pnpn_assemble_rhs(this, time)
     class(fluid_pnpn_t), target, intent(inout) :: this

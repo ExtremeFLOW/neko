@@ -522,7 +522,7 @@ contains
       end if
 
       ! Scale the volumetric source and advection terms by rho * cp.
-      ! Note: it still at the time level of the current solution.
+      ! Note: rho * cp is still at the time level of the current solution.
       call field_col2(f_Xh, rho_cp, n)
 
       ! Add weak boundary fluxes without scaling them by rho * cp.
