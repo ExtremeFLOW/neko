@@ -220,11 +220,10 @@ contains
     type(MPI_COMM) :: comm
 
     interface
-       !> C-definition is: void adios2_initialize_(const int *nval,
-       !! const int *nelvin,const int *nelb, const int *nelgv,
-       !! const int *nelgt, const double *xml,const double *yml,
-       !! const double *zml, const int *if_asynchronous,
-       !! const int *comm_int)
+       !> C-definition is: void adios2_initialize_(const int *lxyz,
+       !! const int *nelv, const int *offset_el, const int *glb_nelv,
+       !! const int *gdim, const int *comm_int,
+       !! const int *timeout_seconds)
        subroutine c_adios2_initialize(npts, nelv, nelb, nelgv, gdim, &
             comm, timeout) bind(C, name = "adios2_initialize_")
          use, intrinsic :: ISO_C_BINDING

@@ -41,6 +41,7 @@ of the code. But can be useful for users and developers alike.
 | `NEKO_MPI_THREAD_LEVEL`  | Requested MPI (and SHMEM) thread support level                        | Unset         |
 | `NEKO_DEPRECATION_ERROR` | Whether to treat deprecated features as errors (boolean)              | Unset         |
 | `NEKO_THP_DISABLE`       | Disable transparent huge pages for the process (Linux), 1 enables     | Unset         |
+| `NEKO_MEMBIND`           | Bind the memory of the process to its NUMA nodes (Linux), 1 enables   | Unset         |
 
 ### SEM operator auto-tuning details
 
