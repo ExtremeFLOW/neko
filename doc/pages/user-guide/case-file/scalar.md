@@ -12,6 +12,14 @@ specific heat capacity and thermal conductivity. These are provided as `cp` and
 `lambda`. Similarly to the fluid, one can provide the Peclet number, `Pe`, as an
 alternative. In this case, `cp` is set to 1 and `lambda` to the inverse of `Pe`.
 
+The material properties can also be set in the user file, see
+[Setting material properties](@ref user-file_mat-prop). For the scalar, the
+routine is called at every time step, with the name of the scalar as
+`scheme_name`, so `cp` and `lambda` may vary both in space and in time. There is
+no counterpart of the fluid's `material_properties_variation`. The density is
+taken from the fluid, so a density that varies must be declared there, see
+[Material properties](@ref case-file_fluid).
+
 Different from the setup in the fluid, turbulence modelling is enabled by setting the `alphat` json entry.
 
 ## Turbulence modelling

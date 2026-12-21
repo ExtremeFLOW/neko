@@ -56,7 +56,7 @@ module scalar_pnpn
   use time_scheme_controller, only : time_scheme_controller_t
   use projection, only : projection_t
   use math, only : col2, add2s2, rzero
-  use field_math, only : field_col2, field_col3, field_glsc2
+  use field_math, only : field_col2, field_glsc2
   use scratch_registry, only : neko_scratch_registry
   use logger, only : neko_log, LOG_SIZE, NEKO_LOG_DEBUG
   use advection, only : advection_t, advection_factory
@@ -476,15 +476,14 @@ contains
     type(time_scheme_controller_t), intent(in) :: ext_bdf
     type(time_step_controller_t), intent(in) :: dt_controller
     type(ksp_monitor_t), intent(inout) :: ksp_results
-    type(field_t), pointer :: rho_cp, implicit_coef
-    integer :: rho_cp_index, implicit_coef_index
+    type(field_t), pointer :: implicit_coef
+    integer :: implicit_coef_index
     ! Number of degrees of freedom
     integer :: n
 
     if (this%freeze) return
 
     n = this%dm_Xh%size()
-    call neko_scratch_registry%request_field(rho_cp, rho_cp_index, .false.)
     call neko_scratch_registry%request_field(implicit_coef, &
          implicit_coef_index, .false.)
 
@@ -492,7 +491,7 @@ contains
     ! another scalar would start the same id under a different name.
     call profiler_start_region(trim(this%name))
     associate(u => this%u, v => this%v, w => this%w, s => this%s, &
-         cp => this%cp, rho => this%rho, lambda_tot => this%lambda_tot, &
+         rho_cp => this%rho_cp, lambda_tot => this%lambda_tot, &
          ds => this%ds, &
          s_res => this%s_res, &
          Ax => this%Ax, f_Xh => this%f_Xh, Xh => this%Xh, &
@@ -505,15 +504,6 @@ contains
 
       ! Logs extra information if the log level is NEKO_LOG_DEBUG or above.
       call print_debug(this)
-
-      ! Update material properties and their pointwise product.
-      call this%update_material_properties(time)
-      call field_col3(rho_cp, rho, cp, n)
-
-      ! Update the SVV coefficient if SVV is enabled.
-      if (this%svv_enabled) then
-         call this%svv%update(rho_cp, tstep)
-      end if
 
       ! Compute the source terms that are extrapolated in time below
       call this%source_term%compute(time, extrapolate = .true.)
@@ -532,6 +522,7 @@ contains
       end if
 
       ! Scale the volumetric source and advection terms by rho * cp.
+      ! Note: it still at the time level of the current solution.
       call field_col2(f_Xh, rho_cp, n)
 
       ! Add weak boundary fluxes without scaling them by rho * cp.
@@ -540,6 +531,15 @@ contains
       ! Extrapolate the already scaled explicit right-hand side.
       call makeext%compute_scalar(this%abx1, this%abx2, f_Xh%x, &
            ext_bdf%advection_coeffs%x, n)
+
+      ! Everything from here on, including the solve, needs the material
+      ! properties at the new time level.
+      call this%update_material_properties(time)
+
+      ! Update the SVV coefficient if SVV is enabled.
+      if (this%svv_enabled) then
+         call this%svv%update(rho_cp, tstep)
+      end if
 
       if (oifs) then
          call makeoifs%compute_scalar(this%advs%x, f_Xh%x, &
@@ -605,7 +605,6 @@ contains
 
     end associate
     call neko_scratch_registry%relinquish_field(implicit_coef_index)
-    call neko_scratch_registry%relinquish_field(rho_cp_index)
     call profiler_end_region(trim(this%name))
   end subroutine scalar_pnpn_step
 

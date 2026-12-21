@@ -93,6 +93,12 @@ contains
     call neko_log%section('Preprocessing')
     call C%user%initialize(C%time)
 
+    ! Evaluate the material properties before the time loop.
+    call C%fluid%update_material_properties(C%time)
+    if (allocated(C%scalars)) then
+       call C%scalars%update_material_properties(C%time)
+    end if
+
     ! With a variable time step, set the first step before the initial
     ! output.
     if (dt_controller%is_variable_dt) then

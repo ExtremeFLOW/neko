@@ -72,6 +72,9 @@ module scalars
      procedure :: step => scalars_step
      !> Restart from checkpoint data
      procedure :: restart => scalars_restart
+     !> Update the material properties of all scalar fields
+     procedure :: update_material_properties => &
+          scalars_update_material_properties
      !> Set initial conditions for all scalar fields
      procedure :: set_initial_conditions => scalars_set_initial_conditions
      !> Check if the configuration is valid
@@ -226,6 +229,18 @@ contains
        call this%scalar_fields(i)%scalar%restart(chkp)
     end do
   end subroutine scalars_restart
+
+  !> Update the material properties of all scalar fields.
+  !! @param time The time state.
+  subroutine scalars_update_material_properties(this, time)
+    class(scalars_t), intent(inout) :: this
+    type(time_state_t), intent(in) :: time
+    integer :: i
+
+    do i = 1, size(this%scalar_fields)
+       call this%scalar_fields(i)%scalar%update_material_properties(time)
+    end do
+  end subroutine scalars_update_material_properties
 
   !> Set initial conditions for all scalar fields.
   !! @param params The scalar parameters passed to `init`, i.e. either the
