@@ -84,6 +84,10 @@ extern "C" {
                    void *g11, void *g22, void *g33, void *g12,
                    void *g13, void *g23, int *nelv, int *lx) {
 
+    if (*nelv <= 0) {
+      return;
+    }
+
     static int autotune[13] = { 0 };
     /* Elements per block candidate chosen by the autotuner, see
        elem_block<> in elem_block.h */
@@ -288,6 +292,10 @@ static_assert(NEKO_MFMA_CANDIDATES == 10,
                            void *g33, void *g12, void *g13,
                            void *g23, int *nelv, int *lx) {
 
+    if (*nelv <= 0) {
+      return;
+    }
+
     /* Strategy chosen by the autotuner: 0 untuned, 2 kstep, 3 mfma. There
        is no 1d variant of the vector operator, so the kstep family is the
        baseline and the matrix core variant the only alternative */
@@ -439,6 +447,10 @@ static_assert(NEKO_MFMA_CANDIDATES == 10,
   void hip_ax_helm_vector_part2(void *au, void *av, void *aw,
                                  void *u, void *v, void *w,
                                  void *h2, void *B, int *n) {
+
+    if (*n <= 0) {
+      return;
+    }
 
     const dim3 nthrds(1024, 1, 1);
     const dim3 nblcks(((*n)+1024 - 1)/ 1024, 1, 1);

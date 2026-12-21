@@ -149,6 +149,49 @@ subroutine test_device_get_ptr
 
 end subroutine test_device_get_ptr
 
+!> device_get_ptr gives the null pointer for a zero-size array, as the
+!! fields of a rank without elements, on every backend, and device_map
+!! and device_unmap of such an array leave its device pointer null
+@test
+subroutine test_device_get_ptr_zero_size
+  use neko_config
+  use num_types, only : rp
+  use pfunit
+  use device
+  use, intrinsic :: iso_c_binding
+  implicit none
+  type(c_ptr) :: x_d
+  real(kind=rp), allocatable :: x1(:), x2(:,:), x3(:,:,:), x4(:,:,:,:)
+
+  ! As the fields of a rank without elements
+  allocate(x1(0), x2(4, 0), x3(4, 4, 0), x4(4, 4, 4, 0))
+
+  if (NEKO_BCKND_DEVICE .eq. 1) then
+
+     x_d = C_NULL_PTR
+     call device_map(x4, x_d, size(x4))
+     @assertFalse(c_associated(x_d))
+
+  end if
+
+  ! Answered without a lookup in the table of associations, which is
+  ! not initialised on the CPU backend, so these hold on every backend
+  @assertFalse(c_associated(device_get_ptr(x1)))
+  @assertFalse(c_associated(device_get_ptr(x2)))
+  @assertFalse(c_associated(device_get_ptr(x3)))
+  @assertFalse(c_associated(device_get_ptr(x4)))
+
+  if (NEKO_BCKND_DEVICE .eq. 1) then
+
+     call device_unmap(x4, x_d)
+     @assertFalse(c_associated(x_d))
+
+  end if
+
+  deallocate(x1, x2, x3, x4)
+
+end subroutine test_device_get_ptr_zero_size
+
 @test
 subroutine test_device_map
   use neko_config
@@ -258,6 +301,83 @@ subroutine test_device_memcpy
   end if
 
 end subroutine test_device_memcpy
+
+@test
+subroutine test_device_memset
+  use neko_config
+  use pfunit
+  use device
+  use, intrinsic :: iso_c_binding
+  implicit none
+  type(c_ptr) :: x_d
+  integer(c_size_t) :: size_
+  integer :: x(42), i
+
+  if (NEKO_BCKND_DEVICE .eq. 1) then
+
+     x_d = C_NULL_PTR
+
+     call device_map(x, x_d, size(x))
+
+     do i = 1, size(x)
+        x(i) = i
+     end do
+
+     call device_memcpy(x, x_d, size(x), HOST_TO_DEVICE, sync=.true.)
+
+     ! Zero the first half only
+     size_ = (size(x) / 2) * 4
+     call device_memset(x_d, 0, size_, sync=.true.)
+
+     x = -1
+
+     call device_memcpy(x, x_d, size(x), DEVICE_TO_HOST, sync=.true.)
+
+     do i = 1, size(x) / 2
+        @assertEqual(0, x(i))
+     end do
+
+     do i = size(x) / 2 + 1, size(x)
+        @assertEqual(i, x(i))
+     end do
+
+     call device_unmap(x, x_d)
+
+  end if
+
+end subroutine test_device_memset
+
+!> A zero-size memset is a no-op, also on the null pointer that a
+!! zero-size allocation gives, as on a rank without gather-scatter dofs
+@test
+subroutine test_device_memset_zero_size
+  use neko_config
+  use pfunit
+  use device
+  use, intrinsic :: iso_c_binding
+  implicit none
+  type(c_ptr) :: x_d
+  integer(c_size_t) :: size_
+
+  if (NEKO_BCKND_DEVICE .eq. 1) then
+
+     size_ = 0
+     x_d = C_NULL_PTR
+
+     call device_alloc(x_d, size_)
+
+     @assertFalse(c_associated(x_d))
+
+     call device_memset(x_d, 0, size_)
+     call device_memset(x_d, 0, size_, sync=.true.)
+     call device_memset(x_d, 0, size_, strm=glb_cmd_queue)
+     call device_memset(x_d, 0, size_, sync=.true., strm=glb_cmd_queue)
+
+     @assertFalse(c_associated(x_d))
+
+  end if
+
+end subroutine test_device_memset_zero_size
 
 @test
 subroutine test_device_stream_create

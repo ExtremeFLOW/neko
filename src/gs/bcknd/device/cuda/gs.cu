@@ -116,6 +116,8 @@ extern "C" {
   void cuda_gs_pack(void *u_d, void *buf_d, void *dof_d,
                     int offset, int n, cudaStream_t stream) {
 
+    if (n == 0) return;
+
     const int nthrds = 1024;
     const int nblcks = (n + nthrds - 1) / nthrds;
 
@@ -131,6 +133,8 @@ extern "C" {
    */
   void cuda_gs_unpack(real *u_d, int op, real *buf_d, int *dof_d,
                       int offset, int n, cudaStream_t stream) {
+
+    if (n == 0) return;
 
     const int nthrds = 1024;
     const int nblcks = (n + nthrds - 1) / nthrds;
@@ -167,6 +171,8 @@ extern "C" {
                         int offset, int n, int nc, int ns,
                         cudaStream_t stream) {
 
+    if (n == 0) return;
+
     const int nthrds = 1024;
     const int nblcks = (n + nthrds - 1) / nthrds;
 
@@ -183,6 +189,8 @@ extern "C" {
   void cuda_gs_unpack_vec(real *u_d, int op, real *buf_d, int *dof_d,
                           int offset, int n, int nc, int ns,
                           cudaStream_t stream) {
+
+    if (n == 0) return;
 
     const int nthrds = 1024;
     const int nblcks = (n + nthrds - 1) / nthrds;
