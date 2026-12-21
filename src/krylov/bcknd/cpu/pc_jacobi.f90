@@ -108,6 +108,18 @@ contains
   end subroutine jacobi_solve
 
   !> Update Jacobi preconditioner if the geometry G has changed
+  !! @details Computes the diagonal of the assembled Helmholtz operator of
+  !! ax_helm. On an element, the G11 term at node (i,j,k) sums over the line
+  !! through the node, G11(l,j,k) * dxt(i,l)**2, and likewise for G22 and
+  !! G33. A cross term reaches the diagonal only through the diagonals of the
+  !! derivative matrices, 2 * G12(i,j,k) * dxt(i,i) * dyt(j,j) for G12. These
+  !! vanish except at the end points, so the cross terms only contribute on
+  !! the edges of the element. They are added, on all twelve edges, only on
+  !! the elements flagged as deformed in the mesh (dfrmd_el); on any other
+  !! element they are zero up to round-off, so the diagonal is exact
+  !! wherever the flag is set correctly. h1 is applied at the node. That is
+  !! exact for the cross terms whatever h1 is, and for the other terms when
+  !! h1 is constant on each element.
   subroutine jacobi_update(this)
     class(jacobi_t), intent(inout) :: this
     associate(dof => this%dof, coef => this%coef, gs_h => this%gs_h)
@@ -242,36 +254,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -341,36 +347,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -440,36 +440,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -539,36 +533,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -638,36 +626,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -737,36 +719,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -836,36 +812,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -935,36 +905,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -1034,36 +998,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -1133,36 +1091,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -1232,36 +1184,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -1331,36 +1277,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -1430,36 +1370,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
@@ -1529,36 +1463,30 @@ contains
           end do
        end do
 
+       ! Cross terms, only on the edges of deformed elements, see jacobi_update
        if (dfrmd_el(e)) then
-          do j = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(1,j,k,e) = d(1,j,k,e) &
-                     + G12(1,j,k,e) * dxt(1,1)*dyt(j,j) &
-                     + G13(1,j,k,e) * dxt(1,1)*dzt(k,k)
-                d(lx,j,k,e) = d(lx,j,k,e) &
-                     + G12(lx,j,k,e) * dxt(lx,lx)*dyt(j,j) &
-                     + G13(lx,j,k,e) * dxt(lx,lx)*dzt(k,k)
+          do k = 1, lx
+             do j = 1, lx, lx - 1
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G12(i,j,k,e) * dxt(i,i) * dyt(j,j)
+                end do
              end do
           end do
-
-          do i = 1, lx, lx-1
-             do k = 1, lx, lx-1
-                d(i,1,k,e) = d(i,1,k,e) &
-                     + G12(i,1,k,e) * dyt(1,1)*dxt(i,i) &
-                     + G23(i,1,k,e) * dyt(1,1)*dzt(k,k)
-                d(i,lx,k,e) = d(i,lx,k,e) &
-                     + G12(i,lx,k,e) * dyt(lx,lx)*dxt(i,i) &
-                     + G23(i,lx,k,e) * dyt(lx,lx)*dzt(k,k)
+          do k = 1, lx, lx - 1
+             do j = 1, lx
+                do i = 1, lx, lx - 1
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G13(i,j,k,e) * dxt(i,i) * dzt(k,k)
+                end do
              end do
           end do
-          do i = 1, lx, lx-1
-             do j = 1, lx, lx-1
-                d(i,j,1,e) = d(i,j,1,e) &
-                     + G13(i,j,1,e) * dzt(1,1)*dxt(i,i) &
-                     + G23(i,j,1,e) * dzt(1,1)*dyt(j,j)
-                d(i,j,lx,e) = d(i,j,lx,e) &
-                     + G13(i,j,lx,e) * dzt(lx,lx)*dxt(i,i) &
-                     + G23(i,j,lx,e) * dzt(lx,lx)*dyt(j,j)
+          do k = 1, lx, lx - 1
+             do j = 1, lx, lx - 1
+                do i = 1, lx
+                   d(i,j,k,e) = d(i,j,k,e) &
+                        + 2.0_rp * G23(i,j,k,e) * dyt(j,j) * dzt(k,k)
+                end do
              end do
           end do
        end if
