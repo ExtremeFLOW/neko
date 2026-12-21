@@ -44,7 +44,7 @@ module fluid_sgs_stats_simcomp
   use case, only : case_t
   use coefs, only : coef_t
   use utils, only : NEKO_FNAME_LEN, filename_suffix, NEKO_VARNAME_LEN
-  use logger, only : LOG_SIZE, neko_log
+  use logger, only : LOG_SIZE, LOG_MSG_SIZE, neko_log
   use json_utils, only : json_get, json_get_or_default, &
        json_get_or_lookup_or_default
   use comm, only : NEKO_COMM
@@ -150,15 +150,16 @@ contains
     character(len=*), intent(in), optional :: fname
     character(len=NEKO_FNAME_LEN) :: stats_fname
     character(len=LOG_SIZE) :: log_buf
+    character(len=LOG_MSG_SIZE) :: msg
     character(len=5) :: prefix
 
     call neko_log%section('Fluid stats')
     write(log_buf, '(A,E15.7)') 'Start time: ', start_time
     call neko_log%message(log_buf)
-    write(log_buf, '(A,A)') 'Nut field name: ', trim(nut_field)
-    call neko_log%message(log_buf)
-    write(log_buf, '(A,A)') 'Averaging in direction: ', trim(hom_dir)
-    call neko_log%message(log_buf)
+    msg = 'Nut field name: ' // trim(nut_field)
+    call neko_log%message(msg)
+    msg = 'Averaging in direction: ' // trim(hom_dir)
+    call neko_log%message(msg)
 
 
     call this%stats%init(coef, u, v, w, nut_field)
