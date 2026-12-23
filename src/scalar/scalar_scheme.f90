@@ -58,13 +58,10 @@ module scalar_scheme
   use utils, only : neko_error, NEKO_TYPENAME_LEN
   use scalar_source_term, only : scalar_source_term_t
   use field_series, only : field_series_t
-  use field_math, only : field_cmult2, field_col3, field_cfill, field_add3, &
-       field_copy, field_col2
-  use neko_config, only : NEKO_BCKND_DEVICE
+  use field_math, only : field_col3, field_cfill, field_copy, &
+       field_addcol3, field_addcol3s2
   use time_step_controller, only : time_step_controller_t
-  use scratch_registry, only : neko_scratch_registry
   use time_state, only : time_state_t
-  use device, only : device_memcpy, DEVICE_TO_HOST
   use scalar_ic, only : set_scalar_ic
   use spectral_vanishing_viscosity, only : svv_t
   implicit none
@@ -123,15 +120,16 @@ module scalar_scheme
      type(field_t), pointer :: cp => null()
      !> Total diffusivity.
      type(field_t), pointer :: lambda_tot => null()
+     !> The density times the specific heat capacity. Kept between time steps:
+     !! at the start of a step it is at the time level of the current
+     !! solution, which the terms extrapolated in time need.
+     type(field_t) :: rho_cp
      !> Turbulent Prandtl number.
      real(kind=rp) :: pr_turb
      !> Field list with cp and lambda
      type(field_list_t) :: material_properties
      procedure(user_material_properties_intf), nopass, pointer :: &
           user_material_properties => null()
-     !> Whether a user routine re-evaluates the material properties every
-     !! time-step, in which case their host values have to be refreshed.
-     logical :: variable_material_properties = .false.
      !> Freeze the scheme, i.e. do nothing in step()
      logical :: freeze = .false.
      !> Whether to stop the run when a solve does not converge.
@@ -430,7 +428,7 @@ contains
             .false.)
        if (this%svv_enabled) then
           allocate(this%svv)
-          call this%svv%init(params, this%c_Xh, this%rho)
+          call this%svv%init(params, this%c_Xh, this%rho_cp)
        end if
     end if
 
@@ -567,6 +565,7 @@ contains
     call this%bcs%free()
     call this%slag%free()
     call this%material_properties%free()
+    call this%rho_cp%free()
 
     if (allocated(this%nut_field_name)) then
        deallocate(this%nut_field_name)
@@ -648,60 +647,32 @@ contains
 
   end subroutine scalar_scheme_precon_factory
 
-  !> Call user material properties routine and update the values of `lambda`
-  !! if necessary.
-  !! @param t Time value.
-  !! @param tstep Current time step.
+  !> Update the material properties to a new time level.
+  !! @details Calls the user routine, if there is one, then recomputes the
+  !! density times the specific heat capacity and the total diffusivity. The
+  !! density is the fluid's, so the fluid must already be at the same time
+  !! level.
+  !! @param time The time state.
   subroutine scalar_scheme_update_material_properties(this, time)
     class(scalar_scheme_t), intent(inout) :: this
     type(time_state_t), intent(in) :: time
     type(field_t), pointer :: nut, alphat
-    integer :: index
-    ! Factor to transform nu_t to lambda_t
-    type(field_t), pointer :: lambda_factor
 
     call this%user_material_properties(this%name, this%material_properties, &
          time)
 
-    ! factor = rho * cp / pr_turb
-    if (len_trim(this%nut_field_name) .gt. 0 &
-         .and. len_trim(this%alphat_field_name) .eq. 0 ) then
-       nut => neko_registry%get_field(this%nut_field_name)
+    call field_col3(this%rho_cp, this%rho, this%cp)
 
+    call field_copy(this%lambda_tot, this%lambda)
+    if (len_trim(this%nut_field_name) .gt. 0) then
        ! lambda_tot = lambda + rho * cp * nut / pr_turb
-       call neko_scratch_registry%request_field(lambda_factor, index, .false.)
-       call field_cmult2(lambda_factor, nut, 1.0_rp / this%pr_turb)
-       call field_col2(lambda_factor, this%cp)
-       call field_col2(lambda_factor, this%rho)
-       call field_add3(this%lambda_tot, this%lambda, lambda_factor)
-       call neko_scratch_registry%relinquish_field(index)
-
-    else if (len_trim(this%alphat_field_name) .gt. 0 &
-         .and. len_trim(this%nut_field_name) .eq. 0 ) then
-       alphat => neko_registry%get_field(this%alphat_field_name)
-
+       nut => neko_registry%get_field(this%nut_field_name)
+       call field_addcol3s2(this%lambda_tot, this%rho_cp, nut, &
+            1.0_rp / this%pr_turb)
+    else if (len_trim(this%alphat_field_name) .gt. 0) then
        ! lambda_tot = lambda + rho * cp * alphat
-       call neko_scratch_registry%request_field(lambda_factor, index, .false.)
-       call field_col3(lambda_factor, this%cp, alphat)
-       call field_col2(lambda_factor, this%rho)
-       call field_add3(this%lambda_tot, this%lambda, lambda_factor)
-       call neko_scratch_registry%relinquish_field(index)
-
-    else if (len_trim(this%alphat_field_name) .gt. 0 &
-         .and. len_trim(this%nut_field_name) .gt. 0 ) then
-       call neko_error("Conflicting definition of eddy diffusivity " // &
-            "for the scalar equation")
-    end if
-
-    ! Since cp is a fields and we use the %x(1,1,1,1) of the
-    ! host array data to pass constant  material properties
-    ! to some routines, we need to make sure that the host
-    ! values are also filled. Without a user routine the properties
-    ! do not change after initialisation, where the host values were
-    ! filled, so there is nothing to copy.
-    if (NEKO_BCKND_DEVICE .eq. 1 .and. &
-         this%variable_material_properties) then
-       call this%cp%copy_from(DEVICE_TO_HOST, sync = .false.)
+       alphat => neko_registry%get_field(this%alphat_field_name)
+       call field_addcol3(this%lambda_tot, this%rho_cp, alphat)
     end if
 
   end subroutine scalar_scheme_update_material_properties
@@ -741,12 +712,10 @@ contains
             "file!"
        call neko_log%message(log_buf)
        this%user_material_properties => user%material_properties
-       this%variable_material_properties = .true.
 
        call user%material_properties(this%name, this%material_properties, time)
     else
        this%user_material_properties => dummy_user_material_properties
-       this%variable_material_properties = .false.
        if (params%valid_path('Pe') .and. &
             (params%valid_path('lambda') .or. &
             params%valid_path('cp'))) then
@@ -790,17 +759,11 @@ contains
        call neko_log%message(log_buf)
     end if
 
-    ! Copy over material property to the total one
+    ! The turbulent diffusivity is not set up yet, it is added from the first
+    ! update on.
+    call this%rho_cp%init(this%dm_Xh, this%name // "_rho_cp")
+    call field_col3(this%rho_cp, this%rho, this%cp)
     call field_copy(this%lambda_tot, this%lambda)
-
-    ! Since cp is a field and we use the %x(1,1,1,1) of the
-    ! host array data to pass constant material properties
-    ! to some routines, we need to make sure that the host
-    ! values are also filled
-    if (NEKO_BCKND_DEVICE .eq. 1) then
-       call device_memcpy(this%cp%x, this%cp%x_d, this%cp%size(), &
-            DEVICE_TO_HOST, sync = .false.)
-    end if
   end subroutine scalar_scheme_set_material_properties
 
   ! ========================================================================== !

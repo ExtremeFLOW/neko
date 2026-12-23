@@ -192,11 +192,6 @@ module fluid_pnpn
      !> Whether to use the full formulation of the viscous stress term
      logical :: full_stress_formulation = .false.
 
-     !> Whether the material properties have been evaluated at the time of the
-     !! current solution. Not the case before the first step, also after a
-     !! restart.
-     logical :: material_properties_current = .false.
-
    contains
      !> Constructor.
      procedure, pass(this) :: init => fluid_pnpn_init
@@ -775,10 +770,6 @@ contains
 
     nullify(bc_i)
 
-    ! The material properties are re-evaluated at the restart time before the
-    ! next step.
-    this%material_properties_current = .false.
-
     ! The OIFS convecting field series is not in the checkpoint, rebuild it
     ! from the restored velocity lags.
     select type (adv => this%adv)
@@ -905,8 +896,6 @@ contains
 
     call this%vol_flow%free()
 
-    this%material_properties_current = .false.
-
   end subroutine fluid_pnpn_free
 
   !> Advance fluid simulation in time.
@@ -949,12 +938,12 @@ contains
   !! velocity.
   !! @details Also updates the material properties to the new time level. On
   !! entry, they are at the time level of the current solution, which is what
-  !! the terms extrapolated in time need.
+  !! the terms extrapolated in time need. Before the first step and after a
+  !! restart, `simulation.f90` evaluates them at the current time.
   !! @param time The time state.
   subroutine fluid_pnpn_assemble_rhs(this, time)
     class(fluid_pnpn_t), target, intent(inout) :: this
     type(time_state_t), intent(in) :: time
-    type(time_state_t) :: previous_time
     ! number of degrees of freedom
     integer :: n
     ! Scratch fields for the BDF or OIFS terms with a density field
@@ -976,18 +965,6 @@ contains
          dt => time%dt, &
          ext_bdf => this%ext_bdf, &
          ale => this%ale)
-
-      ! Initialization does not evaluate the material properties at the starting
-      ! time of the simulation, so it is done here before the first step.
-      if (.not. this%material_properties_current) then
-         if (.not. rho%is_constant()) then
-            previous_time = time
-            previous_time%t = time%tlag(1)
-            previous_time%tstep = time%tstep - 1
-            call this%update_material_properties(previous_time)
-         end if
-         this%material_properties_current = .true.
-      end if
 
       ! Extrapolate the velocity if it's not done in nut_field estimation
       call sumab%compute_fluid(u_e, v_e, w_e, u, v, w, &
