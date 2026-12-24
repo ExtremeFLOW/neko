@@ -334,42 +334,33 @@ contains
     real(kind=rp), intent(out) :: sx, sy, sz
     integer, intent(in) :: facet
     integer, intent(in) :: el
-    integer :: j, l
+    integer :: j, l, j0, j1, npts
 
     associate(c => this%coef, nx => this%coef%nx, ny => this%coef%ny, &
          nz => this%coef%nz)
       sx = 0.0_rp
       sy = 0.0_rp
       sz = 0.0_rp
-      select case (facet)
-      case (1, 2)
+      ! Average over the interior points of the facet. In two dimensions
+      ! the facet is an edge, stored in the first row of the normal arrays.
+      if (c%Xh%lz .eq. 1) then
+         j0 = 1
+         j1 = 1
+      else
+         j0 = 2
+         j1 = c%Xh%lx - 1
+      end if
+      do j = j0, j1
          do l = 2, c%Xh%lx - 1
-            do j = 2, c%Xh%lx -1
-               sx = sx + abs(abs(nx(l, j, facet, el)) - 1.0_rp)
-               sy = sy + abs(abs(ny(l, j, facet, el)) - 1.0_rp)
-               sz = sz + abs(abs(nz(l, j, facet, el)) - 1.0_rp)
-            end do
+            sx = sx + abs(abs(nx(l, j, facet, el)) - 1.0_rp)
+            sy = sy + abs(abs(ny(l, j, facet, el)) - 1.0_rp)
+            sz = sz + abs(abs(nz(l, j, facet, el)) - 1.0_rp)
          end do
-      case (3, 4)
-         do l = 2, c%Xh%lx - 1
-            do j = 2, c%Xh%lx - 1
-               sx = sx + abs(abs(nx(l, j, facet, el)) - 1.0_rp)
-               sy = sy + abs(abs(ny(l, j, facet, el)) - 1.0_rp)
-               sz = sz + abs(abs(nz(l, j, facet, el)) - 1.0_rp)
-            end do
-         end do
-      case (5, 6)
-         do l = 2, c%Xh%lx - 1
-            do j = 2, c%Xh%lx - 1
-               sx = sx + abs(abs(nx(l, j, facet, el)) - 1.0_rp)
-               sy = sy + abs(abs(ny(l, j, facet, el)) - 1.0_rp)
-               sz = sz + abs(abs(nz(l, j, facet, el)) - 1.0_rp)
-            end do
-         end do
-      end select
-      sx = sx / (c%Xh%lx - 2)**2
-      sy = sy / (c%Xh%lx - 2)**2
-      sz = sz / (c%Xh%lx - 2)**2
+      end do
+      npts = (c%Xh%lx - 2) * (j1 - j0 + 1)
+      sx = sx / npts
+      sy = sy / npts
+      sz = sz / npts
     end associate
   end subroutine non_normal_aligned_get_normal_axis
 

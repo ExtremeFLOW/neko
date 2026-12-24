@@ -34,12 +34,12 @@
 module adv_no_dealias
   use advection, only : advection_t
   use num_types, only : rp
-  use math, only : subcol3, rzero, addcol3
+  use math, only : subcol3, addcol3
   use field_math, only : field_col3
   use space, only : space_t
   use field, only : field_t
   use coefs, only : coef_t
-  use device_math, only : device_subcol3, device_rzero, device_addcol3
+  use device_math, only : device_subcol3, device_addcol3
   use neko_config, only : NEKO_BCKND_DEVICE
   use operators, only : conv1, div
   use scratch_registry, only : neko_scratch_registry
@@ -116,23 +116,17 @@ contains
        call device_subcol3 (fx%x_d, coef%B_d, temp%x_d, n)
        call conv1(temp%x, vy%x, vx%x, vy%x, vz%x, Xh, coef)
        call device_subcol3 (fy%x_d, coef%B_d, temp%x_d, n)
-       if (coef%Xh%lz .eq. 1) then
-          call device_rzero (temp%x_d, n)
-       else
-          call conv1(temp%x, vz%x, vx%x, vy%x, vz%x, Xh, coef)
-          call device_subcol3(fz%x_d, coef%B_d, temp%x_d, n)
-       end if
+       call conv1(temp%x, vz%x, vx%x, vy%x, vz%x, Xh, coef)
+       call device_subcol3(fz%x_d, coef%B_d, temp%x_d, n)
     else
        call conv1(temp%x, vx%x, vx%x, vy%x, vz%x, Xh, coef)
        call subcol3 (fx%x, coef%B, temp%x, n)
        call conv1(temp%x, vy%x, vx%x, vy%x, vz%x, Xh, coef)
        call subcol3 (fy%x, coef%B, temp%x, n)
-       if (coef%Xh%lz .eq. 1) then
-          call rzero (temp%x, n)
-       else
-          call conv1(temp%x, vz%x, vx%x, vy%x, vz%x, Xh, coef)
-          call subcol3(fz%x, coef%B, temp%x, n)
-       end if
+       ! In two dimensions the third velocity component is advected by the
+       ! in-plane velocity, like a passive scalar
+       call conv1(temp%x, vz%x, vx%x, vy%x, vz%x, Xh, coef)
+       call subcol3(fz%x, coef%B, temp%x, n)
     end if
 
     call neko_scratch_registry%relinquish_field(id_temp)
@@ -169,18 +163,12 @@ contains
 
        call conv1(temp%x, s%x, vx%x, vy%x, vz%x, Xh, coef)
        call device_subcol3 (fs%x_d, coef%B_d, temp%x_d, n)
-       if (coef%Xh%lz .eq. 1) then
-          call device_rzero (temp%x_d, n)
-       end if
     else
        ! temp will hold vx*ds/dx + vy*ds/dy + vz*ds/sz
        call conv1(temp%x, s%x, vx%x, vy%x, vz%x, Xh, coef)
 
        ! fs = fs - B*temp
        call subcol3 (fs%x, coef%B, temp%x, n)
-       if (coef%Xh%lz .eq. 1) then
-          call rzero (temp%x, n)
-       end if
     end if
 
     call neko_scratch_registry%relinquish_field(id_temp)

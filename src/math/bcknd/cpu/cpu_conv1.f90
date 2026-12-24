@@ -46,15 +46,57 @@ contains
     real(kind=rp), intent(in) :: vy(Xh%lx, Xh%ly, Xh%lz, e_end-e_start+1)
     real(kind=rp), intent(in) :: vz(Xh%lx, Xh%ly, Xh%lz, e_end-e_start+1)
     integer :: e_len
+    integer :: e
 
     e_len = e_end-e_start+1
 
-    if (e_len .eq. 1) then
+    if (Xh%lz .eq. 1) then
+       !$omp parallel do if (e_len .gt. 1)
+       do e = 1, e_len
+          call cpu_conv1_2d_el(du(1, e), u(1, 1, 1, e), &
+               vx(1, 1, 1, e), vy(1, 1, 1, e), Xh%dx, Xh%dy, &
+               coef%drdx(1, 1, 1, e_start + e - 1), &
+               coef%dsdx(1, 1, 1, e_start + e - 1), &
+               coef%drdy(1, 1, 1, e_start + e - 1), &
+               coef%dsdy(1, 1, 1, e_start + e - 1), &
+               coef%jacinv(1, 1, 1, e_start + e - 1), Xh%lx)
+       end do
+       !$omp end parallel do
+    else if (e_len .eq. 1) then
        call opr_cpu_conv1_single(du, u, vx, vy, vz, Xh, coef, e_start)
     else
        call opr_cpu_conv1_many(du, u, vx, vy, vz, Xh, coef, e_start, e_len)
     end if
   end subroutine opr_cpu_conv1
+
+  !> Generic kernel for a single two-dimensional element.
+  !! @details The convected field does not vary in the third direction, so
+  !! the third component of the convecting velocity does not contribute.
+  pure subroutine cpu_conv1_2d_el(du, u, vx, vy, dx, dy, &
+       drdx, dsdx, drdy, dsdy, jacinv, lx)
+    integer, intent(in) :: lx
+    real(kind=rp), dimension(lx, lx), intent(inout) :: du
+    real(kind=rp), dimension(lx, lx), intent(in) :: u, vx, vy
+    real(kind=rp), dimension(lx, lx), intent(in) :: drdx, dsdx, drdy, dsdy
+    real(kind=rp), dimension(lx, lx), intent(in) :: jacinv
+    real(kind=rp), dimension(lx, lx), intent(in) :: dx, dy
+    real(kind=rp) :: dudr, duds
+    integer :: i, j, k
+
+    do j = 1, lx
+       do i = 1, lx
+          dudr = 0.0_rp
+          duds = 0.0_rp
+          do k = 1, lx
+             dudr = dudr + dx(i,k) * u(k,j)
+             duds = duds + dy(j,k) * u(i,k)
+          end do
+          du(i,j) = jacinv(i,j) &
+               * ( vx(i,j) * ( drdx(i,j) * dudr + dsdx(i,j) * duds ) &
+               + vy(i,j) * ( drdy(i,j) * dudr + dsdy(i,j) * duds ) )
+       end do
+    end do
+  end subroutine cpu_conv1_2d_el
 
   subroutine opr_cpu_conv1_many(du, u, vx, vy, vz, Xh, coef, e_start, e_len)
     type(space_t), intent(in) :: Xh

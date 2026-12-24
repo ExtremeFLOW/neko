@@ -113,6 +113,11 @@ contains
     associate(dof => this%dof, coef => this%coef, gs_h => this%gs_h)
 
       !$omp parallel
+      if (dof%Xh%lz .eq. 1) then
+         call jacobi_update_2d(this%d, dof%Xh%dxt, dof%Xh%dyt, &
+              coef%G11, coef%G22, coef%G12, &
+              dof%msh%dfrmd_el, dof%msh%nelv, dof%Xh%lx)
+      else
       select case (dof%Xh%lx)
       case (14)
          call jacobi_update_lx14(this%d, dof%Xh%dxt, dof%Xh%dyt, dof%Xh%dzt, &
@@ -171,6 +176,7 @@ contains
               coef%G11, coef%G22, coef%G33, coef%G12, coef%G13, coef%G23, &
               dof%msh%dfrmd_el, dof%msh%nelv, dof%Xh%lx)
       end select
+      end if
       !$omp end parallel
 
       call col2(this%d, coef%h1, coef%dof%size())
@@ -181,6 +187,66 @@ contains
   end subroutine jacobi_update
 
   !> Generic CPU kernel for updating the Jacobi preconditioner
+  !> Generic kernel for the diagonal of the two-dimensional Helmholtz
+  !! operator.
+  !! @details The diagonal of the cross term \f$ D_r^T G_{12} D_s +
+  !! D_s^T G_{12} D_r \f$ is non-zero only in the corners of an element,
+  !! since the diagonal of the GLL derivative matrices vanishes in the
+  !! interior.
+  subroutine jacobi_update_2d(d, dxt, dyt, G11, G22, G12, dfrmd_el, n, lx)
+    integer, intent(in) :: n, lx
+    real(kind=rp), intent(inout) :: d(lx, lx, n)
+    real(kind=rp), intent(in) :: G11(lx, lx, n)
+    real(kind=rp), intent(in) :: G22(lx, lx, n)
+    real(kind=rp), intent(in) :: G12(lx, lx, n)
+    real(kind=rp), intent(in) :: dxt(lx, lx)
+    real(kind=rp), intent(in) :: dyt(lx, lx)
+    logical, intent(in) :: dfrmd_el(n)
+    integer :: i, j, l, e
+    integer :: corner(2)
+
+    corner = [1, lx]
+
+    !$omp do
+    do e = 1, n
+       do j = 1, lx
+          do i = 1, lx
+             d(i,j,e) = 0.0_rp
+          end do
+       end do
+
+       do l = 1, lx
+          do j = 1, lx
+             !$omp simd
+             do i = 1, lx
+                d(i,j,e) = d(i,j,e) + G11(l,j,e) * dxt(i,l)**2
+             end do
+          end do
+       end do
+
+       do l = 1, lx
+          do j = 1, lx
+             !$omp simd
+             do i = 1, lx
+                d(i,j,e) = d(i,j,e) + G22(i,l,e) * dyt(j,l)**2
+             end do
+          end do
+       end do
+
+       if (dfrmd_el(e)) then
+          do j = 1, 2
+             do i = 1, 2
+                associate(ic => corner(i), jc => corner(j))
+                  d(ic,jc,e) = d(ic,jc,e) + &
+                       2.0_rp * G12(ic,jc,e) * dxt(ic,ic) * dyt(jc,jc)
+                end associate
+             end do
+          end do
+       end if
+    end do
+    !$omp end do
+  end subroutine jacobi_update_2d
+
   subroutine jacobi_update_lx(d, dxt, dyt, dzt, G11, G22, G33, &
        G12, G13, G23, dfrmd_el, n, lx)
     integer, intent(in) :: n, lx

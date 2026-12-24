@@ -171,11 +171,13 @@ contains
     call sub3(w3, work1, work2, n)
     !!    BC dependent, Needs to change if cyclic
 
-    call opcolv(w1, w2, w3, c_Xh%B, gdim, n)
+    ! All three components are needed also in two dimensions, where the
+    ! third one is the only non-zero component for an in-plane velocity
+    call opcolv(w1, w2, w3, c_Xh%B, 3, n)
     if (c_Xh%cyclic) call opr_cpu_rotate_cyc_r4(w1, w2, w3, 1, c_Xh)
     call c_Xh%gs_h%op(w1, w2, w3, n, GS_OP_ADD)
     if (c_Xh%cyclic) call opr_cpu_rotate_cyc_r4(w1, w2, w3, 0, c_Xh)
-    call opcolv(w1, w2, w3, c_Xh%Binv, gdim, n)
+    call opcolv(w1, w2, w3, c_Xh%Binv, 3, n)
 
   end subroutine opr_cpu_curl
 

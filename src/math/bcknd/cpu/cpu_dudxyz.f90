@@ -45,6 +45,10 @@ contains
 
     associate(Xh => coef%Xh, msh => coef%msh, dof => coef%dof)
       !$omp parallel
+      if (Xh%lz .eq. 1) then
+         call cpu_dudxyz_2d(du, u, dr, ds, &
+              Xh%dx, Xh%dy, coef%jacinv, msh%nelv, Xh%lx)
+      else
       select case (coef%Xh%lx)
       case (14)
          call cpu_dudxyz_lx14(du, u, dr, ds, dt, &
@@ -89,10 +93,42 @@ contains
          call cpu_dudxyz_lx(du, u, dr, ds, dt, &
               Xh%dx, Xh%dy, Xh%dz, coef%jacinv, msh%nelv, Xh%lx)
       end select
+      end if
       !$omp end parallel
     end associate
 
   end subroutine opr_cpu_dudxyz
+
+  !> Generic kernel for two-dimensional elements.
+  !! @details There is no dependence on the third reference direction, so
+  !! only the r and s contributions are present.
+  !! @note Must be called from within an OpenMP parallel region.
+  subroutine cpu_dudxyz_2d(du, u, dr, ds, dx, dy, jacinv, nel, lx)
+    integer, intent(in) :: nel, lx
+    real(kind=rp), dimension(lx, lx, nel), intent(inout) :: du
+    real(kind=rp), dimension(lx, lx, nel), intent(in) :: u, dr, ds
+    real(kind=rp), dimension(lx, lx, nel), intent(in) :: jacinv
+    real(kind=rp), dimension(lx, lx), intent(in) :: dx, dy
+    real(kind=rp) :: tmp_r, tmp_s
+    integer :: e, i, j, k
+
+    !$omp do
+    do e = 1, nel
+       do j = 1, lx
+          do i = 1, lx
+             tmp_r = 0.0_rp
+             tmp_s = 0.0_rp
+             do k = 1, lx
+                tmp_r = tmp_r + dx(i,k) * u(k,j,e)
+                tmp_s = tmp_s + dy(j,k) * u(i,k,e)
+             end do
+             du(i,j,e) = jacinv(i,j,e) &
+                  * ( tmp_r * dr(i,j,e) + tmp_s * ds(i,j,e) )
+          end do
+       end do
+    end do
+    !$omp end do
+  end subroutine cpu_dudxyz_2d
 
   subroutine cpu_dudxyz_lx(du, u, dr, ds, dt, dx, dy, dz, jacinv, nel, lx)
     integer, intent(in) :: nel, lx

@@ -234,8 +234,12 @@ contains
 
        this%phmg_hrchy%lvl(i)%lvl = i
        this%phmg_hrchy%lvl(i)%smoother_itrs = smoother_itrs
-       call this%phmg_hrchy%lvl(i)%Xh%init(GLL, lx_lvls(i), lx_lvls(i), &
-            lx_lvls(i))
+       if (coef%msh%gdim .eq. 2) then
+          call this%phmg_hrchy%lvl(i)%Xh%init(GLL, lx_lvls(i), lx_lvls(i))
+       else
+          call this%phmg_hrchy%lvl(i)%Xh%init(GLL, lx_lvls(i), lx_lvls(i), &
+               lx_lvls(i))
+       end if
        call this%phmg_hrchy%lvl(i)%dm_Xh%init(coef%msh, &
             this%phmg_hrchy%lvl(i)%Xh)
        call this%phmg_hrchy%lvl(i)%gs_h%init(this%phmg_hrchy%lvl(i)%dm_Xh)

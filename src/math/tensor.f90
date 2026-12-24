@@ -62,7 +62,7 @@ module tensor
   use tensor_xsmm, only : tnsr3d_xsmm, tnsr1_3d_xsmm, &
        tnsr2d_el_xsmm, tnsr3d_el_xsmm
   use tensor_cpu, only : tnsr3d_cpu, tnsr1_3d_cpu, &
-       tnsr2d_el_cpu, tnsr3d_el_cpu
+       tnsr2d_el_cpu, tnsr3d_el_cpu, tnsr2d_cpu
   use tensor_sx, only : tnsr3d_sx, tnsr1_3d_sx, &
        tnsr2d_el_sx, tnsr3d_el_sx
   use tensor_device, only : tnsr3d_device, tnsr3d_el_list_device
@@ -83,7 +83,7 @@ module tensor
   end interface triple_tensor_product
 
   public :: tensr3, transpose, trsp, trsp1, &
-       tnsr2d_el, tnsr3d_el, tnsr3d, tnsr1_3d, addtnsr, &
+       tnsr2d_el, tnsr3d_el, tnsr3d, tnsr2d, tnsr1_3d, addtnsr, &
        triple_tensor_product, tnsr3d_el_list
 
 
@@ -167,6 +167,22 @@ contains
     end if
 
   end subroutine tnsr2d_el
+
+  !> Tensor product \f$ v =(B \otimes A) u \f$ performed on `nelv`
+  !! two-dimensional elements.
+  !! @note Two-dimensional meshes are only supported by the CPU backend, so
+  !! this is always computed on the host.
+  subroutine tnsr2d(v, nv, u, nu, A, Bt, nelv)
+    integer, intent(in) :: nv, nu, nelv
+    real(kind=rp), intent(inout) :: v(nv*nv, nelv)
+    real(kind=rp), intent(in) :: u(nu*nu, nelv)
+    real(kind=rp), intent(in) :: A(nv, nu), Bt(nu, nv)
+
+    if (nelv .eq. 0) return
+
+    call tnsr2d_cpu(v, nv, u, nu, A, Bt, nelv)
+
+  end subroutine tnsr2d
 
   !> Tensor product \f$ v =(C \otimes B \otimes A) u \f$
   !! performed on a single element.
