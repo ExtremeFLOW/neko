@@ -296,14 +296,16 @@ contains
     class(point_zone_t), intent(inout) :: this
     type(dofmap_t), intent(in) :: dof
 
-    integer :: i, ix, iy, iz, ie, nlindex(4), lx, idx
+    integer :: i, ix, iy, iz, ie, nlindex(4), lx, ly, lz, idx
     real(kind=rp) :: x, y, z
 
     lx = dof%Xh%lx
+    ly = dof%Xh%ly
+    lz = dof%Xh%lz
 
     i = 1
     do while (i <= dof%size())
-       nlindex = nonlinear_index(i, lx, lx, lx)
+       nlindex = nonlinear_index(i, lx, ly, lz)
        x = dof%x%x(nlindex(1), nlindex(2), nlindex(3), nlindex(4))
        y = dof%y%x(nlindex(1), nlindex(2), nlindex(3), nlindex(4))
        z = dof%z%x(nlindex(1), nlindex(2), nlindex(3), nlindex(4))
@@ -319,10 +321,10 @@ contains
              call this%add(idx)
              i = i + 1
           else
-             do iz = 1, lx
-                do iy = 1, lx
+             do iz = 1, lz
+                do iy = 1, ly
                    do ix = 1, lx
-                      idx = linear_index(ix, iy, iz, ie, lx, lx, lx)
+                      idx = linear_index(ix, iy, iz, ie, lx, ly, lz)
                       call this%add(idx)
                    end do
                 end do
