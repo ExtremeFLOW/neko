@@ -486,7 +486,7 @@ contains
        call invcol1(this%mult, n)
     end if
 
-    ncyc = this%msh%periodic%size * this%Xh%lx * this%Xh%lx
+    ncyc = this%msh%periodic%size * this%Xh%lx * this%Xh%lz
     allocate(this%cyc_msk(0:ncyc))
     this%cyc_msk(0) = ncyc + 1
     if (ncyc .gt. 0) then
