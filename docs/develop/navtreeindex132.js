@@ -1,5 +1,7 @@
 var NAVTREEINDEX132 =
 {
+"df/d70/cuda_2ax__helm__svv__one__sided__full__kernel_8h.html#ad8ce4dcfb9027ac22a0aa02dcb90d6e4":[3,0,3,18,0,1,0,12,1],
+"df/d70/cuda_2ax__helm__svv__one__sided__full__kernel_8h_source.html":[3,0,3,18,0,1,0,12],
 "df/d73/interfacecompressible__ops__device_1_1hip__update__temperature.html":[1,0,86,5],
 "df/d73/interfacecompressible__ops__device_1_1hip__update__temperature.html":[2,0,79,5],
 "df/d73/interfacecompressible__ops__device_1_1hip__update__temperature.html#a68269976c4b8fd254b9552a1c41c5ce0":[1,0,86,5,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX132 =
 "df/d8e/interfaceshmem_1_1shmem__putmem__nbi.html#a858e897ab081547674bce2bee673b21e":[2,0,353,23,0],
 "df/d8f/statistics-guide.html":[0,1,6],
 "df/d8f/statistics-guide.html#autotoc_md187":[0,1,6,1,0],
-"df/d8f/statistics-guide.html#autotoc_md188":[0,1,6,1,1],
-"df/d8f/statistics-guide.html#autotoc_md189":[0,1,6,2],
-"df/d8f/statistics-guide.html#autotoc_md190":[0,1,6,3,0]
+"df/d8f/statistics-guide.html#autotoc_md188":[0,1,6,1,1]
 };

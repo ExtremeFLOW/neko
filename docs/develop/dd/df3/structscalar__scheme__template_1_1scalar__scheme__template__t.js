@@ -37,6 +37,7 @@ var structscalar__scheme__template_1_1scalar__scheme__template__t =
     [ "projection_activ_step", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a61188175a6d86f982e412070c20623af", null ],
     [ "projection_dim", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#abc0eca030b98a2cee78f5ae183d8aa76", null ],
     [ "rho", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#adb945b0298927af39616daa98eb3d164", null ],
+    [ "rho_cp", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#aa7bfa39c107374ff18bf09a3c8cd41f2", null ],
     [ "s", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a4dba49c8c38c10944716140cad07f7dd", null ],
     [ "slag", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a783436e16b2fc713401118a35ee89fa5", null ],
     [ "source_term", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#abd115b21b6eb902c045d17561f254617", null ],
@@ -46,7 +47,6 @@ var structscalar__scheme__template_1_1scalar__scheme__template__t =
     [ "u", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a44037993bd8743a0f5021ddf8c0b49de", null ],
     [ "user_material_properties", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a8520f100dad699d7a112b4042ab695e4", null ],
     [ "v", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a6eb0f84d7e313f889e52bdc44ceeaba6", null ],
-    [ "variable_material_properties", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#aff5d012a7acc34d0ab14a9a38c3825fc", null ],
     [ "w", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a0b26b36a90acaf3a7936a1f2865ee291", null ],
     [ "xh", "dd/df3/structscalar__scheme__template_1_1scalar__scheme__template__t.html#a98d6e15f64240a0e2bbdce68c4e0b4ec", null ]
 ];

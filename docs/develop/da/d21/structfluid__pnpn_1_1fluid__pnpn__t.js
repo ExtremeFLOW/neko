@@ -77,7 +77,6 @@ var structfluid__pnpn_1_1fluid__pnpn__t =
     [ "makebdf", "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#a59258ae9a48de12d89bb2e8400e0c093", null ],
     [ "makeoifs", "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#a15e858c265938e6a157a4321ba06033c", null ],
     [ "material_properties", "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#a8a827e6e7c67ebee3f66940b90461249", null ],
-    [ "material_properties_current", "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#a77a2cb3fce56d986f9a690d70b75f299", null ],
     [ "moving_mesh", "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#a0d2c0ac750ed70b44121fee44775fb8d", null ],
     [ "msh", "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#a36e8b27bc76d0b9bbbee5ea9d39b2076", null ],
     [ "mu", "da/d21/structfluid__pnpn_1_1fluid__pnpn__t.html#ae5bdff1e5cb19a05e6d440d80d178e93", null ],

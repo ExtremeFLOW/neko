@@ -1,5 +1,7 @@
 var NAVTREEINDEX89 =
 {
+"da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html#a02928ad0e4c9dd881b6b8b7360fe2d4d":[2,0,231,0,1],
+"da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html#a0604caa64f407001658d0678f200e426":[1,0,260,0,20],
 "da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html#a0604caa64f407001658d0678f200e426":[2,0,231,0,20],
 "da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html#a212e2f4ae22fc2b8b984a036ac549985":[1,0,260,0,2],
 "da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html#a212e2f4ae22fc2b8b984a036ac549985":[2,0,231,0,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX89 =
 "da/dc0/rough__log__law__device_8F90.html":[3,0,3,30,0,1,7],
 "da/dc0/rough__log__law__device_8F90_source.html":[3,0,3,30,0,1,7],
 "da/dc0/structtree__amg__smoother_1_1amg__jacobi__t.html":[1,0,465,0],
-"da/dc0/structtree__amg__smoother_1_1amg__jacobi__t.html":[2,0,399,0],
-"da/dc0/structtree__amg__smoother_1_1amg__jacobi__t.html#a012493bfdbfe677184966e63e0c44870":[1,0,465,0,5],
-"da/dc0/structtree__amg__smoother_1_1amg__jacobi__t.html#a012493bfdbfe677184966e63e0c44870":[2,0,399,0,5]
+"da/dc0/structtree__amg__smoother_1_1amg__jacobi__t.html":[2,0,399,0]
 };

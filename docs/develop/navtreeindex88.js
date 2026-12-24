@@ -1,5 +1,7 @@
 var NAVTREEINDEX88 =
 {
+"da/d91/structax__helm__compr__device_1_1ax__helm__compr__device__t.html#a0a498d3a14e521068f98441482c731a2":[2,0,18,0,3],
+"da/d91/structax__helm__compr__device_1_1ax__helm__compr__device__t.html#a14726090cc2e2fd878c584533819c48c":[1,0,19,0,4],
 "da/d91/structax__helm__compr__device_1_1ax__helm__compr__device__t.html#a14726090cc2e2fd878c584533819c48c":[2,0,18,0,4],
 "da/d91/structax__helm__compr__device_1_1ax__helm__compr__device__t.html#a3849b95f30178b73a6ea4c25370a295a":[1,0,19,0,2],
 "da/d91/structax__helm__compr__device_1_1ax__helm__compr__device__t.html#a3849b95f30178b73a6ea4c25370a295a":[2,0,18,0,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX88 =
 "da/d9b/interfacecompressible__ops__device_1_1hip__compute__max__wave__speed.html#a50303e0ae652cc68893a9f4902f40da0":[2,0,79,0,0],
 "da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html":[1,0,260,0],
 "da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html":[2,0,231,0],
-"da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html#a02928ad0e4c9dd881b6b8b7360fe2d4d":[1,0,260,0,1],
-"da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html#a02928ad0e4c9dd881b6b8b7360fe2d4d":[2,0,231,0,1],
-"da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html#a0604caa64f407001658d0678f200e426":[1,0,260,0,20]
+"da/d9c/structkrylov__solver__template_1_1krylov__solver__template__t.html#a02928ad0e4c9dd881b6b8b7360fe2d4d":[1,0,260,0,1]
 };

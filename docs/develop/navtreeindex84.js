@@ -1,5 +1,7 @@
 var NAVTREEINDEX84 =
 {
+"da/d3c/interfaceparmetis_1_1parmetis__v3__partmeshkway.html#a42a9629f39f5777f6a820f3f669e68d9":[2,0,285,0,0],
+"da/d3f/namespacespatial__average.html":[1,0,427],
 "da/d3f/namespacespatial__average.html#a0bd2dcb6cf714a62d3ddab40d68686c6":[1,0,427,2],
 "da/d3f/namespacespatial__average.html#a3413625dd169789b9f12e9f32b6371f2":[1,0,427,4],
 "da/d3f/namespacespatial__average.html#a720bef0af0405e094e89caffc62743fe":[1,0,427,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX84 =
 "da/d4b/structax__helm__compr__cpu_1_1ax__helm__compr__cpu__t.html#a69fca4e0adb811821249e10fe2b15fbf":[2,0,17,0,6],
 "da/d4b/structax__helm__compr__cpu_1_1ax__helm__compr__cpu__t.html#abaac9ebc7264e92a2900c0431f99e62b":[1,0,18,0,5],
 "da/d4b/structax__helm__compr__cpu_1_1ax__helm__compr__cpu__t.html#abaac9ebc7264e92a2900c0431f99e62b":[2,0,17,0,5],
-"da/d4b/structax__helm__compr__cpu_1_1ax__helm__compr__cpu__t.html#ac94330c49f69bf0512577b5190580df6":[1,0,18,0,1],
-"da/d4b/structax__helm__compr__cpu_1_1ax__helm__compr__cpu__t.html#ac94330c49f69bf0512577b5190580df6":[2,0,17,0,1],
-"da/d4b/structax__helm__compr__cpu_1_1ax__helm__compr__cpu__t.html#aefbf1f213a23feefc7827ec127d95c68":[1,0,18,0,4]
+"da/d4b/structax__helm__compr__cpu_1_1ax__helm__compr__cpu__t.html#ac94330c49f69bf0512577b5190580df6":[1,0,18,0,1]
 };

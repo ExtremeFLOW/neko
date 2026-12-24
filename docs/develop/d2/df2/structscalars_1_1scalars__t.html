@@ -124,6 +124,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aaa4e908bbb27d2e69e3c7e52f14af72e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform a time step for all scalar fields.  <br /></td></tr>
 <tr class="memitem:a8428ba514ce6e98434a9ca9caa81e8fc" id="r_a8428ba514ce6e98434a9ca9caa81e8fc"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8428ba514ce6e98434a9ca9caa81e8fc">restart</a> (this, chkp)</td></tr>
 <tr class="memdesc:a8428ba514ce6e98434a9ca9caa81e8fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restart from checkpoint data.  <br /></td></tr>
+<tr class="memitem:ad479f32e76254b7139385d267db2ae39" id="r_ad479f32e76254b7139385d267db2ae39"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad479f32e76254b7139385d267db2ae39">update_material_properties</a> (this, time)</td></tr>
+<tr class="memdesc:ad479f32e76254b7139385d267db2ae39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the material properties of all scalar fields.  <br /></td></tr>
 <tr class="memitem:a1d7766d34823eb20dbbf65deec9d401c" id="r_a1d7766d34823eb20dbbf65deec9d401c"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d7766d34823eb20dbbf65deec9d401c">set_initial_conditions</a> (this, params, <a class="el" href="../../dc/d44/namespaceuser.html">user</a>, is_restart)</td></tr>
 <tr class="memdesc:a1d7766d34823eb20dbbf65deec9d401c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set initial conditions for all scalar fields.  <br /></td></tr>
 <tr class="memitem:a2668464591feb74ec4da76b33dcbc722" id="r_a2668464591feb74ec4da76b33dcbc722"><td class="memItemLeft" align="right" valign="top">procedure&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2668464591feb74ec4da76b33dcbc722">validate</a> (this)</td></tr>
@@ -163,7 +165,7 @@ Private Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/da2/scalars_8f90_source.html#l00080">80</a> of file <a class="el" href="../../dc/da2/scalars_8f90_source.html">scalars.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/da2/scalars_8f90_source.html#l00083">83</a> of file <a class="el" href="../../dc/da2/scalars_8f90_source.html">scalars.f90</a>.</p>
 
 </div>
 </div>
@@ -577,7 +579,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/da2/scalars_8f90_source.html#l00076">76</a> of file <a class="el" href="../../dc/da2/scalars_8f90_source.html">scalars.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/da2/scalars_8f90_source.html#l00079">79</a> of file <a class="el" href="../../dc/da2/scalars_8f90_source.html">scalars.f90</a>.</p>
 
 </div>
 </div>
@@ -614,6 +616,35 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="ad479f32e76254b7139385d267db2ae39" name="ad479f32e76254b7139385d267db2ae39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad479f32e76254b7139385d267db2ae39">&#9670;&#160;</a></span>update_material_properties()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure scalars::scalars_t::update_material_properties </td>
+          <td>(</td>
+          <td class="paramtype">class(<a class="el" href="../../d2/df2/structscalars_1_1scalars__t.html">scalars_t</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>this</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="../../d7/d90/structtime__state_1_1time__state__t.html">time_state_t</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>time</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">time</td><td>The time state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../dc/da2/scalars_8f90_source.html#l00076">76</a> of file <a class="el" href="../../dc/da2/scalars_8f90_source.html">scalars.f90</a>.</p>
+
+</div>
+</div>
 <a id="a2668464591feb74ec4da76b33dcbc722" name="a2668464591feb74ec4da76b33dcbc722"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2668464591feb74ec4da76b33dcbc722">&#9670;&#160;</a></span>validate()</h2>
 
@@ -629,7 +660,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dc/da2/scalars_8f90_source.html#l00078">78</a> of file <a class="el" href="../../dc/da2/scalars_8f90_source.html">scalars.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dc/da2/scalars_8f90_source.html#l00081">81</a> of file <a class="el" href="../../dc/da2/scalars_8f90_source.html">scalars.f90</a>.</p>
 
 </div>
 </div>

@@ -1,5 +1,7 @@
 var NAVTREEINDEX97 =
 {
+"db/d93/structvector__bc__projector_1_1coupled__vector__bc__projector__t.html#a058c6a15cbaa99c23d41c45864035f6f":[2,0,410,2,25],
+"db/d93/structvector__bc__projector_1_1coupled__vector__bc__projector__t.html#a168c0182398d85a888ee52aa56f7899e":[1,0,478,2,14],
 "db/d93/structvector__bc__projector_1_1coupled__vector__bc__projector__t.html#a168c0182398d85a888ee52aa56f7899e":[2,0,410,2,14],
 "db/d93/structvector__bc__projector_1_1coupled__vector__bc__projector__t.html#a1e449821b25ad7aa7fbc920552314364":[1,0,478,2,26],
 "db/d93/structvector__bc__projector_1_1coupled__vector__bc__projector__t.html#a1e449821b25ad7aa7fbc920552314364":[2,0,410,2,26],
@@ -247,7 +249,5 @@ var NAVTREEINDEX97 =
 "db/da1/cuda_2ax__helm__compr__kernel_8h.html#a5bd8dc2d8498c77e4b299f4388b435f7":[3,0,3,18,0,1,0,2,32],
 "db/da1/cuda_2ax__helm__compr__kernel_8h.html#a665527ff65220152b8582c16cb16aa80":[3,0,3,18,0,1,0,2,24],
 "db/da1/cuda_2ax__helm__compr__kernel_8h.html#a6b2e0358981459b0d566136b543b17a4":[3,0,3,18,0,1,0,2,44],
-"db/da1/cuda_2ax__helm__compr__kernel_8h.html#a705bedcd4be856669ef2b973a02fa044":[3,0,3,18,0,1,0,2,10],
-"db/da1/cuda_2ax__helm__compr__kernel_8h.html#a7d9330d8005b385a59769deb29642c0d":[3,0,3,18,0,1,0,2,38],
-"db/da1/cuda_2ax__helm__compr__kernel_8h.html#a80e9c9604b002c8593d8f9a728ef9433":[3,0,3,18,0,1,0,2,52]
+"db/da1/cuda_2ax__helm__compr__kernel_8h.html#a705bedcd4be856669ef2b973a02fa044":[3,0,3,18,0,1,0,2,10]
 };

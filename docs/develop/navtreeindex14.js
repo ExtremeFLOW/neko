@@ -1,5 +1,6 @@
 var NAVTREEINDEX14 =
 {
+"d1/d70/namespacesymmetry.html#a7bf70b97b2a740de2f6db2f1e88e77d3":[1,0,443,2],
 "d1/d70/namespacesymmetry.html#aa561693f1ddef7062bb06b60712bd4c9":[1,0,443,5],
 "d1/d70/namespacesymmetry.html#ac5c09ab4dff76e90fc984f2c39b7a9d4":[1,0,443,4],
 "d1/d70/namespacesymmetry.html#ae2b9e67eff879e048a95e93156eedb74":[1,0,443,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX14 =
 "d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a0604caa64f407001658d0678f200e426":[1,0,341,0,20],
 "d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a0604caa64f407001658d0678f200e426":[2,0,293,0,20],
 "d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a0965491d83985b8d9e664c0d333a4b4c":[1,0,341,0,1],
-"d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a0965491d83985b8d9e664c0d333a4b4c":[2,0,293,0,1],
-"d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a212e2f4ae22fc2b8b984a036ac549985":[1,0,341,0,2]
+"d1/d8e/structpipecg__sx_1_1sx__pipecg__t.html#a0965491d83985b8d9e664c0d333a4b4c":[2,0,293,0,1]
 };

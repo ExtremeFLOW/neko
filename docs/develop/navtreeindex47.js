@@ -1,5 +1,9 @@
 var NAVTREEINDEX47 =
 {
+"d5/de6/namespacefield__math.html#a09b5bfaec01c0e74264ab9ae180a6a44":[1,0,176,20],
+"d5/de6/namespacefield__math.html#a12f1479ed1ea155ca55ec23c2ddc997b":[1,0,176,28],
+"d5/de6/namespacefield__math.html#a24b3d994a5dfd34e99fd333ee854d01b":[1,0,176,5],
+"d5/de6/namespacefield__math.html#a28c175a03f6a8174143bb2d488da7b6d":[1,0,176,10],
 "d5/de6/namespacefield__math.html#a2f1bfc4eecdf82bcbff85a9e93780f48":[1,0,176,27],
 "d5/de6/namespacefield__math.html#a35c4acba25db9dc1e0193df356dc9dad":[1,0,176,14],
 "d5/de6/namespacefield__math.html#a3cbc556471d67156c30b2c918a4f8b20":[1,0,176,39],
@@ -245,9 +249,5 @@ var NAVTREEINDEX47 =
 "d6/d05/opr__xsmm_8F90.html":[3,0,3,18,0,3,2],
 "d6/d05/opr__xsmm_8F90_source.html":[3,0,3,18,0,3,2],
 "d6/d06/interfacemetal__math_1_1metal__cfill.html":[1,0,299,16],
-"d6/d06/interfacemetal__math_1_1metal__cfill.html":[2,0,261,16],
-"d6/d06/interfacemetal__math_1_1metal__cfill.html#a63ef653941342e6502cb744d3226c338":[1,0,299,16,0],
-"d6/d06/interfacemetal__math_1_1metal__cfill.html#a63ef653941342e6502cb744d3226c338":[2,0,261,16,0],
-"d6/d07/interfaceopencl__intf_1_1clreleaseprogram.html":[1,0,320,20],
-"d6/d07/interfaceopencl__intf_1_1clreleaseprogram.html":[2,0,276,20]
+"d6/d06/interfacemetal__math_1_1metal__cfill.html":[2,0,261,16]
 };

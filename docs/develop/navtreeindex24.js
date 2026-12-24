@@ -1,5 +1,7 @@
 var NAVTREEINDEX24 =
 {
+"d2/da7/namespacedevice__jacobi.html#ada9cd259b7023f8d86853255cf046398":[1,0,129,6],
+"d2/da7/namespacedevice__jacobi.html#af31a276a111dbeaf4661cfc33e996605":[1,0,129,8],
 "d2/daa/interfaceutils_1_1c__mkdir.html":[1,0,476,3],
 "d2/daa/interfaceutils_1_1c__mkdir.html":[2,0,408,3],
 "d2/daa/interfaceutils_1_1c__mkdir.html#ab9ccf7e64e6b62fd8bcfa6bbaf0442c6":[1,0,476,3,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX24 =
 "d2/dbd/structstack_1_1stack__t.html#a64b1858d35679fd135ca34dd46ad7ab8":[1,0,436,0,6],
 "d2/dbd/structstack_1_1stack__t.html#a64b1858d35679fd135ca34dd46ad7ab8":[2,0,373,0,6],
 "d2/dbd/structstack_1_1stack__t.html#a8188df95ed22c94fe57b9823c24bad26":[1,0,436,0,3],
-"d2/dbd/structstack_1_1stack__t.html#a8188df95ed22c94fe57b9823c24bad26":[2,0,373,0,3],
-"d2/dbd/structstack_1_1stack__t.html#a8e6aa3301709211c1aad295879cb0e28":[1,0,436,0,7],
-"d2/dbd/structstack_1_1stack__t.html#a8e6aa3301709211c1aad295879cb0e28":[2,0,373,0,7]
+"d2/dbd/structstack_1_1stack__t.html#a8188df95ed22c94fe57b9823c24bad26":[2,0,373,0,3]
 };

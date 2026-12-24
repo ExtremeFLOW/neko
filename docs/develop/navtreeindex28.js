@@ -1,5 +1,9 @@
 var NAVTREEINDEX28 =
 {
+"d3/d21/buffer_8hip.html#aef9290466c6d5f473f7f0fba74993bf9":[3,0,3,8,1,1,0],
+"d3/d21/buffer_8hip_source.html":[3,0,3,8,1,1],
+"d3/d21/interfaceopencl__math_1_1opencl__cfill.html":[1,0,322,19],
+"d3/d21/interfaceopencl__math_1_1opencl__cfill.html":[2,0,278,19],
 "d3/d21/interfaceopencl__math_1_1opencl__cfill.html#aa15d0c363910cb58b262551aa7b18ec9":[1,0,322,19,0],
 "d3/d21/interfaceopencl__math_1_1opencl__cfill.html#aa15d0c363910cb58b262551aa7b18ec9":[2,0,278,19,0],
 "d3/d22/namespacerichardson.html":[1,0,376],
@@ -245,9 +249,5 @@ var NAVTREEINDEX28 =
 "d3/d45/structvector__list_1_1vector__list__t.html":[2,0,411,0],
 "d3/d45/structvector__list_1_1vector__list__t.html#a0ec76ac36f36f68e63edeb627daba9d1":[1,0,479,0,9],
 "d3/d45/structvector__list_1_1vector__list__t.html#a0ec76ac36f36f68e63edeb627daba9d1":[2,0,411,0,9],
-"d3/d45/structvector__list_1_1vector__list__t.html#a1026658e80d6c159a4120d078fae792b":[1,0,479,0,13],
-"d3/d45/structvector__list_1_1vector__list__t.html#a1026658e80d6c159a4120d078fae792b":[2,0,411,0,13],
-"d3/d45/structvector__list_1_1vector__list__t.html#a11a414916f8ae4333df53c0883cdb976":[1,0,479,0,11],
-"d3/d45/structvector__list_1_1vector__list__t.html#a11a414916f8ae4333df53c0883cdb976":[2,0,411,0,11],
-"d3/d45/structvector__list_1_1vector__list__t.html#a14f563b2237019632c0713d140dd2cab":[1,0,479,0,3]
+"d3/d45/structvector__list_1_1vector__list__t.html#a1026658e80d6c159a4120d078fae792b":[1,0,479,0,13]
 };

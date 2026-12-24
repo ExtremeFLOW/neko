@@ -7,5 +7,6 @@ var namespacesimulation =
     [ "simulation_init", "d1/d2d/namespacesimulation.html#ace16571473f6d4b638c29de2d77aaf7d", null ],
     [ "simulation_joblimit_chkp", "d1/d2d/namespacesimulation.html#ad5774a0a06b35c326984f6ba2ccce3e6", null ],
     [ "simulation_settime", "d1/d2d/namespacesimulation.html#a7db8b311cbafdaca7602b3c7812394bc", null ],
-    [ "simulation_step", "d1/d2d/namespacesimulation.html#a625edcf01f19970ace9c4af485edfb19", null ]
+    [ "simulation_step", "d1/d2d/namespacesimulation.html#a625edcf01f19970ace9c4af485edfb19", null ],
+    [ "simulation_update_material_properties", "d1/d2d/namespacesimulation.html#a22b9566d81483cd9948302ea417c3204", null ]
 ];

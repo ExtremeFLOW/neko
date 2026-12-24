@@ -1,5 +1,7 @@
 var NAVTREEINDEX127 =
 {
+"de/dec/namespacevector__series.html":[1,0,481],
+"de/dec/namespacevector__series.html#a18f7af2d4903560020a87486020c5a4d":[1,0,481,6],
 "de/dec/namespacevector__series.html#a1d27f4716a32e823c461ba759cddff0a":[1,0,481,2],
 "de/dec/namespacevector__series.html#a321573a6d3e9f586d66a0a06492ed32b":[1,0,481,5],
 "de/dec/namespacevector__series.html#a371dfd8030035a76186da87aabd0b374":[1,0,481,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX127 =
 "df/d0b/structhdf5__file_1_1hdf5__file__t.html#a1b84bcd49ffffb0c20faf0f319740d6d":[2,0,212,2,51],
 "df/d0b/structhdf5__file_1_1hdf5__file__t.html#a1d22794f340163483f2bd9cce7b939bd":[1,0,240,2,35],
 "df/d0b/structhdf5__file_1_1hdf5__file__t.html#a1d22794f340163483f2bd9cce7b939bd":[2,0,212,2,35],
-"df/d0b/structhdf5__file_1_1hdf5__file__t.html#a2339c80aece99331a2527a3cff054ba6":[1,0,240,2,9],
-"df/d0b/structhdf5__file_1_1hdf5__file__t.html#a2339c80aece99331a2527a3cff054ba6":[2,0,212,2,9],
-"df/d0b/structhdf5__file_1_1hdf5__file__t.html#a276156a3726b4509ecb5fef5175804cd":[1,0,240,2,40]
+"df/d0b/structhdf5__file_1_1hdf5__file__t.html#a2339c80aece99331a2527a3cff054ba6":[1,0,240,2,9]
 };

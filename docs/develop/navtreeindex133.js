@@ -1,5 +1,7 @@
 var NAVTREEINDEX133 =
 {
+"df/d8f/statistics-guide.html#autotoc_md189":[0,1,6,2],
+"df/d8f/statistics-guide.html#autotoc_md190":[0,1,6,3,0],
 "df/d8f/statistics-guide.html#autotoc_md191":[0,1,6,3,1],
 "df/d8f/statistics-guide.html#autotoc_md192":[0,1,6,4,0],
 "df/d8f/statistics-guide.html#autotoc_md193":[0,1,6,4,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX133 =
 "df/da4/structbc__list_1_1bc__list__t.html#a9b57ca3253074dae1eacecf10de1cd14":[2,0,40,0,15],
 "df/da4/structbc__list_1_1bc__list__t.html#a9ef710b4ea075f3560425aa8f7d7675e":[1,0,41,0,21],
 "df/da4/structbc__list_1_1bc__list__t.html#a9ef710b4ea075f3560425aa8f7d7675e":[2,0,40,0,21],
-"df/da4/structbc__list_1_1bc__list__t.html#a9f9cde634c2a24f507f4333b093b3bd8":[1,0,41,0,12],
-"df/da4/structbc__list_1_1bc__list__t.html#a9f9cde634c2a24f507f4333b093b3bd8":[2,0,40,0,12],
-"df/da4/structbc__list_1_1bc__list__t.html#aa1852692441ec3b3224c7a549d998d91":[1,0,41,0,6]
+"df/da4/structbc__list_1_1bc__list__t.html#a9f9cde634c2a24f507f4333b093b3bd8":[1,0,41,0,12]
 };

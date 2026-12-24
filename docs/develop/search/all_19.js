@@ -42,7 +42,7 @@ var searchData=
   ['values_39',['values',['../d9/db9/structconst__source__term_1_1const__source__term__t.html#a3a8dbabc7ca2b26fecb09d6501c8e179',1,'const_source_term::const_source_term_t']]],
   ['vanishing_20viscosity_40',['Spectral vanishing viscosity',['../d6/dcf/case-file_fluid.html#case-file-svv',1,'']]],
   ['variable_20reference_41',['Environmental variable reference',['../da/dd6/appendices.html#appendices_env-var',1,'']]],
-  ['variable_5fmaterial_5fproperties_42',['variable_material_properties',['../d1/dc1/structfluid__scheme__compressible_1_1fluid__scheme__compressible__t.html#ae15b6df5ce8b5afab9d46552c42a8961',1,'fluid_scheme_compressible::fluid_scheme_compressible_t::variable_material_properties'],['../dd/ded/structscalar__scheme_1_1scalar__scheme__t.html#aff5d012a7acc34d0ab14a9a38c3825fc',1,'scalar_scheme::scalar_scheme_t::variable_material_properties']]],
+  ['variable_5fmaterial_5fproperties_42',['variable_material_properties',['../d1/dc1/structfluid__scheme__compressible_1_1fluid__scheme__compressible__t.html#ae15b6df5ce8b5afab9d46552c42a8961',1,'fluid_scheme_compressible::fluid_scheme_compressible_t']]],
   ['variables_43',['Environment variables',['../dd/d61/global-interpolation.html#autotoc_md135',1,'']]],
   ['variation_44',['variation',['../d6/d08/structmaterial__property_1_1material__property__t.html#a8f6800ae9f463aa471abf8b304ef4894',1,'material_property::material_property_t']]],
   ['variation_20of_20the_20material_20properties_45',['Variation of the material properties',['../d6/dcf/case-file_fluid.html#autotoc_md80',1,'']]],

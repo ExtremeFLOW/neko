@@ -1,5 +1,7 @@
 var NAVTREEINDEX104 =
 {
+"dc/d31/interfacesignal_1_1sighdl__trap__cpulimit.html#a84f67f1f8c1ea1489edf147beb2730db":[2,0,355,3,0],
+"dc/d31/structpoint__zone_1_1point__zone__wrapper__t.html":[1,0,350,1],
 "dc/d31/structpoint__zone_1_1point__zone__wrapper__t.html":[2,0,302,1],
 "dc/d31/structpoint__zone_1_1point__zone__wrapper__t.html#a9893a525d705f2e5954261ca812597f8":[1,0,350,1,0],
 "dc/d31/structpoint__zone_1_1point__zone__wrapper__t.html#a9893a525d705f2e5954261ca812597f8":[2,0,302,1,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX104 =
 "dc/d60/namespacescalar__aux.html#a549ee0be62f543af1583e9c41b982046":[1,0,385,2],
 "dc/d60/namespacescalar__aux.html#a58a6f3bdec61db8ca66cff72b84ef5f1":[1,0,385,1],
 "dc/d61/wave_8h.html":[3,0,3,18,0,1,1,46],
-"dc/d61/wave_8h.html#a73f1e6cc21422fe71fbb14ae8f60a57d":[3,0,3,18,0,1,1,46,0],
-"dc/d61/wave_8h.html#af0a3eb0c75f15ecbb8c93aab214cca8a":[3,0,3,18,0,1,1,46,1],
-"dc/d61/wave_8h_source.html":[3,0,3,18,0,1,1,46]
+"dc/d61/wave_8h.html#a73f1e6cc21422fe71fbb14ae8f60a57d":[3,0,3,18,0,1,1,46,0]
 };

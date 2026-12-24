@@ -7,5 +7,6 @@ var namespacescalars =
     [ "scalars_restart", "d1/de4/namespacescalars.html#af4125cbb8c80f37a45452e2be6f3183f", null ],
     [ "scalars_set_initial_conditions", "d1/de4/namespacescalars.html#a0a316dd6a562cd0c81c34940fd107476", null ],
     [ "scalars_step", "d1/de4/namespacescalars.html#af37ab3c3ae5da1e41850d1cd49785220", null ],
+    [ "scalars_update_material_properties", "d1/de4/namespacescalars.html#af6866bbdc340f29dbacdfc8e09bdb9c1", null ],
     [ "scalars_validate", "d1/de4/namespacescalars.html#a4957a8e763f681b0e721e1211f50ee6b", null ]
 ];

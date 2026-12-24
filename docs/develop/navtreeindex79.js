@@ -1,5 +1,9 @@
 var NAVTREEINDEX79 =
 {
+"d9/db6/schwarz_8cu.html#af9b29242826b03a4cacc29ae0474b36c":[3,0,3,18,0,1,0,41,2],
+"d9/db6/schwarz_8cu_source.html":[3,0,3,18,0,1,0,41],
+"d9/db8/scalar__source__term_8f90.html":[3,0,3,24,9],
+"d9/db8/scalar__source__term_8f90_source.html":[3,0,3,24,9],
 "d9/db9/structconst__source__term_1_1const__source__term__t.html":[1,0,90,0],
 "d9/db9/structconst__source__term_1_1const__source__term__t.html":[2,0,83,0],
 "d9/db9/structconst__source__term_1_1const__source__term__t.html#a09a69aae607fc8ac1f617a73743b19db":[1,0,90,0,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX79 =
 "d9/deb/structspectral__error_1_1spectral__error__t.html#a989cc19dc4b2b0111737d7935235f144":[2,0,369,0,30],
 "d9/deb/structspectral__error_1_1spectral__error__t.html#a9aab3992cbdb8cee6bec1086ae88966d":[1,0,430,0,4],
 "d9/deb/structspectral__error_1_1spectral__error__t.html#a9aab3992cbdb8cee6bec1086ae88966d":[2,0,369,0,4],
-"d9/deb/structspectral__error_1_1spectral__error__t.html#a9d52b56f141617860e26aa8e64fe17f5":[1,0,430,0,25],
-"d9/deb/structspectral__error_1_1spectral__error__t.html#a9d52b56f141617860e26aa8e64fe17f5":[2,0,369,0,25],
-"d9/deb/structspectral__error_1_1spectral__error__t.html#aa5da00dfa2fadefda297288ad85cb6f9":[1,0,430,0,35],
-"d9/deb/structspectral__error_1_1spectral__error__t.html#aa5da00dfa2fadefda297288ad85cb6f9":[2,0,369,0,35],
-"d9/deb/structspectral__error_1_1spectral__error__t.html#aa64707a5cbd6be1e45b35d9ef4245b5e":[1,0,430,0,39]
+"d9/deb/structspectral__error_1_1spectral__error__t.html#a9d52b56f141617860e26aa8e64fe17f5":[1,0,430,0,25]
 };

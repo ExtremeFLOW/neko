@@ -1,0 +1,5 @@
+<map id="simulation::simulation_init" name="simulation::simulation_init">
+<area shape="rect" id="Node000001" title="Initialise a simulation of a case." alt="" coords="5,14,201,42"/>
+<area shape="rect" id="Node000002" href="$d1/d2d/namespacesimulation.html#a22b9566d81483cd9948302ea417c3204" title="Evaluate the material properties of the fluid and the scalars at the current time of case C." alt="" coords="249,5,457,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,25,236,27,231,28,201,30"/>
+</map>

@@ -105,6 +105,7 @@ $(function(){initNavTree('d9/d6d/case-file_scalar.html','../../',''); });
 <h1 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
 Material properties</h1>
 <p>The scalar equation requires defining additional material properties: the specific heat capacity and thermal conductivity. These are provided as <span class="tt">cp</span> and <span class="tt">lambda</span>. Similarly to the fluid, one can provide the Peclet number, <span class="tt">Pe</span>, as an alternative. In this case, <span class="tt">cp</span> is set to 1 and <span class="tt">lambda</span> to the inverse of <span class="tt">Pe</span>.</p>
+<p>The material properties can also be set in the user file, see <a class="el" href="../../d6/def/user-file.html#user-file_mat-prop">Setting material properties</a>. For the scalar, the routine is called at every time step, with the name of the scalar as <span class="tt">scheme_name</span>, so <span class="tt">cp</span> and <span class="tt">lambda</span> may vary both in space and in time. There is no counterpart of the fluid's <span class="tt">material_properties_variation</span>. The density is taken from the fluid, so a density that varies must be declared there, see <a class="el" href="../../d6/dcf/case-file_fluid.html">Material properties</a>.</p>
 <p>Different from the setup in the fluid, turbulence modelling is enabled by setting the <span class="tt">alphat</span> json entry.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 Turbulence modelling</h1>
@@ -123,7 +124,8 @@ Turbulence modelling</h1>
 <div class="line">    &quot;alphat_field&quot;: &quot;temperature_alphat&quot;</div>
 <div class="line">  }</div>
 <div class="line">}</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="case-file_scalar-boundary-conditions"></a>
+</div><!-- fragment --><p>In both cases, the eddy diffusivity is multiplied by the density and <span class="tt">cp</span> and added to <span class="tt">lambda</span>.</p>
+<h1 class="doxsection"><a class="anchor" id="case-file_scalar-boundary-conditions"></a>
 Boundary conditions</h1>
 <p>The boundary conditions for the scalar are specified through the <span class="tt">boundary_conditions</span> keyword, which follows the same format as the fluid, for specifying the type of the condition and where it is applied. The following types of conditions are available for the scalar:</p>
 <ul>

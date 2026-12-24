@@ -1,5 +1,7 @@
 var NAVTREEINDEX135 =
 {
+"df/dbf/namespacebuffer.html#a6f632e257929ed8bd257c05e36acab2e":[1,0,57,3],
+"df/dbf/namespacebuffer.html#ad58a0f4709f772e04dba6560adf5cfc2":[1,0,57,4],
 "df/dbf/namespacetranslation__source__term.html":[1,0,461],
 "df/dbf/namespacetranslation__source__term.html#a23232f85843a140f395777b9dd9aae12":[1,0,461,2],
 "df/dbf/namespacetranslation__source__term.html#a8eb0329e5bda6c3b080b25a25b389c5c":[1,0,461,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX135 =
 "df/dd9/structdirichlet_1_1dirichlet__t.html":[2,0,127,0],
 "df/dd9/structdirichlet_1_1dirichlet__t.html#a0050f4a5cbc2cdd21086d768a81bcc1a":[1,0,143,0,10],
 "df/dd9/structdirichlet_1_1dirichlet__t.html#a0050f4a5cbc2cdd21086d768a81bcc1a":[2,0,127,0,10],
-"df/dd9/structdirichlet_1_1dirichlet__t.html#a0374be6297cafe12f703785c35bca424":[1,0,143,0,23],
-"df/dd9/structdirichlet_1_1dirichlet__t.html#a0374be6297cafe12f703785c35bca424":[2,0,127,0,23],
-"df/dd9/structdirichlet_1_1dirichlet__t.html#a0d3b6d199883ade96b750d65b3779d19":[1,0,143,0,9]
+"df/dd9/structdirichlet_1_1dirichlet__t.html#a0374be6297cafe12f703785c35bca424":[1,0,143,0,23]
 };

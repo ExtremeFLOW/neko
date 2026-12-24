@@ -463,8 +463,6 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:aa3989d21bb5d91f6405aa1455b61b281"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adjust flow volume.  <br /></td></tr>
 <tr class="memitem:a522d121c058fcc5abfd64fa417f65be7" id="r_a522d121c058fcc5abfd64fa417f65be7"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a522d121c058fcc5abfd64fa417f65be7">full_stress_formulation</a> = .false.</td></tr>
 <tr class="memdesc:a522d121c058fcc5abfd64fa417f65be7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether to use the full formulation of the viscous stress term.  <br /></td></tr>
-<tr class="memitem:a77a2cb3fce56d986f9a690d70b75f299" id="r_a77a2cb3fce56d986f9a690d70b75f299"><td class="memItemLeft" align="right" valign="top">logical&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77a2cb3fce56d986f9a690d70b75f299">material_properties_current</a> = .false.</td></tr>
-<tr class="memdesc:a77a2cb3fce56d986f9a690d70b75f299"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the material properties have been evaluated at the time of the current solution. Not the case before the first step, also after a restart.  <br /></td></tr>
 <tr class="memitem:a0c4cc065b664af8d7a9ed333946baad4" id="r_a0c4cc065b664af8d7a9ed333946baad4"><td class="memItemLeft" align="right" valign="top">type(fluid_source_term_t)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html#a0c4cc065b664af8d7a9ed333946baad4">source_term</a></td></tr>
 <tr class="memdesc:a0c4cc065b664af8d7a9ed333946baad4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The source term for the momentum equation.  <br /></td></tr>
 <tr class="memitem:a99df63f42a8bd04a972aa673c31441c2" id="r_a99df63f42a8bd04a972aa673c31441c2"><td class="memItemLeft" align="right" valign="top">class(ksp_t), allocatable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d0e/structfluid__scheme__incompressible_1_1fluid__scheme__incompressible__t.html#a99df63f42a8bd04a972aa673c31441c2">ksp_vel</a></td></tr>
@@ -587,14 +585,14 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Also updates the material properties to the new time level. On entry, they are at the time level of the current solution, which is what the terms extrapolated in time need. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Also updates the material properties to the new time level. On entry, they are at the time level of the current solution, which is what the terms extrapolated in time need. Before the first step and after a restart, <span class="tt"><a class="el" href="../../db/d7e/simulation_8f90.html">simulation.f90</a></span> evaluates them at the current time. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">time</td><td>The time state. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00208">208</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00203">203</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -744,7 +742,7 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00204">204</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00199">199</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -836,7 +834,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00202">202</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00197">197</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -1051,7 +1049,7 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00210">210</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00205">205</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -1074,7 +1072,7 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00218">218</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00213">213</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -1173,7 +1171,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00221">221</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00216">216</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -1417,7 +1415,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00224">224</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00219">219</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -1501,7 +1499,7 @@ Static Public Attributes</h2></td></tr>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>A solve is done without projection when its projection space is not passed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00216">216</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00211">211</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -1576,7 +1574,7 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00206">206</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00201">201</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -1699,7 +1697,7 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00213">213</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00208">208</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -1772,7 +1770,7 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00226">226</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00221">221</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
@@ -2630,22 +2628,6 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html#l00101">101</a> of file <a class="el" href="../../d1/d25/fluid__scheme__base_8f90_source.html">fluid_scheme_base.f90</a>.</p>
-
-</div>
-</div>
-<a id="a77a2cb3fce56d986f9a690d70b75f299" name="a77a2cb3fce56d986f9a690d70b75f299"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a77a2cb3fce56d986f9a690d70b75f299">&#9670;&#160;</a></span>material_properties_current</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">logical fluid_pnpn::fluid_pnpn_t::material_properties_current = .false.</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html#l00198">198</a> of file <a class="el" href="../../d7/db9/fluid__pnpn_8f90_source.html">fluid_pnpn.f90</a>.</p>
 
 </div>
 </div>
