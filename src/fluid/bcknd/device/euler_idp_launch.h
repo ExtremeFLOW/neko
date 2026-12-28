@@ -77,12 +77,15 @@ void gpu_euler_idp_scale_residual(void *r0, void *r1, void *r2, void *r3, void *
 void gpu_euler_idp_reconstruct(
     void *rho, void *mx, void *my, void *mz, void *energy, void *diag, void *left,
     void *right, void *coef, void *const residual[5], void *correction, void *error,
-    void *B, void *jacinv, void *const dr[3], void *const ds[3], void *const dt[3],
-    void *const derivative[3], void *const weight[3], real *gamma, int *lx, int *ly,
-    int *lz, int *nelv, int *edges_per_element, int *affine, int *n, int *nedge) {
+    void *poisson_work, void *poisson_basis_x, void *poisson_basis_y,
+    void *poisson_basis_z, void *poisson_eigenvalue_x, void *poisson_eigenvalue_y,
+    void *poisson_eigenvalue_z, void *B, void *jacinv, void *const dr[3],
+    void *const ds[3], void *const dt[3], void *const derivative[3],
+    void *const weight[3], real *gamma, int *lx, int *ly, int *lz, int *nelv,
+    int *edges_per_element, int *affine, int *local_poisson, int *n, int *nedge) {
   IDP_ZERO(correction, 5 * (*nedge));
   IDP_ZERO(error, 5);
-  if (*affine) {
+  if (*affine && !*local_poisson) {
     const int nx = (*nelv) * (*ly) * (*lz), ny = (*nelv) * (*lx) * (*lz),
               nz = (*nelv) * (*lx) * (*ly);
     IDP_LAUNCH(idp_reconstruct_direction_kernel, idp_blocks(nx), 256, IVAL(0),
@@ -114,11 +117,68 @@ void gpu_euler_idp_reconstruct(
                RBUF(mx), RBUF(my), RBUF(mz), RBUF(energy), IBUF(left), IBUF(right),
                RBUF(coef), RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
                RBUF(residual[3]), RBUF(residual[4]), RVAL(*gamma), IVAL(*nedge));
-    IDP_LAUNCH(idp_reconstruct_general_kernel, idp_blocks(*nelv), 256,
-               RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
-               RBUF(residual[3]), RBUF(residual[4]), RBUF(weight[0]), RBUF(weight[1]),
-               RBUF(weight[2]), RBUF(correction), RBUF(error), IVAL(*lx), IVAL(*ly),
-               IVAL(*lz), IVAL(*edges_per_element), IVAL(*nelv));
+    if (*local_poisson) {
+      const int nodes_per_element = (*lx) * (*ly) * (*lz);
+      IDP_LAUNCH(idp_poisson_compatibility_kernel, idp_blocks(*nelv), 256,
+                 RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
+                 RBUF(residual[3]), RBUF(residual[4]), RBUF(error),
+                 IVAL(nodes_per_element), IVAL(*nelv));
+      IDP_LAUNCH(idp_poisson_transform_kernel, idp_blocks(*n), 256,
+                 RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
+                 RBUF(residual[3]), RBUF(residual[4]), RBUF(correction),
+                 RBUF(correction), RBUF(poisson_basis_x), RBUF(poisson_basis_y),
+                 RBUF(poisson_basis_z), RBUF(poisson_eigenvalue_x),
+                 RBUF(poisson_eigenvalue_y), RBUF(poisson_eigenvalue_z), IVAL(0),
+                 IVAL(1), IVAL(0), IVAL(0), IVAL(*lx), IVAL(*ly), IVAL(*lz), IVAL(*n));
+      IDP_LAUNCH(idp_poisson_transform_kernel, idp_blocks(*n), 256,
+                 RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
+                 RBUF(residual[3]), RBUF(residual[4]), RBUF(correction),
+                 RBUF(poisson_work), RBUF(poisson_basis_x), RBUF(poisson_basis_y),
+                 RBUF(poisson_basis_z), RBUF(poisson_eigenvalue_x),
+                 RBUF(poisson_eigenvalue_y), RBUF(poisson_eigenvalue_z), IVAL(1),
+                 IVAL(0), IVAL(0), IVAL(*lz == 1), IVAL(*lx), IVAL(*ly), IVAL(*lz),
+                 IVAL(*n));
+      if (*lz > 1) {
+        IDP_LAUNCH(idp_poisson_transform_kernel, idp_blocks(*n), 256,
+                   RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
+                   RBUF(residual[3]), RBUF(residual[4]), RBUF(poisson_work),
+                   RBUF(correction), RBUF(poisson_basis_x), RBUF(poisson_basis_y),
+                   RBUF(poisson_basis_z), RBUF(poisson_eigenvalue_x),
+                   RBUF(poisson_eigenvalue_y), RBUF(poisson_eigenvalue_z), IVAL(2),
+                   IVAL(0), IVAL(0), IVAL(1), IVAL(*lx), IVAL(*ly), IVAL(*lz),
+                   IVAL(*n));
+        IDP_LAUNCH(idp_poisson_transform_kernel, idp_blocks(*n), 256,
+                   RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
+                   RBUF(residual[3]), RBUF(residual[4]), RBUF(correction),
+                   RBUF(poisson_work), RBUF(poisson_basis_x), RBUF(poisson_basis_y),
+                   RBUF(poisson_basis_z), RBUF(poisson_eigenvalue_x),
+                   RBUF(poisson_eigenvalue_y), RBUF(poisson_eigenvalue_z), IVAL(2),
+                   IVAL(0), IVAL(1), IVAL(0), IVAL(*lx), IVAL(*ly), IVAL(*lz),
+                   IVAL(*n));
+      }
+      IDP_LAUNCH(idp_poisson_transform_kernel, idp_blocks(*n), 256,
+                 RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
+                 RBUF(residual[3]), RBUF(residual[4]), RBUF(poisson_work),
+                 RBUF(correction), RBUF(poisson_basis_x), RBUF(poisson_basis_y),
+                 RBUF(poisson_basis_z), RBUF(poisson_eigenvalue_x),
+                 RBUF(poisson_eigenvalue_y), RBUF(poisson_eigenvalue_z), IVAL(1),
+                 IVAL(0), IVAL(1), IVAL(0), IVAL(*lx), IVAL(*ly), IVAL(*lz), IVAL(*n));
+      IDP_LAUNCH(idp_poisson_transform_kernel, idp_blocks(*n), 256,
+                 RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
+                 RBUF(residual[3]), RBUF(residual[4]), RBUF(correction),
+                 RBUF(poisson_work), RBUF(poisson_basis_x), RBUF(poisson_basis_y),
+                 RBUF(poisson_basis_z), RBUF(poisson_eigenvalue_x),
+                 RBUF(poisson_eigenvalue_y), RBUF(poisson_eigenvalue_z), IVAL(0),
+                 IVAL(0), IVAL(1), IVAL(0), IVAL(*lx), IVAL(*ly), IVAL(*lz), IVAL(*n));
+      IDP_LAUNCH(idp_poisson_edges_kernel, idp_blocks(*nedge), 256, IBUF(left),
+                 IBUF(right), RBUF(poisson_work), RBUF(correction), IVAL(*nedge));
+    } else {
+      IDP_LAUNCH(idp_reconstruct_general_kernel, idp_blocks(*nelv), 256,
+                 RBUF(residual[0]), RBUF(residual[1]), RBUF(residual[2]),
+                 RBUF(residual[3]), RBUF(residual[4]), RBUF(weight[0]), RBUF(weight[1]),
+                 RBUF(weight[2]), RBUF(correction), RBUF(error), IVAL(*lx), IVAL(*ly),
+                 IVAL(*lz), IVAL(*edges_per_element), IVAL(*nelv));
+    }
   }
 }
 

@@ -102,18 +102,24 @@ module euler_idp_device_kernels
 
      subroutine gpu_euler_idp_reconstruct(rho, mx, my, mz, energy, &
           diagonal, left, right, coefficient, residual, correction, error, &
-          b, jacinv, dr, ds, dt, derivative, weight, gamma, lx, ly, lz, &
-          nelv, edges_per_element, affine, n, n_edges) &
+          poisson_work, poisson_basis_x, poisson_basis_y, poisson_basis_z, &
+          poisson_eigenvalue_x, poisson_eigenvalue_y, &
+          poisson_eigenvalue_z, b, jacinv, dr, ds, dt, derivative, weight, &
+          gamma, lx, ly, lz, nelv, edges_per_element, affine, &
+          local_poisson, n, n_edges) &
           bind(c, name = 'gpu_euler_idp_reconstruct')
        import c_ptr, c_int, c_rp
        type(c_ptr), value :: rho, mx, my, mz, energy, diagonal
        type(c_ptr), value :: left, right, coefficient, correction, error
+       type(c_ptr), value :: poisson_work, poisson_basis_x, poisson_basis_y
+       type(c_ptr), value :: poisson_basis_z, poisson_eigenvalue_x
+       type(c_ptr), value :: poisson_eigenvalue_y, poisson_eigenvalue_z
        type(c_ptr), value :: b, jacinv
        type(c_ptr), intent(in) :: residual(5), dr(3), ds(3), dt(3)
        type(c_ptr), intent(in) :: derivative(3), weight(3)
        real(c_rp) :: gamma
        integer(c_int) :: lx, ly, lz, nelv, edges_per_element
-       integer(c_int) :: affine, n, n_edges
+       integer(c_int) :: affine, local_poisson, n, n_edges
      end subroutine gpu_euler_idp_reconstruct
 
      subroutine gpu_euler_idp_floor_timestep(rho, mx, my, mz, energy, r0, &

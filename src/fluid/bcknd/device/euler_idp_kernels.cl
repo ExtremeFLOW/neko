@@ -831,6 +831,96 @@ IDP_KERNEL void idp_reconstruct_general_kernel(
   }
 }
 
+IDP_KERNEL void idp_poisson_compatibility_kernel(
+    IDP_GLOBAL const real *r0, IDP_GLOBAL const real *r1, IDP_GLOBAL const real *r2,
+    IDP_GLOBAL const real *r3, IDP_GLOBAL const real *r4, IDP_GLOBAL real *error,
+    IDP_VALUE(int, nodes_per_element), IDP_VALUE(int, nelv) IDP_GRID) {
+  IDP_GLOBAL const real *res[5] = {r0, r1, r2, r3, r4};
+  for (int e = IDP_GROUP * IDP_WIDTH + IDP_LANE; e < nelv;
+       e += IDP_WIDTH * IDP_GROUPS) {
+    real sum[5] = {0, 0, 0, 0, 0}, scale[5] = {0, 0, 0, 0, 0};
+    const int first = e * nodes_per_element;
+    for (int node_local = 0; node_local < nodes_per_element; ++node_local) {
+      const int node = first + node_local;
+      for (int c = 0; c < 5; ++c) {
+        sum[c] += res[c][node];
+        scale[c] += fabs(res[c][node]);
+      }
+    }
+    for (int c = 0; c < 5; ++c)
+      idp_maximum(error + c, fabs(sum[c]) / rmax(1.0f, scale[c]));
+  }
+}
+
+IDP_KERNEL void idp_poisson_transform_kernel(
+    IDP_GLOBAL const real *r0, IDP_GLOBAL const real *r1, IDP_GLOBAL const real *r2,
+    IDP_GLOBAL const real *r3, IDP_GLOBAL const real *r4,
+    IDP_GLOBAL const real *input, IDP_GLOBAL real *output,
+    IDP_GLOBAL const real *basis_x, IDP_GLOBAL const real *basis_y,
+    IDP_GLOBAL const real *basis_z, IDP_GLOBAL const real *eigenvalue_x,
+    IDP_GLOBAL const real *eigenvalue_y, IDP_GLOBAL const real *eigenvalue_z,
+    IDP_VALUE(int, direction), IDP_VALUE(int, source_residual),
+    IDP_VALUE(int, inverse), IDP_VALUE(int, divide_modes), IDP_VALUE(int, lx),
+    IDP_VALUE(int, ly), IDP_VALUE(int, lz), IDP_VALUE(int, n) IDP_GRID) {
+  IDP_GLOBAL const real *res[5] = {r0, r1, r2, r3, r4};
+  IDP_GLOBAL const real *basis = direction == 0 ? basis_x :
+                                  (direction == 1 ? basis_y : basis_z);
+  const int length = direction == 0 ? lx : (direction == 1 ? ly : lz);
+  for (int q = IDP_GROUP * IDP_WIDTH + IDP_LANE; q < n;
+       q += IDP_WIDTH * IDP_GROUPS) {
+    int index = q;
+    const int i = index % lx;
+    index /= lx;
+    const int j = index % ly;
+    index /= ly;
+    const int k = index % lz;
+    const int e = index / lz;
+    const int out_position = direction == 0 ? i : (direction == 1 ? j : k);
+    real value[5] = {0, 0, 0, 0, 0};
+    for (int l = 0; l < length; ++l) {
+      int si = i, sj = j, sk = k;
+      if (direction == 0)
+        si = l;
+      else if (direction == 1)
+        sj = l;
+      else
+        sk = l;
+      const int source = ((e * lz + sk) * ly + sj) * lx + si;
+      const real coefficient = inverse ? basis[out_position + l * length]
+                                       : basis[l + out_position * length];
+      for (int c = 0; c < 5; ++c) {
+        const real source_value = source_residual ? res[c][source]
+                                                  : input[5 * source + c];
+        value[c] += coefficient * source_value;
+      }
+    }
+    if (divide_modes) {
+      const real eigenvalue = eigenvalue_x[i] + eigenvalue_y[j] + eigenvalue_z[k];
+      if (i == 0 && j == 0 && k == 0) {
+        for (int c = 0; c < 5; ++c)
+          value[c] = 0.0f;
+      } else {
+        for (int c = 0; c < 5; ++c)
+          value[c] /= eigenvalue;
+      }
+    }
+    for (int c = 0; c < 5; ++c)
+      output[5 * q + c] = value[c];
+  }
+}
+
+IDP_KERNEL void idp_poisson_edges_kernel(
+    IDP_GLOBAL const int *left, IDP_GLOBAL const int *right,
+    IDP_GLOBAL const real *potential, IDP_GLOBAL real *correction,
+    IDP_VALUE(int, nedge) IDP_GRID) {
+  for (int edge = IDP_GROUP * IDP_WIDTH + IDP_LANE; edge < nedge;
+       edge += IDP_WIDTH * IDP_GROUPS) {
+    const int a = left[edge], b = right[edge];
+    for (int c = 0; c < 5; ++c)
+      correction[5 * edge + c] = potential[5 * a + c] - potential[5 * b + c];
+  }
+}
+
 IDP_INLINE void line_node_residual(int direction, int pos, int i, int j, int k, int e, int lx,
                                    int ly, int lz, int edge_first, IDP_GLOBAL const real *rho,
                                    IDP_GLOBAL const real *mx, IDP_GLOBAL const real *my,

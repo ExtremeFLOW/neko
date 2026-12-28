@@ -58,6 +58,8 @@ module euler_gll_graph
      integer :: edges_per_element = 0
      integer :: n_edges = 0
      logical :: affine = .false.
+     !> Use the element-local graph-Laplacian pseudoinverse for reconstruction.
+     logical :: use_local_poisson = .false.
      integer, allocatable :: left(:,:)
      integer, allocatable :: right(:,:)
      integer, allocatable :: direction(:)
@@ -72,6 +74,13 @@ module euler_gll_graph
      real(kind=rp), allocatable :: weight_x(:)
      real(kind=rp), allocatable :: weight_y(:)
      real(kind=rp), allocatable :: weight_z(:)
+     !> Orthonormal eigenvectors and eigenvalues of the path-graph Laplacians.
+     real(kind=rp), allocatable :: poisson_basis_x(:,:)
+     real(kind=rp), allocatable :: poisson_basis_y(:,:)
+     real(kind=rp), allocatable :: poisson_basis_z(:,:)
+     real(kind=rp), allocatable :: poisson_eigenvalue_x(:)
+     real(kind=rp), allocatable :: poisson_eigenvalue_y(:)
+     real(kind=rp), allocatable :: poisson_eigenvalue_z(:)
      type(field_t) :: mass
      type(field_t) :: directional_degree(3)
    contains
@@ -112,6 +121,8 @@ contains
     type(field_t) :: backward_spacing(3), forward_spacing(3)
     character(len=LOG_SIZE) :: message
     character(len=48) :: name
+    character(len=16) :: poisson_option
+    integer :: poisson_option_status
     integer :: direction, edge, e, i, ierr, j, k
 
     call this%free()
@@ -129,6 +140,12 @@ contains
             this%lx * this%ly * (this%lz - 1)
     end if
     this%n_edges = this%edges_per_element * this%nelv
+
+    poisson_option = ''
+    call get_environment_variable('NEKO_IDP_LOCAL_POISSON', poisson_option, &
+         status = poisson_option_status)
+    this%use_local_poisson = poisson_option_status .eq. 0 .and. &
+         trim(poisson_option) .eq. '1'
 
     metric_tolerance = 100.0_rp * epsilon(1.0_rp) * &
          real(max(1, this%lx * this%ly * this%lz), rp)
@@ -158,6 +175,20 @@ contains
     this%weight_x = coef%Xh%wx
     this%weight_y = coef%Xh%wy
     this%weight_z = coef%Xh%wz
+    if (this%use_local_poisson) then
+       allocate(this%poisson_basis_x(this%lx, this%lx))
+       allocate(this%poisson_basis_y(this%ly, this%ly))
+       allocate(this%poisson_basis_z(this%lz, this%lz))
+       allocate(this%poisson_eigenvalue_x(this%lx))
+       allocate(this%poisson_eigenvalue_y(this%ly))
+       allocate(this%poisson_eigenvalue_z(this%lz))
+       call euler_gll_graph_path_eigensystem(this%poisson_basis_x, &
+            this%poisson_eigenvalue_x, this%lx)
+       call euler_gll_graph_path_eigensystem(this%poisson_basis_y, &
+            this%poisson_eigenvalue_y, this%ly)
+       call euler_gll_graph_path_eigensystem(this%poisson_basis_z, &
+            this%poisson_eigenvalue_z, this%lz)
+    end if
 
     edge = 0
     do e = 1, this%nelv
@@ -521,6 +552,18 @@ contains
     if (allocated(this%weight_x)) deallocate(this%weight_x)
     if (allocated(this%weight_y)) deallocate(this%weight_y)
     if (allocated(this%weight_z)) deallocate(this%weight_z)
+    if (allocated(this%poisson_basis_x)) deallocate(this%poisson_basis_x)
+    if (allocated(this%poisson_basis_y)) deallocate(this%poisson_basis_y)
+    if (allocated(this%poisson_basis_z)) deallocate(this%poisson_basis_z)
+    if (allocated(this%poisson_eigenvalue_x)) then
+       deallocate(this%poisson_eigenvalue_x)
+    end if
+    if (allocated(this%poisson_eigenvalue_y)) then
+       deallocate(this%poisson_eigenvalue_y)
+    end if
+    if (allocated(this%poisson_eigenvalue_z)) then
+       deallocate(this%poisson_eigenvalue_z)
+    end if
     call this%mass%free()
     do direction = 1, 3
        call this%directional_degree(direction)%free()
@@ -534,6 +577,7 @@ contains
     this%edges_per_element = 0
     this%n_edges = 0
     this%affine = .false.
+    this%use_local_poisson = .false.
   end subroutine euler_gll_graph_free
 
   !> Apply the element-local sparse derivative to a Cartesian flux.
@@ -659,6 +703,29 @@ contains
     end do
   end subroutine euler_gll_graph_incidence
 
+  !> Build the orthonormal cosine eigensystem of an unweighted path graph.
+  subroutine euler_gll_graph_path_eigensystem(basis, eigenvalue, n)
+    integer, intent(in) :: n
+    real(kind=rp), intent(out) :: basis(n,n), eigenvalue(n)
+    real(kind=rp) :: angle, pi
+    integer :: mode, node
+
+    pi = acos(-1.0_rp)
+    do mode = 1, n
+       eigenvalue(mode) = 2.0_rp - &
+            2.0_rp * cos(pi * real(mode - 1, rp) / real(n, rp))
+       do node = 1, n
+          if (mode .eq. 1) then
+             basis(node, mode) = 1.0_rp / sqrt(real(n, rp))
+          else
+             angle = pi * real(mode - 1, rp) * &
+                  (real(node, rp) - 0.5_rp) / real(n, rp)
+             basis(node, mode) = sqrt(2.0_rp / real(n, rp)) * cos(angle)
+          end if
+       end do
+    end do
+  end subroutine euler_gll_graph_path_eigensystem
+
   !> Reconstruct an element-local correction with weighted tensor sweeps.
   !! The input must have zero unweighted sum on every element. Any roundoff
   !! defect is left as the tensor product of the normalised GLL weights and is
@@ -758,6 +825,162 @@ contains
     end do
   end subroutine euler_gll_graph_reconstruct
 
+  !> Reconstruct with the minimum-norm local graph-Poisson solution.
+  !! The constant eigenmode is discarded, which is the Moore--Penrose
+  !! inverse of the element-local tensor-product path-graph Laplacian.
+  !! The two scratch fields alternate between nodal and modal values.
+  subroutine euler_gll_graph_poisson_reconstruct(this, edge_values, &
+       residual, work, compatibility_error, residual_scale)
+    class(euler_gll_graph_t), intent(in) :: this
+    real(kind=rp), intent(inout) :: residual(:,:,:,:), work(:,:,:,:)
+    real(kind=rp), intent(out) :: edge_values(:)
+    real(kind=rp), intent(out) :: compatibility_error, residual_scale
+    real(kind=rp) :: element_scale, element_sum, eigenvalue, value
+    integer :: edge, e, i, j, k, mode, a(4), b(4)
+
+    if (size(edge_values) .ne. this%n_edges) then
+       call neko_error('Incorrect Euler graph-Poisson edge size')
+    end if
+    if (.not. this%use_local_poisson) then
+       call neko_error('Euler graph-Poisson reconstruction is disabled')
+    end if
+
+    compatibility_error = 0.0_rp
+    residual_scale = 0.0_rp
+    do e = 1, this%nelv
+       element_sum = sum(residual(:,:,:,e))
+       element_scale = sum(abs(residual(:,:,:,e)))
+       residual_scale = max(residual_scale, element_scale)
+       compatibility_error = max(compatibility_error, &
+            abs(element_sum) / max(1.0_rp, element_scale))
+    end do
+
+    ! Q_x^T r.
+    do e = 1, this%nelv
+       do k = 1, this%lz
+          do j = 1, this%ly
+             do mode = 1, this%lx
+                value = 0.0_rp
+                do i = 1, this%lx
+                   value = value + this%poisson_basis_x(i,mode) * &
+                        residual(i,j,k,e)
+                end do
+                work(mode,j,k,e) = value
+             end do
+          end do
+       end do
+    end do
+
+    ! Q_y^T Q_x^T r.
+    do e = 1, this%nelv
+       do k = 1, this%lz
+          do j = 1, this%ly
+             do i = 1, this%lx
+                value = 0.0_rp
+                do mode = 1, this%ly
+                   value = value + this%poisson_basis_y(mode,j) * &
+                        work(i,mode,k,e)
+                end do
+                residual(i,j,k,e) = value
+             end do
+          end do
+       end do
+    end do
+
+    if (this%lz .gt. 1) then
+       ! Q_z^T Q_y^T Q_x^T r and diagonal inversion.
+       do e = 1, this%nelv
+          do k = 1, this%lz
+             do j = 1, this%ly
+                do i = 1, this%lx
+                   value = 0.0_rp
+                   do mode = 1, this%lz
+                      value = value + this%poisson_basis_z(mode,k) * &
+                           residual(i,j,mode,e)
+                   end do
+                   eigenvalue = this%poisson_eigenvalue_x(i) + &
+                        this%poisson_eigenvalue_y(j) + &
+                        this%poisson_eigenvalue_z(k)
+                   if (i .eq. 1 .and. j .eq. 1 .and. k .eq. 1) then
+                      work(i,j,k,e) = 0.0_rp
+                   else
+                      work(i,j,k,e) = value / eigenvalue
+                   end if
+                end do
+             end do
+          end do
+       end do
+
+       ! Q_z Lambda^+ Q_z^T Q_y^T Q_x^T r.
+       do e = 1, this%nelv
+          do k = 1, this%lz
+             do j = 1, this%ly
+                do i = 1, this%lx
+                   value = 0.0_rp
+                   do mode = 1, this%lz
+                      value = value + this%poisson_basis_z(k,mode) * &
+                           work(i,j,mode,e)
+                   end do
+                   residual(i,j,k,e) = value
+                end do
+             end do
+          end do
+       end do
+    else
+       do e = 1, this%nelv
+          do j = 1, this%ly
+             do i = 1, this%lx
+                eigenvalue = this%poisson_eigenvalue_x(i) + &
+                     this%poisson_eigenvalue_y(j)
+                if (i .eq. 1 .and. j .eq. 1) then
+                   residual(i,j,1,e) = 0.0_rp
+                else
+                   residual(i,j,1,e) = &
+                        residual(i,j,1,e) / eigenvalue
+                end if
+             end do
+          end do
+       end do
+    end if
+
+    ! Q_y followed by Q_x. The final potential is in residual.
+    do e = 1, this%nelv
+       do k = 1, this%lz
+          do j = 1, this%ly
+             do i = 1, this%lx
+                value = 0.0_rp
+                do mode = 1, this%ly
+                   value = value + this%poisson_basis_y(j,mode) * &
+                        residual(i,mode,k,e)
+                end do
+                work(i,j,k,e) = value
+             end do
+          end do
+       end do
+    end do
+    do e = 1, this%nelv
+       do k = 1, this%lz
+          do j = 1, this%ly
+             do i = 1, this%lx
+                value = 0.0_rp
+                do mode = 1, this%lx
+                   value = value + this%poisson_basis_x(i,mode) * &
+                        work(mode,j,k,e)
+                end do
+                residual(i,j,k,e) = value
+             end do
+          end do
+       end do
+    end do
+
+    do edge = 1, this%n_edges
+       a = this%left(:,edge)
+       b = this%right(:,edge)
+       edge_values(edge) = residual(a(1),a(2),a(3),a(4)) - &
+            residual(b(1),b(2),b(3),b(4))
+    end do
+  end subroutine euler_gll_graph_poisson_reconstruct
+
   !> Reconstruct the conservative inviscid high-to-low correction.
   !! @param edge_values Reconstructed oriented edge correction.
   !! @param flux_x Cartesian x-component of the flux.
@@ -782,7 +1005,7 @@ contains
        call neko_error('Incorrect Euler directional correction edge size')
     end if
 
-    if (this%affine) then
+    if (this%affine .and. .not. this%use_local_poisson) then
        call euler_gll_graph_directional_reconstruct(this, edge_values, &
             flux_x, flux_y, flux_z, coef, compatibility_error)
     else
@@ -795,8 +1018,14 @@ contains
        call this%high_order_flux_divergence(high_order_divergence%x, &
             flux_x, flux_y, flux_z, coef)
        local_divergence%x = local_divergence%x - high_order_divergence%x
-       call euler_gll_graph_reconstruct(this, edge_values, &
-            local_divergence%x, compatibility_error, residual_scale)
+       if (this%use_local_poisson) then
+          call euler_gll_graph_poisson_reconstruct(this, edge_values, &
+               local_divergence%x, high_order_divergence%x, &
+               compatibility_error, residual_scale)
+       else
+          call euler_gll_graph_reconstruct(this, edge_values, &
+               local_divergence%x, compatibility_error, residual_scale)
+       end if
        call neko_scratch_registry%relinquish_field(work_indices)
     end if
   end subroutine euler_gll_graph_directional_correction_flux
@@ -823,7 +1052,7 @@ contains
        call neko_error('Incorrect Euler vector correction size')
     end if
 
-    if (this%affine) then
+    if (this%affine .and. .not. this%use_local_poisson) then
        call euler_gll_graph_directional_reconstruct_vector(this, &
             edge_values, flux_x, flux_y, flux_z, coef, compatibility_error)
     else

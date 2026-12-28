@@ -119,6 +119,7 @@ module euler_idp_device
      real(kind=rp), allocatable :: diagonal_coefficient(:,:)
      real(kind=rp), allocatable :: edge_viscosity(:)
      real(kind=rp), allocatable :: correction_flux(:,:)
+     real(kind=rp), allocatable :: poisson_work(:,:)
      real(kind=rp), allocatable :: edge_work(:)
      real(kind=rp), allocatable :: edge_limited(:)
      real(kind=rp), allocatable :: edge_density_limited(:)
@@ -136,6 +137,13 @@ module euler_idp_device
      type(c_ptr) :: diagonal_coefficient_d = c_null_ptr
      type(c_ptr) :: edge_viscosity_d = c_null_ptr
      type(c_ptr) :: correction_flux_d = c_null_ptr
+     type(c_ptr) :: poisson_work_d = c_null_ptr
+     type(c_ptr) :: poisson_basis_x_d = c_null_ptr
+     type(c_ptr) :: poisson_basis_y_d = c_null_ptr
+     type(c_ptr) :: poisson_basis_z_d = c_null_ptr
+     type(c_ptr) :: poisson_eigenvalue_x_d = c_null_ptr
+     type(c_ptr) :: poisson_eigenvalue_y_d = c_null_ptr
+     type(c_ptr) :: poisson_eigenvalue_z_d = c_null_ptr
      type(c_ptr) :: edge_work_d = c_null_ptr
      type(c_ptr) :: edge_limited_d = c_null_ptr
      type(c_ptr) :: edge_density_limited_d = c_null_ptr
@@ -280,6 +288,10 @@ contains
     allocate(this%diagonal_coefficient(3, n))
     allocate(this%edge_viscosity(this%graph%n_edges))
     allocate(this%correction_flux(EULER_IDP_NCOMP, this%graph%n_edges))
+    if (this%graph%use_local_poisson) then
+       allocate(this%poisson_work(EULER_IDP_NCOMP, n))
+       this%poisson_work = 0.0_rp
+    end if
     allocate(this%edge_work(this%graph%n_edges))
     allocate(this%directional_error(EULER_IDP_NCOMP))
     if (diagnostics_level .ne. EULER_IDP_DIAGNOSTICS_OFF) then
@@ -393,6 +405,22 @@ contains
     call device_map(this%edge_viscosity, this%edge_viscosity_d, n_edges)
     call device_map(this%correction_flux, this%correction_flux_d, &
          EULER_IDP_NCOMP * n_edges)
+    if (allocated(this%poisson_work)) then
+       call device_map(this%poisson_work, this%poisson_work_d, &
+            EULER_IDP_NCOMP * n)
+       call device_map(this%graph%poisson_basis_x, &
+            this%poisson_basis_x_d, this%graph%lx * this%graph%lx)
+       call device_map(this%graph%poisson_basis_y, &
+            this%poisson_basis_y_d, this%graph%ly * this%graph%ly)
+       call device_map(this%graph%poisson_basis_z, &
+            this%poisson_basis_z_d, this%graph%lz * this%graph%lz)
+       call device_map(this%graph%poisson_eigenvalue_x, &
+            this%poisson_eigenvalue_x_d, this%graph%lx)
+       call device_map(this%graph%poisson_eigenvalue_y, &
+            this%poisson_eigenvalue_y_d, this%graph%ly)
+       call device_map(this%graph%poisson_eigenvalue_z, &
+            this%poisson_eigenvalue_z_d, this%graph%lz)
+    end if
     call device_map(this%edge_work, this%edge_work_d, n_edges)
     if (allocated(this%edge_limited)) then
        call device_map(this%edge_limited, this%edge_limited_d, n_edges)
@@ -428,7 +456,28 @@ contains
          this%second_difference_weight_right_d, n_edges, HOST_TO_DEVICE, &
          sync = .false.)
     call device_memcpy(this%diagonal_coefficient, &
-         this%diagonal_coefficient_d, 3 * n, HOST_TO_DEVICE, sync = .true.)
+         this%diagonal_coefficient_d, 3 * n, HOST_TO_DEVICE, &
+         sync = .not. allocated(this%poisson_work))
+    if (allocated(this%poisson_work)) then
+       call device_memcpy(this%graph%poisson_basis_x, &
+            this%poisson_basis_x_d, this%graph%lx * this%graph%lx, &
+            HOST_TO_DEVICE, sync = .false.)
+       call device_memcpy(this%graph%poisson_basis_y, &
+            this%poisson_basis_y_d, this%graph%ly * this%graph%ly, &
+            HOST_TO_DEVICE, sync = .false.)
+       call device_memcpy(this%graph%poisson_basis_z, &
+            this%poisson_basis_z_d, this%graph%lz * this%graph%lz, &
+            HOST_TO_DEVICE, sync = .false.)
+       call device_memcpy(this%graph%poisson_eigenvalue_x, &
+            this%poisson_eigenvalue_x_d, this%graph%lx, HOST_TO_DEVICE, &
+            sync = .false.)
+       call device_memcpy(this%graph%poisson_eigenvalue_y, &
+            this%poisson_eigenvalue_y_d, this%graph%ly, HOST_TO_DEVICE, &
+            sync = .false.)
+       call device_memcpy(this%graph%poisson_eigenvalue_z, &
+            this%poisson_eigenvalue_z_d, this%graph%lz, HOST_TO_DEVICE, &
+            sync = .true.)
+    end if
   end subroutine euler_idp_device_map_graph
 
   subroutine euler_idp_device_free(this)
@@ -514,6 +563,22 @@ contains
     if (allocated(this%correction_flux)) then
        call device_unmap(this%correction_flux, this%correction_flux_d)
        deallocate(this%correction_flux)
+    end if
+    if (allocated(this%poisson_work)) then
+       call device_unmap(this%poisson_work, this%poisson_work_d)
+       call device_unmap(this%graph%poisson_basis_x, &
+            this%poisson_basis_x_d)
+       call device_unmap(this%graph%poisson_basis_y, &
+            this%poisson_basis_y_d)
+       call device_unmap(this%graph%poisson_basis_z, &
+            this%poisson_basis_z_d)
+       call device_unmap(this%graph%poisson_eigenvalue_x, &
+            this%poisson_eigenvalue_x_d)
+       call device_unmap(this%graph%poisson_eigenvalue_y, &
+            this%poisson_eigenvalue_y_d)
+       call device_unmap(this%graph%poisson_eigenvalue_z, &
+            this%poisson_eigenvalue_z_d)
+       deallocate(this%poisson_work)
     end if
     if (allocated(this%edge_work)) then
        call device_unmap(this%edge_work, this%edge_work_d)
@@ -660,6 +725,7 @@ contains
     character(len=2 * LOG_SIZE) :: message
     integer :: affine, check_base, component, enforce_energy, enforce_entropy
     integer :: has_entropy, low_only, n, n_edges, periodic, scalar_mode
+    integer :: local_poisson
 
 #ifndef HAVE_IDP_DEVICE
     call neko_error('Euler IDP Forward Euler update requires a device backend')
@@ -690,18 +756,23 @@ contains
          coef%Binv_d, n)
 
     affine = merge(1, 0, this%graph%affine)
+    local_poisson = merge(1, 0, this%graph%use_local_poisson)
     call gpu_euler_idp_reconstruct(rho%x_d, m_x%x_d, m_y%x_d, m_z%x_d, &
          energy%x_d, this%diagonal_coefficient_d, this%edge_left_d, &
          this%edge_right_d, this%edge_coefficient_d, &
          this%local_residual%x_d, this%correction_flux_d, &
-         this%directional_error_d, coef%B_d, coef%jacinv_d, &
+         this%directional_error_d, this%poisson_work_d, &
+         this%poisson_basis_x_d, this%poisson_basis_y_d, &
+         this%poisson_basis_z_d, this%poisson_eigenvalue_x_d, &
+         this%poisson_eigenvalue_y_d, this%poisson_eigenvalue_z_d, &
+         coef%B_d, coef%jacinv_d, &
          [coef%drdx_d, coef%drdy_d, coef%drdz_d], &
          [coef%dsdx_d, coef%dsdy_d, coef%dsdz_d], &
          [coef%dtdx_d, coef%dtdy_d, coef%dtdz_d], &
          [coef%Xh%dx_d, coef%Xh%dy_d, coef%Xh%dz_d], &
          [coef%Xh%wx_d, coef%Xh%wy_d, coef%Xh%wz_d], gamma, &
          this%graph%lx, this%graph%ly, this%graph%lz, this%graph%nelv, &
-         this%graph%edges_per_element, affine, n, n_edges)
+         this%graph%edges_per_element, affine, local_poisson, n, n_edges)
 
     diagnostics%max_graph_wave_speed = this%max_graph_wave_speed
     diagnostics%max_graph_rate = this%max_graph_rate
