@@ -38,7 +38,7 @@ module euler_idp_device
   use device, only : device_map, device_unmap, device_memcpy, &
        HOST_TO_DEVICE, DEVICE_TO_HOST
   use device_math, only : device_add3s2, device_cmult2, device_copy, &
-       device_glmax, device_glmin
+       device_glmax, device_glmin, device_cmult, device_cadd
   use euler_gll_graph, only : euler_gll_graph_t
   use euler_idp_backend, only : EULER_IDP_NCOMP, &
        EULER_IDP_DIAGNOSTICS_OFF, EULER_IDP_DIAGNOSTICS_SAFETY, &
@@ -1101,7 +1101,12 @@ contains
     call gs%op(this%density_lower_bound, GS_OP_MIN)
     call gs%op(this%density_upper_bound, GS_OP_MAX)
     if (this%limit_entropy) call gs%op(this%entropy_lower_bound, GS_OP_MIN)
-    if (this%relax_density_bounds) then
+    if (this%density_margin .gt. 0.0_rp) then
+       call device_cmult(this%density_lower_bound%x_d, &
+            1.0_rp - this%density_margin, n)
+       call device_cmult(this%density_upper_bound%x_d, &
+            1.0_rp + this%density_margin, n)
+    else if (this%relax_density_bounds) then
        call gs%op(this%work_1, GS_OP_ADD)
        call gpu_euler_idp_relax_edges(this%edge_left_d, this%edge_right_d, &
             this%edge_direction_d, this%graph%directional_degree(1)%x_d, &
@@ -1115,7 +1120,9 @@ contains
             this%density_relaxation_mass, this%domain_volume, &
             this%graph%n_directions, n)
     end if
-    if (this%limit_entropy .and. this%relax_entropy_bounds) then
+    if (this%entropy_shift .lt. 0.0_rp) then
+       call device_cadd(this%entropy_lower_bound%x_d, this%entropy_shift, n)
+    else if (this%limit_entropy .and. this%relax_entropy_bounds) then
        call device_copy(this%work_1%x_d, &
             this%entropy_lower_bound%x_d, n)
        call gpu_euler_idp_entropy_relax_edges(rho%x_d, m_x%x_d, &

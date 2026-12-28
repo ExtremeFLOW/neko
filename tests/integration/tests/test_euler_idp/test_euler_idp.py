@@ -303,6 +303,8 @@ def _run_case(
     viscosity_model=True,
     contact_pressure=None,
     warp_mesh=False,
+    mesh_scaled_relaxation=False,
+    entropy_viscosity_coefficient=None,
 ):
     """Write, run, and parse one generated Euler IDP case."""
     case_data = _case(
@@ -322,6 +324,11 @@ def _run_case(
         relax_entropy_bounds,
         entropy_bound_relaxation_factor,
     )
+    if mesh_scaled_relaxation:
+        case_data["case"]["fluid"]["euler_idp"]["mesh_scaled_relaxation"] = True
+    if entropy_viscosity_coefficient is not None:
+        av = case_data["case"]["simulation_components"][0]
+        av["c_avisc_entropy"] = entropy_viscosity_coefficient
     if contact_pressure is not None:
         case_data["test"]["contact_pressure"] = contact_pressure
     if warp_mesh:
@@ -658,6 +665,49 @@ def test_idp_smooth_transport(
                     "correction",
                 ),
             )
+
+
+@pytest.mark.parametrize("polynomial_order", (7, 9, 11))
+def test_idp_mesh_scaled_transport(
+    launcher_script, log_file, euler_idp_runtime, polynomial_order, monkeypatch
+):
+    """Mesh-scaled bounds retain the smooth graph-Poisson update."""
+    monkeypatch.setitem(
+        euler_idp_runtime["environment"], "NEKO_IDP_LOCAL_POISSON", "1"
+    )
+    for ranks in _rank_sequence():
+        result = _run_case(
+            launcher_script, log_file, euler_idp_runtime, "smooth_transport",
+            polynomial_order=polynomial_order, steps=4, timestep=1.0e-5,
+            mpi_ranks=ranks, relax_density_bounds=True,
+            relax_entropy_bounds=True, mesh_scaled_relaxation=True,
+            entropy_viscosity_coefficient=0.0, case_label="mesh_scaled_transport",
+        )
+        assert np.all(result["limiter_counts"] == 0)
+        assert np.max(result["drifts"]) <= _tolerances()["conservation"]
+        assert np.max(result["bounds"]) <= _tolerances()["bounds"]
+        assert result["errors"][0] <= max(1.0e-8, _tolerances()["roundoff"])
+
+
+def test_idp_mesh_scaled_jump(
+    launcher_script, log_file, euler_idp_runtime, monkeypatch
+):
+    """The mesh allowance still requires limiting across a density jump."""
+    monkeypatch.setitem(
+        euler_idp_runtime["environment"], "NEKO_IDP_LOCAL_POISSON", "1"
+    )
+    result = _run_case(
+        launcher_script, log_file, euler_idp_runtime, "periodic_discontinuity",
+        polynomial_order=7, steps=4, timestep=1.0e-4, mpi_ranks=1,
+        relax_density_bounds=True, relax_entropy_bounds=True,
+        mesh_scaled_relaxation=True, entropy_viscosity_coefficient=0.0,
+        case_label="mesh_scaled_jump",
+    )
+    assert result["limiter_stats"][3] > 0.0
+    assert np.min(result["state"][[0, 2]]) > 0.0
+    assert np.min(result["state"][[1, 3]]) >= NEAR_VACUUM_FLOOR
+    assert np.max(result["drifts"]) <= _tolerances()["conservation"]
+    assert np.max(result["bounds"]) <= _tolerances()["bounds"]
 
 
 def test_idp_relaxed_entropy_smooth_transport(

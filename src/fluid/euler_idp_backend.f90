@@ -129,6 +129,8 @@ module euler_idp_backend
   !> Large-grain operations implemented by an execution backend.
   type, public, abstract :: euler_idp_backend_t
      logical :: initialized = .false.
+     real(kind=rp) :: density_margin = 0.0_rp
+     real(kind=rp) :: entropy_shift = 0.0_rp
      integer :: diagnostics_level = EULER_IDP_DIAGNOSTICS_FULL
      real(kind=rp) :: max_graph_rate = 0.0_rp
      real(kind=rp) :: max_graph_wave_speed = 0.0_rp

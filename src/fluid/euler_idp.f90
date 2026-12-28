@@ -62,6 +62,7 @@ module euler_idp
   type, public :: euler_idp_config_t
      logical :: enabled = .false.
      logical :: low_order_only = .false.
+     logical :: mesh_scaled_relaxation = .false.
      logical :: relax_density_bounds = .false.
      logical :: relax_entropy_bounds = .false.
      logical :: limit_internal_energy = .true.
@@ -134,6 +135,7 @@ contains
 
     this%enabled = .false.
     this%low_order_only = .false.
+    this%mesh_scaled_relaxation = .false.
     this%relax_density_bounds = .false.
     this%relax_entropy_bounds = .false.
     this%limit_internal_energy = .true.
@@ -150,6 +152,8 @@ contains
     call json_get_or_default(params, root // 'enabled', this%enabled, .false.)
     call json_get_or_default(params, root // 'low_order_only', &
          this%low_order_only, .false.)
+    call json_get_or_default(params, root // 'mesh_scaled_relaxation', &
+         this%mesh_scaled_relaxation, .false.)
     call json_get_or_default(params, root // 'relax_density_bounds', &
          this%relax_density_bounds, .false.)
     call json_get_or_default(params, root // 'relax_entropy_bounds', &
@@ -234,7 +238,9 @@ contains
     type(gs_t), intent(inout) :: gs
     type(euler_idp_config_t), intent(in) :: config
     integer, intent(in) :: time_order
-    integer :: i
+    integer :: i, dimension
+    real(kind=rp) :: subcells, scale
+    logical :: variation
 
     call this%free()
     call this%validate_setup(config, time_order)
@@ -245,12 +251,30 @@ contains
        allocate(euler_idp_cpu_t :: this%backend)
     end if
     call this%backend%init(dof)
-    call this%backend%init_graph(coef, gs, config%relax_density_bounds, &
-         config%relax_entropy_bounds, config%low_order_only, &
+    variation = .not. config%mesh_scaled_relaxation
+    call this%backend%init_graph(coef, gs, &
+         config%relax_density_bounds .and. variation, &
+         config%relax_entropy_bounds .and. variation, config%low_order_only, &
          config%limit_internal_energy, config%limit_entropy, &
          config%density_bound_relaxation_factor, &
          config%entropy_bound_relaxation_factor, time_order, &
          config%diagnostics_level, config%correction_tolerance)
+    if (config%mesh_scaled_relaxation) then
+       ! Use the mean subcell volume fraction, independent of partition
+       ! and GLL endpoint quadrature weights.
+       dimension = merge(3, 2, coef%Xh%lz .gt. 1)
+       subcells = real(coef%msh%glb_nelv, rp) * real(coef%Xh%lx - 1, rp) * &
+            real(coef%Xh%ly - 1, rp) * real(max(1, coef%Xh%lz - 1), rp)
+       scale = subcells**(-1.5_rp / real(dimension, rp))
+       if (config%relax_density_bounds) then
+          this%backend%density_margin = min(0.5_rp, &
+               config%density_bound_relaxation_factor * scale)
+       end if
+       if (config%limit_entropy .and. config%relax_entropy_bounds) then
+          this%backend%entropy_shift = log(1.0_rp - min(0.5_rp, &
+               config%entropy_bound_relaxation_factor * scale))
+       end if
+    end if
     this%config = config
     this%time_order = time_order
     this%stage = euler_idp_stage_t()

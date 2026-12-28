@@ -99,6 +99,7 @@ the `euler_idp` object of the fluid configuration:
 | `low_order_only`                  | Skip the high-order correction and advance with the low-order graph-viscosity update.                 | `true` or `false`            | `false`       |
 | `limit_internal_energy`           | Limit the correction so that the internal energy stays above `internal_energy_floor`.                 | `true` or `false`            | `true`        |
 | `limit_entropy`                   | Limit the correction against a local lower bound on the specific entropy.                             | `true` or `false`            | `true`        |
+| `mesh_scaled_relaxation`          | Use a relative allowance based on the mean subcell volume for each enabled relaxation.                 | `true` or `false`            | `false`       |
 | `relax_density_bounds`            | Relax the local density bounds by a mesh-dependent amount to reduce clipping at smooth extrema.       | `true` or `false`            | `false`       |
 | `density_bound_relaxation_factor` | Scale of the density bound relaxation.                                                                | Positive real                | `1.0`         |
 | `relax_entropy_bounds`            | Relax the local entropy bounds in the same way.                                                       | `true` or `false`            | `false`       |
@@ -110,6 +111,19 @@ the `euler_idp` object of the fluid configuration:
 
 The real-valued options and `diagnostics_interval` can also name an entry of
 the case file's `constants` array instead of giving a number.
+
+By default, the optional density and entropy relaxations depend on local
+second differences and midpoint entropy, respectively. With
+`mesh_scaled_relaxation`, each enabled relaxation instead uses a relative
+margin `r = min(0.5, factor * M^(-1.5/d))`, where M is the global number of
+tensor subcells (elements times the product of active polynomial degrees)
+and d is the graph dimension. The two factors are independent. Density
+bounds are multiplied by `1-r` and `1+r`, and the logarithmic entropy
+lower bound is shifted by `log(1-r)`. The internal energy floor is unchanged.
+Both relaxation flags default to false. The mesh option alone leaves
+the bounds strict. This option is intended for quasi-uniform meshes. It
+permits local overshoots even at discontinuities and does not guarantee
+a particular convergence rate.
 
 The IDP scheme has the following requirements. The solver checks them at start
 up and stops with an error if one is not met:

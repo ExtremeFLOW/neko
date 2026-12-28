@@ -799,7 +799,12 @@ contains
        end if
     end if
 
-    if (this%relax_density_bounds) then
+    if (this%density_margin .gt. 0.0_rp) then
+       this%density_lower_bound%x = this%density_lower_bound%x * &
+            (1.0_rp - this%density_margin)
+       this%density_upper_bound%x = this%density_upper_bound%x * &
+            (1.0_rp + this%density_margin)
+    else if (this%relax_density_bounds) then
        this%flux_y%x = 0.0_rp
        do edge = 1, this%graph%n_edges
           associate(a => this%graph%left(:, edge), &
@@ -844,7 +849,10 @@ contains
        end do
     end if
 
-    if (this%limit_entropy .and. this%relax_entropy_bounds) then
+    if (this%entropy_shift .lt. 0.0_rp) then
+       this%entropy_lower_bound%x = this%entropy_lower_bound%x + &
+            this%entropy_shift
+    else if (this%limit_entropy .and. this%relax_entropy_bounds) then
        ! The sparse graph is treated as a collection of linear subedges.
        ! Accumulate the maximum entropy of every conservative midpoint, then
        ! relax the strict one-ring lower bound in the positive variable

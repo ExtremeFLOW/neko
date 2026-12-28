@@ -526,6 +526,9 @@
             "low_order_only": {
               "type": "boolean"
             },
+            "mesh_scaled_relaxation": {
+              "type": "boolean"
+            },
             "relax_density_bounds": {
               "type": "boolean"
             },
