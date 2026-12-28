@@ -97,9 +97,39 @@
         },
         "file_index": {
           "$ref": "urn:neko:schema:common#/$defs/nonNegativeIntegerOrRef"
+        },
+        "filter": {
+          "$ref": "#/$defs/brinkmanSourceTerm/properties/filter"
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {"type": {"enum": ["point_zone", "field", "file"]}},
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "distance_transform": false,
+              "cache": false,
+              "cache_file": false,
+              "mesh_transform": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"type": {"enum": ["boundary_mesh", "point_zone", "field"]}},
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "file_name": false,
+              "field_name": false,
+              "file_index": false
+            }
+          }
+        },
         {
           "if": {
             "properties": {"type": {"enum": ["boundary_mesh", "point_zone", "field"]}},
@@ -416,7 +446,7 @@
           "$ref": "urn:neko:schema:common#/$defs/vector2OrRef"
         },
         "penalty": {
-          "$ref": "urn:neko:schema:common#/$defs/numberOrRef"
+          "$ref": "urn:neko:schema:common#/$defs/nonNegativeNumberOrRef"
         },
         "output": {
           "type": "object",

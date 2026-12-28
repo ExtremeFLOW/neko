@@ -1,4 +1,4 @@
-! Copyright (c) 2024, The Neko Authors
+! Copyright (c) 2024-2026, The Neko Authors
 ! All rights reserved.
 !
 ! Redistribution and use in source and binary forms, with or without
@@ -36,7 +36,7 @@ module hip_mappings
   implicit none
   private
 
-  public :: hip_smooth_step, hip_step_function, hip_permeability
+  public :: hip_smooth_step, hip_step_function, hip_ramp
 
   ! Interfaces for the backend functions
   interface
@@ -58,14 +58,14 @@ module hip_mappings
        integer(c_int) :: n
      end subroutine hip_step_function
 
-     subroutine hip_permeability(x, k_0, k_1, q, n) &
-          bind(c, name = "hip_permeability")
+     subroutine hip_ramp(x, f_min, f_max, q, n) &
+          bind(c, name = "hip_ramp")
        use, intrinsic :: iso_c_binding, only : c_ptr, c_int
        import c_rp
        type(c_ptr), value :: x
-       real(c_rp) :: k_0, k_1, q
+       real(c_rp) :: f_min, f_max, q
        integer(c_int) :: n
-     end subroutine hip_permeability
+     end subroutine hip_ramp
   end interface
 
 end module hip_mappings

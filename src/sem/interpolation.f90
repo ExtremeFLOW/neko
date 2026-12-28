@@ -188,17 +188,19 @@ contains
 
 
   !> Interpolates an array to one of Xh or Yh on host.
-  !! @param x Original array.
-  !! @param y Interpolated array.
+  !! @param x Original array, on the space that is not @a to_space.
+  !! @param y Interpolated array, on @a to_space.
   !! @param nel Number of elements in the mesh.
   !! @param to_space The space to interpolate to, must be either Xh or Yh.
   !! @note Not optimized for performance, should only be used during init.
+  !! @note The arrays are assumed-size, since which of them is on Xh and
+  !! which on Yh depends on @a to_space.
   subroutine interpolator_map_host(this, y, x, nel, to_space)
     class(interpolator_t), intent(inout) :: this
     integer :: nel
     type(space_t) :: to_space
-    real(kind=rp), intent(inout) :: x(this%Xh%lx, this%Xh%lx, this%Xh%lx, nel)
-    real(kind=rp), intent(inout) :: y(this%Yh%lx, this%Yh%lx, this%Yh%lx, nel)
+    real(kind=rp), intent(inout) :: x(*)
+    real(kind=rp), intent(inout) :: y(*)
     if (to_space .eq. this%Yh) then
        call tnsr3d_cpu(y, this%Yh%lx, x, &
             this%Xh%lx, this%Yh_to_XhT, &

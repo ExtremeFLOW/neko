@@ -1,4 +1,4 @@
-! Copyright (c) 2024, The Neko Authors
+! Copyright (c) 2024-2026, The Neko Authors
 ! All rights reserved.
 !
 ! Redistribution and use in source and binary forms, with or without
@@ -35,7 +35,7 @@ module mappings_cpu
   use num_types, only : rp
   implicit none
   private
-  public :: smooth_step_cpu, step_function_cpu, permeability_cpu
+  public :: smooth_step_cpu, step_function_cpu, ramp_cpu
 
 contains
 
@@ -59,15 +59,20 @@ contains
 
   end subroutine step_function_cpu
 
-  !> @brief Apply a permeability function to a scalar.
-  subroutine permeability_cpu(x, k_0, k_1, q, n)
+  !> @brief Apply the RAMP interpolation to an array.
+  !! @param[in,out] x Values in [0, 1], overwritten by the interpolated values.
+  !! @param[in] f_min Value at x = 0.
+  !! @param[in] f_max Value at x = 1.
+  !! @param[in] q Penalty parameter, non-negative.
+  !! @param[in] n Number of entries.
+  subroutine ramp_cpu(x, f_min, f_max, q, n)
     integer, intent(in) :: n
     real(kind=rp), dimension(n), intent(inout) :: x
-    real(kind=rp), intent(in) :: k_0, k_1, q
+    real(kind=rp), intent(in) :: f_min, f_max, q
 
-    x = permeability_kernel(x, k_0, k_1, q)
+    x = ramp_kernel(x, f_min, f_max, q)
 
-  end subroutine permeability_cpu
+  end subroutine ramp_cpu
 
 
   ! ========================================================================== !
@@ -100,18 +105,22 @@ contains
     real(kind=rp), intent(in) :: x, x_step, value0, value1
     real(kind=rp) :: res
 
-    res = merge(value0, value1, x > x_step)
+    res = merge(value0, value1, x < x_step)
 
   end function step_function_kernel
 
-  !> @brief Apply a permeability function to a scalar.
-  elemental function permeability_kernel(x, k_0, k_1, q) result(perm)
-    real(kind=rp), intent(in) :: x, k_0, k_1, q
-    real(kind=rp) :: perm
+  !> @brief Apply the RAMP interpolation to a scalar.
+  !! @param[in] x Value in [0, 1].
+  !! @param[in] f_min Value at x = 0.
+  !! @param[in] f_max Value at x = 1.
+  !! @param[in] q Penalty parameter, non-negative.
+  elemental function ramp_kernel(x, f_min, f_max, q) result(res)
+    real(kind=rp), intent(in) :: x, f_min, f_max, q
+    real(kind=rp) :: res
 
-    perm = k_0 + (k_1 - k_0) * x * (q + 1.0_rp) / (q + x)
+    res = f_min + (f_max - f_min) * x / (1.0_rp + q * (1.0_rp - x))
 
-  end function permeability_kernel
+  end function ramp_kernel
 
 
 end module mappings_cpu

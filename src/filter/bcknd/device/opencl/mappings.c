@@ -1,5 +1,5 @@
 /*
- Copyright (c) 2021-2024, The Neko Authors
+ Copyright (c) 2021-2026, The Neko Authors
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without
@@ -117,27 +117,29 @@ void opencl_step_function(
     CL_CHECK(clReleaseKernel(kernel));
 }
 
-/** Fortran wrapper for the permeability mapping
+/** Fortran wrapper for the RAMP interpolation
  *
- * @param x array to apply the permeability mapping on
- * @param k_0 lower bound of the permeability
- * @param k_1 upper bound of the permeability
- * @param q parameter
+ * Compute f_min + (f_max - f_min) * x / (1 + q * (1 - x)).
+ *
+ * @param x array to apply the RAMP interpolation on
+ * @param f_min value at x = 0
+ * @param f_max value at x = 1
+ * @param q penalty parameter
  * @param n size of the array
  */
-void opencl_permeability(void* x, real* k_0, real* k_1, real* q, int* n) {
+void opencl_ramp(void* x, real* f_min, real* f_max, real* q, int* n) {
     cl_int err;
 
     if (mapping_program == NULL)
         opencl_kernel_jit(mapping_kernels, (cl_program*)&mapping_program);
 
     cl_kernel kernel =
-        clCreateKernel(mapping_program, "permeability_kernel", &err);
+        clCreateKernel(mapping_program, "ramp_kernel", &err);
     CL_CHECK(err);
 
     CL_CHECK(clSetKernelArg(kernel, 0, sizeof(cl_mem), (void*)&x));
-    CL_CHECK(clSetKernelArg(kernel, 1, sizeof(real), k_0));
-    CL_CHECK(clSetKernelArg(kernel, 2, sizeof(real), k_1));
+    CL_CHECK(clSetKernelArg(kernel, 1, sizeof(real), f_min));
+    CL_CHECK(clSetKernelArg(kernel, 2, sizeof(real), f_max));
     CL_CHECK(clSetKernelArg(kernel, 3, sizeof(real), q));
     CL_CHECK(clSetKernelArg(kernel, 4, sizeof(int), n));
 

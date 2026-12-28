@@ -1,7 +1,7 @@
 #ifndef __SOURCE_TERMS_MAPPING_KERNELS__
 #define __SOURCE_TERMS_MAPPING_KERNELS__
 /*
- Copyright (c) 2021-2024, The Neko Authors
+ Copyright (c) 2021-2026, The Neko Authors
  All rights reserved.
 
  Redistribution and use in source and binary forms, with or without
@@ -79,24 +79,24 @@ __kernel void step_kernel(
 }
 
 /**
- * Device kernel for the inverse permeability kernel.
+ * Device kernel for the RAMP interpolation.
  *
- * @param x  input array
- * @param k_0  lower bound of the permeability
- * @param k_1  upper bound of the permeability
- * @param q  parameter
+ * @param x  in/out array
+ * @param f_min  value at x = 0
+ * @param f_max  value at x = 1
+ * @param q  penalty parameter
  * @param n  size of the input array
  */
-__kernel void permeability_kernel(
-    __global real* __restrict__ x, const real k_0, const real k_1, const real q,
-    const int n) {
+__kernel void ramp_kernel(
+    __global real* __restrict__ x, const real f_min, const real f_max,
+    const real q, const int n) {
 
     const int idx = get_global_id(0);
     const int str = get_global_size(0);
 
     for (int i = idx; i < n; i += str) {
         const real x_i = x[i];
-        x[i]           = k_0 + (k_1 - k_0) * x_i * (q + 1.0) / (q + x_i);
+        x[i] = f_min + (f_max - f_min) * x_i / (1.0 + q * (1.0 - x_i));
     }
 }
 
