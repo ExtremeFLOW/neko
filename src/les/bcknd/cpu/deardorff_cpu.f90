@@ -194,7 +194,7 @@ contains
             + s33*a33%x(i,1,1,1))
 
        ! Buoyancy term
-       buoyancy = N2 * temperature_alphat%x(i,1,1,1)
+       buoyancy = - N2 * temperature_alphat%x(i,1,1,1)
 
        dissipation = -(0.19_rp + 0.74_rp * l/ delta%x(i,1,1,1)) &
             * sqrt(TKE%x(i,1,1,1)*TKE%x(i,1,1,1)*TKE%x(i,1,1,1)) &
