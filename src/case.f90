@@ -146,6 +146,8 @@ contains
     type(mesh_fld_t) :: msh_part, parts
     logical :: found, logical_val, load_balance
     logical :: write_at_start, output_boundary
+    logical :: write_fluid_at_start
+    real(kind=dp) :: output_start_time
     integer :: integer_val, var_type
     real(kind=rp) :: real_val
     real(kind=dp) :: double_val
@@ -458,11 +460,24 @@ contains
 
     call json_get(this%params, 'case.fluid.output_control', string_val)
 
+    ! Time [s] of the first field output, never before the simulation start
+    call json_get_or_lookup_or_default(this%params, &
+         'case.fluid.output_start_time', output_start_time, &
+         this%time%start_time)
+    output_start_time = max(output_start_time, this%time%start_time)
+
+    ! A delayed first output is not the initial state, so output_at_start
+    ! must not suppress it
+    write_fluid_at_start = write_at_start .or. &
+         output_start_time .gt. this%time%start_time
+
     if (trim(string_val) .eq. 'org') then
        ! yes, it should be real_val below for type compatibility
        call json_get_or_lookup(this%params, 'case.nsamples', integer_val)
        double_val = real(integer_val, kind=dp)
-       call this%output_controller%add(this%f_out, double_val, 'nsamples')
+       call this%output_controller%add(this%f_out, double_val, 'nsamples', &
+            start_time = output_start_time, &
+            write_at_start = write_fluid_at_start)
     else if (trim(string_val) .eq. 'never') then
        call this%output_controller%add(this%f_out, 0.0_dp, 'never')
     else if (trim(string_val) .eq. 'tsteps' .or. &
@@ -470,11 +485,15 @@ contains
        call json_get_or_lookup(this%params, 'case.fluid.output_value', &
             integer_val)
        double_val = real(integer_val, kind=dp)
-       call this%output_controller%add(this%f_out, double_val, string_val)
+       call this%output_controller%add(this%f_out, double_val, string_val, &
+            start_time = output_start_time, &
+            write_at_start = write_fluid_at_start)
     else if (trim(string_val) .eq. 'simulationtime') then
        call json_get_or_lookup(this%params, 'case.fluid.output_value', &
             double_val)
-       call this%output_controller%add(this%f_out, double_val, string_val)
+       call this%output_controller%add(this%f_out, double_val, string_val, &
+            start_time = output_start_time, &
+            write_at_start = write_fluid_at_start)
     else
        call neko_log%error('Unknown output control type for the fluid: ' // &
             trim(string_val))

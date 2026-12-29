@@ -580,6 +580,9 @@
         "output_value": {
           "$ref": "urn:neko:schema:common#/$defs/numericOrRef"
         },
+        "output_start_time": {
+          "$ref": "urn:neko:schema:common#/$defs/numericOrRef"
+        },
         "output_filename": {
           "$ref": "urn:neko:schema:common#/$defs/nonEmptyString"
         },
