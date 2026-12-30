@@ -290,7 +290,7 @@ $(function(){initNavTree('d4/d53/deardorff__cpu_8f90_source.html','../../',''); 
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            + s33*a33%x(i,1,1,1))</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>       <span class="comment">! Buoyancy term</span></div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>       buoyancy = n2 * temperature_alphat%x(i,1,1,1)</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>       buoyancy = - n2 * temperature_alphat%x(i,1,1,1)</div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
 <div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>       dissipation = -(0.19_rp + 0.74_rp * l/ delta%x(i,1,1,1)) &amp;</div>
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            * sqrt(tke%x(i,1,1,1)*tke%x(i,1,1,1)*tke%x(i,1,1,1)) &amp;</div>
