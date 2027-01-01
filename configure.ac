@@ -107,9 +107,25 @@ if test "x$ax_cv_fc_compiler_vendor" = xnvhpc; then
    NEKO_PKG_FCFLAGS="$NEKO_PKG_FCFLAGS  -Mbackslash"
 fi
 
-# Store build information (date, host, FC)
-AC_SUBST(NEKO_BUILD_INFO,
-        ["(build: $(date +%Y-%m-%d) on $host using $ax_cv_fc_compiler_vendor)"], [])
+# Development versions (X.99.Z) also record the commit they are built
+# from. Only ask git when the source tree is itself a checkout, so a
+# release tarball unpacked inside some other repository does not pick
+# up that repository's commit. The abbreviation is fixed at 7 so the
+# build information keeps within the 80 characters of NEKO_BUILD_INFO
+commit=""
+AS_CASE([$PACKAGE_VERSION],
+        [*.99.*],
+        [AS_IF([test -e "$srcdir/.git"],
+               [commit=`git -C "$srcdir" rev-parse --short=7 HEAD 2>/dev/null`])])
+
+# Store build information ([commit,] date, host, FC)
+if test -n "$commit"; then
+   AC_SUBST(NEKO_BUILD_INFO,
+           ["(build: $commit on $(date +%Y-%m-%d) on $host using $ax_cv_fc_compiler_vendor)"], [])
+else
+   AC_SUBST(NEKO_BUILD_INFO,
+           ["(build: $(date +%Y-%m-%d) on $host using $ax_cv_fc_compiler_vendor)"], [])
+fi
 
 # Checks for Doxygen
 AC_CHECK_PROGS([DOXYGEN], [doxygen])
