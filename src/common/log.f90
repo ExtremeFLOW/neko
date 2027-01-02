@@ -34,7 +34,7 @@
 module logger
   use neko_config, only : NEKO_VERSION
   use comm, only : pe_rank
-  use utils, only : neko_error, neko_warning
+  use utils, only : neko_error, neko_warning, NEKO_FNAME_LEN
   use, intrinsic :: iso_fortran_env, only : stdout => output_unit, &
        stderr => error_unit
   implicit none
@@ -44,6 +44,13 @@ module logger
   !! @note This adjust for the leading space applied by `write`. 80 character
   !! output log leaves 79 characters for the message.
   integer, public, parameter :: LOG_SIZE = 79
+
+  !> Length of a local buffer for building a log message
+  !! @details Room for the longest file name plus a full line of fixed text.
+  !! Build a message that contains a file name or a case-file string in a
+  !! local `character(len=LOG_MSG_SIZE)` variable and pass that variable to
+  !! the logger, rather than passing a concatenated expression directly.
+  integer, public, parameter :: LOG_MSG_SIZE = NEKO_FNAME_LEN + LOG_SIZE
 
   !> Length of the section header
   integer, public, parameter :: SEC_HEAD_SIZE = 30

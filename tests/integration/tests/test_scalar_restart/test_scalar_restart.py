@@ -2,7 +2,6 @@
 
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import numpy as np
 import pytest
@@ -80,12 +79,8 @@ def test_scalar_restart(launcher_script, request, tmp_path):
         neko_dir / "tests" / "integration" / "tests" / "test_scalar_restart"
     )
     nprocs = configure_nprocs(1)
-    # Keep the restart path short enough for Neko's fixed-size log buffer.
-    checkpoint_dir_context = TemporaryDirectory(
-        prefix="neko-scalar-", dir="/tmp"
-    )
-    request.addfinalizer(checkpoint_dir_context.cleanup)
-    checkpoint_dir = Path(checkpoint_dir_context.name)
+    checkpoint_dir = tmp_path / "checkpoints"
+    checkpoint_dir.mkdir()
     log_dir = Path("logs")
     log_dir.mkdir(exist_ok=True)
 
@@ -175,11 +170,8 @@ def test_scalar_hdf5_restart_different_polynomial_order(
         neko_dir / "tests" / "integration" / "tests" / "test_scalar_restart"
     )
     nprocs = configure_nprocs(2)
-    checkpoint_dir_context = TemporaryDirectory(
-        prefix="neko-scalar-hdf5-", dir="/tmp"
-    )
-    request.addfinalizer(checkpoint_dir_context.cleanup)
-    checkpoint_dir = Path(checkpoint_dir_context.name)
+    checkpoint_dir = tmp_path / "checkpoints"
+    checkpoint_dir.mkdir()
     log_dir = Path("logs")
     log_dir.mkdir(exist_ok=True)
 

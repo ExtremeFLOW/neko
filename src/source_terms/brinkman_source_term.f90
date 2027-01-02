@@ -48,7 +48,7 @@ module brinkman_source_term
   use json_module, only : json_file, json_core, json_value
   use json_utils, only : json_get, json_get_or_default, json_extract_item, &
        json_get_or_lookup, json_get_or_lookup_or_default
-  use logger, only : neko_log, LOG_SIZE, NEKO_LOG_DEBUG
+  use logger, only : neko_log, LOG_SIZE, LOG_MSG_SIZE, NEKO_LOG_DEBUG
   use tri_mesh, only : tri_mesh_t
   use neko_config, only : NEKO_BCKND_DEVICE
   use num_types, only : rp, dp, sp
@@ -125,7 +125,7 @@ contains
     type(coef_t), intent(in), target :: coef
     character(len=*), intent(in) :: variable_name
     real(kind=rp) :: start_time, end_time
-    character(len=LOG_SIZE) :: error_msg
+    character(len=LOG_MSG_SIZE) :: error_msg
 
     character(len=:), allocatable :: filter_type
     real(kind=rp), dimension(:), allocatable :: brinkman_limits
@@ -201,9 +201,10 @@ contains
           call this%add_file(object_settings)
 
        case default
-          write(error_msg, '(A,I0,A,A)') 'Brinkman object: ', i, &
-               ' unknown type: ', trim(object_type)
-          call neko_error(trim(error_msg))
+          write(error_msg, '(A,I0)') 'Brinkman object: ', i
+          error_msg = trim(error_msg) // ' unknown type: ' // &
+               trim(object_type)
+          call neko_error(error_msg)
        end select
 
     end do
